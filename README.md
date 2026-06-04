@@ -7,6 +7,7 @@ A 3-level JSON skill tree (domain → subdomain → skill). See `docs/plans/2026
 - `npm run seed` — write root `index.json` + the 13 domain `index.json` stubs from `seed/domains.json`
 - `npm run validate` — load and validate the whole tree
 - `npm run build-args -- <structure|leaves>` — print the Workflow `args` JSON for an authoring run
+- `npm run explorer` — bundle the whole tree into a self-contained `explorer.html` (open it directly in a browser)
 
 ## Build (authoring)
 1. `npm run seed`

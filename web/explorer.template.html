@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Tree Explorer</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1c2024; --muted: #6b7280;
+    --line: #e5e7eb; --accent: #4f46e5; --accent-soft: #eef2ff;
+    --found: #15803d; --found-bg: #e9f7ee;
+    --inter: #1d4ed8; --inter-bg: #e8effe;
+    --adv:   #c2410c; --adv-bg:   #fdeee2;
+    --exp:   #7c3aed; --exp-bg:   #f1ebfe;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--bg); display: flex; flex-direction: column;
+  }
+  header {
+    display: flex; align-items: center; gap: 18px; padding: 10px 18px;
+    background: var(--panel); border-bottom: 1px solid var(--line); flex: none;
+  }
+  .brand { font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+  .brand small { display:block; font-weight: 400; font-size: 11px; color: var(--muted); }
+  .stats { display: flex; gap: 6px; }
+  .pill { background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
+          padding: 3px 10px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .pill b { color: var(--ink); }
+  .grow { flex: 1 1 auto; }
+  #search {
+    width: 320px; max-width: 38vw; padding: 7px 11px; font-size: 13px;
+    border: 1px solid var(--line); border-radius: 8px; outline: none; background: var(--bg);
+  }
+  #search:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px var(--accent-soft); }
+
+  main { flex: 1 1 auto; display: grid; grid-template-columns: 230px 270px 280px 1fr; min-height: 0; }
+  main.searching { grid-template-columns: 1fr 1fr; }
+  .col { border-right: 1px solid var(--line); overflow-y: auto; background: var(--panel); }
+  .col.hide { display: none; }
+  .col-head { position: sticky; top: 0; background: var(--panel); padding: 9px 14px 7px;
+              font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+              border-bottom: 1px solid var(--line); }
+  .item { padding: 8px 14px; cursor: pointer; border-bottom: 1px solid #f2f3f5; display: flex;
+          align-items: baseline; gap: 8px; }
+  .item:hover { background: #fafafe; }
+  .item.sel { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+  .item .nm { flex: 1 1 auto; }
+  .item .ct { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .item code { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; align-self: center; }
+  .lv-foundational { color: var(--found); background: var(--found-bg); }
+  .lv-intermediate { color: var(--inter); background: var(--inter-bg); }
+  .lv-advanced     { color: var(--adv);   background: var(--adv-bg); }
+  .lv-expert       { color: var(--exp);   background: var(--exp-bg); }
+  .dot.lv-foundational { background: var(--found); }
+  .dot.lv-intermediate { background: var(--inter); }
+  .dot.lv-advanced     { background: var(--adv); }
+  .dot.lv-expert       { background: var(--exp); }
+  .badge { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+           text-transform: capitalize; letter-spacing: .01em; }
+
+  #detail { overflow-y: auto; padding: 22px 26px; background: var(--bg); }
+  #detail .crumb { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  #detail .crumb a { color: var(--accent); cursor: pointer; text-decoration: none; }
+  #detail .crumb a:hover { text-decoration: underline; }
+  #detail h1 { font-size: 21px; margin: 0 0 4px; letter-spacing: -.01em; }
+  #detail .id { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  #detail p.desc { font-size: 15px; line-height: 1.6; max-width: 70ch; margin: 0 0 18px; }
+  .section { margin-top: 20px; }
+  .section h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+                margin: 0 0 9px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px;
+          font-size: 12.5px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+  .chip:hover { border-color: var(--accent); background: #fff; }
+  .chip code { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .chip.static { cursor: default; } .chip.static:hover { border-color: var(--line); }
+  .src { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 11px 13px;
+         margin-bottom: 8px; max-width: 80ch; }
+  .src .t { font-weight: 600; }
+  .src .t a { color: var(--ink); text-decoration: none; } .src .t a:hover { color: var(--accent); }
+  .src .meta { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .tag { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; background: var(--bg);
+         border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--muted); }
+  .skills-detail .row { display: flex; gap: 9px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .skills-detail .row:hover .rn { color: var(--accent); }
+  .empty { color: var(--muted); padding: 40px 26px; font-size: 14px; }
+  .ghost { color: var(--muted); font-style: italic; }
+  .res-bc { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+  mark { background: #fde68a; border-radius: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Skill Tree<small>domain · subdomain · skill</small></div>
+  <div class="stats" id="stats"></div>
+  <div class="grow"></div>
+  <input id="search" type="search" placeholder="Search skills…  ( / )" autocomplete="off">
+</header>
+<main id="app">
+  <div class="col" id="col-domains"></div>
+  <div class="col" id="col-subs"></div>
+  <div class="col" id="col-skills"></div>
+  <div class="col" id="results" style="display:none"></div>
+  <div id="detail"></div>
+</main>
+
+<script>
+const TREE = __DATA__;
+
+// ---- indices ----
+const byId = new Map();
+for (const d of TREE.domains) {
+  byId.set(d.id, { type: 'domain', ref: d });
+  for (const s of d.subdomains) {
+    byId.set(s.id, { type: 'subdomain', ref: s, domainId: d.id });
+    for (const k of s.skills) byId.set(k.id, { type: 'skill', ref: k, domainId: d.id, subId: s.id });
+  }
+}
+const skillCount = d => d.subdomains.reduce((n, s) => n + s.skills.length, 0);
+const NSUB = TREE.domains.reduce((n, d) => n + d.subdomains.length, 0);
+const NSKILL = TREE.domains.reduce((n, d) => n + skillCount(d), 0);
+const LEVELS = ['foundational', 'intermediate', 'advanced', 'expert'];
+
+let sel = { domain: TREE.domains[0]?.id || null, sub: null, skill: null };
+let query = '';
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+function selDomain(id) { sel = { domain: id, sub: null, skill: null }; render(); }
+function selSub(id) { sel = { domain: byId.get(id).domainId, sub: id, skill: null }; render(); }
+function selSkill(id) { const n = byId.get(id); if (!n) return; sel = { domain: n.domainId, sub: n.subId, skill: id }; clearSearch(); render(); }
+function navTo(id) { const n = byId.get(id); if (!n) return; n.type === 'skill' ? selSkill(id) : n.type === 'subdomain' ? selSub(id) : selDomain(id); }
+function clearSearch() { query = ''; $('search').value = ''; }
+
+// ---- stats ----
+$('stats').innerHTML =
+  `<span class="pill"><b>${TREE.domains.length}</b> domains</span>` +
+  `<span class="pill"><b>${NSUB}</b> subdomains</span>` +
+  `<span class="pill"><b>${NSKILL}</b> skills</span>`;
+
+// ---- render ----
+function render() {
+  const searching = query.trim().length > 0;
+  $('app').classList.toggle('searching', searching);
+  ['col-domains', 'col-subs', 'col-skills'].forEach(c => $(c).classList.toggle('hide', searching));
+  $('results').style.display = searching ? 'block' : 'none';
+  if (searching) { renderResults(); renderDetail(); return; }
+  renderDomains(); renderSubs(); renderSkills(); renderDetail();
+}
+
+function renderDomains() {
+  const c = $('col-domains'); c.innerHTML = '';
+  c.appendChild(el('div', 'col-head', 'Domains'));
+  for (const d of TREE.domains) {
+    const it = el('div', 'item' + (d.id === sel.domain ? ' sel' : ''));
+    it.appendChild(el('span', 'nm', d.name));
+    it.appendChild(el('span', 'ct', skillCount(d) + ''));
+    it.onclick = () => selDomain(d.id);
+    c.appendChild(it);
+  }
+}
+
+function renderSubs() {
+  const c = $('col-subs'); c.innerHTML = '';
+  c.appendChild(el('div', 'col-head', 'Subdomains'));
+  const d = byId.get(sel.domain)?.ref; if (!d) return;
+  for (const s of d.subdomains) {
+    const it = el('div', 'item' + (s.id === sel.sub ? ' sel' : ''));
+    it.appendChild(el('span', 'nm', s.name));
+    it.appendChild(el('span', 'ct', s.skills.length + ''));
+    it.onclick = () => selSub(s.id);
+    c.appendChild(it);
+  }
+}
+
+function renderSkills() {
+  const c = $('col-skills'); c.innerHTML = '';
+  c.appendChild(el('div', 'col-head', 'Skills'));
+  const s = byId.get(sel.sub)?.ref;
+  if (!s) { c.appendChild(el('div', 'empty', 'Pick a subdomain')); return; }
+  for (const k of s.skills) {
+    const it = el('div', 'item' + (k.id === sel.skill ? ' sel' : ''));
+    it.appendChild(el('span', 'dot lv-' + k.level));
+    it.appendChild(el('span', 'nm', k.name));
+    it.onclick = () => selSkill(k.id);
+    c.appendChild(it);
+  }
+}
+
+function srcLink(src) {
+  const a = src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title)}</a>` : esc(src.title);
+  return `<div class="src"><div class="t">${a}</div><div class="meta">`
+    + (src.authors ? `<span>${esc(src.authors)}</span>` : '')
+    + `<span class="tag">${esc(src.type)}</span><code class="res-bc">${esc(src.slug)}</code></div></div>`;
+}
+
+function renderDetail() {
+  const dv = $('detail');
+  if (sel.skill) {
+    const n = byId.get(sel.skill), k = n.ref;
+    const dom = byId.get(n.domainId).ref, sub = byId.get(n.subId).ref;
+    const srcMap = new Map((sub.sources || []).map(x => [x.slug, x]));
+    const prereqs = (k.prerequisites || []).map(p => {
+      const t = byId.get(p);
+      const label = t ? t.ref.name : p;
+      return `<span class="chip" onclick="navTo('${p}')"><span>${esc(label)}</span><code>${esc(p)}</code></span>`;
+    }).join('') || '<span class="ghost">none</span>';
+    const readings = (k.readings || []).map(slug => {
+      const src = srcMap.get(slug);
+      return src ? srcLink(src) : `<div class="src ghost">${esc(slug)} (unresolved)</div>`;
+    }).join('') || '<span class="ghost">none</span>';
+    dv.innerHTML =
+      `<div class="crumb"><a onclick="selDomain('${dom.id}')">${esc(dom.name)}</a> › <a onclick="selSub('${sub.id}')">${esc(sub.name)}</a></div>`
+      + `<h1>${esc(k.name)} <span class="badge lv-${k.level}">${k.level}</span></h1>`
+      + `<div class="id">${esc(k.id)}</div>`
+      + `<p class="desc">${esc(k.description)}</p>`
+      + `<div class="section"><h3>Prerequisites</h3><div class="chips">${prereqs}</div></div>`
+      + `<div class="section"><h3>Readings</h3>${readings}</div>`;
+  } else if (sel.sub) {
+    const sub = byId.get(sel.sub).ref, dom = byId.get(sel.domain).ref;
+    const sources = (sub.sources || []).map(srcLink).join('') || '<span class="ghost">none</span>';
+    const skills = sub.skills.map(k =>
+      `<div class="row" onclick="selSkill('${k.id}')"><span class="dot lv-${k.level}"></span>`
+      + `<span class="rn">${esc(k.name)}</span><span class="grow"></span>`
+      + `<span class="badge lv-${k.level}">${k.level}</span></div>`).join('');
+    dv.innerHTML =
+      `<div class="crumb"><a onclick="selDomain('${dom.id}')">${esc(dom.name)}</a></div>`
+      + `<h1>${esc(sub.name)}</h1><div class="id">${esc(sub.id)} · ${sub.skills.length} skills</div>`
+      + `<p class="desc">${esc(sub.description)}</p>`
+      + `<div class="section"><h3>Foundational sources</h3>${sources}</div>`
+      + `<div class="section skills-detail"><h3>Skills</h3>${skills}</div>`;
+  } else if (sel.domain) {
+    const d = byId.get(sel.domain).ref;
+    const subs = d.subdomains.map(s =>
+      `<div class="row" onclick="selSub('${s.id}')"><span class="rn">${esc(s.name)}</span>`
+      + `<span class="grow"></span><span class="ct">${s.skills.length} skills</span></div>`).join('');
+    dv.innerHTML =
+      `<h1>${esc(d.name)}</h1><div class="id">${esc(d.id)} · ${d.subdomains.length} subdomains · ${skillCount(d)} skills</div>`
+      + `<p class="desc">${esc(d.description)}</p>`
+      + `<div class="section skills-detail"><h3>Subdomains</h3>${subs}</div>`;
+  } else dv.innerHTML = '<div class="empty">Select a domain to begin.</div>';
+}
+
+function renderResults() {
+  const c = $('results'); c.innerHTML = '';
+  const q = query.trim().toLowerCase();
+  const terms = q.split(/\s+/);
+  const hits = [];
+  for (const d of TREE.domains) for (const s of d.subdomains) for (const k of s.skills) {
+    const hay = (k.id + ' ' + k.name + ' ' + k.description).toLowerCase();
+    if (terms.every(t => hay.includes(t))) hits.push({ k, s, d });
+    if (hits.length > 400) break;
+  }
+  c.appendChild(el('div', 'col-head', `${hits.length}${hits.length > 400 ? '+' : ''} matching skills`));
+  const re = new RegExp('(' + terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig');
+  for (const h of hits) {
+    const it = el('div', 'item' + (h.k.id === sel.skill ? ' sel' : ''));
+    it.appendChild(el('span', 'dot lv-' + h.k.level));
+    const nm = el('span', 'nm');
+    nm.innerHTML = `${esc(h.k.name).replace(re, '<mark>$1</mark>')}<br><span class="res-bc">${esc(h.d.name)} › ${esc(h.s.name)}</span>`;
+    it.appendChild(nm);
+    it.onclick = () => selSkill(h.k.id);
+    c.appendChild(it);
+  }
+}
+
+// ---- search wiring ----
+$('search').addEventListener('input', e => { query = e.target.value; render(); });
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== $('search')) { e.preventDefault(); $('search').focus(); }
+  else if (e.key === 'Escape') { clearSearch(); render(); $('search').blur(); }
+});
+
+render();
+</script>
+</body>
+</html>

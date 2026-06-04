@@ -8,6 +8,7 @@
     "test": "node --test",
     "seed": "node bin/seed.js",
     "validate": "node bin/validate.js",
-    "build-args": "node bin/print-build-args.js"
+    "build-args": "node bin/print-build-args.js",
+    "explorer": "node bin/build-explorer.js"
   }
 }
