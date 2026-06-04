@@ -1,0 +1,13 @@
+{
+  "name": "skilltree",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "seed": "node bin/seed.js",
+    "validate": "node bin/validate.js",
+    "build-args": "node bin/print-build-args.js"
+  }
+}
