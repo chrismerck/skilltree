@@ -1,12 +1,20 @@
 {
   "domains": [
     { "id": "math", "name": "Mathematics",
-      "description": "Pure mathematical foundations spanning analysis, algebra, geometry, discrete mathematics, probability, logic, and optimization." },
+      "description": "Pure mathematical foundations spanning analysis, algebra, geometry, discrete mathematics, probability, logic, and optimization.",
+      "hints": [
+        "Include a dedicated Statistics & Statistical Inference subdomain (point estimation, hypothesis testing, regression, confidence intervals, Bayesian inference, resampling), distinct from probability theory; canonical texts include Casella & Berger 'Statistical Inference' and Wasserman 'All of Statistics'."
+      ] },
     { "id": "phys", "name": "Physics",
       "description": "Classical and modern physics — mechanics, electromagnetism, thermodynamics, quantum mechanics, and the physics underlying devices." },
     { "id": "ee", "name": "Electrical Engineering",
       "description": "Circuits, signals and systems, control, electromagnetics, RF, power, and analog/digital design.",
-      "hints": ["Go fairly deep on RF & wireless: lightly theoretical but largely practical (antennas, propagation, transmission lines, transceivers, modulation, SDR), including an amateur-radio / ham-licensing track."],
+      "hints": [
+        "Go fairly deep on RF & wireless: lightly theoretical but largely practical (antennas, propagation, transmission lines, transceivers, modulation, SDR), including an amateur-radio / ham-licensing track.",
+        "Do NOT create a standalone semiconductor-devices subdomain — device physics (carrier statistics, pn junctions, MOSFET/BJT physics, fabrication) is owned by the Physics domain; cover only the device behavior needed for analog/IC design inside your electronics subdomain.",
+        "Keep the amateur-radio subdomain but scope it to licensing, band plans, operating practice, and station/antenna building; keep RF engineering (front-ends, propagation, antennas, transmission lines, microwave) in the rf-wireless subdomain so the two do not overlap.",
+        "Information theory, channel capacity, and error-correcting codes are owned by Computer Science — your communications subdomain should cite that and focus on the communication-system view (detection, matched filtering, link budgets), not re-derive coding/capacity."
+      ],
       "anchorTexts": [
         { "slug": "horowitz-hill-aoe", "title": "The Art of Electronics", "authors": "Horowitz & Hill", "type": "book", "url": "" },
         { "slug": "arrl-handbook", "title": "The ARRL Handbook for Radio Communications", "authors": "ARRL", "type": "book", "url": "" }
@@ -22,7 +30,11 @@
         { "slug": "garey-johnson", "title": "Computers and Intractability: A Guide to the Theory of NP-Completeness", "authors": "Garey & Johnson", "type": "book", "url": "" }
       ] },
     { "id": "swe", "name": "Software Engineering",
-      "description": "Programming languages in practice, software design and architecture, testing, tooling, and web/mobile development." },
+      "description": "Programming languages in practice, software design and architecture, testing, tooling, and web/mobile development.",
+      "hints": [
+        "Include an HCI / UX / interaction-design subdomain: interaction-design principles, usability, accessibility (WCAG), design systems, and front-end engineering craft.",
+        "Avoid two near-duplicate programming subdomains; consolidate 'languages in practice' with practical data-structures use into one, and defer algorithmic theory and analysis to the Computer Science domain (cite cs.* as prerequisites rather than re-teaching it)."
+      ] },
     { "id": "sys", "name": "Systems & Infrastructure",
       "description": "Operating systems, networking, distributed systems, databases, cloud, and SRE/DevOps.",
       "anchorTexts": [
@@ -36,7 +48,9 @@
       "hints": [
         "Cover the complete AI system stack end-to-end — numerical foundations and backpropagation/autodiff, architectures (transformers et al.), training and optimization, inference and serving, and evaluation — so every moving piece of a full AI system is understood.",
         "Ground skills in seminal papers and key book chapters, not textbooks alone, since the field moves fast.",
-        "Stay current with foundational research from Anthropic, OpenAI, and other major labs (scaling, alignment, interpretability)."
+        "Stay current with foundational research from Anthropic, OpenAI, and other major labs (scaling, alignment, interpretability).",
+        "Ensure a clear home for classical / symbolic AI — search, constraint satisfaction, logical agents, planning, and knowledge representation (the Russell & Norvig 'AIMA' core) — as its own subdomain rather than jumping straight from ML math to deep learning.",
+        "Consolidate AI safety into a single strong subdomain (alignment, interpretability, oversight, societal and frontier safety) rather than splitting it across multiple subdomains."
       ],
       "anchorTexts": [
         { "slug": "bostrom-superintelligence", "title": "Superintelligence: Paths, Dangers, Strategies", "authors": "Nick Bostrom", "type": "book", "url": "" },
