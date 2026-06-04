@@ -9,6 +9,7 @@
     "seed": "node bin/seed.js",
     "validate": "node bin/validate.js",
     "build-args": "node bin/print-build-args.js",
-    "explorer": "node bin/build-explorer.js"
+    "explorer": "node bin/build-explorer.js",
+    "build-app-tree": "node bin/build-app-tree.js"
   }
 }
