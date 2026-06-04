@@ -6,26 +6,25 @@
     "math.foundations-proof",
     "math.calculus",
     "math.linear-algebra",
-    "math.real-analysis",
-    "math.complex-analysis",
+    "math.real-complex-analysis",
     "math.abstract-algebra",
     "math.number-theory",
-    "math.discrete-combinatorics",
     "math.geometry-topology",
+    "math.discrete-combinatorics",
     "math.differential-equations",
     "math.probability",
-    "math.numerical-optimization"
+    "math.statistics",
+    "math.optimization"
   ],
   "_sources": [
-    "https://catalog.mit.edu/degree-charts/mathematics-course-18/",
+    "https://catalog.mit.edu/subjects/18/",
     "https://math.mit.edu/academics/undergrad/subjects/",
-    "https://catalog.mit.edu/subjects/18/18.pdf",
+    "https://math.mit.edu/academics/undergrad/major/",
     "https://www.maths.cam.ac.uk/undergrad/course",
-    "https://www.maths.cam.ac.uk/undergrad/files/schedules.pdf",
+    "https://www.maths.cam.ac.uk/undergrad/files/coursesII.pdf",
     "https://en.wikipedia.org/wiki/Mathematical_Tripos",
     "https://mathematics.stanford.edu/academics/undergraduate-students/math-major",
-    "https://mathematics.stanford.edu/academics/courses",
-    "https://math.berkeley.edu/undergraduate/major/pure",
-    "https://math.berkeley.edu/undergraduate/major/applied"
+    "https://bulletin.stanford.edu/departments/MATH/courses",
+    "https://math.berkeley.edu/undergraduate/major/pure"
   ]
 }

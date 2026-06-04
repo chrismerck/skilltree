@@ -3,24 +3,27 @@
   "name": "Electrical Engineering",
   "description": "Circuits, signals and systems, control, electromagnetics, RF, power, and analog/digital design.",
   "children": [
-    "ee.circuits",
+    "ee.circuit-analysis",
     "ee.electronics",
+    "ee.digital-design",
     "ee.signals-systems",
-    "ee.electromagnetics",
+    "ee.dsp",
     "ee.control",
-    "ee.communications",
+    "ee.electromagnetics",
     "ee.rf-wireless",
-    "ee.amateur-radio",
+    "ee.communications",
     "ee.power",
-    "ee.devices",
-    "ee.instrumentation"
+    "ee.photonics",
+    "ee.amateur-radio"
   ],
   "_sources": [
-    "https://catalog.mit.edu/degree-charts/eecs-subject-groupings/",
-    "https://www.eecs.mit.edu/academics/undergraduate-programs/curriculum/",
-    "https://eecs.berkeley.edu/book/requirements/spc/",
-    "https://eecs.berkeley.edu/resources/grads/meng/requirements/peic",
-    "https://bulletin.stanford.edu/programs/EE-BS",
-    "https://www2.eecs.berkeley.edu/Courses/EE/"
+    "https://www.eecs.mit.edu/academics/undergraduate-programs/curriculum/6-1-electrical-science-and-engineering/",
+    "https://catalog.mit.edu/subjects/6/",
+    "https://ughb.stanford.edu/majors-minors/electrical-engineering-program",
+    "https://bulletin.stanford.edu/departments/ELECTENGR/courses",
+    "https://www2.eecs.berkeley.edu/Courses/EE/",
+    "https://guide.berkeley.edu/courses/eecs/",
+    "https://elec.eng.cam.ac.uk/our-triple-mission/educate/undergraduate-courses/",
+    "https://teaching.eng.cam.ac.uk/content/part-iia-engineering-area-requirements-electrical-and-electronic-engineering"
   ]
 }

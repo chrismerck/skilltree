@@ -4,24 +4,28 @@
   "description": "Programming languages in practice, software design and architecture, testing, tooling, and web/mobile development.",
   "children": [
     "swe.programming-practice",
-    "swe.data-structures-programming",
     "swe.software-construction",
     "swe.ood-design-patterns",
     "swe.software-architecture",
-    "swe.testing-quality",
-    "swe.version-control-collaboration",
-    "swe.build-tooling-cicd",
     "swe.api-design-integration",
+    "swe.testing-quality",
+    "swe.refactoring-maintenance",
+    "swe.concurrent-programming",
+    "swe.dev-tooling-vcs",
+    "swe.process-collaboration",
     "swe.web-development",
     "swe.mobile-development",
-    "swe.process-methodology"
+    "swe.hci-ux"
   ],
   "_sources": [
     "https://web.mit.edu/6.031/",
+    "https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/",
+    "https://cmu-17-214.github.io/",
     "https://csd.cmu.edu/15313-foundations-of-software-engineering",
-    "https://fa25.datastructur.es/",
-    "https://web.stanford.edu/class/cs142/",
-    "https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf",
-    "https://abseil.io/resources/swe-book"
+    "https://www.cs.cmu.edu/~aldrich/courses/413/",
+    "https://www2.eecs.berkeley.edu/Courses/CS169A/",
+    "https://bulletin.stanford.edu/departments/COMPUTSCI/courses",
+    "https://hci.stanford.edu/courses/cs147/2012/",
+    "https://www.pearson.com/en-us/subject-catalog/p/Bass-Software-Architecture-in-Practice-4th-Edition/P200000000111/9780137468218"
   ]
 }

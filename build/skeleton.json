@@ -4,29 +4,28 @@
     "name": "Mathematics",
     "description": "Pure mathematical foundations spanning analysis, algebra, geometry, discrete mathematics, probability, logic, and optimization.",
     "_sources": [
-      "https://catalog.mit.edu/degree-charts/mathematics-course-18/",
+      "https://catalog.mit.edu/subjects/18/",
       "https://math.mit.edu/academics/undergrad/subjects/",
-      "https://catalog.mit.edu/subjects/18/18.pdf",
+      "https://math.mit.edu/academics/undergrad/major/",
       "https://www.maths.cam.ac.uk/undergrad/course",
-      "https://www.maths.cam.ac.uk/undergrad/files/schedules.pdf",
+      "https://www.maths.cam.ac.uk/undergrad/files/coursesII.pdf",
       "https://en.wikipedia.org/wiki/Mathematical_Tripos",
       "https://mathematics.stanford.edu/academics/undergraduate-students/math-major",
-      "https://mathematics.stanford.edu/academics/courses",
-      "https://math.berkeley.edu/undergraduate/major/pure",
-      "https://math.berkeley.edu/undergraduate/major/applied"
+      "https://bulletin.stanford.edu/departments/MATH/courses",
+      "https://math.berkeley.edu/undergraduate/major/pure"
     ],
     "children": [
       {
         "id": "math.foundations-proof",
-        "name": "Mathematical Foundations & Proof",
-        "description": "The language of mathematics: logic, sets, functions, relations, induction, and the craft of rigorous proof. The transition-to-higher-mathematics layer that every later subdomain presumes.",
+        "name": "Foundations, Logic & Proof",
+        "description": "Mathematical reasoning and the logical bedrock of mathematics: sets, relations, functions, proof techniques, mathematical logic, and axiomatic set theory. The entry point that teaches students to read and write rigorous proofs.",
         "sources": [
           {
-            "slug": "velleman-how-to-prove-it",
+            "slug": "velleman-how-to-prove",
             "title": "How to Prove It: A Structured Approach",
             "authors": "Daniel J. Velleman",
             "type": "book",
-            "url": "https://www.cambridge.org/highereducation/books/how-to-prove-it/6C95C8E25A4D4DCB72D67A958D7CD638"
+            "url": "https://www.cambridge.org/core/books/how-to-prove-it/6D2965D625C6836CD4A785A2C843B3DA"
           },
           {
             "slug": "halmos-naive-set-theory",
@@ -36,9 +35,16 @@
             "url": "https://link.springer.com/book/10.1007/978-1-4757-1645-0"
           },
           {
-            "slug": "mit-18510-logic-set-theory",
-            "title": "18.510 Introduction to Mathematical Logic and Set Theory",
-            "authors": "MIT Department of Mathematics",
+            "slug": "enderton-logic",
+            "title": "A Mathematical Introduction to Logic",
+            "authors": "Herbert B. Enderton",
+            "type": "book",
+            "url": "https://www.elsevier.com/books/a-mathematical-introduction-to-logic/enderton/978-0-12-238452-3"
+          },
+          {
+            "slug": "mit-18510",
+            "title": "MIT 18.510 Introduction to Mathematical Logic and Set Theory",
+            "authors": "MIT Mathematics",
             "type": "course",
             "url": "https://catalog.mit.edu/subjects/18/"
           }
@@ -46,27 +52,34 @@
       },
       {
         "id": "math.calculus",
-        "name": "Calculus",
-        "description": "Single- and multivariable differential and integral calculus, sequences and series, and vector calculus. The computational entry point to analysis and the workhorse of applied mathematics.",
+        "name": "Calculus & Multivariable Calculus",
+        "description": "Single- and multivariable differential and integral calculus, sequences and series, vector calculus, and the fundamental theorems (Green, Stokes, divergence). The computational foundation underlying analysis, physics, and engineering.",
         "sources": [
-          {
-            "slug": "spivak-calculus",
-            "title": "Calculus",
-            "authors": "Michael Spivak",
-            "type": "book",
-            "url": "https://www.cambridge.org/us/universitypress/subjects/mathematics/calculus/calculus-4th-edition"
-          },
           {
             "slug": "stewart-calculus",
             "title": "Calculus: Early Transcendentals",
             "authors": "James Stewart",
             "type": "book",
-            "url": "https://www.stewartcalculus.com/"
+            "url": "https://www.cengage.com/c/calculus-early-transcendentals-9e-stewart/"
           },
           {
-            "slug": "mit-1802-multivariable",
-            "title": "18.02 Multivariable Calculus (OCW)",
-            "authors": "MIT Department of Mathematics",
+            "slug": "spivak-calculus",
+            "title": "Calculus",
+            "authors": "Michael Spivak",
+            "type": "book",
+            "url": "https://www.cambridge.org/9780521867443"
+          },
+          {
+            "slug": "mit-1801-ocw",
+            "title": "MIT 18.01 Single Variable Calculus (OCW)",
+            "authors": "MIT OpenCourseWare",
+            "type": "course",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+          },
+          {
+            "slug": "mit-1802-ocw",
+            "title": "MIT 18.02 Multivariable Calculus (OCW)",
+            "authors": "MIT OpenCourseWare",
             "type": "course",
             "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
           }
@@ -74,18 +87,18 @@
       },
       {
         "id": "math.linear-algebra",
-        "name": "Linear Algebra",
-        "description": "Vector spaces, linear maps, matrices, eigenvalues, inner products, and spectral theory. The foundational language of nearly all applied mathematics, from ML to control.",
+        "name": "Linear & Multilinear Algebra",
+        "description": "Vector spaces, linear maps, matrices, eigenvalues, inner-product spaces, spectral theory, and tensor/multilinear constructions. The most broadly applied area of mathematics across science, engineering, and machine learning.",
         "sources": [
           {
-            "slug": "axler-linear-algebra-done-right",
+            "slug": "axler-lada",
             "title": "Linear Algebra Done Right",
             "authors": "Sheldon Axler",
             "type": "book",
             "url": "https://linear.axler.net/"
           },
           {
-            "slug": "strang-intro-linear-algebra",
+            "slug": "strang-linalg",
             "title": "Introduction to Linear Algebra",
             "authors": "Gilbert Strang",
             "type": "book",
@@ -93,76 +106,62 @@
           },
           {
             "slug": "mit-1806-ocw",
-            "title": "18.06 Linear Algebra (OCW)",
-            "authors": "Gilbert Strang / MIT",
+            "title": "MIT 18.06 Linear Algebra (OCW)",
+            "authors": "Gilbert Strang / MIT OpenCourseWare",
             "type": "course",
             "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+          },
+          {
+            "slug": "horn-johnson",
+            "title": "Matrix Analysis",
+            "authors": "Roger A. Horn, Charles R. Johnson",
+            "type": "book",
+            "url": "https://www.cambridge.org/9780521548236"
           }
         ]
       },
       {
-        "id": "math.real-analysis",
-        "name": "Real Analysis",
-        "description": "Rigorous foundations of the real line: limits, continuity, differentiation, Riemann and Lebesgue integration, metric spaces, and measure theory. The proof-based core of analysis.",
+        "id": "math.real-complex-analysis",
+        "name": "Real & Complex Analysis",
+        "description": "Rigorous analysis of the real and complex numbers: limits, continuity, differentiation and Riemann/Lebesgue integration, metric spaces, sequences of functions, measure theory, and the theory of holomorphic functions. The rigorous successor to calculus.",
         "sources": [
           {
-            "slug": "rudin-principles",
+            "slug": "rudin-pma",
             "title": "Principles of Mathematical Analysis",
             "authors": "Walter Rudin",
             "type": "book",
-            "url": "https://www.mheducation.com/highered/product/principles-mathematical-analysis-rudin/M9780070542358.html"
+            "url": "https://www.mheducation.com/highered/product/principles-mathematical-analysis-rudin.html"
           },
           {
-            "slug": "tao-analysis-i-ii",
-            "title": "Analysis I & II",
-            "authors": "Terence Tao",
-            "type": "book",
-            "url": "https://link.springer.com/book/10.1007/978-981-19-7261-4"
-          },
-          {
-            "slug": "royden-real-analysis",
-            "title": "Real Analysis",
-            "authors": "H. L. Royden, P. M. Fitzpatrick",
-            "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/real-analysis/P200000006082"
-          }
-        ]
-      },
-      {
-        "id": "math.complex-analysis",
-        "name": "Complex Analysis",
-        "description": "Functions of a complex variable: holomorphy, Cauchy's theorem, contour integration, residues, conformal mapping, and analytic continuation. Underlies signal processing, fluid dynamics, and analytic number theory.",
-        "sources": [
-          {
-            "slug": "ahlfors-complex-analysis",
+            "slug": "ahlfors-complex",
             "title": "Complex Analysis",
             "authors": "Lars V. Ahlfors",
             "type": "book",
-            "url": "https://www.mheducation.com/highered/product/complex-analysis-ahlfors/M9780070006577.html"
+            "url": "https://www.mheducation.com/highered/product/complex-analysis-ahlfors.html"
           },
           {
-            "slug": "stein-shakarchi-complex",
-            "title": "Complex Analysis (Princeton Lectures in Analysis II)",
+            "slug": "stein-shakarchi-real",
+            "title": "Real Analysis: Measure Theory, Integration, and Hilbert Spaces",
             "authors": "Elias M. Stein, Rami Shakarchi",
             "type": "book",
-            "url": "https://press.princeton.edu/books/hardcover/9780691113852/complex-analysis"
+            "url": "https://press.princeton.edu/books/hardcover/9780691113869/real-analysis"
           },
           {
-            "slug": "needham-visual-complex-analysis",
-            "title": "Visual Complex Analysis",
-            "authors": "Tristan Needham",
+            "slug": "folland-real",
+            "title": "Real Analysis: Modern Techniques and Their Applications",
+            "authors": "Gerald B. Folland",
             "type": "book",
-            "url": "https://global.oup.com/academic/product/visual-complex-analysis-9780198534464"
+            "url": "https://www.wiley.com/en-us/Real+Analysis%3A+Modern+Techniques+and+Their+Applications%2C+2nd+Edition-p-9780471317166"
           }
         ]
       },
       {
         "id": "math.abstract-algebra",
         "name": "Abstract Algebra",
-        "description": "Groups, rings, fields, modules, and Galois theory — the study of algebraic structure and symmetry. Essential to cryptography, coding theory, and the deep structure of number systems.",
+        "description": "The structures of modern algebra: groups, rings, fields, modules, and Galois theory, with their homomorphisms and representations. Provides the language of symmetry used throughout mathematics, physics, and cryptography.",
         "sources": [
           {
-            "slug": "dummit-foote-abstract-algebra",
+            "slug": "dummit-foote",
             "title": "Abstract Algebra",
             "authors": "David S. Dummit, Richard M. Foote",
             "type": "book",
@@ -173,77 +172,63 @@
             "title": "Algebra",
             "authors": "Michael Artin",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/algebra/P200000006176"
+            "url": "https://www.pearson.com/en-us/subject-catalog/p/algebra/P200000006098"
           },
           {
-            "slug": "herstein-topics-in-algebra",
-            "title": "Topics in Algebra",
-            "authors": "I. N. Herstein",
+            "slug": "lang-algebra",
+            "title": "Algebra",
+            "authors": "Serge Lang",
             "type": "book",
-            "url": "https://www.wiley.com/en-us/Topics+in+Algebra%2C+2nd+Edition-p-9780471010906"
+            "url": "https://link.springer.com/book/10.1007/978-1-4613-0041-0"
+          },
+          {
+            "slug": "mit-18701-ocw",
+            "title": "MIT 18.701 Algebra I (OCW)",
+            "authors": "MIT OpenCourseWare",
+            "type": "course",
+            "url": "https://ocw.mit.edu/courses/18-701-algebra-i-fall-2010/"
           }
         ]
       },
       {
         "id": "math.number-theory",
         "name": "Number Theory",
-        "description": "Properties of the integers: divisibility, congruences, prime distribution, Diophantine equations, and analytic and algebraic number theory. The mathematical bedrock of modern cryptography.",
+        "description": "The study of the integers: divisibility, congruences, prime distribution, quadratic reciprocity, and elementary, algebraic, and analytic number theory. Foundational to modern cryptography and a historic driver of pure mathematics.",
         "sources": [
           {
-            "slug": "hardy-wright-theory-of-numbers",
+            "slug": "hardy-wright",
             "title": "An Introduction to the Theory of Numbers",
             "authors": "G. H. Hardy, E. M. Wright",
             "type": "book",
             "url": "https://global.oup.com/academic/product/an-introduction-to-the-theory-of-numbers-9780199219865"
           },
           {
-            "slug": "niven-zuckerman-montgomery",
-            "title": "An Introduction to the Theory of Numbers",
-            "authors": "Ivan Niven, Herbert S. Zuckerman, Hugh L. Montgomery",
-            "type": "book",
-            "url": "https://www.wiley.com/en-us/An+Introduction+to+the+Theory+of+Numbers%2C+5th+Edition-p-9780471625469"
-          },
-          {
-            "slug": "ireland-rosen-classical",
+            "slug": "ireland-rosen",
             "title": "A Classical Introduction to Modern Number Theory",
             "authors": "Kenneth Ireland, Michael Rosen",
             "type": "book",
             "url": "https://link.springer.com/book/10.1007/978-1-4757-2103-4"
-          }
-        ]
-      },
-      {
-        "id": "math.discrete-combinatorics",
-        "name": "Discrete Mathematics & Combinatorics",
-        "description": "Counting, graph theory, enumerative and extremal combinatorics, recurrences, and generating functions. The discrete structures underpinning computer science and algorithm design.",
-        "sources": [
-          {
-            "slug": "rosen-discrete-mathematics",
-            "title": "Discrete Mathematics and Its Applications",
-            "authors": "Kenneth H. Rosen",
-            "type": "book",
-            "url": "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html"
           },
           {
-            "slug": "graham-knuth-patashnik-concrete",
-            "title": "Concrete Mathematics: A Foundation for Computer Science",
-            "authors": "Ronald L. Graham, Donald E. Knuth, Oren Patashnik",
+            "slug": "niven-zuckerman",
+            "title": "An Introduction to the Theory of Numbers",
+            "authors": "Niven, Zuckerman, Montgomery",
             "type": "book",
-            "url": "https://www-cs-faculty.stanford.edu/~knuth/gkp.html"
+            "url": "https://www.wiley.com/en-us/An+Introduction+to+the+Theory+of+Numbers%2C+5th+Edition-p-9780471625469"
           },
           {
-            "slug": "west-graph-theory",
-            "title": "Introduction to Graph Theory",
-            "authors": "Douglas B. West",
-            "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/introduction-to-graph-theory/P200000006202"
+            "slug": "mit-18781-ocw",
+            "title": "MIT 18.781 Theory of Numbers (OCW)",
+            "authors": "MIT OpenCourseWare",
+            "type": "course",
+            "url": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/"
           }
         ]
       },
       {
         "id": "math.geometry-topology",
         "name": "Geometry & Topology",
-        "description": "Point-set and algebraic topology, differential geometry of curves, surfaces, and manifolds, and classical geometry. The study of shape, space, continuity, and curvature.",
+        "description": "Point-set and algebraic topology, differential geometry of curves, surfaces, and manifolds, and the global properties of spaces invariant under continuous deformation. Underlies general relativity, geometric data analysis, and modern theoretical physics.",
         "sources": [
           {
             "slug": "munkres-topology",
@@ -253,39 +238,81 @@
             "url": "https://www.pearson.com/en-us/subject-catalog/p/topology/P200000006299"
           },
           {
-            "slug": "docarmo-differential-geometry-curves-surfaces",
+            "slug": "docarmo-curves-surfaces",
             "title": "Differential Geometry of Curves and Surfaces",
             "authors": "Manfredo P. do Carmo",
             "type": "book",
             "url": "https://store.doverpublications.com/products/9780486806990"
           },
           {
-            "slug": "hatcher-algebraic-topology",
+            "slug": "hatcher-at",
             "title": "Algebraic Topology",
             "authors": "Allen Hatcher",
             "type": "book",
             "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html"
+          },
+          {
+            "slug": "lee-smooth-manifolds",
+            "title": "Introduction to Smooth Manifolds",
+            "authors": "John M. Lee",
+            "type": "book",
+            "url": "https://link.springer.com/book/10.1007/978-1-4419-9982-5"
+          }
+        ]
+      },
+      {
+        "id": "math.discrete-combinatorics",
+        "name": "Discrete Mathematics & Combinatorics",
+        "description": "Enumerative and structural combinatorics, graph theory, generating functions, and the probabilistic method. Supplies the discrete-structure toolkit that pure mathematics shares with computer science (here treated as mathematics rather than algorithm design).",
+        "sources": [
+          {
+            "slug": "stanley-ec1",
+            "title": "Enumerative Combinatorics, Volume 1",
+            "authors": "Richard P. Stanley",
+            "type": "book",
+            "url": "https://www.cambridge.org/core/books/enumerative-combinatorics/6E40D71D5F4A2A4DD8E10E2DDAB4DA1E"
+          },
+          {
+            "slug": "bondy-murty-graph",
+            "title": "Graph Theory",
+            "authors": "J. A. Bondy, U. S. R. Murty",
+            "type": "book",
+            "url": "https://link.springer.com/book/9781846289699"
+          },
+          {
+            "slug": "vanlint-wilson",
+            "title": "A Course in Combinatorics",
+            "authors": "J. H. van Lint, R. M. Wilson",
+            "type": "book",
+            "url": "https://www.cambridge.org/9780521006019"
+          },
+          {
+            "slug": "concrete-math",
+            "title": "Concrete Mathematics: A Foundation for Computer Science",
+            "authors": "Graham, Knuth, Patashnik",
+            "type": "book",
+            "url": "https://www-cs-faculty.stanford.edu/~knuth/gkp.html"
           }
         ]
       },
       {
         "id": "math.differential-equations",
-        "name": "Differential Equations",
-        "description": "Ordinary and partial differential equations: existence and uniqueness, linear systems, boundary-value problems, Fourier methods, and dynamical-systems behavior. The mathematics of change and physical modeling.",
+        "name": "Differential Equations & Mathematical Methods",
+        "description": "Ordinary and partial differential equations, dynamical systems, Fourier and transform methods, and the applied-mathematics toolkit for modeling continuous physical systems. Bridges pure analysis to physics and engineering.",
         "sources": [
           {
-            "slug": "strogatz-nonlinear-dynamics",
+            "slug": "boyce-diprima",
+            "title": "Elementary Differential Equations and Boundary Value Problems",
+            "authors": "Boyce, DiPrima, Meade",
+            "type": "book",
+            "url": "https://www.wiley.com/en-us/Elementary+Differential+Equations+and+Boundary+Value+Problems%2C+11th+Edition-p-9781119256007"
+          },
+          {
+            "slug": "strogatz-nonlinear",
             "title": "Nonlinear Dynamics and Chaos",
             "authors": "Steven H. Strogatz",
             "type": "book",
-            "url": "https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780367026509"
-          },
-          {
-            "slug": "boyce-diprima-ode",
-            "title": "Elementary Differential Equations and Boundary Value Problems",
-            "authors": "William E. Boyce, Richard C. DiPrima",
-            "type": "book",
-            "url": "https://www.wiley.com/en-us/Elementary+Differential+Equations+and+Boundary+Value+Problems%2C+11th+Edition-p-9781119256007"
+            "url": "https://www.taylorfrancis.com/books/mono/10.1201/9780429492563/nonlinear-dynamics-chaos-steven-strogatz"
           },
           {
             "slug": "evans-pde",
@@ -293,62 +320,118 @@
             "authors": "Lawrence C. Evans",
             "type": "book",
             "url": "https://bookstore.ams.org/gsm-19-r"
+          },
+          {
+            "slug": "mit-1803-ocw",
+            "title": "MIT 18.03 Differential Equations (OCW)",
+            "authors": "MIT OpenCourseWare",
+            "type": "course",
+            "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/"
           }
         ]
       },
       {
         "id": "math.probability",
         "name": "Probability Theory",
-        "description": "Axiomatic probability, random variables, distributions, limit theorems, Markov chains, and stochastic processes. The mathematical foundation of statistics, information theory, and machine learning (theory only; modeling lives in AI).",
+        "description": "The mathematics of randomness: probability spaces, random variables, distributions, expectation, limit theorems (law of large numbers, central limit theorem), Markov chains, and an introduction to stochastic processes. The theoretical basis for statistics and information theory.",
         "sources": [
           {
-            "slug": "ross-first-course-probability",
+            "slug": "ross-probability",
             "title": "A First Course in Probability",
             "authors": "Sheldon Ross",
             "type": "book",
             "url": "https://www.pearson.com/en-us/subject-catalog/p/first-course-in-probability-a/P200000006334"
           },
           {
-            "slug": "blitzstein-hwang-probability",
+            "slug": "durrett-probability",
+            "title": "Probability: Theory and Examples",
+            "authors": "Rick Durrett",
+            "type": "book",
+            "url": "https://services.math.duke.edu/~rtd/PTE/pte.html"
+          },
+          {
+            "slug": "blitzstein-hwang",
             "title": "Introduction to Probability",
             "authors": "Joseph K. Blitzstein, Jessica Hwang",
             "type": "book",
             "url": "https://projects.iq.harvard.edu/stat110/home"
           },
           {
-            "slug": "durrett-probability-theory-examples",
-            "title": "Probability: Theory and Examples",
-            "authors": "Rick Durrett",
+            "slug": "grimmett-stirzaker",
+            "title": "Probability and Random Processes",
+            "authors": "Geoffrey Grimmett, David Stirzaker",
             "type": "book",
-            "url": "https://services.math.duke.edu/~rtd/PTE/pte.html"
+            "url": "https://global.oup.com/academic/product/probability-and-random-processes-9780198572220"
           }
         ]
       },
       {
-        "id": "math.numerical-optimization",
-        "name": "Numerical Analysis & Optimization",
-        "description": "Numerical methods for computation — root-finding, interpolation, quadrature, linear and differential solvers, error and stability — together with linear, nonlinear, and convex optimization. The bridge from continuous mathematics to reliable computation.",
+        "id": "math.statistics",
+        "name": "Statistics & Statistical Inference",
+        "description": "Drawing conclusions from data: point and interval estimation, hypothesis testing, regression, the likelihood and Bayesian frameworks, asymptotics, and resampling (bootstrap, cross-validation). Distinct from probability theory, which it builds upon.",
         "sources": [
           {
-            "slug": "trefethen-bau-numerical-linear-algebra",
-            "title": "Numerical Linear Algebra",
-            "authors": "Lloyd N. Trefethen, David Bau III",
+            "slug": "casella-berger",
+            "title": "Statistical Inference",
+            "authors": "George Casella, Roger L. Berger",
             "type": "book",
-            "url": "https://epubs.siam.org/doi/book/10.1137/1.9780898719574"
+            "url": "https://www.routledge.com/Statistical-Inference/Casella-Berger/p/book/9781032593036"
           },
           {
-            "slug": "boyd-vandenberghe-convex-optimization",
+            "slug": "wasserman-aos",
+            "title": "All of Statistics: A Concise Course in Statistical Inference",
+            "authors": "Larry Wasserman",
+            "type": "book",
+            "url": "https://link.springer.com/book/10.1007/978-0-387-21736-9"
+          },
+          {
+            "slug": "wasserman-aons",
+            "title": "All of Nonparametric Statistics",
+            "authors": "Larry Wasserman",
+            "type": "book",
+            "url": "https://link.springer.com/book/10.1007/0-387-30623-4"
+          },
+          {
+            "slug": "gelman-bda",
+            "title": "Bayesian Data Analysis",
+            "authors": "Gelman, Carlin, Stern, Dunson, Vehtari, Rubin",
+            "type": "book",
+            "url": "http://www.stat.columbia.edu/~gelman/book/"
+          }
+        ]
+      },
+      {
+        "id": "math.optimization",
+        "name": "Optimization",
+        "description": "Theory and methods for minimizing or maximizing objective functions: linear and convex programming, duality, Lagrangian and KKT conditions, gradient and interior-point methods, and an introduction to nonlinear and combinatorial optimization. The mathematical engine behind operations research and machine learning.",
+        "sources": [
+          {
+            "slug": "boyd-vandenberghe",
             "title": "Convex Optimization",
             "authors": "Stephen Boyd, Lieven Vandenberghe",
             "type": "book",
             "url": "https://stanford.edu/~boyd/cvxbook/"
           },
           {
-            "slug": "nocedal-wright-numerical-optimization",
+            "slug": "nocedal-wright",
             "title": "Numerical Optimization",
             "authors": "Jorge Nocedal, Stephen J. Wright",
             "type": "book",
             "url": "https://link.springer.com/book/10.1007/978-0-387-40065-5"
+          },
+          {
+            "slug": "bertsimas-tsitsiklis",
+            "title": "Introduction to Linear Optimization",
+            "authors": "Dimitris Bertsimas, John N. Tsitsiklis",
+            "type": "book",
+            "url": "http://www.athenasc.com/linoptbook.html"
+          },
+          {
+            "slug": "ee364a-stanford",
+            "title": "Stanford EE364A Convex Optimization I (Lectures)",
+            "authors": "Stephen Boyd",
+            "type": "lectures",
+            "url": "https://web.stanford.edu/class/ee364a/"
           }
         ]
       }
@@ -740,43 +823,38 @@
     "name": "Electrical Engineering",
     "description": "Circuits, signals and systems, control, electromagnetics, RF, power, and analog/digital design.",
     "_sources": [
-      "https://catalog.mit.edu/degree-charts/eecs-subject-groupings/",
-      "https://www.eecs.mit.edu/academics/undergraduate-programs/curriculum/",
-      "https://eecs.berkeley.edu/book/requirements/spc/",
-      "https://eecs.berkeley.edu/resources/grads/meng/requirements/peic",
-      "https://bulletin.stanford.edu/programs/EE-BS",
-      "https://www2.eecs.berkeley.edu/Courses/EE/"
+      "https://www.eecs.mit.edu/academics/undergraduate-programs/curriculum/6-1-electrical-science-and-engineering/",
+      "https://catalog.mit.edu/subjects/6/",
+      "https://ughb.stanford.edu/majors-minors/electrical-engineering-program",
+      "https://bulletin.stanford.edu/departments/ELECTENGR/courses",
+      "https://www2.eecs.berkeley.edu/Courses/EE/",
+      "https://guide.berkeley.edu/courses/eecs/",
+      "https://elec.eng.cam.ac.uk/our-triple-mission/educate/undergraduate-courses/",
+      "https://teaching.eng.cam.ac.uk/content/part-iia-engineering-area-requirements-electrical-and-electronic-engineering"
     ],
     "children": [
       {
-        "id": "ee.circuits",
-        "name": "Circuit Analysis & Fundamentals",
-        "description": "The foundational language of EE: Ohm's and Kirchhoff's laws, network theorems, RLC transients, AC steady-state and phasors, and the analysis of linear circuits in the time and frequency domains.",
+        "id": "ee.circuit-analysis",
+        "name": "Circuit Analysis & Theory",
+        "description": "The foundational language of EE: Kirchhoff's laws, network theorems, RLC transients, AC steady-state and phasors, two-port networks, and Laplace-domain analysis of linear circuits.",
         "sources": [
           {
-            "slug": "irwin-circuit-analysis",
+            "slug": "irwin-basic-circuit",
             "title": "Basic Engineering Circuit Analysis",
-            "authors": "J. David Irwin, Robert M. Nelms",
+            "authors": "J. David Irwin & R. Mark Nelms",
             "type": "book",
-            "url": "https://www.wiley.com/en-us/Basic+Engineering+Circuit+Analysis%2C+12th+Edition-p-9781119502012"
+            "url": "https://www.wiley.com/en-us/Basic+Engineering+Circuit+Analysis%2C+11th+Edition-p-9781118539293"
           },
           {
-            "slug": "nilsson-riedel",
-            "title": "Electric Circuits",
-            "authors": "James W. Nilsson, Susan A. Riedel",
-            "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/electric-circuits/P200000003356"
-          },
-          {
-            "slug": "agarwal-lang",
+            "slug": "agarwal-lang-foundations",
             "title": "Foundations of Analog and Digital Electronic Circuits",
-            "authors": "Anant Agarwal, Jeffrey Lang",
+            "authors": "Anant Agarwal & Jeffrey Lang",
             "type": "book",
             "url": "https://www.elsevier.com/books/foundations-of-analog-and-digital-electronic-circuits/agarwal/978-1-55860-735-4"
           },
           {
-            "slug": "mit-6002",
-            "title": "MIT 6.002 Circuits and Electronics (OpenCourseWare)",
+            "slug": "mit-6002-circuits",
+            "title": "6.002 Circuits and Electronics (OpenCourseWare)",
             "authors": "MIT EECS",
             "type": "course",
             "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/"
@@ -785,61 +863,89 @@
       },
       {
         "id": "ee.electronics",
-        "name": "Analog Electronics & Circuit Design",
-        "description": "Active devices and the practical craft of analog design: diodes, BJTs and MOSFETs, biasing, single- and multi-stage amplifiers, op-amps, feedback, filters, oscillators, and low-noise design.",
+        "name": "Analog & Integrated-Circuit Electronics",
+        "description": "Design of analog circuits and integrated circuits: amplifiers, op-amps, feedback, filters, oscillators, data converters, and the diode/BJT/MOSFET behavioral models needed for design (device fabrication physics is owned by Physics).",
         "sources": [
           {
             "slug": "horowitz-hill-aoe",
             "title": "The Art of Electronics",
-            "authors": "Paul Horowitz, Winfield Hill",
+            "authors": "Paul Horowitz & Winfield Hill",
             "type": "book",
             "url": "https://artofelectronics.net/"
           },
           {
             "slug": "sedra-smith",
             "title": "Microelectronic Circuits",
-            "authors": "Adel S. Sedra, Kenneth C. Smith",
+            "authors": "Adel S. Sedra & Kenneth C. Smith",
             "type": "book",
             "url": "https://global.oup.com/academic/product/microelectronic-circuits-9780190853464"
           },
           {
-            "slug": "razavi-microelectronics",
-            "title": "Fundamentals of Microelectronics",
+            "slug": "razavi-analog-cmos",
+            "title": "Design of Analog CMOS Integrated Circuits",
             "authors": "Behzad Razavi",
             "type": "book",
-            "url": "https://www.wiley.com/en-us/Fundamentals+of+Microelectronics%2C+2nd+Edition-p-9781118156322"
+            "url": "https://www.mheducation.com/highered/product/design-analog-cmos-integrated-circuits-razavi/M9780072524932.html"
           },
           {
             "slug": "gray-meyer",
             "title": "Analysis and Design of Analog Integrated Circuits",
-            "authors": "Paul R. Gray, Paul J. Hurst, Stephen H. Lewis, Robert G. Meyer",
+            "authors": "Paul R. Gray, Paul J. Hurst, Stephen H. Lewis & Robert G. Meyer",
             "type": "book",
             "url": "https://www.wiley.com/en-us/Analysis+and+Design+of+Analog+Integrated+Circuits%2C+5th+Edition-p-9780470245996"
           }
         ]
       },
       {
-        "id": "ee.signals-systems",
-        "name": "Signals & Systems",
-        "description": "Continuous- and discrete-time linear time-invariant systems, convolution, Fourier and Laplace and z-transforms, sampling, and the foundations of digital signal processing and filter design.",
+        "id": "ee.digital-design",
+        "name": "Digital & VLSI Design",
+        "description": "Logic design and the EE side of digital integrated circuits: combinational/sequential logic, CMOS gate design, timing, HDLs, and the physical/electrical design of digital VLSI (computer architecture itself lives in Hardware & Embedded).",
         "sources": [
           {
-            "slug": "oppenheim-signals",
+            "slug": "harris-cmos-vlsi",
+            "title": "CMOS VLSI Design: A Circuits and Systems Perspective",
+            "authors": "Neil H. E. Weste & David Money Harris",
+            "type": "book",
+            "url": "https://www.pearson.com/en-us/subject-catalog/p/cmos-vlsi-design-a-circuits-and-systems-perspective/P200000003198"
+          },
+          {
+            "slug": "harris-digital-design",
+            "title": "Digital Design and Computer Architecture",
+            "authors": "David Money Harris & Sarah L. Harris",
+            "type": "book",
+            "url": "https://www.elsevier.com/books/digital-design-and-computer-architecture/harris/978-0-12-800056-4"
+          },
+          {
+            "slug": "rabaey-digital-ic",
+            "title": "Digital Integrated Circuits: A Design Perspective",
+            "authors": "Jan M. Rabaey, Anantha Chandrakasan & Borivoje Nikolic",
+            "type": "book",
+            "url": "https://bwrcs.eecs.berkeley.edu/Classes/icdesign/ee141_f05/"
+          }
+        ]
+      },
+      {
+        "id": "ee.signals-systems",
+        "name": "Signals & Systems",
+        "description": "Continuous- and discrete-time linear time-invariant systems, convolution, Fourier series and transforms, Laplace and z-transforms, sampling, and frequency-domain analysis — the analytical core shared by communications, control, and DSP.",
+        "sources": [
+          {
+            "slug": "oppenheim-willsky",
             "title": "Signals and Systems",
-            "authors": "Alan V. Oppenheim, Alan S. Willsky, S. Hamid Nawab",
+            "authors": "Alan V. Oppenheim, Alan S. Willsky & S. Hamid Nawab",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/signals-and-systems/P200000003353"
+            "url": "https://www.pearson.com/en-us/subject-catalog/p/signals-and-systems/P200000003155"
           },
           {
-            "slug": "oppenheim-dtsp",
-            "title": "Discrete-Time Signal Processing",
-            "authors": "Alan V. Oppenheim, Ronald W. Schafer",
+            "slug": "lathi-linear-systems",
+            "title": "Linear Systems and Signals",
+            "authors": "B. P. Lathi",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/discrete-time-signal-processing/P200000003393"
+            "url": "https://global.oup.com/ushe/product/linear-systems-and-signals-9780190200176"
           },
           {
-            "slug": "mit-6003",
-            "title": "MIT 6.003 Signals and Systems (OpenCourseWare)",
+            "slug": "mit-6003-signals",
+            "title": "6.003 Signals and Systems (OpenCourseWare)",
             "authors": "MIT EECS",
             "type": "course",
             "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"
@@ -847,108 +953,94 @@
         ]
       },
       {
-        "id": "ee.electromagnetics",
-        "name": "Electromagnetics & Fields",
-        "description": "Maxwell's equations, electrostatics and magnetostatics, electromagnetic waves, transmission lines, waveguides, and the field-theory foundations underlying high-frequency and antenna engineering.",
+        "id": "ee.dsp",
+        "name": "Digital Signal Processing",
+        "description": "Discrete-time signal processing in practice: the DFT/FFT, digital filter design (FIR/IIR), multirate processing, spectral estimation, and fixed-point/real-time implementation on DSPs and FPGAs.",
         "sources": [
           {
-            "slug": "ulaby-fundamentals",
-            "title": "Fundamentals of Applied Electromagnetics",
-            "authors": "Fawwaz T. Ulaby, Umberto Ravaioli",
+            "slug": "oppenheim-schafer-dsp",
+            "title": "Discrete-Time Signal Processing",
+            "authors": "Alan V. Oppenheim & Ronald W. Schafer",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/fundamentals-of-applied-electromagnetics/P200000003359"
+            "url": "https://www.pearson.com/en-us/subject-catalog/p/discrete-time-signal-processing/P200000003226"
           },
           {
-            "slug": "griffiths-electrodynamics",
-            "title": "Introduction to Electrodynamics",
-            "authors": "David J. Griffiths",
+            "slug": "proakis-manolakis-dsp",
+            "title": "Digital Signal Processing: Principles, Algorithms, and Applications",
+            "authors": "John G. Proakis & Dimitris G. Manolakis",
             "type": "book",
-            "url": "https://www.cambridge.org/highereducation/books/introduction-to-electrodynamics/A33327D74A3FB7FE0F1D8A88EE4F0DF2"
+            "url": "https://www.pearson.com/en-us/subject-catalog/p/digital-signal-processing/P200000003379"
           },
           {
-            "slug": "pozar-microwave",
-            "title": "Microwave Engineering",
-            "authors": "David M. Pozar",
+            "slug": "smith-dsp-guide",
+            "title": "The Scientist and Engineer's Guide to Digital Signal Processing",
+            "authors": "Steven W. Smith",
             "type": "book",
-            "url": "https://www.wiley.com/en-us/Microwave+Engineering%2C+4th+Edition-p-9780470631553"
+            "url": "https://www.dspguide.com/"
           }
         ]
       },
       {
         "id": "ee.control",
         "name": "Control Systems",
-        "description": "Modeling of dynamic systems, feedback, stability, frequency-domain (Bode, Nyquist, root-locus) and state-space methods, and the design of controllers including PID, observers, and digital control.",
+        "description": "Feedback control of dynamic systems: transfer functions and state-space models, stability, root-locus and frequency-response (Bode/Nyquist) design, PID and lead-lag compensation, and an introduction to digital and modern/optimal control.",
         "sources": [
           {
-            "slug": "astrom-murray",
-            "title": "Feedback Systems: An Introduction for Scientists and Engineers",
-            "authors": "Karl J. Astrom, Richard M. Murray",
+            "slug": "franklin-feedback-control",
+            "title": "Feedback Control of Dynamic Systems",
+            "authors": "Gene F. Franklin, J. David Powell & Abbas Emami-Naeini",
             "type": "book",
-            "url": "https://fbsbook.org/"
+            "url": "https://www.pearson.com/en-us/subject-catalog/p/feedback-control-of-dynamic-systems/P200000003329"
           },
           {
             "slug": "ogata-modern-control",
             "title": "Modern Control Engineering",
             "authors": "Katsuhiko Ogata",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/modern-control-engineering/P200000003348"
+            "url": "https://www.pearson.com/en-us/subject-catalog/p/modern-control-engineering/P200000003322"
           },
           {
-            "slug": "franklin-feedback-control",
-            "title": "Feedback Control of Dynamic Systems",
-            "authors": "Gene F. Franklin, J. David Powell, Abbas Emami-Naeini",
+            "slug": "astrom-murray-feedback",
+            "title": "Feedback Systems: An Introduction for Scientists and Engineers",
+            "authors": "Karl Johan Aström & Richard M. Murray",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/feedback-control-of-dynamic-systems/P200000003332"
+            "url": "https://fbsbook.org/"
           }
         ]
       },
       {
-        "id": "ee.communications",
-        "name": "Communication Systems",
-        "description": "Analog and digital communication theory: modulation and demodulation, signal-space and detection, noise and the matched filter, channel capacity, coding, and link-budget analysis.",
+        "id": "ee.electromagnetics",
+        "name": "Electromagnetics & Fields",
+        "description": "Maxwell's equations and their engineering consequences: electrostatics and magnetostatics, plane-wave propagation, reflection and refraction, transmission-line theory, and waveguides — the field-theory foundation for RF, photonics, and high-speed interconnect.",
         "sources": [
           {
-            "slug": "proakis-salehi",
-            "title": "Communication Systems Engineering",
-            "authors": "John G. Proakis, Masoud Salehi",
+            "slug": "ulaby-applied-em",
+            "title": "Fundamentals of Applied Electromagnetics",
+            "authors": "Fawwaz T. Ulaby & Umberto Ravaioli",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/communication-systems-engineering/P200000003337"
+            "url": "https://em8e.eecs.umich.edu/"
           },
           {
-            "slug": "haykin-comm",
-            "title": "Communication Systems",
-            "authors": "Simon Haykin",
+            "slug": "griffiths-electrodynamics",
+            "title": "Introduction to Electrodynamics",
+            "authors": "David J. Griffiths",
             "type": "book",
-            "url": "https://www.wiley.com/en-us/Communication+Systems%2C+5th+Edition-p-9780471697909"
+            "url": "https://www.cambridge.org/highereducation/books/introduction-to-electrodynamics/9781108420419"
           },
           {
-            "slug": "gallager-digital-comm",
-            "title": "Principles of Digital Communication",
-            "authors": "Robert G. Gallager",
+            "slug": "hayt-engineering-em",
+            "title": "Engineering Electromagnetics",
+            "authors": "William H. Hayt & John A. Buck",
             "type": "book",
-            "url": "https://www.cambridge.org/core/books/principles-of-digital-communication/E7A4F8C8B8E1B0D3"
+            "url": "https://www.mheducation.com/highered/product/engineering-electromagnetics-hayt-buck/M9780078028151.html"
           }
         ]
       },
       {
         "id": "ee.rf-wireless",
-        "name": "RF & Wireless Engineering",
-        "description": "The practical engineering of radio: transmission lines and impedance matching (Smith chart), antennas and propagation, RF transceiver front-ends, mixers, LNAs and PAs, modulation in practice, and software-defined radio.",
+        "name": "RF, Microwave & Wireless Engineering",
+        "description": "Practical RF/microwave engineering: transmission lines and the Smith chart, impedance matching, S-parameters, antennas and propagation, low-noise/power amplifiers, mixers, oscillators, PLLs, transceiver front-ends, and software-defined radio.",
         "sources": [
-          {
-            "slug": "razavi-rf",
-            "title": "RF Microelectronics",
-            "authors": "Behzad Razavi",
-            "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/rf-microelectronics/P200000009394"
-          },
-          {
-            "slug": "balanis-antenna",
-            "title": "Antenna Theory: Analysis and Design",
-            "authors": "Constantine A. Balanis",
-            "type": "book",
-            "url": "https://www.wiley.com/en-us/Antenna+Theory%3A+Analysis+and+Design%2C+4th+Edition-p-9781118642061"
-          },
           {
             "slug": "pozar-microwave",
             "title": "Microwave Engineering",
@@ -957,123 +1049,144 @@
             "url": "https://www.wiley.com/en-us/Microwave+Engineering%2C+4th+Edition-p-9780470631553"
           },
           {
-            "slug": "collins-sdr",
-            "title": "PySDR: A Guide to SDR and DSP using Python",
-            "authors": "Marc Lichtman",
+            "slug": "razavi-rf-microelectronics",
+            "title": "RF Microelectronics",
+            "authors": "Behzad Razavi",
+            "type": "book",
+            "url": "https://www.pearson.com/en-us/subject-catalog/p/rf-microelectronics/P200000009393"
+          },
+          {
+            "slug": "balanis-antenna-theory",
+            "title": "Antenna Theory: Analysis and Design",
+            "authors": "Constantine A. Balanis",
+            "type": "book",
+            "url": "https://www.wiley.com/en-us/Antenna+Theory%3A+Analysis+and+Design%2C+4th+Edition-p-9781118642061"
+          },
+          {
+            "slug": "ettus-sdr-docs",
+            "title": "USRP / GNU Radio Software-Defined Radio Documentation",
+            "authors": "Ettus Research & GNU Radio Project",
             "type": "docs",
-            "url": "https://pysdr.org/"
+            "url": "https://wiki.gnuradio.org/index.php/Main_Page"
           }
         ]
       },
       {
-        "id": "ee.amateur-radio",
-        "name": "Amateur Radio & Operating Practice",
-        "description": "The ham-radio licensing and operating track: FCC/license-class theory, band plans and operating procedures, station and antenna construction, RFI mitigation, and hands-on radio practice as a hands-on path into RF.",
+        "id": "ee.communications",
+        "name": "Communication Systems",
+        "description": "The communication-system view of moving information over a channel: analog and digital modulation, signal-space and matched-filter detection, optimum reception in AWGN, synchronization, and link-budget analysis (information theory and error-correcting codes are owned by Computer Science).",
         "sources": [
           {
-            "slug": "arrl-handbook",
-            "title": "The ARRL Handbook for Radio Communications",
-            "authors": "ARRL",
+            "slug": "proakis-salehi-digcom",
+            "title": "Digital Communications",
+            "authors": "John G. Proakis & Masoud Salehi",
             "type": "book",
-            "url": "https://handbook.arrl.org/"
+            "url": "https://www.mheducation.com/highered/product/digital-communications-proakis-salehi/M9780072957167.html"
           },
           {
-            "slug": "arrl-license-manual",
-            "title": "The ARRL Ham Radio License Manual",
-            "authors": "ARRL",
+            "slug": "haykin-comm-systems",
+            "title": "Communication Systems",
+            "authors": "Simon Haykin",
             "type": "book",
-            "url": "https://home.arrl.org/action/Store/Product-Details/productId/2002357757"
+            "url": "https://www.wiley.com/en-us/Communication+Systems%2C+5th+Edition-p-9780471697909"
           },
           {
-            "slug": "arrl-antenna-book",
-            "title": "The ARRL Antenna Book for Radio Communications",
-            "authors": "ARRL",
+            "slug": "lathi-modern-digital-analog",
+            "title": "Modern Digital and Analog Communication Systems",
+            "authors": "B. P. Lathi & Zhi Ding",
             "type": "book",
-            "url": "https://www.arrl.org/arrl-antenna-book"
+            "url": "https://global.oup.com/ushe/product/modern-digital-and-analog-communication-9780190686840"
           }
         ]
       },
       {
         "id": "ee.power",
-        "name": "Power Systems & Power Electronics",
-        "description": "Generation, transmission and distribution of electrical energy, three-phase systems and machines, plus power electronics: rectifiers, inverters, DC-DC converters, and switched-mode power supply design.",
+        "name": "Power Electronics & Energy Systems",
+        "description": "Conversion and delivery of electrical energy: power semiconductor switches, DC-DC/DC-AC converters and motor drives, magnetics, three-phase systems and machines, and the power grid including renewable integration.",
         "sources": [
           {
             "slug": "erickson-power-electronics",
             "title": "Fundamentals of Power Electronics",
-            "authors": "Robert W. Erickson, Dragan Maksimovic",
+            "authors": "Robert W. Erickson & Dragan Maksimovic",
             "type": "book",
             "url": "https://link.springer.com/book/10.1007/978-3-030-43881-4"
           },
           {
             "slug": "mohan-power-electronics",
             "title": "Power Electronics: Converters, Applications, and Design",
-            "authors": "Ned Mohan, Tore M. Undeland, William P. Robbins",
+            "authors": "Ned Mohan, Tore M. Undeland & William P. Robbins",
             "type": "book",
             "url": "https://www.wiley.com/en-us/Power+Electronics%3A+Converters%2C+Applications%2C+and+Design%2C+3rd+Edition-p-9780471226932"
           },
           {
-            "slug": "glover-power-systems",
-            "title": "Power System Analysis and Design",
-            "authors": "J. Duncan Glover, Thomas J. Overbye, Mulukutla S. Sarma",
+            "slug": "fitzgerald-electric-machinery",
+            "title": "Electric Machinery",
+            "authors": "A. E. Fitzgerald, Charles Kingsley & Stephen Umans",
             "type": "book",
-            "url": "https://www.cengage.com/c/power-system-analysis-and-design-6e-glover/9781305632134/"
+            "url": "https://www.mheducation.com/highered/product/electric-machinery-fitzgerald-kingsley/M9780073660097.html"
           }
         ]
       },
       {
-        "id": "ee.devices",
-        "name": "Semiconductor Devices & Microelectronics",
-        "description": "The physics and operation of solid-state devices that underpin all electronics: semiconductors, pn junctions, the MOSFET and BJT, device fabrication, and the device-level view of integrated circuits.",
+        "id": "ee.photonics",
+        "name": "Photonics & Optoelectronics",
+        "description": "Engineering with light: ray and wave optics, lasers and LEDs, photodetectors and modulators, optical fibers and waveguides, and the design of fiber-optic and integrated-photonic communication and sensing links.",
         "sources": [
           {
-            "slug": "sze-physics-devices",
-            "title": "Physics of Semiconductor Devices",
-            "authors": "Simon M. Sze, Kwok K. Ng",
+            "slug": "saleh-teich-photonics",
+            "title": "Fundamentals of Photonics",
+            "authors": "Bahaa E. A. Saleh & Malvin Carl Teich",
             "type": "book",
-            "url": "https://www.wiley.com/en-us/Physics+of+Semiconductor+Devices%2C+3rd+Edition-p-9780471143239"
+            "url": "https://www.wiley.com/en-us/Fundamentals+of+Photonics%2C+3rd+Edition-p-9781119506874"
           },
           {
-            "slug": "neamen-devices",
-            "title": "Semiconductor Physics and Devices: Basic Principles",
-            "authors": "Donald A. Neamen",
+            "slug": "agrawal-fiber-optic",
+            "title": "Fiber-Optic Communication Systems",
+            "authors": "Govind P. Agrawal",
             "type": "book",
-            "url": "https://www.mheducation.com/highered/product/semiconductor-physics-devices-basic-principles-neamen/M9780073529585.html"
+            "url": "https://www.wiley.com/en-us/Fiber+Optic+Communication+Systems%2C+5th+Edition-p-9781119737360"
           },
           {
-            "slug": "pierret-devices",
-            "title": "Semiconductor Device Fundamentals",
-            "authors": "Robert F. Pierret",
+            "slug": "hecht-optics",
+            "title": "Optics",
+            "authors": "Eugene Hecht",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/semiconductor-device-fundamentals/P200000003351"
+            "url": "https://www.pearson.com/en-us/subject-catalog/p/optics/P200000006793"
           }
         ]
       },
       {
-        "id": "ee.instrumentation",
-        "name": "Instrumentation & Measurement",
-        "description": "Measuring the physical and electrical world: sensors and transducers, signal conditioning, oscilloscopes and spectrum analyzers, data acquisition, calibration, grounding/shielding, and electromagnetic compatibility.",
+        "id": "ee.amateur-radio",
+        "name": "Amateur Radio",
+        "description": "The ham-radio operator track: license-class theory and exam preparation, band plans and regulations, operating practice and modes, and hands-on station and antenna building (RF theory itself lives in the RF & Wireless subdomain).",
         "sources": [
           {
-            "slug": "northrop-instrumentation",
-            "title": "Introduction to Instrumentation and Measurements",
-            "authors": "Robert B. Northrop",
+            "slug": "arrl-handbook",
+            "title": "The ARRL Handbook for Radio Communications",
+            "authors": "ARRL",
             "type": "book",
-            "url": "https://www.routledge.com/Introduction-to-Instrumentation-and-Measurements/Northrop/p/book/9781138197480"
+            "url": "https://home.arrl.org/action/Store/Product-Details/productId/2362075079"
           },
           {
-            "slug": "ott-emc",
-            "title": "Electromagnetic Compatibility Engineering",
-            "authors": "Henry W. Ott",
+            "slug": "arrl-license-manual",
+            "title": "The ARRL Ham Radio License Manual",
+            "authors": "ARRL",
             "type": "book",
-            "url": "https://www.wiley.com/en-us/Electromagnetic+Compatibility+Engineering-p-9780470189306"
+            "url": "https://www.arrl.org/ham-radio-license-manual"
           },
           {
-            "slug": "fraden-sensors",
-            "title": "Handbook of Modern Sensors: Physics, Designs, and Applications",
-            "authors": "Jacob Fraden",
+            "slug": "arrl-antenna-book",
+            "title": "The ARRL Antenna Book for Radio Communications",
+            "authors": "ARRL",
             "type": "book",
-            "url": "https://link.springer.com/book/10.1007/978-3-319-19303-8"
+            "url": "https://home.arrl.org/action/Store/Product-Details/productId/2362075061"
+          },
+          {
+            "slug": "fcc-part97",
+            "title": "FCC Rules: 47 CFR Part 97 — Amateur Radio Service",
+            "authors": "U.S. Federal Communications Commission",
+            "type": "docs",
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97"
           }
         ]
       }
@@ -1748,129 +1861,90 @@
     "description": "Programming languages in practice, software design and architecture, testing, tooling, and web/mobile development.",
     "_sources": [
       "https://web.mit.edu/6.031/",
+      "https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/",
+      "https://cmu-17-214.github.io/",
       "https://csd.cmu.edu/15313-foundations-of-software-engineering",
-      "https://fa25.datastructur.es/",
-      "https://web.stanford.edu/class/cs142/",
-      "https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf",
-      "https://abseil.io/resources/swe-book"
+      "https://www.cs.cmu.edu/~aldrich/courses/413/",
+      "https://www2.eecs.berkeley.edu/Courses/CS169A/",
+      "https://bulletin.stanford.edu/departments/COMPUTSCI/courses",
+      "https://hci.stanford.edu/courses/cs147/2012/",
+      "https://www.pearson.com/en-us/subject-catalog/p/Bass-Software-Architecture-in-Practice-4th-Edition/P200000000111/9780137468218"
     ],
     "children": [
       {
         "id": "swe.programming-practice",
         "name": "Programming Languages in Practice",
-        "description": "Practical command of programming languages and paradigms — imperative, object-oriented, functional, and scripting — including idioms, type systems, memory models, and choosing the right language for a job.",
+        "description": "Fluent, idiomatic use of mainstream programming languages and their standard libraries, including practical application of built-in data structures (lists, maps, sets, queues) to solve real problems. Algorithmic theory, complexity analysis, and data-structure internals are deferred to the Computer Science domain (cs.algorithms, cs.data-structures).",
         "sources": [
-          {
-            "slug": "sicp",
-            "title": "Structure and Interpretation of Computer Programs (2nd ed.)",
-            "authors": "Harold Abelson, Gerald Jay Sussman, Julie Sussman",
-            "type": "book",
-            "url": "https://mitpress.mit.edu/9780262510875/structure-and-interpretation-of-computer-programs/"
-          },
-          {
-            "slug": "seven-languages",
-            "title": "Seven Languages in Seven Weeks: A Pragmatic Guide to Learning Programming Languages",
-            "authors": "Bruce A. Tate",
-            "type": "book",
-            "url": "https://pragprog.com/titles/btlang/seven-languages-in-seven-weeks/"
-          },
           {
             "slug": "k-and-r",
             "title": "The C Programming Language (2nd ed.)",
             "authors": "Brian W. Kernighan, Dennis M. Ritchie",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/c-programming-language-the/P200000000345"
+            "url": "https://archive.org/details/cprogramminglang0000kern"
           },
           {
             "slug": "effective-java",
             "title": "Effective Java (3rd ed.)",
             "authors": "Joshua Bloch",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/effective-java/P200000000138"
-          }
-        ]
-      },
-      {
-        "id": "swe.data-structures-programming",
-        "name": "Data Structures & Advanced Programming",
-        "description": "Engineering with concrete data structures and abstract data types — lists, trees, hash tables, graphs — and the advanced programming skills (interfaces, generics, encapsulation) to compose them into large programs.",
-        "sources": [
-          {
-            "slug": "cs61b",
-            "title": "CS 61B: Data Structures (UC Berkeley)",
-            "authors": "Josh Hug et al.",
-            "type": "course",
-            "url": "https://fa25.datastructur.es/"
+            "url": "https://www.oreilly.com/library/view/effective-java-3rd/9780134686097/"
           },
           {
-            "slug": "skiena-adm",
-            "title": "The Algorithm Design Manual (3rd ed.)",
-            "authors": "Steven S. Skiena",
-            "type": "book",
-            "url": "https://www.algorist.com/"
+            "slug": "py-tutorial",
+            "title": "The Python Language Reference & Tutorial",
+            "authors": "Python Software Foundation",
+            "type": "docs",
+            "url": "https://docs.python.org/3/tutorial/"
           },
           {
-            "slug": "sedgewick-algs",
-            "title": "Algorithms (4th ed.)",
-            "authors": "Robert Sedgewick, Kevin Wayne",
+            "slug": "rust-book",
+            "title": "The Rust Programming Language",
+            "authors": "Steve Klabnik, Carol Nichols",
             "type": "book",
-            "url": "https://algs4.cs.princeton.edu/home/"
+            "url": "https://doc.rust-lang.org/book/"
           }
         ]
       },
       {
         "id": "swe.software-construction",
-        "name": "Software Construction & Craftsmanship",
-        "description": "Writing software that is safe from bugs, easy to understand, and ready for change — readable code, specifications and invariants, defensive programming, debugging, and disciplined craft at the statement and routine level.",
+        "name": "Software Construction & Reliability",
+        "description": "Writing code that is safe from bugs, easy to understand, and ready for change: specifications and invariants, abstract data types, immutability, defensive programming, and code review, as taught in MIT 6.031.",
         "sources": [
           {
             "slug": "mit-6031",
-            "title": "MIT 6.031: Software Construction",
-            "authors": "Robert Miller et al.",
+            "title": "MIT 6.031: Software Construction (reading notes)",
+            "authors": "MIT EECS",
             "type": "course",
-            "url": "https://web.mit.edu/6.031/"
+            "url": "https://web.mit.edu/6.031/www/"
           },
           {
             "slug": "code-complete",
-            "title": "Code Complete: A Practical Handbook of Software Construction (2nd ed.)",
+            "title": "Code Complete (2nd ed.)",
             "authors": "Steve McConnell",
             "type": "book",
             "url": "https://www.microsoftpressstore.com/store/code-complete-9780735619678"
           },
           {
             "slug": "pragmatic-programmer",
-            "title": "The Pragmatic Programmer: Your Journey to Mastery (20th Anniversary ed.)",
+            "title": "The Pragmatic Programmer (20th Anniversary ed.)",
             "authors": "David Thomas, Andrew Hunt",
             "type": "book",
             "url": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/"
-          },
-          {
-            "slug": "clean-code",
-            "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
-            "authors": "Robert C. Martin",
-            "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship/P200000009044"
           }
         ]
       },
       {
         "id": "swe.ood-design-patterns",
         "name": "Object-Oriented Design & Design Patterns",
-        "description": "Designing classes and their collaborations — abstraction, encapsulation, SOLID principles, and the catalog of reusable object-oriented design patterns and refactorings that improve internal structure.",
+        "description": "Designing classes, interfaces, and module boundaries; SOLID principles, encapsulation and information hiding, and the classic object-oriented design patterns used to structure flexible, reusable software.",
         "sources": [
           {
-            "slug": "gof-design-patterns",
+            "slug": "gof",
             "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
             "authors": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480"
-          },
-          {
-            "slug": "refactoring",
-            "title": "Refactoring: Improving the Design of Existing Code (2nd ed.)",
-            "authors": "Martin Fowler",
-            "type": "book",
-            "url": "https://martinfowler.com/books/refactoring.html"
+            "url": "https://www.oreilly.com/library/view/design-patterns-elements/0201633612/"
           },
           {
             "slug": "head-first-design-patterns",
@@ -1878,31 +1952,31 @@
             "authors": "Eric Freeman, Elisabeth Robson",
             "type": "book",
             "url": "https://www.oreilly.com/library/view/head-first-design/9781492077992/"
+          },
+          {
+            "slug": "cmu-17214",
+            "title": "CMU 17-214: Principles of Software Construction — Objects, Design, and Concurrency",
+            "authors": "Carnegie Mellon University",
+            "type": "course",
+            "url": "https://cmu-17-214.github.io/"
           }
         ]
       },
       {
         "id": "swe.software-architecture",
         "name": "Software Architecture",
-        "description": "Structuring whole systems above the module level — components and connectors, layering, dependency management, and architectural styles (monolith, microservices, event-driven) and their quality-attribute trade-offs.",
+        "description": "Structuring whole systems: architectural styles and views, quality-attribute-driven design (performance, modifiability, availability), domain-driven design, and documenting and evaluating architectures. Operating systems, networking, and distributed-systems mechanics live in the Systems & Infrastructure domain.",
         "sources": [
           {
-            "slug": "clean-architecture",
-            "title": "Clean Architecture: A Craftsman's Guide to Software Structure and Design",
-            "authors": "Robert C. Martin",
-            "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsmans-guide-to-software-structure-and-design/P200000009528"
-          },
-          {
-            "slug": "sw-arch-in-practice",
+            "slug": "saip",
             "title": "Software Architecture in Practice (4th ed.)",
             "authors": "Len Bass, Paul Clements, Rick Kazman",
             "type": "book",
-            "url": "https://www.oreilly.com/library/view/software-architecture-in/9780136885979/"
+            "url": "https://www.pearson.com/en-us/subject-catalog/p/Bass-Software-Architecture-in-Practice-4th-Edition/P200000000111/9780137468218"
           },
           {
-            "slug": "fundamentals-sw-arch",
-            "title": "Fundamentals of Software Architecture: An Engineering Approach",
+            "slug": "fundamentals-of-software-architecture",
+            "title": "Fundamentals of Software Architecture",
             "authors": "Mark Richards, Neal Ford",
             "type": "book",
             "url": "https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/"
@@ -1912,42 +1986,133 @@
             "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
             "authors": "Eric Evans",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/domain-driven-design-tackling-complexity-in-the-heart-of-software/P200000009543"
+            "url": "https://www.oreilly.com/library/view/domain-driven-design-tackling/0321125215/"
+          }
+        ]
+      },
+      {
+        "id": "swe.api-design-integration",
+        "name": "API Design & Integration",
+        "description": "Designing clean, evolvable programmatic interfaces and service contracts: library and module APIs, REST and GraphQL, RPC, data serialization, versioning, and backward/forward compatibility.",
+        "sources": [
+          {
+            "slug": "api-design-bloch",
+            "title": "How to Design a Good API and Why It Matters",
+            "authors": "Joshua Bloch",
+            "type": "lectures",
+            "url": "https://www.infoq.com/presentations/effective-api-design/"
+          },
+          {
+            "slug": "google-aip",
+            "title": "Google API Improvement Proposals (AIP)",
+            "authors": "Google",
+            "type": "docs",
+            "url": "https://google.aip.dev/"
+          },
+          {
+            "slug": "designing-web-apis",
+            "title": "Designing Web APIs",
+            "authors": "Brenda Jin, Saurabh Sahni, Amir Shevat",
+            "type": "book",
+            "url": "https://www.oreilly.com/library/view/designing-web-apis/9781492026914/"
           }
         ]
       },
       {
         "id": "swe.testing-quality",
-        "name": "Testing & Quality Assurance",
-        "description": "Verifying software behavior through unit, integration, and end-to-end testing, test-driven development, coverage and selection criteria, static analysis, and code review as a quality gate.",
+        "name": "Testing & Software Quality",
+        "description": "Verifying correctness and preventing regressions: unit, integration, and end-to-end testing, test-driven and behavior-driven development, coverage and mutation testing, property-based and fuzz testing, and static analysis.",
         "sources": [
+          {
+            "slug": "xunit-test-patterns",
+            "title": "xUnit Test Patterns: Refactoring Test Code",
+            "authors": "Gerard Meszaros",
+            "type": "book",
+            "url": "https://www.oreilly.com/library/view/xunit-test-patterns/9780131495050/"
+          },
           {
             "slug": "tdd-by-example",
             "title": "Test-Driven Development: By Example",
             "authors": "Kent Beck",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/test-driven-development-by-example/P200000009411"
+            "url": "https://www.oreilly.com/library/view/test-driven-development/0321146530/"
           },
           {
-            "slug": "working-effectively-legacy",
-            "title": "Working Effectively with Legacy Code",
-            "authors": "Michael C. Feathers",
+            "slug": "swe-at-google-testing",
+            "title": "Software Engineering at Google — Testing chapters",
+            "authors": "Titus Winters, Tom Manshreck, Hyrum Wright (eds.)",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/working-effectively-with-legacy-code/P200000009147"
+            "url": "https://abseil.io/resources/swe-book"
           },
           {
-            "slug": "swebok-testing",
-            "title": "Guide to SWEBOK v4.0 — Software Testing Knowledge Area",
-            "authors": "IEEE Computer Society",
-            "type": "docs",
-            "url": "https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf"
+            "slug": "berkeley-cs169",
+            "title": "UC Berkeley CS169: Software Engineering (BDD/TDD)",
+            "authors": "UC Berkeley EECS",
+            "type": "course",
+            "url": "https://www2.eecs.berkeley.edu/Courses/CS169A/"
           }
         ]
       },
       {
-        "id": "swe.version-control-collaboration",
-        "name": "Version Control & Collaboration",
-        "description": "Working in teams with distributed version control — branching and merging strategies, pull requests, code review etiquette, and the social conventions that keep a shared codebase healthy.",
+        "id": "swe.refactoring-maintenance",
+        "name": "Refactoring & Legacy Maintenance",
+        "description": "Improving the design of existing code safely through behavior-preserving transformations, managing technical debt, reading and changing unfamiliar code, and bringing untested legacy systems under test.",
+        "sources": [
+          {
+            "slug": "refactoring",
+            "title": "Refactoring: Improving the Design of Existing Code (2nd ed.)",
+            "authors": "Martin Fowler",
+            "type": "book",
+            "url": "https://martinfowler.com/books/refactoring.html"
+          },
+          {
+            "slug": "working-effectively-legacy",
+            "title": "Working Effectively with Legacy Code",
+            "authors": "Michael Feathers",
+            "type": "book",
+            "url": "https://www.oreilly.com/library/view/working-effectively-with/0131177052/"
+          },
+          {
+            "slug": "clean-code",
+            "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+            "authors": "Robert C. Martin",
+            "type": "book",
+            "url": "https://www.oreilly.com/library/view/clean-code-a/9780136083238/"
+          }
+        ]
+      },
+      {
+        "id": "swe.concurrent-programming",
+        "name": "Concurrent & Parallel Programming",
+        "description": "Writing correct code under concurrency: threads, locks, shared-memory hazards (races, deadlock), message passing and actors, async/await, and the concurrency models of mainstream languages. Distributed-systems consensus and the hardware basis of parallelism live in the Systems and CS/Hardware domains.",
+        "sources": [
+          {
+            "slug": "java-concurrency-in-practice",
+            "title": "Java Concurrency in Practice",
+            "authors": "Brian Goetz et al.",
+            "type": "book",
+            "url": "https://www.oreilly.com/library/view/java-concurrency-in/0321349601/"
+          },
+          {
+            "slug": "art-of-multiprocessor-programming",
+            "title": "The Art of Multiprocessor Programming (2nd ed.)",
+            "authors": "Maurice Herlihy, Nir Shavit",
+            "type": "book",
+            "url": "https://www.elsevier.com/books/the-art-of-multiprocessor-programming/herlihy/978-0-12-415950-1"
+          },
+          {
+            "slug": "cmu-17214-concurrency",
+            "title": "CMU 17-214: Concurrency lectures",
+            "authors": "Carnegie Mellon University",
+            "type": "lectures",
+            "url": "https://cmu-17-214.github.io/"
+          }
+        ]
+      },
+      {
+        "id": "swe.dev-tooling-vcs",
+        "name": "Developer Tooling & Version Control",
+        "description": "The everyday toolchain: version control and branching workflows (Git), build systems and dependency management, debuggers and profilers, linters and formatters, and continuous integration / continuous delivery pipelines.",
         "sources": [
           {
             "slug": "pro-git",
@@ -1957,158 +2122,144 @@
             "url": "https://git-scm.com/book/en/v2"
           },
           {
-            "slug": "swe-at-google",
-            "title": "Software Engineering at Google: Lessons Learned from Programming Over Time",
-            "authors": "Titus Winters, Tom Manshreck, Hyrum Wright",
-            "type": "book",
-            "url": "https://abseil.io/resources/swe-book"
+            "slug": "missing-semester",
+            "title": "MIT: The Missing Semester of Your CS Education",
+            "authors": "Anish Athalye, Jon Gjengset, Jose Javier Gonzalez Ortiz",
+            "type": "course",
+            "url": "https://missing.csail.mit.edu/"
           },
-          {
-            "slug": "google-eng-practices",
-            "title": "Google Engineering Practices: Code Review Developer Guide",
-            "authors": "Google",
-            "type": "docs",
-            "url": "https://google.github.io/eng-practices/review/"
-          }
-        ]
-      },
-      {
-        "id": "swe.build-tooling-cicd",
-        "name": "Build Systems, Tooling & CI/CD",
-        "description": "The developer toolchain that turns source into shipping software — build systems, package and dependency management, automated continuous integration and delivery pipelines, and developer experience.",
-        "sources": [
           {
             "slug": "continuous-delivery",
-            "title": "Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation",
+            "title": "Continuous Delivery",
             "authors": "Jez Humble, David Farley",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/continuous-delivery-reliable-software-releases-through-build-test-and-deployment-automation/P200000009415"
-          },
-          {
-            "slug": "accelerate",
-            "title": "Accelerate: The Science of Lean Software and DevOps",
-            "authors": "Nicole Forsgren, Jez Humble, Gene Kim",
-            "type": "book",
-            "url": "https://itrevolution.com/product/accelerate/"
-          },
-          {
-            "slug": "swe-at-google-build",
-            "title": "Software Engineering at Google — Build Systems & Dependency Management",
-            "authors": "Titus Winters, Tom Manshreck, Hyrum Wright",
-            "type": "book",
-            "url": "https://abseil.io/resources/swe-book"
+            "url": "https://www.oreilly.com/library/view/continuous-delivery-reliable/9780321670250/"
           }
         ]
       },
       {
-        "id": "swe.api-design-integration",
-        "name": "API Design & Integration",
-        "description": "Designing the interfaces and contracts between software components and services — library APIs, REST and gRPC, schema and versioning, idempotency, and backward-compatibility discipline.",
+        "id": "swe.process-collaboration",
+        "name": "Software Process & Team Collaboration",
+        "description": "How teams build software: requirements and user stories, agile/Scrum/Kanban and lean methods, estimation and planning, code review culture, and engineering practices at scale. The people-management and product-strategy aspects live in the Business & Product domain.",
         "sources": [
           {
-            "slug": "api-design-patterns",
-            "title": "API Design Patterns",
-            "authors": "JJ Geewax",
+            "slug": "swe-at-google",
+            "title": "Software Engineering at Google",
+            "authors": "Titus Winters, Tom Manshreck, Hyrum Wright (eds.)",
             "type": "book",
-            "url": "https://www.manning.com/books/api-design-patterns"
+            "url": "https://abseil.io/resources/swe-book"
           },
           {
-            "slug": "fielding-rest",
-            "title": "Architectural Styles and the Design of Network-based Software Architectures (REST dissertation)",
-            "authors": "Roy T. Fielding",
-            "type": "paper",
-            "url": "https://ics.uci.edu/~fielding/pubs/dissertation/top.htm"
+            "slug": "cmu-15313",
+            "title": "CMU 15-313: Foundations of Software Engineering",
+            "authors": "Carnegie Mellon University",
+            "type": "course",
+            "url": "https://csd.cmu.edu/15313-foundations-of-software-engineering"
           },
           {
-            "slug": "google-aip",
-            "title": "Google API Improvement Proposals (AIPs)",
-            "authors": "Google",
+            "slug": "agile-manifesto",
+            "title": "Manifesto for Agile Software Development",
+            "authors": "Beck, Cunningham, Fowler, et al.",
             "type": "docs",
-            "url": "https://google.aip.dev/"
+            "url": "https://agilemanifesto.org/"
+          },
+          {
+            "slug": "mythical-man-month",
+            "title": "The Mythical Man-Month",
+            "authors": "Frederick P. Brooks Jr.",
+            "type": "book",
+            "url": "https://www.oreilly.com/library/view/mythical-man-month-the/0201835959/"
           }
         ]
       },
       {
         "id": "swe.web-development",
         "name": "Web Development",
-        "description": "Building full-stack web applications — HTML/CSS/JavaScript, the browser and DOM, client-side frameworks, server-side application logic, and the browser-server-storage architecture.",
+        "description": "Building web applications full-stack: HTTP and browser fundamentals, HTML/CSS/JavaScript, client-side frameworks and SPA architecture, server-side frameworks and templating, and rendering and state-management patterns.",
         "sources": [
           {
             "slug": "stanford-cs142",
             "title": "Stanford CS142: Web Applications",
-            "authors": "Mendel Rosenblum et al.",
+            "authors": "Stanford University",
             "type": "course",
             "url": "https://web.stanford.edu/class/cs142/"
           },
           {
             "slug": "mdn-web-docs",
-            "title": "MDN Web Docs",
+            "title": "MDN Web Docs (HTML, CSS, JavaScript, HTTP)",
             "authors": "Mozilla",
             "type": "docs",
             "url": "https://developer.mozilla.org/en-US/docs/Web"
           },
           {
-            "slug": "react-docs",
-            "title": "React Documentation",
-            "authors": "Meta",
-            "type": "docs",
-            "url": "https://react.dev/learn"
+            "slug": "fullstack-open",
+            "title": "Full Stack Open",
+            "authors": "University of Helsinki",
+            "type": "course",
+            "url": "https://fullstackopen.com/en/"
           }
         ]
       },
       {
         "id": "swe.mobile-development",
         "name": "Mobile Development",
-        "description": "Building applications for mobile platforms — native iOS and Android, cross-platform frameworks, mobile UI/UX, app lifecycle, offline storage, and store distribution.",
+        "description": "Building native and cross-platform mobile apps: iOS (Swift/SwiftUI) and Android (Kotlin/Jetpack) platform models, mobile UI lifecycles, on-device storage and networking, and cross-platform frameworks.",
         "sources": [
           {
-            "slug": "android-developers",
-            "title": "Android Developer Guides (Kotlin / Jetpack Compose)",
-            "authors": "Google",
-            "type": "docs",
-            "url": "https://developer.android.com/guide"
+            "slug": "stanford-cs193p",
+            "title": "Stanford CS193p: Developing Apps for iOS (SwiftUI)",
+            "authors": "Stanford University",
+            "type": "course",
+            "url": "https://cs193p.sites.stanford.edu/"
           },
           {
-            "slug": "apple-swiftui",
-            "title": "Apple Developer Documentation (Swift / SwiftUI)",
+            "slug": "android-developers",
+            "title": "Android Developers Guides (Kotlin, Jetpack Compose)",
+            "authors": "Google",
+            "type": "docs",
+            "url": "https://developer.android.com/courses"
+          },
+          {
+            "slug": "apple-swiftui-tutorials",
+            "title": "Apple Developer: SwiftUI Tutorials",
             "authors": "Apple",
             "type": "docs",
-            "url": "https://developer.apple.com/documentation/swiftui/"
-          },
-          {
-            "slug": "flutter-docs",
-            "title": "Flutter Documentation",
-            "authors": "Google",
-            "type": "docs",
-            "url": "https://docs.flutter.dev/"
+            "url": "https://developer.apple.com/tutorials/swiftui"
           }
         ]
       },
       {
-        "id": "swe.process-methodology",
-        "name": "Software Process & Methodology",
-        "description": "Organizing engineering work over time — software lifecycle models, agile and Scrum, requirements and estimation, project management, and the practices that make a codebase sustainable at scale.",
+        "id": "swe.hci-ux",
+        "name": "HCI, UX & Interaction Design",
+        "description": "Designing usable, accessible interfaces and the front-end craft to build them: interaction-design and usability principles, user research and prototyping, accessibility (WCAG/ARIA), and design systems. Front-end engineering of polished UI is shared with web/mobile development.",
         "sources": [
           {
-            "slug": "sommerville-se",
-            "title": "Software Engineering (10th ed.)",
-            "authors": "Ian Sommerville",
+            "slug": "design-of-everyday-things",
+            "title": "The Design of Everyday Things (Revised & Expanded ed.)",
+            "authors": "Don Norman",
             "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/software-engineering/P200000003258"
+            "url": "https://mitpress.mit.edu/9780262525671/the-design-of-everyday-things/"
           },
           {
-            "slug": "mythical-man-month",
-            "title": "The Mythical Man-Month: Essays on Software Engineering (Anniversary ed.)",
-            "authors": "Frederick P. Brooks Jr.",
-            "type": "book",
-            "url": "https://www.pearson.com/en-us/subject-catalog/p/mythical-man-month-the-essays-on-software-engineering-anniversary-edition/P200000000598"
+            "slug": "stanford-cs147",
+            "title": "Stanford CS147: Introduction to Human-Computer Interaction Design",
+            "authors": "Stanford HCI Group",
+            "type": "course",
+            "url": "https://hci.stanford.edu/courses/cs147/"
           },
           {
-            "slug": "swe-at-google-process",
-            "title": "Software Engineering at Google — Programming Over Time & Scale",
-            "authors": "Titus Winters, Tom Manshreck, Hyrum Wright",
+            "slug": "wcag",
+            "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+            "authors": "W3C",
+            "type": "docs",
+            "url": "https://www.w3.org/TR/WCAG22/"
+          },
+          {
+            "slug": "interaction-design-book",
+            "title": "Interaction Design: Beyond Human-Computer Interaction (5th ed.)",
+            "authors": "Helen Sharp, Jennifer Preece, Yvonne Rogers",
             "type": "book",
-            "url": "https://abseil.io/resources/swe-book"
+            "url": "https://www.wiley.com/en-us/Interaction+Design%3A+Beyond+Human+Computer+Interaction%2C+5th+Edition-p-9781119547259"
           }
         ]
       }
@@ -2835,28 +2986,37 @@
     "name": "AI Fundamentals",
     "description": "Machine learning, deep learning, data, the math of intelligence, AI safety (technical and societal), and staying current with foundational research from major AI labs.",
     "_sources": [
-      "https://cs229.stanford.edu/",
-      "https://cs230.stanford.edu/",
-      "https://cs231n.stanford.edu/",
-      "https://web.stanford.edu/class/cs224n/",
-      "https://courses.csail.mit.edu/6.036/",
-      "https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/",
-      "https://www.cs.cmu.edu/~mgormley/courses/10601/",
-      "https://www.cs.cmu.edu/~bhiksha/courses/deeplearning/Spring.2019/www/",
-      "http://cs336.stanford.edu/spring2025/",
+      "https://cs229.stanford.edu/syllabus-spring2022.html",
       "https://stanford-cs324.github.io/winter2022/",
-      "https://rail.eecs.berkeley.edu/deeprlcourse-fa23/syllabus/",
+      "https://introml.mit.edu/notes/",
+      "https://deeplearning.cs.cmu.edu/",
+      "https://inst.eecs.berkeley.edu/~cs188/sp25/",
+      "https://aima.cs.berkeley.edu/contents.html",
       "https://www.deeplearningbook.org/contents/TOC.html",
+      "https://web.stanford.edu/~jurafsky/slp3/",
       "http://incompleteideas.net/book/the-book-2nd.html",
-      "https://www.arena.education/curriculum",
-      "https://xrisk.uchicago.edu/ai-safety-fundamentals/"
+      "https://www.anthropic.com/news/core-views-on-ai-safety"
     ],
     "children": [
       {
-        "id": "ai.math-of-ml",
-        "name": "Mathematics of Machine Learning",
-        "description": "The probability, linear algebra, multivariate calculus, and information theory that underpin learning algorithms, including estimation, the bias-variance tradeoff, and generalization theory.",
+        "id": "ai.math-of-intelligence",
+        "name": "Math of Intelligence",
+        "description": "The numerical foundations every AI system rests on: linear algebra, probability, information theory, numerical computation, and the calculus of backpropagation and automatic differentiation.",
         "sources": [
+          {
+            "slug": "goodfellow-dl-part1",
+            "title": "Deep Learning, Part I: Applied Math and ML Basics (linear algebra, probability and information theory, numerical computation)",
+            "authors": "Goodfellow, Bengio & Courville",
+            "type": "book",
+            "url": "https://www.deeplearningbook.org/contents/TOC.html"
+          },
+          {
+            "slug": "baydin-autodiff",
+            "title": "Automatic Differentiation in Machine Learning: A Survey",
+            "authors": "Baydin, Pearlmutter, Radul & Siskind",
+            "type": "paper",
+            "url": "https://jmlr.org/papers/v18/17-468.html"
+          },
           {
             "slug": "deisenroth-mml",
             "title": "Mathematics for Machine Learning",
@@ -2865,32 +3025,53 @@
             "url": "https://mml-book.github.io/"
           },
           {
-            "slug": "goodfellow-dl-partI",
-            "title": "Deep Learning, Part I: Applied Math and Machine Learning Basics (ch. 2-5)",
-            "authors": "Goodfellow, Bengio & Courville",
-            "type": "book",
-            "url": "https://www.deeplearningbook.org/contents/TOC.html"
-          },
-          {
-            "slug": "cover-thomas-it",
-            "title": "Elements of Information Theory",
-            "authors": "Cover & Thomas",
-            "type": "book",
-            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/047174882X"
+            "slug": "rumelhart-backprop",
+            "title": "Learning Representations by Back-Propagating Errors",
+            "authors": "Rumelhart, Hinton & Williams",
+            "type": "paper",
+            "url": "https://www.nature.com/articles/323533a0"
           }
         ]
       },
       {
-        "id": "ai.classical-ml",
-        "name": "Classical Machine Learning",
-        "description": "Supervised and unsupervised learning before deep nets: linear and logistic regression, SVMs and kernels, decision trees and ensembles, clustering, dimensionality reduction, and probabilistic/graphical models.",
+        "id": "ai.classical-symbolic-ai",
+        "name": "Classical & Symbolic AI",
+        "description": "The pre-deep-learning core of AI: uninformed and heuristic search, adversarial search, constraint satisfaction, logical agents and first-order inference, knowledge representation, and automated planning.",
         "sources": [
           {
-            "slug": "bishop-prml",
-            "title": "Pattern Recognition and Machine Learning",
-            "authors": "Christopher Bishop",
+            "slug": "aima",
+            "title": "Artificial Intelligence: A Modern Approach (AIMA), 4th ed. — Parts II & III (search, CSP, logical agents, knowledge representation, planning)",
+            "authors": "Russell & Norvig",
             "type": "book",
-            "url": "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/"
+            "url": "https://aima.cs.berkeley.edu/"
+          },
+          {
+            "slug": "cs188",
+            "title": "CS 188: Introduction to Artificial Intelligence (lectures & notes)",
+            "authors": "UC Berkeley EECS",
+            "type": "course",
+            "url": "https://inst.eecs.berkeley.edu/~cs188/sp25/"
+          },
+          {
+            "slug": "hart-astar",
+            "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths (A* search)",
+            "authors": "Hart, Nilsson & Raphael",
+            "type": "paper",
+            "url": "https://ieeexplore.ieee.org/document/4082128"
+          }
+        ]
+      },
+      {
+        "id": "ai.classical-machine-learning",
+        "name": "Classical Machine Learning",
+        "description": "Supervised and unsupervised learning before deep nets: linear and logistic regression, SVMs and kernels, decision trees and ensembles, clustering and dimensionality reduction, probabilistic/Bayesian models, and learning theory (bias-variance, generalization).",
+        "sources": [
+          {
+            "slug": "cs229",
+            "title": "CS229: Machine Learning (lecture notes & syllabus)",
+            "authors": "Stanford University",
+            "type": "course",
+            "url": "https://cs229.stanford.edu/syllabus-spring2022.html"
           },
           {
             "slug": "hastie-esl",
@@ -2900,103 +3081,61 @@
             "url": "https://hastie.su.domains/ElemStatLearn/"
           },
           {
+            "slug": "bishop-prml",
+            "title": "Pattern Recognition and Machine Learning",
+            "authors": "Christopher M. Bishop",
+            "type": "book",
+            "url": "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/"
+          },
+          {
             "slug": "murphy-pml",
             "title": "Probabilistic Machine Learning: An Introduction",
-            "authors": "Kevin Murphy",
+            "authors": "Kevin P. Murphy",
             "type": "book",
             "url": "https://probml.github.io/pml-book/book1.html"
-          },
-          {
-            "slug": "cs229-notes",
-            "title": "CS229 Machine Learning — Lecture Notes",
-            "authors": "Andrew Ng et al. (Stanford)",
-            "type": "course",
-            "url": "https://cs229.stanford.edu/"
           }
         ]
       },
       {
-        "id": "ai.deep-learning",
-        "name": "Deep Learning Fundamentals",
-        "description": "Feedforward, convolutional, and recurrent neural networks; backpropagation and automatic differentiation; activation functions, initialization, and regularization that make deep nets trainable.",
+        "id": "ai.deep-learning-foundations",
+        "name": "Deep Learning Foundations",
+        "description": "Neural network building blocks and the training recipe: feedforward and convolutional networks, activations, regularization and normalization, optimization (SGD, Adam), and practical training methodology.",
         "sources": [
           {
-            "slug": "goodfellow-dl",
-            "title": "Deep Learning",
+            "slug": "goodfellow-dl-part2",
+            "title": "Deep Learning, Part II: Modern Practical Deep Networks (feedforward, regularization, optimization, convolutional nets, practical methodology)",
             "authors": "Goodfellow, Bengio & Courville",
             "type": "book",
-            "url": "https://www.deeplearningbook.org/"
+            "url": "https://www.deeplearningbook.org/contents/TOC.html"
           },
           {
-            "slug": "rumelhart-backprop",
-            "title": "Learning Representations by Back-propagating Errors",
-            "authors": "Rumelhart, Hinton & Williams",
-            "type": "paper",
-            "url": "https://www.nature.com/articles/323533a0"
-          },
-          {
-            "slug": "baydin-autodiff",
-            "title": "Automatic Differentiation in Machine Learning: a Survey",
-            "authors": "Baydin, Pearlmutter, Radul & Siskind",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/1502.05767"
-          },
-          {
-            "slug": "cs231n-notes",
-            "title": "CS231n: Deep Learning for Computer Vision — Course Notes",
-            "authors": "Stanford",
+            "slug": "cmu-11785",
+            "title": "11-785 Introduction to Deep Learning (lectures)",
+            "authors": "Carnegie Mellon University",
             "type": "course",
-            "url": "https://cs231n.github.io/"
-          }
-        ]
-      },
-      {
-        "id": "ai.optimization-and-training",
-        "name": "Optimization & Training Dynamics",
-        "description": "How networks are actually optimized: SGD and adaptive methods (Adam), learning-rate schedules, batch and layer normalization, dropout, and the loss-landscape and generalization behavior of large-scale training.",
-        "sources": [
+            "url": "https://deeplearning.cs.cmu.edu/"
+          },
+          {
+            "slug": "krizhevsky-alexnet",
+            "title": "ImageNet Classification with Deep Convolutional Neural Networks (AlexNet)",
+            "authors": "Krizhevsky, Sutskever & Hinton",
+            "type": "paper",
+            "url": "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks"
+          },
           {
             "slug": "kingma-adam",
             "title": "Adam: A Method for Stochastic Optimization",
             "authors": "Kingma & Ba",
             "type": "paper",
             "url": "https://arxiv.org/abs/1412.6980"
-          },
-          {
-            "slug": "ioffe-batchnorm",
-            "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
-            "authors": "Ioffe & Szegedy",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/1502.03167"
-          },
-          {
-            "slug": "goodfellow-dl-optim",
-            "title": "Deep Learning, ch. 8: Optimization for Training Deep Models",
-            "authors": "Goodfellow, Bengio & Courville",
-            "type": "book",
-            "url": "https://www.deeplearningbook.org/contents/optimization.html"
-          },
-          {
-            "slug": "bottou-large-scale-opt",
-            "title": "Optimization Methods for Large-Scale Machine Learning",
-            "authors": "Bottou, Curtis & Nocedal",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/1606.04838"
           }
         ]
       },
       {
-        "id": "ai.sequence-models-and-transformers",
+        "id": "ai.sequence-models-transformers",
         "name": "Sequence Models & Transformers",
-        "description": "Modeling sequential data from RNNs/LSTMs and word embeddings to attention and the transformer architecture that underlies modern language and multimodal models.",
+        "description": "Modeling sequential data: from RNNs/LSTMs and word embeddings to attention and the Transformer architecture that underpins modern AI, framed by classical NLP sequence modeling.",
         "sources": [
-          {
-            "slug": "vaswani-attention",
-            "title": "Attention Is All You Need",
-            "authors": "Vaswani et al.",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/1706.03762"
-          },
           {
             "slug": "jurafsky-slp3",
             "title": "Speech and Language Processing (SLP3), sequence-models chapter",
@@ -3005,26 +3144,47 @@
             "url": "https://web.stanford.edu/~jurafsky/slp3/old_aug24/9.pdf"
           },
           {
-            "slug": "mikolov-word2vec",
-            "title": "Efficient Estimation of Word Representations in Vector Space (word2vec)",
-            "authors": "Mikolov et al.",
+            "slug": "vaswani-attention",
+            "title": "Attention Is All You Need",
+            "authors": "Vaswani et al.",
             "type": "paper",
-            "url": "https://arxiv.org/abs/1301.3781"
+            "url": "https://arxiv.org/abs/1706.03762"
+          },
+          {
+            "slug": "devlin-bert",
+            "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+            "authors": "Devlin, Chang, Lee & Toutanova",
+            "type": "paper",
+            "url": "https://arxiv.org/abs/1810.04805"
           },
           {
             "slug": "cs224n",
             "title": "CS224N: Natural Language Processing with Deep Learning",
-            "authors": "Stanford",
+            "authors": "Stanford University",
             "type": "course",
             "url": "https://web.stanford.edu/class/cs224n/"
           }
         ]
       },
       {
-        "id": "ai.generative-and-foundation-models",
-        "name": "Generative & Foundation Models",
-        "description": "Pretraining and the generative-model families behind frontier systems: large language models, diffusion and other image/video generators, multimodal models, and the foundation-model paradigm.",
+        "id": "ai.large-language-models",
+        "name": "Large Language Models",
+        "description": "Building and adapting foundation models: pretraining at scale, scaling laws, tokenization and data curation, supervised fine-tuning, RLHF/preference tuning, reasoning models, and emergent capabilities.",
         "sources": [
+          {
+            "slug": "cs324",
+            "title": "CS324: Large Language Models (lecture notes)",
+            "authors": "Stanford University",
+            "type": "course",
+            "url": "https://stanford-cs324.github.io/winter2022/"
+          },
+          {
+            "slug": "kaplan-scaling",
+            "title": "Scaling Laws for Neural Language Models",
+            "authors": "Kaplan et al.",
+            "type": "paper",
+            "url": "https://arxiv.org/abs/2001.08361"
+          },
           {
             "slug": "llama3",
             "title": "The Llama 3 Herd of Models",
@@ -3033,67 +3193,53 @@
             "url": "https://arxiv.org/abs/2407.21783"
           },
           {
-            "slug": "brown-gpt3",
-            "title": "Language Models are Few-Shot Learners (GPT-3)",
-            "authors": "Brown et al. (OpenAI)",
+            "slug": "deepseek-r1",
+            "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL",
+            "authors": "DeepSeek-AI",
             "type": "paper",
-            "url": "https://arxiv.org/abs/2005.14165"
-          },
-          {
-            "slug": "ho-ddpm",
-            "title": "Denoising Diffusion Probabilistic Models",
-            "authors": "Ho, Jain & Abbeel",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/2006.11239"
-          },
-          {
-            "slug": "bommasani-foundation-models",
-            "title": "On the Opportunities and Risks of Foundation Models",
-            "authors": "Bommasani et al. (Stanford CRFM)",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/2108.07258"
+            "url": "https://arxiv.org/abs/2501.12948"
           }
         ]
       },
       {
         "id": "ai.reinforcement-learning",
         "name": "Reinforcement Learning",
-        "description": "Learning from interaction: Markov decision processes, value and policy methods, deep RL (DQN, policy gradients, actor-critic), and RL applied to language models for alignment and reasoning.",
+        "description": "Learning to act from reward: Markov decision processes, value-based and policy-gradient methods, deep RL, and the RL machinery (PPO, preference optimization) now central to aligning and fine-tuning language models.",
         "sources": [
           {
-            "slug": "sutton-barto-rl",
-            "title": "Reinforcement Learning: An Introduction (2nd ed.)",
+            "slug": "sutton-barto",
+            "title": "Reinforcement Learning: An Introduction, 2nd ed.",
             "authors": "Sutton & Barto",
             "type": "book",
             "url": "http://incompleteideas.net/book/the-book-2nd.html"
           },
           {
-            "slug": "deepseek-r1",
-            "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL",
-            "authors": "DeepSeek-AI",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/2501.12948"
-          },
-          {
             "slug": "mnih-dqn",
             "title": "Human-level Control through Deep Reinforcement Learning (DQN)",
-            "authors": "Mnih et al. (DeepMind)",
+            "authors": "Mnih et al.",
             "type": "paper",
             "url": "https://www.nature.com/articles/nature14236"
           },
           {
-            "slug": "cs285",
+            "slug": "schulman-ppo",
+            "title": "Proximal Policy Optimization Algorithms",
+            "authors": "Schulman et al.",
+            "type": "paper",
+            "url": "https://arxiv.org/abs/1707.06347"
+          },
+          {
+            "slug": "berkeley-cs285",
             "title": "CS285: Deep Reinforcement Learning",
-            "authors": "Sergey Levine (UC Berkeley)",
+            "authors": "UC Berkeley",
             "type": "course",
             "url": "https://rail.eecs.berkeley.edu/deeprlcourse/"
           }
         ]
       },
       {
-        "id": "ai.data-for-ml",
-        "name": "Data for Machine Learning",
-        "description": "The data side of the pipeline: dataset construction, web-scale corpus collection and cleaning, deduplication and filtering, labeling, tokenization, and dataset documentation and quality.",
+        "id": "ai.data-and-evaluation",
+        "name": "Data & Evaluation",
+        "description": "The data and measurement backbone of AI: dataset construction, labeling and curation, cleaning and deduplication, plus benchmarks, metrics, held-out and contamination-aware evaluation, and LLM-as-judge methods.",
         "sources": [
           {
             "slug": "gebru-datasheets",
@@ -3102,76 +3248,6 @@
             "type": "paper",
             "url": "https://arxiv.org/abs/1803.09010"
           },
-          {
-            "slug": "raffel-c4-t5",
-            "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5 / C4 corpus)",
-            "authors": "Raffel et al. (Google)",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/1910.10683"
-          },
-          {
-            "slug": "penedo-fineweb",
-            "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
-            "authors": "Penedo et al. (HuggingFace)",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/2406.17557"
-          },
-          {
-            "slug": "cs336-data",
-            "title": "CS336 Language Modeling from Scratch — Data unit (collection, cleaning, processing)",
-            "authors": "Stanford",
-            "type": "course",
-            "url": "http://cs336.stanford.edu/spring2025/"
-          }
-        ]
-      },
-      {
-        "id": "ai.systems-scaling-and-inference",
-        "name": "ML Systems, Scaling & Inference",
-        "description": "The systems engineering of modern AI: GPU/accelerator hardware, kernels, distributed and parallel training, scaling laws, and efficient inference and serving (KV caching, quantization, batching).",
-        "sources": [
-          {
-            "slug": "kaplan-scaling-laws",
-            "title": "Scaling Laws for Neural Language Models",
-            "authors": "Kaplan et al. (OpenAI)",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/2001.08361"
-          },
-          {
-            "slug": "hoffmann-chinchilla",
-            "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
-            "authors": "Hoffmann et al. (DeepMind)",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/2203.15556"
-          },
-          {
-            "slug": "dao-flashattention",
-            "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
-            "authors": "Dao et al.",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/2205.14135"
-          },
-          {
-            "slug": "kwon-vllm-pagedattention",
-            "title": "Efficient Memory Management for LLM Serving with PagedAttention (vLLM)",
-            "authors": "Kwon et al.",
-            "type": "paper",
-            "url": "https://arxiv.org/abs/2309.06180"
-          },
-          {
-            "slug": "cs336-systems",
-            "title": "CS336 — Systems, Kernels, Parallelism & Inference units",
-            "authors": "Stanford",
-            "type": "course",
-            "url": "http://cs336.stanford.edu/spring2025/"
-          }
-        ]
-      },
-      {
-        "id": "ai.evaluation",
-        "name": "Evaluation & Benchmarking",
-        "description": "Measuring model capability and behavior: benchmark design, held-out and contamination-aware evaluation, human and model-graded evaluation, calibration, and red-teaming/adversarial assessment.",
-        "sources": [
           {
             "slug": "hendrycks-mmlu",
             "title": "Measuring Massive Multitask Language Understanding (MMLU)",
@@ -3182,79 +3258,65 @@
           {
             "slug": "liang-helm",
             "title": "Holistic Evaluation of Language Models (HELM)",
-            "authors": "Liang et al. (Stanford CRFM)",
+            "authors": "Liang et al.",
             "type": "paper",
             "url": "https://arxiv.org/abs/2211.09110"
           },
           {
-            "slug": "chiang-chatbot-arena",
-            "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
-            "authors": "Chiang et al. (LMSYS)",
+            "slug": "sambasivan-data-cascades",
+            "title": "Everyone Wants to Do the Model Work, Not the Data Work: Data Cascades in High-Stakes AI",
+            "authors": "Sambasivan et al.",
             "type": "paper",
-            "url": "https://arxiv.org/abs/2403.04132"
-          },
-          {
-            "slug": "cs336-eval",
-            "title": "CS336 — Evaluation methodologies unit",
-            "authors": "Stanford",
-            "type": "course",
-            "url": "http://cs336.stanford.edu/spring2025/"
+            "url": "https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/"
           }
         ]
       },
       {
-        "id": "ai.alignment-and-technical-safety",
-        "name": "Alignment & Technical Safety",
-        "description": "Making models do what we intend: instruction tuning and RLHF, Constitutional AI and preference optimization, mechanistic interpretability, scalable oversight, and robustness against misuse.",
+        "id": "ai.inference-and-serving",
+        "name": "Inference & Serving",
+        "description": "Running trained models efficiently: KV-caching and attention optimizations, batching and throughput, quantization and distillation, and serving systems that turn a model into a low-latency, high-throughput service.",
         "sources": [
           {
-            "slug": "ouyang-instructgpt",
-            "title": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT/RLHF)",
-            "authors": "Ouyang et al. (OpenAI)",
+            "slug": "kwon-vllm",
+            "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)",
+            "authors": "Kwon et al.",
             "type": "paper",
-            "url": "https://arxiv.org/abs/2203.02155"
+            "url": "https://arxiv.org/abs/2309.06180"
           },
           {
-            "slug": "bai-constitutional-ai",
-            "title": "Constitutional AI: Harmlessness from AI Feedback",
-            "authors": "Bai et al. (Anthropic)",
+            "slug": "dao-flashattention",
+            "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+            "authors": "Dao et al.",
             "type": "paper",
-            "url": "https://arxiv.org/abs/2212.08073"
+            "url": "https://arxiv.org/abs/2205.14135"
           },
           {
-            "slug": "elhage-transformer-circuits",
-            "title": "A Mathematical Framework for Transformer Circuits",
-            "authors": "Elhage et al. (Anthropic)",
+            "slug": "dettmers-llm-int8",
+            "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+            "authors": "Dettmers et al.",
             "type": "paper",
-            "url": "https://transformer-circuits.pub/2021/framework/index.html"
+            "url": "https://arxiv.org/abs/2208.07339"
           },
           {
-            "slug": "rafailov-dpo",
-            "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
-            "authors": "Rafailov et al.",
+            "slug": "hinton-distillation",
+            "title": "Distilling the Knowledge in a Neural Network",
+            "authors": "Hinton, Vinyals & Dean",
             "type": "paper",
-            "url": "https://arxiv.org/abs/2305.18290"
-          },
-          {
-            "slug": "arena-curriculum",
-            "title": "ARENA: Alignment Research Engineer Accelerator — Curriculum",
-            "authors": "ARENA",
-            "type": "course",
-            "url": "https://www.arena.education/curriculum"
+            "url": "https://arxiv.org/abs/1503.02531"
           }
         ]
       },
       {
-        "id": "ai.safety-society-and-frontier-research",
-        "name": "AI Safety, Society & Frontier Research",
-        "description": "The societal and longer-horizon view: existential and catastrophic risk, governance and responsible-scaling policy, fairness and bias, and the practice of tracking foundational research from Anthropic, OpenAI, and other major labs.",
+        "id": "ai.ai-safety-alignment",
+        "name": "AI Safety & Alignment",
+        "description": "A single consolidated home for technical and societal AI safety: alignment and RLHF/Constitutional AI, scalable oversight, mechanistic interpretability, dangerous-capability evaluation and red-teaming, and frontier/existential risk.",
         "sources": [
           {
             "slug": "bostrom-superintelligence",
             "title": "Superintelligence: Paths, Dangers, Strategies",
             "authors": "Nick Bostrom",
             "type": "book",
-            "url": "https://global.oup.com/academic/product/superintelligence-9780198739838"
+            "url": "https://global.oup.com/academic/product/superintelligence-9780199678112"
           },
           {
             "slug": "amodei-concrete-problems",
@@ -3264,25 +3326,60 @@
             "url": "https://arxiv.org/abs/1606.06565"
           },
           {
-            "slug": "bender-stochastic-parrots",
-            "title": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?",
-            "authors": "Bender, Gebru, McMillan-Major & Shmitchell",
+            "slug": "bai-constitutional-ai",
+            "title": "Constitutional AI: Harmlessness from AI Feedback",
+            "authors": "Bai et al. (Anthropic)",
             "type": "paper",
-            "url": "https://dl.acm.org/doi/10.1145/3442188.3445922"
+            "url": "https://arxiv.org/abs/2212.08073"
           },
           {
-            "slug": "anthropic-rsp",
-            "title": "Anthropic's Responsible Scaling Policy",
+            "slug": "anthropic-core-views",
+            "title": "Core Views on AI Safety: When, Why, What, and How",
             "authors": "Anthropic",
             "type": "docs",
-            "url": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy"
+            "url": "https://www.anthropic.com/news/core-views-on-ai-safety"
           },
           {
-            "slug": "aisf-curriculum",
-            "title": "AI Safety Fundamentals — Alignment & Governance Curriculum",
-            "authors": "BlueDot Impact",
-            "type": "course",
-            "url": "https://aisafetyfundamentals.com/"
+            "slug": "elhage-mech-interp",
+            "title": "A Mathematical Framework for Transformer Circuits",
+            "authors": "Elhage et al. (Anthropic)",
+            "type": "paper",
+            "url": "https://transformer-circuits.pub/2021/framework/index.html"
+          }
+        ]
+      },
+      {
+        "id": "ai.frontier-research-tracking",
+        "name": "Frontier Research Tracking",
+        "description": "The discipline of staying current as the field moves week to week: reading and reviewing seminal and new papers, and following foundational research and model releases from Anthropic, OpenAI, Google DeepMind, and other major labs.",
+        "sources": [
+          {
+            "slug": "anthropic-research",
+            "title": "Anthropic Research (papers and index)",
+            "authors": "Anthropic",
+            "type": "docs",
+            "url": "https://www.anthropic.com/research"
+          },
+          {
+            "slug": "openai-research",
+            "title": "OpenAI Research (publications index)",
+            "authors": "OpenAI",
+            "type": "docs",
+            "url": "https://openai.com/research/index/"
+          },
+          {
+            "slug": "deepmind-research",
+            "title": "Google DeepMind Research (publications)",
+            "authors": "Google DeepMind",
+            "type": "docs",
+            "url": "https://deepmind.google/research/publications/"
+          },
+          {
+            "slug": "transformer-circuits",
+            "title": "Transformer Circuits Thread",
+            "authors": "Anthropic",
+            "type": "docs",
+            "url": "https://transformer-circuits.pub/"
           }
         ]
       }
