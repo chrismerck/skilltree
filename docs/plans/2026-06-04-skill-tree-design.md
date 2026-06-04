@@ -56,6 +56,10 @@ through the tree.
 - Subdomain: `math.real-analysis`
 - Skill: `math.real-analysis.metric-spaces`
 
+Domain ids are terse academic/Usenet-style abbreviations — `math`, `phys`, `ee`, `hw`, `cs`,
+`swe`, `sys`, `sec`, `ai`, `aia`, `phil`, `comm`, `bus` (§5). Subdomain and skill segments stay
+descriptive kebab-case (`real-analysis`, `metric-spaces`) so the full id reads as a path.
+
 The id encodes the tree path **and** is the stable target that `prerequisites` reference. Ids
 must not change once authored, because prerequisite arrows resolve against them.
 
@@ -64,7 +68,7 @@ must not change once authored, because prerequisite arrows resolve against them.
 **Root** (`index.json`):
 
 ```json
-{ "children": ["math", "physics", "ee", "..."] }
+{ "children": ["math", "phys", "ee", "hw", "cs", "swe", "sys", "sec", "ai", "aia", "phil", "comm", "bus"] }
 ```
 
 `children` is the ordered list of domain ids (curriculum / foundational-first order).
@@ -88,16 +92,20 @@ must not change once authored, because prerequisite arrows resolve against them.
   "id": "math.real-analysis",
   "name": "Real Analysis",
   "description": "1–2 sentences.",
+  "sources": [
+    { "slug": "rudin-pma", "title": "Principles of Mathematical Analysis", "authors": "Walter Rudin", "type": "book", "url": "https://..." },
+    { "slug": "abbott-ua", "title": "Understanding Analysis", "authors": "Stephen Abbott", "type": "book", "url": "https://..." }
+  ],
   "skills": [
     {
       "id": "math.real-analysis.metric-spaces",
       "name": "Metric Spaces & Point-Set Topology",
       "description": "1–2 sentences: what the learner can do/understand.",
       "level": "intermediate",
-      "prerequisites": ["math.real-analysis.sequences-limits"]
+      "prerequisites": ["math.real-analysis.sequences-limits"],
+      "readings": ["rudin-pma", "abbott-ua"]
     }
-  ],
-  "_sources": ["https://..."]
+  ]
 }
 ```
 
@@ -114,9 +122,16 @@ lives in the domain `index.json` `children` array.
   outside the skill's own subdomain, at a whole sibling subdomain (`math.foundations-proof`,
   meaning "needs that area"). Empty array `[]` for skills with no prerequisites. The graph
   must be acyclic.
-- **`_sources`** — array of **URL strings** documenting the curricula/textbooks consulted
-  during authoring (provenance, kept in the committed files). URLs only; for a textbook, link
-  to a canonical page (publisher or encyclopedia entry).[^sources]
+- **`sources`** (subdomain level) — the curated list of **foundational / authoritative
+  sources** for the subdomain: the canonical texts, or where no book exists, the authoritative
+  documentation, lecture series, or papers. Each is an object `{slug, title, authors?, type,
+  url}` where `type ∈ book | paper | docs | lectures | course` and `slug` is a short stable
+  handle unique within the subdomain (e.g. `rudin-pma`). Drafted by Pass 1, extended by Pass 2
+  (§6).
+- **`readings`** (skill level) — array of source `slug`s (resolving against the skill's own
+  subdomain `sources`) that back this skill. The per-skill citation into the canon.
+- **`_sources`** (domain level) — array of **URL strings** recording the curricula/catalog
+  pages consulted to form the subdomain breakdown (research provenance, URLs only).[^sources]
 
 ## 4. File layout
 
@@ -146,18 +161,18 @@ The 13 domains:
 | # | id | name | scope |
 |---|----|------|-------|
 | 1 | `math` | Mathematics | Analysis, algebra, geometry, discrete math, probability theory, optimization. |
-| 2 | `physics` | Physics | Mechanics, E&M, thermodynamics, quantum, the physics underlying devices. |
+| 2 | `phys` | Physics | Mechanics, E&M, thermodynamics, quantum, the physics underlying devices. |
 | 3 | `ee` | Electrical Engineering | Circuits, signals & systems, control, electromagnetics, RF, power, analog/digital design. |
-| 4 | `hardware` | Hardware & Embedded | Digital logic, computer architecture, PCB design, firmware, FPGA, embedded systems. |
+| 4 | `hw` | Hardware & Embedded | Digital logic, computer architecture, PCB design, firmware, FPGA, embedded systems. |
 | 5 | `cs` | Computer Science (foundations) | Algorithms, data structures, theory of computation, PL theory, compilers. |
 | 6 | `swe` | Software Engineering | Languages in practice, software design & architecture, testing, tooling, web/mobile. |
-| 7 | `systems` | Systems & Infrastructure | Operating systems, networking, distributed systems, databases, cloud, SRE/DevOps. |
-| 8 | `security` | Security & Cryptography | Cryptography, application & network security, reverse engineering, defensive security. |
+| 7 | `sys` | Systems & Infrastructure | Operating systems, networking, distributed systems, databases, cloud, SRE/DevOps. |
+| 8 | `sec` | Security & Cryptography | Cryptography, application & network security, reverse engineering, defensive security. |
 | 9 | `ai` | AI Fundamentals | Machine learning, deep learning, data, the math of intelligence, AI safety (technical + societal), and staying current with foundational research from major AI labs (Anthropic, OpenAI, et al.). |
-| 10 | `applied-ai` | Applied AI | Using AI in products, AI-driven engineering, agentic systems and workflows, organizational AI security/governance, deep fluency in major-lab product documentation (Anthropic, OpenAI), and tracking new model/feature releases. |
-| 11 | `philosophy` | Philosophy, Reasoning & Ethics | Logic, epistemology, philosophy of science, ethics incl. technology ethics. |
-| 12 | `communication` | Communication & Languages | Natural/human languages, technical writing, presentation, collaboration. |
-| 13 | `business` | Business & Product | Product management, strategy, finance, operations, marketing/sales, leadership/management. |
+| 10 | `aia` | Applied AI | Using AI in products, AI-driven engineering, agentic systems and workflows, organizational AI security/governance, deep fluency in major-lab product documentation (Anthropic, OpenAI), and tracking new model/feature releases. |
+| 11 | `phil` | Philosophy, Reasoning & Ethics | Logic, epistemology, philosophy of science, ethics incl. technology ethics. |
+| 12 | `comm` | Communication & Languages | Natural/human languages, technical writing, presentation, collaboration. |
+| 13 | `bus` | Business & Product | Product management, strategy, finance, operations, marketing/sales, leadership/management. |
 
 ### 5.1 Must-cover hints
 
@@ -170,8 +185,8 @@ subtree. Initial hints:
 - **`ai`** — staying current with foundational research from major AI labs; reading and
   understanding Anthropic and OpenAI research output; the science behind frontier models
   (scaling, alignment, interpretability).
-- **`applied-ai`** — **agentic workflows / orchestration**; deep fluency in **Anthropic and
-  OpenAI product documentation** (APIs, SDKs, tools, features); **tracking new model and
+- **`aia`** (Applied AI) — **agentic workflows / orchestration**; deep fluency in **Anthropic
+  and OpenAI product documentation** (APIs, SDKs, tools, features); **tracking new model and
   feature releases** from the major labs and folding them into products and engineering.
 
 Other domains may gain hints as needed; absence of hints means Pass 1 has full discretion.
@@ -182,14 +197,17 @@ Content below the seed is generated by two passes of subagents, each grounded in
 curricula and emitting **schema-forced structured output**[^structured].
 
 - **Pass 1 — Domain → Subdomains.** One subagent per domain (13 calls). Input: project
-  intent + all 13 domain stubs (great-uncle boundaries) + the target domain. Output: the
-  domain's ordered list of ~10 subdomain stubs (id/name/description). Writes the domain
-  `index.json` and seeds each subdomain file's header.
+  intent + all 13 domain stubs (great-uncle boundaries) + the target domain + its must-cover
+  hints. Output: the domain's ordered ~10 subdomains (id/name/description) and, **for each
+  subdomain, a draft `sources` list** — the foundational/authoritative texts, slugged. Writes
+  the domain `index.json` and creates each subdomain file with its header + draft `sources`
+  (and empty `skills`).
 
 - **Pass 2 — Subdomain → Skills.** One subagent per subdomain (~130 calls). Input: project
   intent + the 13 domains + the parent domain + **all sibling subdomains** (the "uncles," for
-  de-duplication and as prerequisite targets) + the target subdomain. Output: the ~10 skills
-  with `level` and `prerequisites`. Writes the subdomain file.
+  de-duplication and as prerequisite targets) + the target subdomain **including its draft
+  `sources`**. Output: the ~10 skills with `level`, `prerequisites`, and `readings` (citing
+  source slugs); may **add additional readings** to `sources`. Writes the subdomain file.
 
 **Hierarchical context injection** is the core technique: every subagent receives the ancestor
 chain plus the relevant sibling/uncle paths (names + descriptions) so it understands what is
@@ -200,6 +218,11 @@ in testing — Pass 2 correctly used injected sibling ids for cross-subdomain pr
 university curricula/course catalogs and standard textbook tables of contents before
 authoring. Validated in testing — both passes cited real MIT/Stanford/Cambridge/NYU catalogs
 and standard texts.
+
+**Authoritative-source canon**: Pass 1 drafts the foundational texts per subdomain (slugged);
+Pass 2 cites them per skill via `readings` and may append additional readings. Every skill
+thus carries a traceable line to the canonical source(s) behind it, and the canon is compiled
+once (Pass 1) rather than rediscovered per skill.
 
 ## 7. Prompt templates (test-validated)
 
@@ -242,10 +265,15 @@ dedicated subdomain or clearly within one): {{DOMAIN_HINTS}}
 
 For each subdomain provide: id (the domain id plus a clean kebab-case slug, dotted, e.g.
 `{{TARGET_DOMAIN_ID}}.<slug>`), name (display), description (1–2 sentences: what it covers and
-why it matters). Ids must be stable; other skills will reference them as prerequisites.
+why it matters), and a draft `sources` list — the FOUNDATIONAL / AUTHORITATIVE works for that
+subdomain (the canonical textbooks; or where no canonical book exists, the authoritative
+documentation, lecture series, or papers). Each source is an object: { slug (short stable
+handle, unique within the subdomain, e.g. `rudin-pma`), title, authors (if any), type (one of
+book | paper | docs | lectures | course), url }. List the 2–5 genuinely authoritative works,
+not everything you found. Ids must be stable; other skills will reference them as prerequisites.
 
-Provide `_sources` as a list of URL strings (catalog pages, syllabi, canonical textbook pages)
-that you actually consulted.
+Also provide top-level `_sources`: a list of URL strings for the curricula / catalog pages you
+consulted to form this breakdown.
 ```
 
 ### 7.2 Pass 2 — Subdomain → Skills
@@ -272,6 +300,10 @@ you do NOT duplicate it, and so you can point prerequisites at them):
 id: `{{TARGET_SUBDOMAIN_ID}}`
 name: {{TARGET_SUBDOMAIN_NAME}}
 description: {{TARGET_SUBDOMAIN_DESCRIPTION}}
+DRAFT FOUNDATIONAL SOURCES (compiled by Pass 1 — treat as the canon for this subdomain; cite
+them from your skills, and refine/extend the list only if a genuinely authoritative work is
+missing):
+{{SUBDOMAIN_SOURCES}}   # slug — title (authors), type, url
 
 === YOUR TASK ===
 Produce about 10 SKILLS (8–12 acceptable) that comprise this subdomain, following how a
@@ -289,9 +321,14 @@ rigorous university sequence and standard texts organize it.
       * For dependencies outside this subdomain, reference a sibling subdomain id (coarse
         pointers are fine since those subdomains' individual skills are not authored yet).
       * Use [] for skills with no prerequisites.
+  - readings: array of source `slug`s from this subdomain's `sources` that back the skill
+    (at least one for any non-trivial skill). You MAY add new sources to the `sources` list
+    (additional readings — same { slug, title, authors, type, url } shape) and cite them, but
+    preserve the Pass 1 foundational canon.
 - Order skills in curriculum progression (foundational first).
 
-Provide `_sources` as a list of URL strings you actually consulted.
+Return the full subdomain object: `id`, `name`, `description`, the `sources` list (the Pass 1
+canon plus any additional readings you added), and `skills`.
 ```
 
 ### 7.3 Review prompt (Gate 2 — per subdomain)
@@ -310,6 +347,9 @@ Check and report problems for each of:
 4. Prerequisites — well-formed; intra-subdomain references resolve; cross-subdomain references
    point at a real sibling/domain id; no obvious cycle.
 5. Leveling — are `level` tags reasonable and roughly monotonic with prerequisite depth?
+6. Readings & sources — does every non-trivial skill cite at least one `readings` slug that
+   resolves to an entry in this subdomain's `sources`? Are the foundational sources genuinely
+   authoritative for this subject?
 
 Return a verdict (`pass` | `revise`) and a list of specific, actionable findings. Default to
 `revise` if any core topic is missing or any overlap/id problem exists.
@@ -355,10 +395,12 @@ happens concurrently as each subdomain completes — no global barrier.
 Each authoring/review agent is invoked with a JSON Schema so the harness forces a validated
 structured object (no prose preamble — the key fix from testing). Schemas:
 
-- **Pass 1**: object with `id`, `name`, `description`, `children` (array of `{id, name,
-  description}`), `_sources` (array of URL strings).
-- **Pass 2**: object with `id`, `name`, `description`, `skills` (array of `{id, name,
-  description, level∈enum, prerequisites: string[]}`), `_sources` (array of URL strings).
+- **Pass 1**: object with `id`, `name`, `description`, `_sources` (array of URL strings), and
+  `children` — array of `{id, name, description, sources}`, where each `sources` entry is
+  `{slug, title, authors?, type∈(book|paper|docs|lectures|course), url}`.
+- **Pass 2**: object with `id`, `name`, `description`, `sources` (array of the source objects —
+  the Pass 1 canon plus any added readings), and `skills` — array of `{id, name, description,
+  level∈enum, prerequisites: string[], readings: string[]}`.
 - **Gate 2 review**: object with `verdict∈{pass,revise}`, `findings` (array of `{severity,
   topic, message}`).
 
@@ -371,6 +413,8 @@ A validator loads all files into an `id → node` map and asserts:
   paths match id segments.
 - **Prerequisite resolvability** — every `prerequisites` id resolves to an existing skill or
   subdomain node.
+- **Reading resolvability** — every skill `readings` slug resolves to a `sources` entry in the
+  skill's own subdomain; `sources` slugs are unique within their subdomain.
 - **Acyclicity** — the prerequisite graph (with subdomain pointers expanded to their skills)
   has no cycle.
 - **Enum** — every `level` is one of the four allowed values.
@@ -388,7 +432,7 @@ phase('Pass 1: subdomains')
 const domains = SEED_DOMAINS                       // 13 seed stubs
 const skeleton = await parallel(domains.map(d => () =>
   agent(pass1Prompt(d), { schema: PASS1_SCHEMA, phase: 'Pass 1: subdomains' })))
-writeDomainIndexes(skeleton)                        // domain index.json files
+writeSkeleton(skeleton)                             // domain index.json + subdomain headers (draft sources)
 
 phase('Gate 1: structure audit')                   // barrier — needs whole skeleton
 const audit = await parallel(REVIEWERS.map(r => () =>
@@ -428,7 +472,12 @@ concurrency.[^cost] This is acceptable for a one-time generation; regeneration i
 - **Fixed 3 levels**, ~13/~10/~10, branching range 8–13.
 - **`level` tag**: 4-tier enum `foundational/intermediate/advanced/expert`.
 - **File layout**: domain folders + one inline-skills file per subdomain (~144 files).
-- **`_sources`**: kept in files, **URLs only**.
+- **Ids**: terse academic/Usenet-style domain slugs (`phys`, `hw`, `sec`, `phil`, `comm`,
+  `bus`, …); descriptive kebab-case below the domain level.
+- **Authoritative sources**: each subdomain carries a slugged `sources` canon of foundational
+  works (book/paper/docs/lectures/course), drafted by Pass 1 and cited per skill via
+  `readings`; Pass 2 may add additional readings. Domain `_sources` keeps research-provenance
+  URLs.
 - **Orchestration**: `Workflow` tool, schema-forced output, Opus agents.
 - **Scope**: build the **entire** tree in one project, with the three self-review gates and a
   human go/no-go after Gate 1.
@@ -437,8 +486,8 @@ concurrency.[^cost] This is acceptable for a one-time generation; regeneration i
 
 - **Proficiency rubrics** — per-skill prose for what novice/competent/expert mean. The single
   `level` tag is a lightweight stand-in; rich rubrics are a non-breaking future field.
-- **Resource curation** — populating per-skill learning resources (books, courses, links)
-  beyond the `_sources` provenance.
+- **Resource curation** — broader per-skill learning resources (problem sets, tutorials,
+  videos) beyond the foundational `sources` canon and its `readings` citations.
 - **Prerequisite refinement** — a later pass that sharpens coarse cross-subdomain prereqs into
   specific skill ids once all skills exist.
 - **Renderer / UI / progress tracking** — visualizing the tree and tracking individual
@@ -448,9 +497,10 @@ concurrency.[^cost] This is acceptable for a one-time generation; regeneration i
 naturally have more or fewer first-class divisions (mathematics testably wanted ~13
 subdomains). The validator warns rather than fails outside 8–13.
 
-[^sources]: `_sources` is provenance for auditing curriculum grounding, not a learner-facing
-resource list (that is future work, §13). Keeping it to URLs makes it machine-checkable and
-avoids free-form citation drift.
+[^sources]: Domain-level `_sources` is research provenance for auditing curriculum grounding —
+distinct from the subdomain `sources` canon (the curated foundational works that skills cite via
+`readings`). Keeping `_sources` to URLs makes it machine-checkable and avoids free-form
+citation drift.
 
 [^structured]: In testing, free-form agents emitted a prose preamble before their JSON despite
 explicit "return ONLY JSON" instructions. Schema-forced structured output (the harness forces
