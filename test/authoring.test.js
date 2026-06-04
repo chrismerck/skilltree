@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TEMPLATES, SCHEMAS, interpolate } from '../lib/authoring.js';
+import { structureArgs, leavesArgs } from '../lib/build-args.js';
 
 test('interpolate replaces all occurrences of a placeholder', () => {
   assert.equal(interpolate('a {{X}} b {{X}}', { X: '1' }), 'a 1 b 1');
@@ -28,4 +29,19 @@ test('schemas constrain level and source type enums', () => {
   const srcType = SCHEMAS.pass2.properties.sources.items.properties.type;
   assert.deepEqual(srcType.enum, ['book','paper','docs','lectures','course']);
   assert.equal(SCHEMAS.review.properties.verdict.enum.join(','), 'pass,revise');
+});
+
+test('structureArgs bundles domains + templates + schemas', () => {
+  const seed = { domains: [{ id: 'math', name: 'M', description: 'd' }] };
+  const a = structureArgs(seed);
+  assert.equal(a.domains.length, 1);
+  assert.ok(a.templates.pass1.includes('{{ALL_DOMAINS_LIST}}'));
+  assert.ok(a.schemas.pass1 && a.schemas.audit);
+});
+
+test('leavesArgs carries the skeleton + templates + schemas', () => {
+  const skeleton = [{ id: 'math', name: 'M', description: 'd', children: [] }];
+  const a = leavesArgs(skeleton);
+  assert.equal(a.skeleton[0].id, 'math');
+  assert.ok(a.templates.pass2 && a.schemas.pass2 && a.schemas.review && a.schemas.critic);
 });
