@@ -1,0 +1,890 @@
+[
+  {
+    "subId": "math.foundations-proof",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "math.calculus",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "math.linear-algebra",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "math.real-complex-analysis",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "math.abstract-algebra",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "math.number-theory",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "math.geometry-topology",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "math.discrete-combinatorics",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "math.differential-equations",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "math.probability",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "math.statistics",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "math.optimization",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "phys.classical-mechanics",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "phys.oscillations-waves-optics",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 14
+  },
+  {
+    "subId": "phys.electromagnetism",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "phys.thermo-stat-mech",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "phys.special-relativity",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "phys.quantum-mechanics",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "phys.condensed-matter",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "phys.semiconductor-device-physics",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "phys.atomic-optical-quantum-tech",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "phys.computational-physics",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "phys.experimental-methods",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "phys.modern-frontier-physics",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "ee.circuit-analysis",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "ee.electronics",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "ee.digital-design",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 11
+  },
+  {
+    "subId": "ee.signals-systems",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "ee.dsp",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "ee.control",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "ee.electromagnetics",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "ee.rf-wireless",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "ee.communications",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "ee.power",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "ee.photonics",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "ee.amateur-radio",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "hw.digital-logic",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "hw.hdl-rtl-design",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "hw.computer-architecture",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "hw.fpga-reconfigurable",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "hw.asic-vlsi",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "hw.microcontrollers-firmware",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "hw.rtos-embedded-software",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "hw.embedded-cyber-physical",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "hw.pcb-design",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "hw.signal-power-integrity",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "hw.peripheral-interfacing",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 14
+  },
+  {
+    "subId": "cs.discrete-foundations",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "cs.programming-abstraction",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "cs.data-structures",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "cs.algorithms",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "cs.theory-of-computation",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "cs.complexity",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "cs.logic",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "cs.programming-languages",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "cs.compilers",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "cs.graphs-combinatorial-optimization",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 11
+  },
+  {
+    "subId": "cs.information-coding-theory",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "swe.programming-practice",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "swe.software-construction",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "swe.ood-design-patterns",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "swe.software-architecture",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "swe.api-design-integration",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "swe.testing-quality",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "swe.refactoring-maintenance",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "swe.concurrent-programming",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "swe.dev-tooling-vcs",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "swe.process-collaboration",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "swe.web-development",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "swe.mobile-development",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "swe.hci-ux",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "sys.systems-programming",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 14
+  },
+  {
+    "subId": "sys.operating-systems",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "sys.concurrency-parallelism",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "sys.computer-networking",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "sys.distributed-systems",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "sys.databases",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "sys.data-intensive-systems",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "sys.virtualization-cloud",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "sys.infrastructure-devops",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "sys.reliability-observability",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "sys.performance-capacity",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "sec.foundations",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "sec.cryptography",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "sec.applied-crypto",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "sec.software-security",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "sec.web-security",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "sec.network-security",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "sec.systems-security",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "sec.authn-identity",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "sec.reverse-engineering",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 15
+  },
+  {
+    "subId": "sec.offensive-security",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "sec.defensive-security",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "sec.governance-risk",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "ai.math-of-intelligence",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "ai.classical-machine-learning",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "ai.deep-learning-foundations",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 11
+  },
+  {
+    "subId": "ai.sequence-models-transformers",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "ai.large-language-models",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 11
+  },
+  {
+    "subId": "ai.reinforcement-learning",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "ai.data-and-evaluation",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "ai.inference-and-serving",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "ai.ai-safety-alignment",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "ai.frontier-research-tracking",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "aai.foundations",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "aai.prompting",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "aai.major-lab-platforms",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "aai.rag",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "aai.agentic-systems",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "aai.mcp-tooling",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "aai.ai-driven-engineering",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "aai.evaluation-observability",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "aai.ai-product",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "aai.governance-security",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "aai.staying-current",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 10
+  },
+  {
+    "subId": "phil.critical-reasoning",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "phil.formal-logic",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "phil.epistemology",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "phil.metaphysics-mind",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "phil.philosophy-of-science",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "phil.philosophy-language-math",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 15
+  },
+  {
+    "subId": "phil.normative-ethics",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "phil.metaethics-moral-psych",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "phil.political-social",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "phil.technology-ethics",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "phil.history-of-philosophy",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "comm.writing-fundamentals",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "comm.technical-writing",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "comm.documentation",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "comm.scientific-research-writing",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "comm.visual-communication",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "comm.presentation-public-speaking",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "comm.interpersonal-collaboration",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "comm.negotiation-persuasion",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "comm.linguistics",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "comm.second-language-acquisition",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 11
+  },
+  {
+    "subId": "comm.intercultural-communication",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 10
+  },
+  {
+    "subId": "bus.managerial-economics",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "bus.accounting",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 13
+  },
+  {
+    "subId": "bus.corporate-finance",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "bus.marketing-sales",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "bus.operations-supply-chain",
+    "verdict": "pass",
+    "regenerated": false,
+    "skillCount": 12
+  },
+  {
+    "subId": "bus.business-analytics",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "bus.strategy",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "bus.product-management",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "bus.entrepreneurship-venture",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 12
+  },
+  {
+    "subId": "bus.leadership-organizational-behavior",
+    "verdict": "revise",
+    "regenerated": true,
+    "skillCount": 13
+  },
+  {
+    "subId": "bus.people-talent-management",
+    "verdict": "pass",
+    "regenerated": true,
+    "skillCount": 12
+  }
+]

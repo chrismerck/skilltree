@@ -1,0 +1,203 @@
+{
+  "id": "phil.metaethics-moral-psych",
+  "name": "Metaethics & Moral Psychology",
+  "description": "Second-order questions about ethics — the metaphysics and epistemology of moral facts (realism, expressivism, error theory), the meaning of moral language, and the psychology of moral motivation, agency, and responsibility. Mirrors MIT's Metaethics (24.230) and Moral Psychology (24.220).",
+  "sources": [
+    {
+      "slug": "metaethics-miller",
+      "title": "An Introduction to Contemporary Metaethics",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/An+Introduction+to+Contemporary+Metaethics%2C+2nd+Edition-p-9780745646596",
+      "authors": "Alexander Miller"
+    },
+    {
+      "slug": "ethics-inventing-right-wrong",
+      "title": "Ethics: Inventing Right and Wrong",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/289621/ethics-by-j-l-mackie/",
+      "authors": "J. L. Mackie"
+    },
+    {
+      "slug": "moral-psychology-sep",
+      "title": "Moral Psychology: Empirical Approaches (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/moral-psych-emp/",
+      "authors": "John Doris, Stephen Stich, et al."
+    },
+    {
+      "slug": "moral-realism-sep",
+      "title": "Moral Realism (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/moral-realism/",
+      "authors": "Geoff Sayre-McCord"
+    },
+    {
+      "slug": "moral-anti-realism-sep",
+      "title": "Moral Anti-Realism (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/moral-anti-realism/",
+      "authors": "Richard Joyce"
+    },
+    {
+      "slug": "moral-cognitivism-noncognitivism-sep",
+      "title": "Moral Cognitivism vs. Non-Cognitivism (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/moral-cognitivism/",
+      "authors": "Mark van Roojen"
+    },
+    {
+      "slug": "moral-naturalism-sep",
+      "title": "Moral Naturalism (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/naturalism-moral/",
+      "authors": "Matthew Lutz & James Lenman"
+    },
+    {
+      "slug": "moral-relativism-sep",
+      "title": "Moral Relativism (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/moral-relativism/",
+      "authors": "Chris Gowans"
+    },
+    {
+      "slug": "moral-epistemology-sep",
+      "title": "Moral Epistemology (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/moral-epistemology/",
+      "authors": "Richmond Campbell"
+    },
+    {
+      "slug": "moral-motivation-sep",
+      "title": "Moral Motivation (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/moral-motivation/",
+      "authors": "Connie Rosati"
+    },
+    {
+      "slug": "smith-moral-problem",
+      "title": "The Moral Problem",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/The+Moral+Problem-p-9780631192466",
+      "authors": "Michael Smith"
+    },
+    {
+      "slug": "moral-character-empirical-sep",
+      "title": "Empirical Approaches to Moral Character (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/moral-character-empirical/",
+      "authors": "Christian Miller"
+    },
+    {
+      "slug": "free-will-sep",
+      "title": "Free Will (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/freewill/",
+      "authors": "Timothy O'Connor & Christopher Franklin"
+    },
+    {
+      "slug": "moral-responsibility-sep",
+      "title": "Moral Responsibility (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/moral-responsibility/",
+      "authors": "Andrew Eshleman"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.metaethics-moral-psych.metaethical-landscape",
+      "name": "The Metaethical Landscape: Mapping the Questions",
+      "description": "Distinguish metaethics from normative and applied ethics, and lay out its three core inquiries — the metaphysics of moral facts, the semantics of moral language, and moral epistemology — so any position can be located on the map. The orienting framework for everything that follows.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["metaethics-miller", "smith-moral-problem", "moral-realism-sep"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.cognitivism-vs-noncognitivism",
+      "name": "Cognitivism vs. Non-Cognitivism",
+      "description": "Articulate whether moral judgments express beliefs that can be true or false (cognitivism) or instead express non-representational states like attitudes or desires (non-cognitivism), and explain why this semantic divide structures the realism debate. The foundational fork in metaethical theory.",
+      "level": "foundational",
+      "prerequisites": ["phil.metaethics-moral-psych.metaethical-landscape"],
+      "readings": ["moral-cognitivism-noncognitivism-sep", "metaethics-miller"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.naturalism-nonnaturalism-open-question",
+      "name": "Naturalism, Non-Naturalism & the Open-Question Argument",
+      "description": "Reconstruct Moore's open-question argument and the naturalistic fallacy, and compare ethical naturalism (moral facts are natural facts) with non-naturalism (they are sui generis), including Cornell realism and reductive analyses. The central debate among cognitivist realists.",
+      "level": "intermediate",
+      "prerequisites": ["phil.metaethics-moral-psych.cognitivism-vs-noncognitivism"],
+      "readings": ["moral-naturalism-sep", "metaethics-miller", "moral-realism-sep"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.moral-realism-and-explanation",
+      "name": "Moral Realism & Moral Explanations",
+      "description": "Defend or challenge the claim that there are mind-independent moral facts by assessing whether moral properties earn their place by figuring in the best explanation of observations — the Harman-Sturgeon explanatory test and its supervenience constraints. The realist's positive case.",
+      "level": "intermediate",
+      "prerequisites": ["phil.metaethics-moral-psych.naturalism-nonnaturalism-open-question"],
+      "readings": ["moral-realism-sep", "metaethics-miller"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.error-theory-and-fictionalism",
+      "name": "Error Theory, the Argument from Queerness & Fictionalism",
+      "description": "Lay out Mackie's error theory — that moral judgments are cognitive but systematically false — via the arguments from relativity and queerness, and evaluate moral fictionalism as a way to keep using moral talk once realism is rejected. A landmark anti-realist position.",
+      "level": "intermediate",
+      "prerequisites": ["phil.metaethics-moral-psych.moral-realism-and-explanation"],
+      "readings": ["ethics-inventing-right-wrong", "moral-anti-realism-sep", "metaethics-miller"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.expressivism-and-frege-geach",
+      "name": "Expressivism, Quasi-Realism & the Frege-Geach Problem",
+      "description": "Trace non-cognitivism from Ayer's emotivism through Blackburn's quasi-realism and Gibbard's norm-expressivism, and explain how the Frege-Geach (embedding) problem pressures any view that denies moral sentences express truth-apt beliefs. The most sophisticated anti-realist program.",
+      "level": "advanced",
+      "prerequisites": ["phil.metaethics-moral-psych.cognitivism-vs-noncognitivism", "phil.metaethics-moral-psych.error-theory-and-fictionalism"],
+      "readings": ["moral-cognitivism-noncognitivism-sep", "metaethics-miller", "moral-anti-realism-sep"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.moral-relativism-and-disagreement",
+      "name": "Moral Relativism & the Argument from Disagreement",
+      "description": "Distinguish descriptive, metaethical, and normative relativism, and weigh whether the breadth and persistence of cross-cultural moral disagreement supports relativism or merely reflects non-moral error. Connects the metaphysics of morals to empirical and cross-cultural data.",
+      "level": "intermediate",
+      "prerequisites": ["phil.metaethics-moral-psych.error-theory-and-fictionalism"],
+      "readings": ["moral-relativism-sep", "ethics-inventing-right-wrong"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.moral-epistemology",
+      "name": "Moral Epistemology: Intuition, Reflective Equilibrium & Skepticism",
+      "description": "Assess how moral beliefs could be justified — through intuitionism, the coherentist method of reflective equilibrium, and reliabilist accounts — and respond to evolutionary debunking and skeptical challenges to moral knowledge. How we could ever come to know right from wrong.",
+      "level": "advanced",
+      "prerequisites": ["phil.metaethics-moral-psych.moral-realism-and-explanation"],
+      "readings": ["moral-epistemology-sep", "metaethics-miller"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.moral-motivation-internalism",
+      "name": "Moral Motivation, Internalism & the Humean Theory",
+      "description": "Analyze the link between moral judgment and motivation — judgment internalism vs. externalism — and the Humean belief-desire theory of action that generates Smith's 'moral problem,' alongside the rationalist reply. Bridges metaethical semantics to the psychology of agency.",
+      "level": "advanced",
+      "prerequisites": ["phil.metaethics-moral-psych.expressivism-and-frege-geach", "phil.metaethics-moral-psych.cognitivism-vs-noncognitivism"],
+      "readings": ["moral-motivation-sep", "smith-moral-problem", "metaethics-miller"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.free-will-responsibility",
+      "name": "Free Will, Agency & Moral Responsibility",
+      "description": "Frame the free-will problem (determinism, compatibilism, libertarianism) and the reactive-attitudes account of responsibility, and evaluate when agents are fairly held accountable for what they do. The core agency unit of philosophical moral psychology.",
+      "level": "advanced",
+      "prerequisites": ["phil.metaethics-moral-psych.moral-motivation-internalism"],
+      "readings": ["free-will-sep", "moral-responsibility-sep"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.weakness-of-will-self-governance",
+      "name": "Weakness of Will, the Self & Self-Governance",
+      "description": "Explain akrasia (acting against one's better judgment), hierarchical and identification theories of the self (Frankfurt, Watson), and the distinction between compulsion and free choice in disorders of agency such as addiction. How a unified agent governs itself over time.",
+      "level": "expert",
+      "prerequisites": ["phil.metaethics-moral-psych.free-will-responsibility"],
+      "readings": ["moral-psychology-sep", "moral-responsibility-sep"]
+    },
+    {
+      "id": "phil.metaethics-moral-psych.empirical-moral-psychology-situationism",
+      "name": "Empirical Moral Psychology: Situationism & Character",
+      "description": "Marshal experimental findings on moral judgment, the dual-process / emotion-vs-reason debate, and the situationist challenge to robust character traits, and assess what empirical psychology can and cannot settle about ethics. Where contemporary metaethics meets the lab.",
+      "level": "expert",
+      "prerequisites": ["phil.metaethics-moral-psych.weakness-of-will-self-governance", "phil.metaethics-moral-psych.moral-epistemology"],
+      "readings": ["moral-psychology-sep", "moral-character-empirical-sep"]
+    }
+  ]
+}

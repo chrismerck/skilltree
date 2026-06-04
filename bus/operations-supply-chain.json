@@ -1,0 +1,140 @@
+{
+  "id": "bus.operations-supply-chain",
+  "name": "Operations & Supply Chain",
+  "description": "Process analysis, capacity and bottlenecks, inventory and queueing, quality (lean, Six Sigma), and the management of production and supply chains. Matching supply with demand efficiently — especially critical for hardware firms.",
+  "sources": [
+    {
+      "slug": "cachon-terwiesch-matching",
+      "title": "Matching Supply with Demand: An Introduction to Operations Management",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/matching-supply-with-demand-an-introduction-to-operations-management-cachon.html",
+      "authors": "Gerard Cachon, Christian Terwiesch"
+    },
+    {
+      "slug": "goldratt-the-goal",
+      "title": "The Goal: A Process of Ongoing Improvement",
+      "type": "book",
+      "url": "https://www.routledge.com/The-Goal-A-Process-of-Ongoing-Improvement/Goldratt-Cox/p/book/9780884271956",
+      "authors": "Eliyahu M. Goldratt, Jeff Cox"
+    },
+    {
+      "slug": "chopra-meindl-supply-chain",
+      "title": "Supply Chain Management: Strategy, Planning, and Operation",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/supply-chain-management-strategy-planning-and-operation/P200000005947",
+      "authors": "Sunil Chopra, Peter Meindl"
+    },
+    {
+      "slug": "womack-jones-lean-thinking",
+      "title": "Lean Thinking: Banish Waste and Create Wealth in Your Corporation",
+      "type": "book",
+      "url": "https://www.simonandschuster.com/books/Lean-Thinking/James-P-Womack/9780743249270",
+      "authors": "James P. Womack, Daniel T. Jones"
+    },
+    {
+      "slug": "hopp-spearman-factory-physics",
+      "title": "Factory Physics",
+      "type": "book",
+      "url": "https://www.waveland.com/browse.php?t=572",
+      "authors": "Wallace J. Hopp, Mark L. Spearman"
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.operations-supply-chain.process-view-flow-metrics",
+      "name": "The Process View & Flow Metrics",
+      "description": "Model any operation — factory, service, or software pipeline — as a process of flow units moving through resources, and define the core performance metrics: flow rate (throughput), flow time, and inventory (work-in-process). The mental model and vocabulary on which all of operations analysis rests.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["cachon-terwiesch-matching"]
+    },
+    {
+      "id": "bus.operations-supply-chain.littles-law",
+      "name": "Little's Law",
+      "description": "Apply Little's Law (Inventory = Flow Rate x Flow Time) to compute any one of the three flow metrics from the other two, infer hidden work-in-process or wait times, and reason about inventory turns and days-of-supply. A single equation that anchors nearly every quantitative result in operations.",
+      "level": "foundational",
+      "prerequisites": ["bus.operations-supply-chain.process-view-flow-metrics"],
+      "readings": ["cachon-terwiesch-matching"]
+    },
+    {
+      "id": "bus.operations-supply-chain.capacity-bottleneck-analysis",
+      "name": "Capacity Analysis & Bottlenecks",
+      "description": "Build a process flow diagram, compute the capacity of each resource, identify the bottleneck, and derive process capacity, utilization, cycle time, and the implied capacity-constrained flow rate of a multi-step operation. The foundational diagnostic for finding where an operation is actually limited.",
+      "level": "foundational",
+      "prerequisites": ["bus.operations-supply-chain.littles-law"],
+      "readings": ["cachon-terwiesch-matching"]
+    },
+    {
+      "id": "bus.operations-supply-chain.labor-cost-line-balancing",
+      "name": "Labor Productivity & Line Balancing",
+      "description": "Measure and reduce the cost of direct labor by computing labor content, idle time, and average labor utilization, and balance a worker-paced line by reassigning tasks across stations to raise capacity and lower cost per unit. The practical craft of designing efficient manual and assembly work.",
+      "level": "intermediate",
+      "prerequisites": ["bus.operations-supply-chain.capacity-bottleneck-analysis"],
+      "readings": ["cachon-terwiesch-matching"]
+    },
+    {
+      "id": "bus.operations-supply-chain.theory-of-constraints",
+      "name": "Theory of Constraints & Throughput Improvement",
+      "description": "Apply Goldratt's five focusing steps — identify, exploit, subordinate to, elevate, and repeat on the system constraint — and reason in throughput, inventory, and operating-expense terms rather than local efficiencies to drive ongoing improvement. The managerial philosophy that turns bottleneck analysis into a continuous-improvement discipline.",
+      "level": "intermediate",
+      "prerequisites": ["bus.operations-supply-chain.capacity-bottleneck-analysis"],
+      "readings": ["goldratt-the-goal", "cachon-terwiesch-matching"]
+    },
+    {
+      "id": "bus.operations-supply-chain.batching-setups-eoq",
+      "name": "Batching, Setup Times & the EOQ Model",
+      "description": "Analyze how setup and changeover times force batching, compute optimal batch sizes that trade off setup against holding cost, and apply the Economic Order Quantity model and its cost trade-offs to ordering and production-lot decisions. Connects process flow to the fundamental inventory-ordering trade-off.",
+      "level": "intermediate",
+      "prerequisites": ["bus.operations-supply-chain.capacity-bottleneck-analysis", "bus.operations-supply-chain.littles-law"],
+      "readings": ["cachon-terwiesch-matching", "chopra-meindl-supply-chain"]
+    },
+    {
+      "id": "bus.operations-supply-chain.variability-queueing",
+      "name": "Variability, Queueing & Waiting-Time Analysis",
+      "description": "Quantify how arrival and processing variability create waiting and work-in-process even below full utilization, using the coefficient of variation and queueing approximations (e.g. the VUT/Kingman formula) to predict wait time, queue length, and the cost of buffering with capacity, inventory, or time. The core of designing service operations and understanding why utilization is not free.",
+      "level": "advanced",
+      "prerequisites": ["bus.operations-supply-chain.littles-law", "bus.business-analytics"],
+      "readings": ["cachon-terwiesch-matching", "hopp-spearman-factory-physics"]
+    },
+    {
+      "id": "bus.operations-supply-chain.quality-spc-six-sigma",
+      "name": "Quality Management, SPC & Six Sigma",
+      "description": "Distinguish common-cause from special-cause variation, build and interpret statistical-process-control charts, compute process-capability indices and defect rates (Cpk, DPMO, sigma levels), and structure improvement with the DMAIC framework. The discipline of designing processes that produce consistent, in-specification output.",
+      "level": "advanced",
+      "prerequisites": ["bus.operations-supply-chain.variability-queueing"],
+      "readings": ["cachon-terwiesch-matching"]
+    },
+    {
+      "id": "bus.operations-supply-chain.lean-tps",
+      "name": "Lean Operations & the Toyota Production System",
+      "description": "Apply lean principles — eliminating the seven wastes, pull and just-in-time flow with kanban, single-piece flow, kaizen, and the pursuit of value as defined by the customer — to redesign processes for low inventory and fast, reliable throughput. The dominant operating philosophy of modern manufacturing and increasingly of service and software delivery.",
+      "level": "advanced",
+      "prerequisites": ["bus.operations-supply-chain.theory-of-constraints", "bus.operations-supply-chain.batching-setups-eoq"],
+      "readings": ["womack-jones-lean-thinking", "cachon-terwiesch-matching"]
+    },
+    {
+      "id": "bus.operations-supply-chain.inventory-under-uncertainty",
+      "name": "Inventory Under Uncertainty: Newsvendor, Safety Stock & Service Levels",
+      "description": "Set order quantities and stocking levels under demand uncertainty using the newsvendor model and its critical-ratio (underage vs. overage) logic, and size safety stock and reorder points to hit a target service level given demand and lead-time variability. The quantitative heart of deciding how much to stock when the future is unknown.",
+      "level": "advanced",
+      "prerequisites": ["bus.operations-supply-chain.batching-setups-eoq", "bus.operations-supply-chain.variability-queueing"],
+      "readings": ["cachon-terwiesch-matching", "chopra-meindl-supply-chain"]
+    },
+    {
+      "id": "bus.operations-supply-chain.demand-forecasting-sop",
+      "name": "Demand Forecasting & Sales-and-Operations Planning",
+      "description": "Produce demand forecasts (moving averages, exponential smoothing, trend and seasonality), measure forecast error, and translate forecasts into aggregate production, inventory, and capacity plans through a sales-and-operations-planning process that reconciles supply with demand over the planning horizon. How a firm plans what to make and buy before the orders arrive.",
+      "level": "advanced",
+      "prerequisites": ["bus.operations-supply-chain.inventory-under-uncertainty", "bus.business-analytics"],
+      "readings": ["chopra-meindl-supply-chain"]
+    },
+    {
+      "id": "bus.operations-supply-chain.supply-chain-design-coordination",
+      "name": "Supply-Chain Design, Sourcing & Coordination",
+      "description": "Design a supply chain for strategic fit — facility location and network design, sourcing and make-versus-buy, transportation and distribution, and inventory positioning — and diagnose and counter the bullwhip effect and other coordination failures across firm boundaries. The end-to-end, multi-firm view that determines whether supply and demand actually meet.",
+      "level": "expert",
+      "prerequisites": ["bus.operations-supply-chain.inventory-under-uncertainty", "bus.operations-supply-chain.demand-forecasting-sop", "bus.operations-supply-chain.lean-tps"],
+      "readings": ["chopra-meindl-supply-chain"]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "ee.amateur-radio",
+  "name": "Amateur Radio",
+  "description": "The ham-radio operator track: license-class theory and exam preparation, band plans and regulations, operating practice and modes, and hands-on station and antenna building (RF theory itself lives in the RF & Wireless subdomain).",
+  "sources": [
+    {
+      "slug": "arrl-handbook",
+      "title": "The ARRL Handbook for Radio Communications",
+      "type": "book",
+      "url": "https://home.arrl.org/action/Store/Product-Details/productId/2362075079",
+      "authors": "ARRL (American Radio Relay League)"
+    },
+    {
+      "slug": "arrl-license-manual",
+      "title": "The ARRL Ham Radio License Manual (Technician Class)",
+      "type": "book",
+      "url": "https://www.arrl.org/ham-radio-license-manual",
+      "authors": "ARRL (American Radio Relay League)"
+    },
+    {
+      "slug": "arrl-antenna-book",
+      "title": "The ARRL Antenna Book for Radio Communications",
+      "type": "book",
+      "url": "https://home.arrl.org/action/Store/Product-Details/productId/2362075061",
+      "authors": "ARRL (American Radio Relay League)"
+    },
+    {
+      "slug": "fcc-part97",
+      "title": "FCC Rules: 47 CFR Part 97 — Amateur Radio Service",
+      "type": "docs",
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97",
+      "authors": "U.S. Federal Communications Commission"
+    },
+    {
+      "slug": "arrl-general-manual",
+      "title": "The ARRL General Class License Manual",
+      "type": "book",
+      "url": "https://www.arrl.org/general-class-license-manual",
+      "authors": "ARRL (American Radio Relay League)"
+    },
+    {
+      "slug": "arrl-extra-manual",
+      "title": "The ARRL Extra Class License Manual",
+      "type": "book",
+      "url": "https://www.arrl.org/extra-class-license-manual",
+      "authors": "ARRL (American Radio Relay League)"
+    },
+    {
+      "slug": "ncvec-question-pools",
+      "title": "NCVEC Amateur Radio Question Pools (Element 2/3/4)",
+      "type": "docs",
+      "url": "https://www.ncvec.org/index.php/amateur-question-pools",
+      "authors": "National Conference of Volunteer Examiner Coordinators"
+    },
+    {
+      "slug": "arrl-operating-manual",
+      "title": "The ARRL Operating Manual for Radio Amateurs",
+      "type": "book",
+      "url": "https://www.arrl.org/arrl-operating-manual",
+      "authors": "ARRL (American Radio Relay League)"
+    },
+    {
+      "slug": "arrl-ares-manual",
+      "title": "ARES Field Resources Manual (Amateur Radio Emergency Service)",
+      "type": "docs",
+      "url": "https://www.arrl.org/files/file/Public%20Service/ARES/ARES%20Manual.pdf",
+      "authors": "ARRL (American Radio Relay League)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.amateur-radio.regulations-licensing",
+      "name": "FCC Rules, Licensing & the Amateur Service",
+      "description": "Explain the structure of the amateur service and its US license classes, the role of Volunteer Examiners and the question-pool exam system, station and operator licensing, call-sign formats, and the privileges and responsibilities that govern lawful operation. The learner can navigate Part 97 to answer a regulatory question.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["arrl-license-manual", "fcc-part97", "ncvec-question-pools"]
+    },
+    {
+      "id": "ee.amateur-radio.band-plans-privileges",
+      "name": "Band Plans, Frequency Privileges & Emission Designators",
+      "description": "Read US/IARU band plans to determine which frequencies, modes, and emission types each license class may use, identify primary vs. secondary allocations and sub-bands, and interpret emission designators and bandwidth/power limits when choosing where and how to transmit.",
+      "level": "foundational",
+      "prerequisites": ["ee.amateur-radio.regulations-licensing"],
+      "readings": ["arrl-license-manual", "fcc-part97", "arrl-general-manual"]
+    },
+    {
+      "id": "ee.amateur-radio.technician-exam",
+      "name": "Technician-Class Exam Preparation",
+      "description": "Master the Element 2 question pool — basic electrical principles and components, station equipment, VHF/UHF operating practice, radio-wave characteristics, antennas and feed lines, and RF/electrical safety — sufficient to pass the 35-question Technician exam and earn an entry-level license.",
+      "level": "foundational",
+      "prerequisites": ["ee.amateur-radio.regulations-licensing", "ee.amateur-radio.band-plans-privileges"],
+      "readings": ["arrl-license-manual", "ncvec-question-pools"]
+    },
+    {
+      "id": "ee.amateur-radio.rf-safety-station-grounding",
+      "name": "RF Safety, Grounding & Lightning Protection",
+      "description": "Evaluate RF exposure against MPE limits and perform station exposure assessments, and apply electrical safety, single-point grounding/bonding, and lightning-protection practices so a station is safe for the operator, the public, and the equipment.",
+      "level": "foundational",
+      "prerequisites": ["ee.amateur-radio.technician-exam"],
+      "readings": ["arrl-license-manual", "arrl-handbook", "fcc-part97"]
+    },
+    {
+      "id": "ee.amateur-radio.station-setup-operating",
+      "name": "Station Setup & Basic Operating Procedures",
+      "description": "Assemble and configure a transceiver, power supply, feed line, and antenna into a working station; tune and operate FM repeaters and simplex on VHF/UHF; and follow standard voice operating procedure, phonetics, Q-signals, and on-air etiquette to make contacts.",
+      "level": "foundational",
+      "prerequisites": ["ee.amateur-radio.technician-exam", "ee.amateur-radio.rf-safety-station-grounding"],
+      "readings": ["arrl-license-manual", "arrl-operating-manual", "arrl-handbook"]
+    },
+    {
+      "id": "ee.amateur-radio.general-exam",
+      "name": "General-Class Exam & HF Privileges",
+      "description": "Master the Element 3 question pool — expanded FCC rules, HF operating procedures, radio-wave propagation, practical circuits, signals and emissions, and HF antennas — to pass the General exam and unlock operating privileges across the HF bands.",
+      "level": "intermediate",
+      "prerequisites": ["ee.amateur-radio.station-setup-operating", "ee.amateur-radio.band-plans-privileges"],
+      "readings": ["arrl-general-manual", "ncvec-question-pools"]
+    },
+    {
+      "id": "ee.amateur-radio.propagation-band-conditions",
+      "name": "Propagation & Band-Condition Prediction",
+      "description": "Predict band openings from solar and ionospheric conditions — sunspot/solar-flux and A/K indices, MUF/LUF, critical frequency, and sporadic-E — and choose bands, times, and modes for HF skywave, ground-wave, and VHF/UHF line-of-sight and tropospheric paths.",
+      "level": "intermediate",
+      "prerequisites": ["ee.amateur-radio.general-exam"],
+      "readings": ["arrl-general-manual", "arrl-handbook", "arrl-antenna-book"]
+    },
+    {
+      "id": "ee.amateur-radio.antenna-feedline-building",
+      "name": "Antenna & Feed-Line Construction",
+      "description": "Design, build, and erect practical amateur antennas — dipoles, verticals/ground-planes, end-feds, and Yagis — select and install coax or open-wire feed line, add baluns/ununs, and measure and adjust SWR and resonance to put an efficient antenna on the air.",
+      "level": "intermediate",
+      "prerequisites": ["ee.amateur-radio.station-setup-operating", "ee.rf-wireless"],
+      "readings": ["arrl-antenna-book", "arrl-handbook"]
+    },
+    {
+      "id": "ee.amateur-radio.modes-modulation",
+      "name": "Operating Modes & Modulation in Practice",
+      "description": "Select and operate the major amateur modes — SSB/AM/FM voice, CW, and the common data modes (RTTY, PSK31) — understanding the bandwidth, signal-to-noise, and equipment trade-offs of each and applying correct sideband and emission conventions per band.",
+      "level": "intermediate",
+      "prerequisites": ["ee.amateur-radio.general-exam"],
+      "readings": ["arrl-operating-manual", "arrl-handbook", "arrl-general-manual"]
+    },
+    {
+      "id": "ee.amateur-radio.digital-networking-modes",
+      "name": "Digital, Weak-Signal & Networked Modes",
+      "description": "Configure a computer-to-radio interface and operate modern digital modes — FT8/FT4 weak-signal, packet/AX.25 and APRS, and digital voice (D-STAR/DMR/C4FM) over repeaters and internet-linked networks — including grid-square reporting and decoding software.",
+      "level": "advanced",
+      "prerequisites": ["ee.amateur-radio.modes-modulation"],
+      "readings": ["arrl-handbook", "arrl-operating-manual"]
+    },
+    {
+      "id": "ee.amateur-radio.operating-activities-emcomm",
+      "name": "Operating Activities: Nets, EmComm, Contesting & DXing",
+      "description": "Participate in and run directed nets, provide public-service and emergency communications through ARES with standardized message (radiogram) traffic handling, and operate effectively in DX, contest, and Field Day environments including logging and QSL practice.",
+      "level": "advanced",
+      "prerequisites": ["ee.amateur-radio.modes-modulation", "ee.amateur-radio.propagation-band-conditions"],
+      "readings": ["arrl-operating-manual", "arrl-ares-manual"]
+    },
+    {
+      "id": "ee.amateur-radio.extra-exam-advanced-station",
+      "name": "Extra-Class Theory & Advanced Station Engineering",
+      "description": "Master the Element 4 question pool — advanced rules, transmission-line and antenna mathematics, components and practical circuits, signal/emission theory, and test equipment — and apply it to engineer a high-performance station: transmission-line matching, RF interference mitigation, and full-suite measurement.",
+      "level": "expert",
+      "prerequisites": ["ee.amateur-radio.antenna-feedline-building", "ee.amateur-radio.digital-networking-modes", "ee.rf-wireless"],
+      "readings": ["arrl-extra-manual", "ncvec-question-pools", "arrl-handbook", "arrl-antenna-book"]
+    }
+  ]
+}

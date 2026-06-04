@@ -1,0 +1,190 @@
+{
+  "id": "phil.formal-logic",
+  "name": "Formal & Philosophical Logic",
+  "description": "Symbolic logic from a philosophical standpoint — propositional and first-order logic, proof and model theory, the limitative metatheorems, and the philosophical logics (modal, deontic, many-valued, relevance). Emphasizes consequence, validity, and the interpretation of logical systems rather than their computational application. The formal apparatus here (Kripke semantics, Barcan formulas, fixed vs. variable domains) supplies the machinery that the metaphysics-of-modality and philosophy-of-language papers presuppose, rather than re-litigating their substantive theses.",
+  "sources": [
+    {
+      "slug": "forallx",
+      "title": "forall x: An Introduction to Formal Logic",
+      "type": "book",
+      "url": "https://forallx.openlogicproject.org/",
+      "authors": "P. D. Magnus, Tim Button, et al."
+    },
+    {
+      "slug": "language-proof-logic",
+      "title": "Language, Proof and Logic",
+      "type": "book",
+      "url": "https://press.uchicago.edu/ucp/books/book/distributed/L/bo12734345.html",
+      "authors": "Dave Barker-Plummer, Jon Barwise, John Etchemendy"
+    },
+    {
+      "slug": "modal-logic-hughes-cresswell",
+      "title": "A New Introduction to Modal Logic",
+      "type": "book",
+      "url": "https://www.routledge.com/A-New-Introduction-to-Modal-Logic/Cresswell-Hughes/p/book/9780415126007",
+      "authors": "G. E. Hughes, M. J. Cresswell"
+    },
+    {
+      "slug": "logical-consequence-sep",
+      "title": "Logical Consequence (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/logical-consequence/",
+      "authors": "JC Beall, Greg Restall, Gil Sagi"
+    },
+    {
+      "slug": "sets-logic-computation",
+      "title": "Sets, Logic, Computation: An Open Introduction to Metalogic (Open Logic Project)",
+      "type": "book",
+      "url": "https://slc.openlogicproject.org/",
+      "authors": "Richard Zach"
+    },
+    {
+      "slug": "priest-non-classical",
+      "title": "An Introduction to Non-Classical Logic: From If to Is",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/an-introduction-to-nonclassical-logic/E9B65A98D3EE6E4F89E45A2B8A91B81C",
+      "authors": "Graham Priest"
+    },
+    {
+      "slug": "modal-logic-sep",
+      "title": "Modal Logic (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/logic-modal/",
+      "authors": "James Garson"
+    },
+    {
+      "slug": "deontic-logic-sep",
+      "title": "Deontic Logic (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/logic-deontic/",
+      "authors": "Paul McNamara, Frederik Van De Putte"
+    },
+    {
+      "slug": "smith-introduction-formal-logic",
+      "title": "An Introduction to Formal Logic",
+      "type": "book",
+      "url": "https://www.logicmatters.net/ifl/",
+      "authors": "Peter Smith"
+    },
+    {
+      "slug": "godel-incompleteness-sep",
+      "title": "Gödel's Incompleteness Theorems (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/goedel-incompleteness/",
+      "authors": "Panu Raatikainen"
+    },
+    {
+      "slug": "smith-godel-theorems",
+      "title": "An Introduction to Gödel's Theorems",
+      "type": "book",
+      "url": "https://www.logicmatters.net/igt/",
+      "authors": "Peter Smith"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.formal-logic.consequence-validity",
+      "name": "Logical Consequence, Validity & Form",
+      "description": "Articulate what it means for a conclusion to follow logically from premises — the distinction between truth-preservation and form-preservation — and state the necessary, formal, and a priori marks of the consequence relation. Can explain why logic studies argument form rather than subject matter.",
+      "level": "foundational",
+      "prerequisites": ["phil.critical-reasoning"],
+      "readings": ["logical-consequence-sep", "forallx"]
+    },
+    {
+      "id": "phil.formal-logic.tfl-syntax-symbolization",
+      "name": "Truth-Functional Logic: Syntax & Symbolization",
+      "description": "Read and write well-formed formulas of truth-functional (propositional) logic using the standard connectives, and faithfully symbolize English sentences and arguments — handling scope, ambiguity, and the gap between logical connectives and their natural-language counterparts.",
+      "level": "foundational",
+      "prerequisites": ["phil.formal-logic.consequence-validity"],
+      "readings": ["forallx", "language-proof-logic"]
+    },
+    {
+      "id": "phil.formal-logic.truth-tables-semantics",
+      "name": "Truth-Table Semantics & Semantic Concepts",
+      "description": "Construct complete and partial truth tables to test validity, tautology, contradiction, and equivalence, and define the truth-functional semantic concepts (entailment, satisfiability, logical truth) in terms of valuations. Can characterize the expressive limits of truth-functional logic.",
+      "level": "foundational",
+      "prerequisites": ["phil.formal-logic.tfl-syntax-symbolization"],
+      "readings": ["forallx", "smith-introduction-formal-logic"]
+    },
+    {
+      "id": "phil.formal-logic.natural-deduction-tfl",
+      "name": "Natural Deduction for Truth-Functional Logic",
+      "description": "Construct formal proofs in a Fitch-style natural-deduction system for propositional logic, using introduction and elimination rules, subproofs, and indirect (reductio) reasoning, and explain proof-theoretic concepts such as derivability, provability, and the very idea of a proof system.",
+      "level": "intermediate",
+      "prerequisites": ["phil.formal-logic.truth-tables-semantics"],
+      "readings": ["forallx", "language-proof-logic"]
+    },
+    {
+      "id": "phil.formal-logic.fol-syntax-semantics",
+      "name": "First-Order Logic: Syntax, Quantifiers & Models",
+      "description": "Symbolize arguments using names, predicates, the quantifiers, and identity, and interpret first-order formulas over models (domains, extensions, variable assignments) to evaluate truth, satisfaction, and quantifier scope. Can handle multiply-quantified and relational sentences.",
+      "level": "intermediate",
+      "prerequisites": ["phil.formal-logic.truth-tables-semantics", "phil.formal-logic.natural-deduction-tfl"],
+      "readings": ["forallx", "language-proof-logic"]
+    },
+    {
+      "id": "phil.formal-logic.natural-deduction-fol",
+      "name": "Natural Deduction for First-Order Logic",
+      "description": "Extend natural-deduction proofs to the quantifiers and identity, applying the quantifier introduction/elimination rules with their variable-restriction side-conditions, and prove first-order arguments valid including those turning on identity and definite descriptions.",
+      "level": "intermediate",
+      "prerequisites": ["phil.formal-logic.natural-deduction-tfl", "phil.formal-logic.fol-syntax-semantics"],
+      "readings": ["forallx", "language-proof-logic"]
+    },
+    {
+      "id": "phil.formal-logic.soundness-completeness",
+      "name": "Metalogic: Soundness & Completeness",
+      "description": "State and follow the proofs that the natural-deduction systems for propositional and first-order logic are sound (every derivable argument is valid) and complete (every valid argument is derivable), and explain why these results connect the proof-theoretic and model-theoretic notions of consequence.",
+      "level": "advanced",
+      "prerequisites": ["phil.formal-logic.natural-deduction-fol"],
+      "readings": ["sets-logic-computation", "logical-consequence-sep"]
+    },
+    {
+      "id": "phil.formal-logic.model-theory-limitative",
+      "name": "Compactness, Löwenheim–Skolem & Expressive Limits",
+      "description": "Apply the compactness and Löwenheim–Skolem theorems to reason about the existence and size of models, and explain their philosophical consequences — non-standard models, Skolem's paradox, and the inherent expressive limitations of first-order logic.",
+      "level": "advanced",
+      "prerequisites": ["phil.formal-logic.soundness-completeness"],
+      "readings": ["sets-logic-computation"]
+    },
+    {
+      "id": "phil.formal-logic.godel-incompleteness",
+      "name": "Gödel Incompleteness & the Limits of Formalization",
+      "description": "Follow the arithmetization of syntax and the representability of recursive functions in arithmetic that drive the first and second incompleteness theorems, and assess their philosophical significance — the collapse of Hilbert's program, the limits of formalism, and the mechanism/anti-mechanism (Lucas–Penrose) debates — as the capstone of the limitative metatheory. Distinct from the computational treatments in cs.logic and math.foundations-proof in being framed around what incompleteness means for the project of formalizing reason.",
+      "level": "expert",
+      "prerequisites": ["phil.formal-logic.model-theory-limitative"],
+      "readings": ["sets-logic-computation", "godel-incompleteness-sep", "smith-godel-theorems"]
+    },
+    {
+      "id": "phil.formal-logic.modal-logic",
+      "name": "Modal Logic & Possible-Worlds Semantics",
+      "description": "Work within the propositional modal systems (K, T, S4, S5), using the box and diamond operators, and evaluate modal formulas over Kripke frames with accessibility relations — relating frame conditions (reflexivity, transitivity, symmetry) to the characteristic axioms and to soundness/completeness for each system. Owns the formal apparatus that the substantive metaphysics of necessity and possible worlds (see phil.metaphysics-mind) presupposes.",
+      "level": "advanced",
+      "prerequisites": ["phil.formal-logic.soundness-completeness", "phil.metaphysics-mind"],
+      "readings": ["modal-logic-hughes-cresswell", "modal-logic-sep", "priest-non-classical"]
+    },
+    {
+      "id": "phil.formal-logic.quantified-modal-logic",
+      "name": "Quantified Modal Logic, Identity & Rigidity",
+      "description": "Combine the quantifiers with modal operators, working the formal machinery of the Barcan and converse-Barcan formulas, fixed vs. variable domains, contingent identity, and rigid designation. Supplies the QML semantics that the metaphysics of modality and the philosophy-of-language treatment of rigid designation and natural kinds (see phil.philosophy-language-math) draw on, rather than re-arguing those metaphysical and semantic theses.",
+      "level": "expert",
+      "prerequisites": ["phil.formal-logic.modal-logic", "phil.formal-logic.fol-syntax-semantics", "phil.philosophy-language-math"],
+      "readings": ["modal-logic-hughes-cresswell", "modal-logic-sep"]
+    },
+    {
+      "id": "phil.formal-logic.deontic-epistemic-logic",
+      "name": "Deontic & Epistemic Logics",
+      "description": "Adapt the modal framework to interpret obligation and permission (deontic logic) and knowledge and belief (epistemic logic), choosing appropriate accessibility relations and diagnosing the characteristic paradoxes — such as the deontic puzzles and the problem of logical omniscience.",
+      "level": "advanced",
+      "prerequisites": ["phil.formal-logic.modal-logic"],
+      "readings": ["deontic-logic-sep", "priest-non-classical"]
+    },
+    {
+      "id": "phil.formal-logic.many-valued-relevance",
+      "name": "Many-Valued, Intuitionistic & Relevance Logics",
+      "description": "Motivate and work within the principal non-classical logics — many-valued and fuzzy systems, intuitionistic logic, and relevance/paraconsistent logics — explaining how each revises classical assumptions (bivalence, excluded middle, the paradoxes of material implication) and what conception of consequence each embodies.",
+      "level": "advanced",
+      "prerequisites": ["phil.formal-logic.soundness-completeness", "phil.formal-logic.consequence-validity"],
+      "readings": ["priest-non-classical", "logical-consequence-sep"]
+    }
+  ]
+}

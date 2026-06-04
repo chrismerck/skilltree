@@ -1,0 +1,147 @@
+{
+  "id": "ee.communications",
+  "name": "Communication Systems",
+  "description": "The communication-system view of moving information over a channel: analog and digital modulation, signal-space and matched-filter detection, optimum reception in AWGN, synchronization, and link-budget analysis (information theory and error-correcting codes are owned by Computer Science).",
+  "sources": [
+    {
+      "slug": "proakis-salehi-digcom",
+      "title": "Digital Communications",
+      "type": "book",
+      "authors": "John G. Proakis & Masoud Salehi",
+      "url": "https://www.mheducation.com/highered/product/digital-communications-proakis-salehi/M9780072957167.html"
+    },
+    {
+      "slug": "haykin-comm-systems",
+      "title": "Communication Systems",
+      "type": "book",
+      "authors": "Simon Haykin",
+      "url": "https://www.wiley.com/en-us/Communication+Systems%2C+5th+Edition-p-9780471697909"
+    },
+    {
+      "slug": "lathi-modern-digital-analog",
+      "title": "Modern Digital and Analog Communication Systems",
+      "type": "book",
+      "authors": "B. P. Lathi & Zhi Ding",
+      "url": "https://global.oup.com/ushe/product/modern-digital-and-analog-communication-9780190686840"
+    },
+    {
+      "slug": "gallager-pdc",
+      "title": "Principles of Digital Communication",
+      "type": "book",
+      "authors": "Robert G. Gallager",
+      "url": "https://www.cambridge.org/core/books/principles-of-digital-communication/A1257D3D8B8F0FD60F8E1949B0E1FF77"
+    },
+    {
+      "slug": "mit-6450-pdc1",
+      "title": "MIT 6.450 Principles of Digital Communications I (OpenCourseWare)",
+      "type": "course",
+      "authors": "Robert G. Gallager & Lizhong Zheng",
+      "url": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/"
+    },
+    {
+      "slug": "sklar-digcom",
+      "title": "Digital Communications: Fundamentals and Applications",
+      "type": "book",
+      "authors": "Bernard Sklar & Fredric J. Harris",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/digital-communications-fundamentals-and-applications/P200000003397"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.communications.signal-space-random-processes",
+      "name": "Signal-Space & Random-Process Foundations",
+      "description": "Represent finite-energy waveforms as vectors via Gram-Schmidt/orthonormal bases and characterize random signals and bandlimited noise with autocorrelation, power spectral density, and the Gaussian/AWGN model. Enables treating modulation, detection, and noise geometrically rather than waveform-by-waveform.",
+      "level": "foundational",
+      "prerequisites": ["ee.signals-systems"],
+      "readings": ["proakis-salehi-digcom", "haykin-comm-systems", "gallager-pdc"]
+    },
+    {
+      "id": "ee.communications.amplitude-modulation",
+      "name": "Amplitude Modulation (AM, DSB, SSB, VSB)",
+      "description": "Analyze and design conventional AM, double-sideband, single-sideband, and vestigial-sideband systems, including modulators, coherent and envelope detection, spectra, and bandwidth/power tradeoffs. Lets the learner build and reason about analog amplitude-based transmitters and receivers.",
+      "level": "foundational",
+      "prerequisites": ["ee.communications.signal-space-random-processes"],
+      "readings": ["haykin-comm-systems", "lathi-modern-digital-analog"]
+    },
+    {
+      "id": "ee.communications.angle-modulation",
+      "name": "Angle Modulation (FM & PM)",
+      "description": "Derive the spectra and bandwidth (Carson's rule) of frequency- and phase-modulated signals and design modulators and discriminator/PLL-based demodulators. Enables analysis of FM/PM systems and their wideband noise-quieting (capture) behavior.",
+      "level": "foundational",
+      "prerequisites": ["ee.communications.amplitude-modulation"],
+      "readings": ["haykin-comm-systems", "lathi-modern-digital-analog"]
+    },
+    {
+      "id": "ee.communications.noise-analog-receivers",
+      "name": "Noise Performance of Analog Receivers",
+      "description": "Compute output SNR and figures of merit for AM and FM receivers under additive noise, including the FM threshold effect, pre-/de-emphasis gains, and the SNR advantage of wideband FM. Lets the learner predict and compare the noise robustness of analog modulation schemes.",
+      "level": "intermediate",
+      "prerequisites": ["ee.communications.angle-modulation"],
+      "readings": ["haykin-comm-systems", "lathi-modern-digital-analog"]
+    },
+    {
+      "id": "ee.communications.sampling-quantization-pcm",
+      "name": "Sampling, Quantization & PCM",
+      "description": "Apply the sampling theorem to convert analog sources to digital, design uniform and nonuniform (companded) quantizers, analyze quantization noise and SQNR, and lay out PCM, DPCM, and delta-modulation systems plus time-division multiplexing. Bridges analog sources into the digital communication chain.",
+      "level": "intermediate",
+      "prerequisites": ["ee.communications.signal-space-random-processes", "ee.dsp"],
+      "readings": ["haykin-comm-systems", "lathi-modern-digital-analog", "proakis-salehi-digcom"]
+    },
+    {
+      "id": "ee.communications.baseband-digital-isi-nyquist",
+      "name": "Baseband Digital Transmission, Pulse Shaping & ISI",
+      "description": "Design baseband PAM with line codes and Nyquist/raised-cosine pulse shaping to control intersymbol interference, interpret eye diagrams, and quantify the bandwidth-vs-ISI tradeoff over band-limited channels. Enables reliable symbol transmission before adding a carrier.",
+      "level": "intermediate",
+      "prerequisites": ["ee.communications.sampling-quantization-pcm"],
+      "readings": ["proakis-salehi-digcom", "haykin-comm-systems", "lathi-modern-digital-analog"]
+    },
+    {
+      "id": "ee.communications.matched-filter-awgn-detection",
+      "name": "Matched-Filter & Optimum Detection in AWGN",
+      "description": "Derive the matched filter and correlation receiver, build the signal-space decision rule (ML/MAP, minimum-distance detection) for optimum reception in AWGN, and compute symbol/bit error probability via the union bound and Q-function. The analytical core for evaluating any digital communication scheme.",
+      "level": "advanced",
+      "prerequisites": ["ee.communications.baseband-digital-isi-nyquist"],
+      "readings": ["proakis-salehi-digcom", "gallager-pdc", "mit-6450-pdc1"]
+    },
+    {
+      "id": "ee.communications.passband-digital-modulation",
+      "name": "Passband Digital Modulation (ASK, PSK, FSK, QAM)",
+      "description": "Construct and demodulate carrier-modulated digital signals — BPSK/QPSK/M-PSK, M-QAM, M-FSK, and OFDM — derive their constellations and bandwidth efficiency, and compute BER versus Eb/N0 for coherent and noncoherent (DPSK) detection. Lets the learner choose and dimension a modulation for a given rate, bandwidth, and SNR.",
+      "level": "advanced",
+      "prerequisites": ["ee.communications.matched-filter-awgn-detection"],
+      "readings": ["proakis-salehi-digcom", "haykin-comm-systems", "sklar-digcom"]
+    },
+    {
+      "id": "ee.communications.synchronization",
+      "name": "Carrier & Symbol Synchronization",
+      "description": "Design carrier-phase, frequency, and symbol-timing recovery — phase-locked loops, Costas loops, early-late and decision-directed timing — and analyze acquisition, tracking jitter, and the BER penalty of imperfect synchronization. Enables coherent receivers that actually lock onto real-world signals.",
+      "level": "advanced",
+      "prerequisites": ["ee.communications.passband-digital-modulation", "ee.control"],
+      "readings": ["proakis-salehi-digcom", "sklar-digcom"]
+    },
+    {
+      "id": "ee.communications.equalization-fading-channels",
+      "name": "Equalization & Fading-Channel Communication",
+      "description": "Model dispersive and multipath fading channels (flat vs frequency-selective, Rayleigh/Rician), design linear, decision-feedback, and MLSE/Viterbi equalizers to combat ISI, and apply diversity to mitigate fading. Lets the learner make a link work over a realistic, time-varying wireless or wireline channel.",
+      "level": "expert",
+      "prerequisites": ["ee.communications.synchronization"],
+      "readings": ["proakis-salehi-digcom", "sklar-digcom"]
+    },
+    {
+      "id": "ee.communications.spread-spectrum-multiple-access",
+      "name": "Spread Spectrum & Multiple Access",
+      "description": "Analyze direct-sequence and frequency-hopping spread spectrum, processing gain and jamming/interference rejection, and the FDMA/TDMA/CDMA multiple-access schemes that let many users share a channel. Enables design of robust, multi-user, and low-probability-of-intercept communication systems.",
+      "level": "expert",
+      "prerequisites": ["ee.communications.passband-digital-modulation"],
+      "readings": ["proakis-salehi-digcom", "sklar-digcom"]
+    },
+    {
+      "id": "ee.communications.link-budget-system-design",
+      "name": "Link Budgets & Communication-System Design",
+      "description": "Assemble an end-to-end link budget — transmit power, antenna gains, free-space and atmospheric path loss, noise figure and system temperature, Eb/N0, and link margin — to size a wireless, satellite, or fiber link to a target rate and reliability. Integrates the full subdomain into a deployable system specification.",
+      "level": "expert",
+      "prerequisites": ["ee.communications.passband-digital-modulation", "ee.rf-wireless"],
+      "readings": ["sklar-digcom", "haykin-comm-systems", "proakis-salehi-digcom"]
+    }
+  ]
+}

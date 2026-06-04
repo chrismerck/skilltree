@@ -1,0 +1,211 @@
+{
+  "id": "phil.epistemology",
+  "name": "Epistemology",
+  "description": "The theory of knowledge — the nature of justification, belief, truth, and the Gettier problem; skepticism, foundationalism vs. coherentism, reliabilism, and social and formal epistemology. Maps directly onto the MIT 'Theory of Knowledge' and Berkeley Area-2 requirements.",
+  "sources": [
+    {
+      "slug": "epistemology-anthology",
+      "title": "Epistemology: An Anthology",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Epistemology%3A+An+Anthology%2C+2nd+Edition-p-9781405169660",
+      "authors": "Ernest Sosa, Jaegwon Kim, Jeremy Fantl & Matthew McGrath (eds.)"
+    },
+    {
+      "slug": "contemporary-epistemology-bonjour",
+      "title": "Epistemology: Classic Problems and Contemporary Responses",
+      "type": "book",
+      "url": "https://rowman.com/ISBN/9780742564183/Epistemology-Classic-Problems-and-Contemporary-Responses-Second-Edition",
+      "authors": "Laurence BonJour"
+    },
+    {
+      "slug": "epistemology-sep",
+      "title": "Epistemology (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/epistemology/",
+      "authors": "Matthias Steup & Ram Neta"
+    },
+    {
+      "slug": "gettier-1963",
+      "title": "Is Justified True Belief Knowledge?",
+      "type": "paper",
+      "url": "https://fitelson.org/proseminar/gettier.pdf",
+      "authors": "Edmund Gettier"
+    },
+    {
+      "slug": "analysis-of-knowledge-sep",
+      "title": "The Analysis of Knowledge (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/knowledge-analysis/",
+      "authors": "Jonathan Jenkins Ichikawa & Matthias Steup"
+    },
+    {
+      "slug": "justification-foundational-sep",
+      "title": "Foundationalist Theories of Epistemic Justification (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/justep-foundational/",
+      "authors": "Ali Hasan & Richard Fumerton"
+    },
+    {
+      "slug": "internalism-externalism-sep",
+      "title": "Internalist vs. Externalist Conceptions of Epistemic Justification (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/justep-intext/",
+      "authors": "George Pappas"
+    },
+    {
+      "slug": "reliabilism-sep",
+      "title": "Reliabilist Epistemology (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/reliabilism/",
+      "authors": "Alvin Goldman & Bob Beddor"
+    },
+    {
+      "slug": "skepticism-sep",
+      "title": "Skepticism (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/skepticism/",
+      "authors": "Peter Klein & Anthony Brueckner"
+    },
+    {
+      "slug": "epistemology-of-testimony-sep",
+      "title": "Epistemological Problems of Testimony (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/testimony-episprob/",
+      "authors": "Jonathan Adler"
+    },
+    {
+      "slug": "social-epistemology-sep",
+      "title": "Social Epistemology (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/epistemology-social/",
+      "authors": "Alvin Goldman & Cailin O'Connor"
+    },
+    {
+      "slug": "bayesian-epistemology-sep",
+      "title": "Bayesian Epistemology (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/epistemology-bayesian/",
+      "authors": "Hanti Lin"
+    },
+    {
+      "slug": "virtue-epistemology-sep",
+      "title": "Virtue Epistemology (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/epistemology-virtue/",
+      "authors": "John Greco & John Turri"
+    },
+    {
+      "slug": "knowing-how-to-have-knowledge",
+      "title": "Knowledge and Its Limits",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/knowledge-and-its-limits-9780199256563",
+      "authors": "Timothy Williamson"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.epistemology.knowledge-belief-truth",
+      "name": "Knowledge, Belief & Truth: The Core Concepts",
+      "description": "Distinguish the three central species of cognitive success — propositional knowledge ('knowing that'), ability/know-how, and acquaintance — and separate the components of belief, truth, and justification that any theory of knowledge must explain. Frame the central question of epistemology: what is it to know something?",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["epistemology-sep", "contemporary-epistemology-bonjour"]
+    },
+    {
+      "id": "phil.epistemology.jtb-analysis",
+      "name": "The Justified-True-Belief Analysis of Knowledge",
+      "description": "State and motivate the classical tripartite analysis — knowledge as justified true belief — and explain why each of the three conditions is individually necessary on the traditional view. The shared starting point for all subsequent debate.",
+      "level": "foundational",
+      "prerequisites": ["phil.epistemology.knowledge-belief-truth"],
+      "readings": ["analysis-of-knowledge-sep", "contemporary-epistemology-bonjour", "epistemology-anthology"]
+    },
+    {
+      "id": "phil.epistemology.gettier-problem",
+      "name": "The Gettier Problem & Post-Gettier Analyses",
+      "description": "Construct and diagnose Gettier counterexamples showing that justified true belief can fall short of knowledge, and compare the leading repairs — no-false-lemmas, defeasibility, causal, and safety/sensitivity conditions — and their fate against fake-barn and lottery cases. The pivotal problem of 20th-century epistemology.",
+      "level": "intermediate",
+      "prerequisites": ["phil.epistemology.jtb-analysis"],
+      "readings": ["gettier-1963", "analysis-of-knowledge-sep", "epistemology-anthology"]
+    },
+    {
+      "id": "phil.epistemology.theories-of-justification",
+      "name": "The Nature of Epistemic Justification",
+      "description": "Characterize what makes a belief justified — deontological (duty-fulfilling) versus non-deontological accounts, the doxastic/propositional and ex ante/ex post distinctions — and explain the difference between justification, warrant, and entitlement. Sets up the structural and source debates that follow.",
+      "level": "intermediate",
+      "prerequisites": ["phil.epistemology.jtb-analysis"],
+      "readings": ["epistemology-sep", "epistemology-anthology", "contemporary-epistemology-bonjour"]
+    },
+    {
+      "id": "phil.epistemology.foundationalism-coherentism",
+      "name": "The Structure of Justification: Foundationalism vs. Coherentism",
+      "description": "Lay out the regress problem of justification and evaluate the three structural responses — foundationalism (basic beliefs), coherentism (mutual support within a web of belief), and infinitism — including the objections each faces. The core debate over how justified belief is organized.",
+      "level": "intermediate",
+      "prerequisites": ["phil.epistemology.theories-of-justification"],
+      "readings": ["justification-foundational-sep", "epistemology-anthology", "contemporary-epistemology-bonjour"]
+    },
+    {
+      "id": "phil.epistemology.internalism-externalism",
+      "name": "Internalism vs. Externalism",
+      "description": "Articulate the dispute over whether the factors that justify a belief must be accessible to the believer's reflection (internalism) or may include external facts such as reliability (externalism), and assess the new-evil-demon and clairvoyance counterexamples that drive each side.",
+      "level": "intermediate",
+      "prerequisites": ["phil.epistemology.theories-of-justification"],
+      "readings": ["internalism-externalism-sep", "epistemology-anthology", "contemporary-epistemology-bonjour"]
+    },
+    {
+      "id": "phil.epistemology.reliabilism",
+      "name": "Reliabilism & Process Theories of Knowledge",
+      "description": "Explain process reliabilism — justification (or knowledge) as the product of reliable belief-forming processes — and work through the generality problem, the bootstrapping/easy-knowledge problem, and tracking variants (sensitivity and safety). The leading externalist program and the bridge to naturalized epistemology.",
+      "level": "advanced",
+      "prerequisites": ["phil.epistemology.internalism-externalism", "phil.epistemology.gettier-problem"],
+      "readings": ["reliabilism-sep", "epistemology-anthology"]
+    },
+    {
+      "id": "phil.epistemology.sources-of-knowledge",
+      "name": "Sources of Knowledge: Perception, Memory, Testimony & the A Priori",
+      "description": "Compare the distinctive epistemology of each source of belief — perception and the problem of the external world, memory, introspection, a priori/rational insight, and testimony — and identify what each source can and cannot warrant. Grounds the abstract theories in concrete ways belief is actually formed.",
+      "level": "advanced",
+      "prerequisites": ["phil.epistemology.foundationalism-coherentism"],
+      "readings": ["epistemology-sep", "epistemology-of-testimony-sep", "contemporary-epistemology-bonjour"]
+    },
+    {
+      "id": "phil.epistemology.skepticism",
+      "name": "Skepticism & Responses to It",
+      "description": "Reconstruct the major skeptical arguments — Cartesian dreaming and evil-demon scenarios, brain-in-a-vat and closure-based arguments, and the Agrippan/Pyrrhonian regress — and evaluate the leading replies: Moorean common sense, relevant-alternatives, semantic externalism, and contextualism. The problem that frames the whole field.",
+      "level": "advanced",
+      "prerequisites": ["phil.epistemology.reliabilism", "phil.epistemology.sources-of-knowledge"],
+      "readings": ["skepticism-sep", "epistemology-anthology", "contemporary-epistemology-bonjour"]
+    },
+    {
+      "id": "phil.epistemology.contextualism-pragmatic-encroachment",
+      "name": "Contextualism & Pragmatic Encroachment",
+      "description": "Assess how the standards for 'knows' may shift with conversational context or with the practical stakes of being wrong — DeRose/Lewis contextualism, subject-sensitive invariantism, and the bank-cases and lottery puzzles that motivate them. Connects knowledge to action and decision.",
+      "level": "advanced",
+      "prerequisites": ["phil.epistemology.skepticism"],
+      "readings": ["epistemology-anthology", "knowing-how-to-have-knowledge", "epistemology-sep"]
+    },
+    {
+      "id": "phil.epistemology.social-epistemology",
+      "name": "Social Epistemology: Testimony, Disagreement & Trust",
+      "description": "Analyze knowledge as a social phenomenon — the epistemology of testimony and trust, the problem of peer disagreement (conciliationism vs. steadfastness), expert deference, and the epistemics of groups, institutions, and the division of cognitive labor. Directly relevant to teams, review processes, and information ecosystems.",
+      "level": "advanced",
+      "prerequisites": ["phil.epistemology.sources-of-knowledge"],
+      "readings": ["social-epistemology-sep", "epistemology-of-testimony-sep", "epistemology-anthology"]
+    },
+    {
+      "id": "phil.epistemology.formal-bayesian-epistemology",
+      "name": "Formal & Bayesian Epistemology",
+      "description": "Model rational belief with the probability calculus — credences as subjective probabilities, the Dutch-book and accuracy arguments for probabilistic coherence, conditionalization as the rule for updating on evidence, and the relation between graded credence and all-or-nothing belief (the Lockean thesis, lottery and preface paradoxes). The quantitative bridge to statistics and machine learning.",
+      "level": "expert",
+      "prerequisites": ["phil.epistemology.theories-of-justification", "phil.philosophy-of-science"],
+      "readings": ["bayesian-epistemology-sep", "epistemology-anthology"]
+    },
+    {
+      "id": "phil.epistemology.virtue-naturalized-epistemology",
+      "name": "Virtue & Naturalized Epistemology",
+      "description": "Evaluate agent-centered and empirically informed reframings of the field — virtue epistemology (knowledge as success from intellectual virtue or competence, per Sosa and Greco) and Quinean naturalized epistemology that ties the theory of knowledge to cognitive science. Synthesizes the structural debates into a positive account of the knowing agent.",
+      "level": "expert",
+      "prerequisites": ["phil.epistemology.reliabilism", "phil.epistemology.contextualism-pragmatic-encroachment"],
+      "readings": ["virtue-epistemology-sep", "epistemology-anthology", "knowing-how-to-have-knowledge"]
+    }
+  ]
+}

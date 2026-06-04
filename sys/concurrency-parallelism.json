@@ -1,0 +1,147 @@
+{
+  "id": "sys.concurrency-parallelism",
+  "name": "Concurrency & Parallelism",
+  "description": "Coordinating concurrent execution: threads, locks, condition variables, semaphores, deadlock and race conditions, lock-free structures, and memory consistency models on multicore hardware.",
+  "sources": [
+    {
+      "slug": "art-multiprocessor",
+      "title": "The Art of Multiprocessor Programming (2nd ed.)",
+      "type": "book",
+      "authors": "Maurice Herlihy, Nir Shavit, Victor Luchangco, Michael Spear",
+      "url": "https://www.elsevier.com/books/the-art-of-multiprocessor-programming/herlihy/978-0-12-415950-1"
+    },
+    {
+      "slug": "ostep-concurrency",
+      "title": "Operating Systems: Three Easy Pieces — Concurrency",
+      "type": "book",
+      "authors": "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/#book-chapters"
+    },
+    {
+      "slug": "little-book-semaphores",
+      "title": "The Little Book of Semaphores",
+      "type": "book",
+      "authors": "Allen B. Downey",
+      "url": "https://greenteapress.com/wp/semaphores/"
+    },
+    {
+      "slug": "cmu-15418",
+      "title": "15-418/15-618: Parallel Computer Architecture and Programming (lectures)",
+      "type": "course",
+      "authors": "Carnegie Mellon University",
+      "url": "https://www.cs.cmu.edu/~418/"
+    },
+    {
+      "slug": "mit-6172",
+      "title": "6.172 Performance Engineering of Software Systems (OCW)",
+      "type": "course",
+      "authors": "Charles E. Leiserson, Julian Shun, MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/"
+    },
+    {
+      "slug": "cpp-concurrency-action",
+      "title": "C++ Concurrency in Action (2nd ed.)",
+      "type": "book",
+      "authors": "Anthony Williams",
+      "url": "https://www.manning.com/books/c-plus-plus-concurrency-in-action-second-edition"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.concurrency-parallelism.threads-shared-memory-model",
+      "name": "Threads & the Shared-Memory Model",
+      "description": "Distinguish concurrency from parallelism, create and join threads, and reason about what state is shared (heap, globals) versus private (stack, registers) across threads in one address space. The learner can write and run basic multithreaded programs and predict which data is visible to which thread.",
+      "level": "foundational",
+      "prerequisites": ["sys.systems-programming"],
+      "readings": ["ostep-concurrency", "art-multiprocessor", "cpp-concurrency-action"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.race-conditions-critical-sections",
+      "name": "Race Conditions & Critical Sections",
+      "description": "Identify data races and atomicity/ordering violations arising from interleaved access to shared state, and frame the fix as enforcing mutual exclusion over critical sections. The learner can spot a race in unsynchronized code and articulate the correctness condition a fix must satisfy.",
+      "level": "foundational",
+      "prerequisites": ["sys.concurrency-parallelism.threads-shared-memory-model"],
+      "readings": ["ostep-concurrency", "art-multiprocessor"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.mutual-exclusion-locks",
+      "name": "Mutual Exclusion & Locks",
+      "description": "Build and use locks to guarantee mutual exclusion, understanding software algorithms (Peterson, bakery) and the hardware atomic primitives (test-and-set, compare-and-swap) that practical locks rest on, plus the spin-versus-block tradeoff. The learner can correctly protect shared state with a mutex and explain how the lock itself is implemented.",
+      "level": "foundational",
+      "prerequisites": ["sys.concurrency-parallelism.race-conditions-critical-sections"],
+      "readings": ["ostep-concurrency", "art-multiprocessor"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.condition-variables",
+      "name": "Condition Variables & Monitors",
+      "description": "Use condition variables to make threads wait for and signal state changes, pairing them with a lock in the standard while-loop-on-predicate idiom, and structure shared objects as monitors. The learner can implement correct waiting/notification (avoiding lost and spurious wakeups) for producer-consumer and similar coordination.",
+      "level": "intermediate",
+      "prerequisites": ["sys.concurrency-parallelism.mutual-exclusion-locks"],
+      "readings": ["ostep-concurrency", "art-multiprocessor", "cpp-concurrency-action"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.semaphores",
+      "name": "Semaphores",
+      "description": "Use counting and binary semaphores as a unifying primitive to express mutual exclusion, signaling, and bounded resource counting, and reason about their invariants. The learner can choose semaphores where they are the natural fit and implement them from lower-level primitives.",
+      "level": "intermediate",
+      "prerequisites": ["sys.concurrency-parallelism.condition-variables"],
+      "readings": ["ostep-concurrency", "little-book-semaphores"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.classic-synchronization-problems",
+      "name": "Classic Synchronization Problems & Patterns",
+      "description": "Solve the canonical coordination puzzles — bounded buffer, readers-writers, dining philosophers, barriers, rendezvous, and the cigarette-smokers and barbershop problems — and recognize the reusable synchronization patterns behind them. The learner can compose primitives into correct solutions for new coordination requirements.",
+      "level": "intermediate",
+      "prerequisites": ["sys.concurrency-parallelism.semaphores"],
+      "readings": ["little-book-semaphores", "ostep-concurrency"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.deadlock-liveness",
+      "name": "Deadlock, Livelock & Liveness",
+      "description": "Diagnose deadlock via its four Coffman conditions, prevent or avoid it through lock ordering and resource hierarchies, and distinguish it from livelock, starvation, and priority inversion. The learner can audit a locking scheme for deadlock and apply a discipline that provably avoids it.",
+      "level": "intermediate",
+      "prerequisites": ["sys.concurrency-parallelism.mutual-exclusion-locks"],
+      "readings": ["ostep-concurrency", "art-multiprocessor"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.parallel-decomposition-scaling",
+      "name": "Parallel Decomposition & Scalability",
+      "description": "Decompose work via data, task, and pipeline parallelism; map it onto threads with fork-join, work-stealing, and thread pools; and predict speedup using Amdahl's and Gustafson's laws while accounting for overhead, load imbalance, and contention. The learner can structure a computation for parallel execution and reason quantitatively about how well it scales.",
+      "level": "advanced",
+      "prerequisites": ["sys.concurrency-parallelism.mutual-exclusion-locks"],
+      "readings": ["cmu-15418", "mit-6172", "art-multiprocessor"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.memory-consistency-models",
+      "name": "Memory Consistency Models & Atomics",
+      "description": "Reason about sequential consistency, total/partial store order (x86-TSO, ARM/POWER weak models), reordering by compiler and CPU, and the use of memory fences and atomic operations with acquire/release semantics to restore the orderings code depends on. The learner can place correct fences/atomics and explain why a lock-free algorithm is or isn't correct on a given architecture.",
+      "level": "advanced",
+      "prerequisites": ["sys.concurrency-parallelism.mutual-exclusion-locks"],
+      "readings": ["art-multiprocessor", "cmu-15418", "cpp-concurrency-action"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.lock-free-nonblocking",
+      "name": "Lock-Free & Non-Blocking Algorithms",
+      "description": "Build non-blocking structures from compare-and-swap, handle the ABA problem and safe memory reclamation (hazard pointers, epochs), and distinguish wait-free, lock-free, and obstruction-free progress guarantees. The learner can implement and argue the correctness of a lock-free stack or queue.",
+      "level": "advanced",
+      "prerequisites": ["sys.concurrency-parallelism.memory-consistency-models", "sys.concurrency-parallelism.deadlock-liveness"],
+      "readings": ["art-multiprocessor", "mit-6172"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.concurrent-data-structures",
+      "name": "Concurrent Data Structures",
+      "description": "Design thread-safe collections using fine-grained, optimistic, and lazy locking as well as lock-free techniques — hand-over-hand linked lists, concurrent hash tables, skip lists, and concurrent queues/stacks — and weigh their contention and scalability tradeoffs. The learner can choose or build a concurrent container appropriate to an access pattern.",
+      "level": "advanced",
+      "prerequisites": ["sys.concurrency-parallelism.lock-free-nonblocking"],
+      "readings": ["art-multiprocessor"]
+    },
+    {
+      "id": "sys.concurrency-parallelism.consensus-transactional-memory",
+      "name": "Consensus Number & Transactional Memory",
+      "description": "Apply the theory of the consensus hierarchy and the universality of compare-and-swap to understand the fundamental power of synchronization primitives, and use software/hardware transactional memory as an alternative to explicit locking. The learner can reason about which primitives can solve wait-free consensus and when transactional memory is the right tool.",
+      "level": "expert",
+      "prerequisites": ["sys.concurrency-parallelism.concurrent-data-structures"],
+      "readings": ["art-multiprocessor", "cmu-15418"]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "swe.programming-practice",
+  "name": "Programming Languages in Practice",
+  "description": "Fluent, idiomatic use of mainstream programming languages and their standard libraries, including practical application of built-in data structures (lists, maps, sets, queues) to solve real problems. Algorithmic theory, complexity analysis, and data-structure internals are deferred to the Computer Science domain (cs.algorithms, cs.data-structures).",
+  "sources": [
+    {
+      "slug": "k-and-r",
+      "title": "The C Programming Language (2nd ed.)",
+      "authors": "Brian W. Kernighan, Dennis M. Ritchie",
+      "type": "book",
+      "url": "https://archive.org/details/cprogramminglang0000kern"
+    },
+    {
+      "slug": "effective-java",
+      "title": "Effective Java (3rd ed.)",
+      "authors": "Joshua Bloch",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/effective-java-3rd/9780134686097/"
+    },
+    {
+      "slug": "py-tutorial",
+      "title": "The Python Language Reference & Tutorial",
+      "authors": "Python Software Foundation",
+      "type": "docs",
+      "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+      "slug": "rust-book",
+      "title": "The Rust Programming Language",
+      "authors": "Steve Klabnik, Carol Nichols",
+      "type": "book",
+      "url": "https://doc.rust-lang.org/book/"
+    },
+    {
+      "slug": "py-stdlib",
+      "title": "The Python Standard Library Reference",
+      "authors": "Python Software Foundation",
+      "type": "docs",
+      "url": "https://docs.python.org/3/library/index.html"
+    },
+    {
+      "slug": "effective-python",
+      "title": "Effective Python: 90 Specific Ways to Write Better Python (2nd ed.)",
+      "authors": "Brett Slatkin",
+      "type": "book",
+      "url": "https://effectivepython.com/"
+    },
+    {
+      "slug": "rust-by-example",
+      "title": "Rust by Example",
+      "authors": "The Rust Project Developers",
+      "type": "docs",
+      "url": "https://doc.rust-lang.org/rust-by-example/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.programming-practice.syntax-control-flow",
+      "name": "Core Syntax, Variables & Control Flow",
+      "description": "Read and write everyday code in a mainstream language: variables and assignment, expressions and operators, primitive and built-in types, conditionals, and loops (for/while, break/continue). Translate a problem statement into a small, correct, well-formatted program.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["py-tutorial", "k-and-r", "rust-book"]
+    },
+    {
+      "id": "swe.programming-practice.functions-scope-parameters",
+      "name": "Functions, Scope & Parameter Passing",
+      "description": "Decompose programs into functions: define and call functions, design parameter lists (positional, keyword, default, and variadic arguments), return values, and reason about local versus global scope and value- versus reference-style parameter passing. The basic unit of procedural abstraction in practice.",
+      "level": "foundational",
+      "prerequisites": ["swe.programming-practice.syntax-control-flow"],
+      "readings": ["py-tutorial", "k-and-r", "rust-book"]
+    },
+    {
+      "id": "swe.programming-practice.builtin-data-structures",
+      "name": "Built-in Data Structures",
+      "description": "Choose and use a language's standard containers fluently — dynamic arrays/lists, hash maps/dictionaries, sets, tuples, and deques/queues/stacks — to model and solve real problems. Focus is practical selection and API use; algorithmic complexity and internal implementation are covered in cs.data-structures.",
+      "level": "foundational",
+      "prerequisites": ["swe.programming-practice.functions-scope-parameters"],
+      "readings": ["py-tutorial", "effective-java", "rust-book"]
+    },
+    {
+      "id": "swe.programming-practice.idiomatic-iteration",
+      "name": "Idiomatic Iteration & Comprehensions",
+      "description": "Traverse and transform collections the idiomatic way: for-each loops and iterators, enumerate/zip-style patterns, list/dict/set comprehensions and generator expressions, and lazy iteration. Avoid index-fiddling and write clear, expressive data-processing loops.",
+      "level": "intermediate",
+      "prerequisites": ["swe.programming-practice.builtin-data-structures"],
+      "readings": ["py-tutorial", "effective-python", "rust-book"]
+    },
+    {
+      "id": "swe.programming-practice.strings-text-processing",
+      "name": "Strings, Text & Formatting",
+      "description": "Work with text robustly: string slicing and methods, formatted/interpolated output (f-strings, format), parsing and splitting, and the distinction between bytes and Unicode strings and their encodings. Apply regular expressions from the standard library for pattern matching where appropriate.",
+      "level": "intermediate",
+      "prerequisites": ["swe.programming-practice.builtin-data-structures"],
+      "readings": ["py-tutorial", "effective-java", "k-and-r"]
+    },
+    {
+      "id": "swe.programming-practice.error-handling-exceptions",
+      "name": "Error Handling & Exceptions",
+      "description": "Handle failure cleanly in a language's native style: raise and catch exceptions, write try/except/finally and clean-up logic, define custom exception types, and use result/option types and error propagation where the language favors them (e.g. Rust's Result and the ? operator). Distinguish recoverable errors from programming bugs.",
+      "level": "intermediate",
+      "prerequisites": ["swe.programming-practice.functions-scope-parameters"],
+      "readings": ["py-tutorial", "rust-book", "effective-java"]
+    },
+    {
+      "id": "swe.programming-practice.modules-packages-dependencies",
+      "name": "Modules, Packages & Dependencies",
+      "description": "Organize and consume code across files: define modules and packages, manage imports and namespaces, and pull in third-party libraries using the language's package manager and dependency/virtual-environment tooling (pip/venv, Maven/Gradle, Cargo). Deeper build-system and CI mechanics live in swe.dev-tooling-vcs.",
+      "level": "intermediate",
+      "prerequisites": ["swe.programming-practice.functions-scope-parameters"],
+      "readings": ["py-tutorial", "rust-book", "effective-java"]
+    },
+    {
+      "id": "swe.programming-practice.file-io-serialization",
+      "name": "File I/O & Standard Library Usage",
+      "description": "Get real work done with the standard library: read and write files and streams with proper resource cleanup (context managers / RAII), handle paths, and use batteries-included modules for JSON/CSV, dates and times, math, and OS interaction. The practical glue that turns language knowledge into useful programs.",
+      "level": "intermediate",
+      "prerequisites": ["swe.programming-practice.error-handling-exceptions", "swe.programming-practice.idiomatic-iteration"],
+      "readings": ["py-stdlib", "py-tutorial", "k-and-r"]
+    },
+    {
+      "id": "swe.programming-practice.classes-objects-in-practice",
+      "name": "Classes & Objects in Practice",
+      "description": "Use the language's object model fluently: define classes with fields and methods, constructors and instance/static members, properties, and the special/dunder methods that integrate a type with the language (equality, hashing, string conversion, comparison, iteration). Object-oriented design principles and patterns are covered in swe.ood-design-patterns.",
+      "level": "intermediate",
+      "prerequisites": ["swe.programming-practice.functions-scope-parameters", "swe.programming-practice.builtin-data-structures"],
+      "readings": ["effective-java", "py-tutorial", "rust-book"]
+    },
+    {
+      "id": "swe.programming-practice.generics-type-systems",
+      "name": "Generics & Practical Type Systems",
+      "description": "Write reusable, type-safe code: parametric types and generic functions/containers, bounded and wildcard type parameters, traits/interfaces and trait bounds, and (in dynamic languages) optional type hints and static checking. Make the compiler or type checker catch mistakes early.",
+      "level": "advanced",
+      "prerequisites": ["swe.programming-practice.classes-objects-in-practice"],
+      "readings": ["effective-java", "rust-book", "effective-python"]
+    },
+    {
+      "id": "swe.programming-practice.functional-idioms-closures",
+      "name": "Closures, Higher-Order Functions & Functional Idioms",
+      "description": "Apply functional-style constructs available in mainstream languages: first-class functions, lambdas and closures, higher-order functions (map/filter/reduce), iterator/stream pipelines, and lazy evaluation. Use these idioms to write concise, composable transformations without abandoning clarity.",
+      "level": "advanced",
+      "prerequisites": ["swe.programming-practice.idiomatic-iteration", "swe.programming-practice.classes-objects-in-practice"],
+      "readings": ["effective-java", "rust-book", "effective-python"]
+    },
+    {
+      "id": "swe.programming-practice.memory-ownership-resource-management",
+      "name": "Memory, Ownership & Resource Management",
+      "description": "Reason about how a language manages memory and resources: manual allocation and pointers (C), garbage collection and reference semantics (Java/Python), and ownership, borrowing, and lifetimes (Rust). Avoid leaks, dangling references, and aliasing bugs, and manage non-memory resources deterministically.",
+      "level": "advanced",
+      "prerequisites": ["swe.programming-practice.classes-objects-in-practice", "swe.programming-practice.file-io-serialization"],
+      "readings": ["k-and-r", "rust-book", "effective-java"]
+    },
+    {
+      "id": "swe.programming-practice.idiomatic-effective-code",
+      "name": "Idiomatic & Effective Language Use",
+      "description": "Write code that a senior engineer in the language would recognize as right: apply community style guides and effective-use guidance, choose the idiomatic construct for the job, avoid known pitfalls and anti-patterns, and exploit the standard library instead of reinventing it. The polish that distinguishes fluent practitioners from those who merely know the syntax.",
+      "level": "advanced",
+      "prerequisites": ["swe.programming-practice.generics-type-systems", "swe.programming-practice.functional-idioms-closures", "swe.programming-practice.error-handling-exceptions"],
+      "readings": ["effective-java", "effective-python", "rust-by-example"]
+    }
+  ]
+}

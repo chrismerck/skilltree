@@ -1,0 +1,147 @@
+{
+  "id": "cs.information-coding-theory",
+  "name": "Information & Coding Theory",
+  "description": "The quantitative theory of information — entropy, source coding and data compression, channel capacity, and error-correcting codes — as the theoretical foundation for storage, communication, and compression in computing systems (Cover & Thomas; MacKay; MIT 6.441).",
+  "sources": [
+    {
+      "slug": "cover-thomas",
+      "title": "Elements of Information Theory (2nd ed.)",
+      "type": "book",
+      "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/047174882X",
+      "authors": "Thomas M. Cover, Joy A. Thomas"
+    },
+    {
+      "slug": "mackay-itila",
+      "title": "Information Theory, Inference, and Learning Algorithms",
+      "type": "book",
+      "url": "https://www.inference.org.uk/itprnn/book.pdf",
+      "authors": "David J. C. MacKay"
+    },
+    {
+      "slug": "shannon-1948",
+      "title": "A Mathematical Theory of Communication",
+      "type": "paper",
+      "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+      "authors": "Claude E. Shannon"
+    },
+    {
+      "slug": "mit-6441-lectures",
+      "title": "MIT 6.441 Information Theory (OCW)",
+      "type": "lectures",
+      "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/",
+      "authors": "Yury Polyanskiy"
+    },
+    {
+      "slug": "lin-costello",
+      "title": "Error Control Coding (2nd ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/error-control-coding/P200000003305",
+      "authors": "Shu Lin, Daniel J. Costello"
+    },
+    {
+      "slug": "guruswami-coding-notes",
+      "title": "CMU 15-859 / Essential Coding Theory (Lecture Notes)",
+      "type": "lectures",
+      "url": "https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/",
+      "authors": "Venkatesan Guruswami, Atri Rudra, Madhu Sudan"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.information-coding-theory.entropy-information-measures",
+      "name": "Entropy & Information Measures",
+      "description": "Define and compute the fundamental Shannon measures — entropy, joint and conditional entropy, mutual information, and relative entropy (KL divergence) — and apply the chain rules and basic inequalities (Jensen, log-sum, data-processing) that relate them.",
+      "level": "foundational",
+      "prerequisites": ["cs.discrete-foundations"],
+      "readings": ["cover-thomas", "mackay-itila", "shannon-1948"]
+    },
+    {
+      "id": "cs.information-coding-theory.asymptotic-equipartition",
+      "name": "Asymptotic Equipartition & Typicality",
+      "description": "State and apply the Asymptotic Equipartition Property and the notion of typical sets to characterize the effective number of likely sequences from a source, the foundation for the operational meaning of entropy.",
+      "level": "intermediate",
+      "prerequisites": ["cs.information-coding-theory.entropy-information-measures"],
+      "readings": ["cover-thomas", "mackay-itila", "mit-6441-lectures"]
+    },
+    {
+      "id": "cs.information-coding-theory.lossless-source-coding",
+      "name": "Lossless Source Coding & Kraft Inequality",
+      "description": "Prove the source coding theorem bounding the expected codeword length of any uniquely decodable code by the source entropy, and reason about prefix-free codes via the Kraft–McMillan inequality and the optimality gap of length assignments.",
+      "level": "intermediate",
+      "prerequisites": ["cs.information-coding-theory.asymptotic-equipartition"],
+      "readings": ["cover-thomas", "mackay-itila", "shannon-1948"]
+    },
+    {
+      "id": "cs.information-coding-theory.entropy-coding-algorithms",
+      "name": "Entropy Coding: Huffman & Arithmetic Coding",
+      "description": "Construct optimal symbol codes with the Huffman algorithm and implement stream-oriented arithmetic and range coding that approach the entropy limit, the compression engines inside real codecs such as ZIP, JPEG, and modern media formats.",
+      "level": "intermediate",
+      "prerequisites": ["cs.information-coding-theory.lossless-source-coding", "cs.algorithms"],
+      "readings": ["cover-thomas", "mackay-itila"]
+    },
+    {
+      "id": "cs.information-coding-theory.universal-compression",
+      "name": "Universal Compression & Dictionary Coding",
+      "description": "Compress sources of unknown statistics with universal schemes — Lempel–Ziv (LZ77/LZ78/LZW) dictionary methods and context modeling — and explain why they asymptotically achieve the entropy rate of stationary ergodic sources.",
+      "level": "advanced",
+      "prerequisites": ["cs.information-coding-theory.entropy-coding-algorithms"],
+      "readings": ["cover-thomas", "mackay-itila"]
+    },
+    {
+      "id": "cs.information-coding-theory.channel-capacity",
+      "name": "Channel Capacity & the Noisy-Channel Coding Theorem",
+      "description": "Define channel capacity as the maximum mutual information over input distributions, and state and interpret Shannon's noisy-channel coding theorem — reliable communication is possible at any rate below capacity and impossible above it — including the converse.",
+      "level": "advanced",
+      "prerequisites": ["cs.information-coding-theory.asymptotic-equipartition"],
+      "readings": ["cover-thomas", "mackay-itila", "shannon-1948"]
+    },
+    {
+      "id": "cs.information-coding-theory.gaussian-channel-capacity",
+      "name": "Continuous & Gaussian Channels",
+      "description": "Extend information measures to continuous random variables via differential entropy, and derive the capacity of the band-limited additive-white-Gaussian-noise channel (the Shannon–Hartley log(1+SNR) formula) that bounds every physical-layer link.",
+      "level": "advanced",
+      "prerequisites": ["cs.information-coding-theory.channel-capacity"],
+      "readings": ["cover-thomas", "mackay-itila"]
+    },
+    {
+      "id": "cs.information-coding-theory.rate-distortion",
+      "name": "Rate–Distortion Theory & Lossy Compression",
+      "description": "Characterize the minimum rate needed to represent a source within a target distortion via the rate–distortion function, and connect this lossy-compression limit to quantization and perceptual codecs for audio, image, and video.",
+      "level": "advanced",
+      "prerequisites": ["cs.information-coding-theory.gaussian-channel-capacity"],
+      "readings": ["cover-thomas", "mit-6441-lectures"]
+    },
+    {
+      "id": "cs.information-coding-theory.linear-block-codes",
+      "name": "Linear Block Codes & Hamming Codes",
+      "description": "Design and analyze linear block codes over finite fields using generator and parity-check matrices, compute minimum distance and the error-detection/correction tradeoff, and apply syndrome decoding to Hamming and related codes.",
+      "level": "intermediate",
+      "prerequisites": ["cs.discrete-foundations", "cs.information-coding-theory.entropy-information-measures"],
+      "readings": ["mackay-itila", "lin-costello", "guruswami-coding-notes"]
+    },
+    {
+      "id": "cs.information-coding-theory.cyclic-rs-bch-codes",
+      "name": "Cyclic, BCH & Reed–Solomon Codes",
+      "description": "Build algebraic codes from polynomial rings over finite fields — cyclic codes, BCH, and Reed–Solomon — and apply their bounded-distance decoding (e.g., Berlekamp–Massey) used in CDs, QR codes, RAID, and deep-space communication.",
+      "level": "advanced",
+      "prerequisites": ["cs.information-coding-theory.linear-block-codes"],
+      "readings": ["lin-costello", "guruswami-coding-notes"]
+    },
+    {
+      "id": "cs.information-coding-theory.convolutional-viterbi",
+      "name": "Convolutional Codes & Viterbi Decoding",
+      "description": "Encode streams with shift-register convolutional codes described by trellis and state diagrams, and decode them optimally with the Viterbi maximum-likelihood algorithm, the basis of many wireless and storage links.",
+      "level": "advanced",
+      "prerequisites": ["cs.information-coding-theory.linear-block-codes", "cs.algorithms"],
+      "readings": ["lin-costello", "mackay-itila"]
+    },
+    {
+      "id": "cs.information-coding-theory.modern-capacity-codes",
+      "name": "Capacity-Approaching Codes: LDPC, Turbo & Polar",
+      "description": "Explain the sparse-graph and iterative belief-propagation (message-passing) decoding behind LDPC and turbo codes, and the polarization idea behind polar codes, the capacity-approaching families standardized in 5G, Wi-Fi, and modern storage.",
+      "level": "expert",
+      "prerequisites": ["cs.information-coding-theory.channel-capacity", "cs.information-coding-theory.linear-block-codes"],
+      "readings": ["mackay-itila", "lin-costello", "guruswami-coding-notes"]
+    }
+  ]
+}

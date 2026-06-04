@@ -1,0 +1,49 @@
+{
+  "findings": [
+    {
+      "severity": "error",
+      "area": "whole-tree / build pipeline (all 13 domain index.json files)",
+      "issue": "The assembled tree is DISCONNECTED: every domain index.json (e.g. /Users/cmerck/src/chrismerck/skilltree/cs/index.json) still has \"children\": [] from the seed stub. The 149 subdomain files and 1821 skills exist on disk but are orphaned — the index-driven loader (lib/load.js reads domain.children) never reaches them. Running `node bin/validate.js` reports '13 domains, 13 nodes, 0 skills', so the validator validated an EMPTY tree. The build runbook (README step 5) never wrote each skeleton domain's discovered subdomain IDs back into its index.json. The full structure is present in build/skeleton.json (all 149 subdomains, with children populated), so the fix is reconciliation only: write skeleton[domain].children[].id into each <domain>/index.json children array. This masked every downstream error below."
+    },
+    {
+      "severity": "error",
+      "area": "prerequisite graph — 5 dangling references across 7 skills",
+      "issue": "Seven skills cite prerequisite skill IDs that do not exist (broken cross-references). (1) cs.data-structures.hash-tables, .disjoint-sets, and .mergeable-priority-queues all require 'cs.algorithms.amortized-analysis' — but cs.algorithms has 'asymptotic-analysis', no amortized-analysis skill; the data-structures descriptions also prose-reference this non-existent skill, so amortized analysis is genuinely homeless. (2) ai.deep-learning-foundations.regularization requires 'ai.classical-machine-learning.bias-variance-model-selection' (actual id: bias-variance-generalization). (3) cs.programming-languages.axiomatic-semantics-metatheory requires 'cs.logic.program-verification-hoare-logic' (actual id: specification-verification-conditions). (4) cs.logic.specification-verification-conditions requires 'cs.programming-languages.axiomatic-semantics' (actual id: axiomatic-semantics-metatheory) — note (3)&(4) are a mutually-broken cross-reference pair. (5) phys.classical-mechanics.calculus-of-variations requires 'math.multivariable-calculus' (no such id; closest is math.calculus.partial-derivatives or the subdomain math.calculus). lib/validate.js WOULD flag all five via its 'prerequisite does not resolve' check once the tree is reconnected (see first finding)."
+    },
+    {
+      "severity": "warn",
+      "area": "ai.classical-symbolic-ai — untracked subdomain, no review verdict",
+      "issue": "ai.classical-symbolic-ai (11 skills: heuristic-search-astar, adversarial-search-game-trees, constraint-satisfaction-problems, propositional-logic-agents, knowledge-representation-ontologies, automated-planning, etc.) exists on disk and correctly satisfies the seed's AIMA-core hint, but it is ABSENT from the orchestrator digest (which lists only 10 ai.* subdomains) and has no review marker/verdict in its file. It silently slipped past the review pipeline — its skills/prereqs/readings were never review-gated. Disk has 149 subdomains; digest tracked 148."
+    },
+    {
+      "severity": "warn",
+      "area": "amortized analysis — missing skill in cs.algorithms",
+      "issue": "Amortized analysis has no home. cs.algorithms covers asymptotic-analysis but has no amortized-analysis skill, yet four data-structures skills depend on it (hash-table resize, union-find inverse-Ackermann, Fibonacci-heap decrease-key) and explicitly defer to it in prose. This is both a prereq-graph gap (see error #2) and a genuine curriculum omission: amortized/aggregate/accounting/potential-method analysis is a standard CLRS topic that should be added as cs.algorithms.amortized-analysis (the obvious 13th skill), after which the three data-structures prereqs resolve correctly."
+    },
+    {
+      "severity": "warn",
+      "area": "9 subdomains carry an unresolved review='revise' verdict",
+      "issue": "Per the digest, nine subdomains' latest verdict is 'revise' with no follow-up 'pass': phys.classical-mechanics, phys.oscillations-waves-optics, phys.special-relativity, phys.quantum-mechanics, hw.peripheral-interfacing, comm.intercultural-communication, phil.philosophy-language-math, ai.deep-learning-foundations, ai.sequence-models-transformers (also: many others show 'revise (regen)' but were regenerated to pass; these nine did not converge). They were shipped without a clean pass and need a re-review or regeneration pass. Notably ai.deep-learning-foundations and phys.classical-mechanics are also the homes of two of the dangling-prereq bugs in finding #2."
+    },
+    {
+      "severity": "info",
+      "area": "subdomain balance — 4 thin/bloated outliers vs the ~10–13 target",
+      "issue": "Two subdomains are below the soft floor: comm.intercultural-communication (10) and aai.staying-current (10). Five exceed 13: phil.philosophy-language-math (15), sec.reverse-engineering (15), hw.peripheral-interfacing (14), phys.oscillations-waves-optics (14), sys.systems-programming (14). All are within the validator's 8–13 warn band edges or just over; not failures, but the two 15-skill subdomains and the two thin ones are candidates for rebalancing (split phil.philosophy-language-math, which bundles philosophy-of-language + philosophy-of-mathematics; trim/merge intercultural-communication into comm.interpersonal-collaboration)."
+    },
+    {
+      "severity": "info",
+      "area": "ai — no dedicated computer-vision home",
+      "issue": "Computer vision is folded into a single ai.deep-learning-foundations.convolutional-networks skill; there is no object-detection, segmentation, ViT, or vision-model subdomain anywhere in the tree (a whole-tree scan for 'vision'/'image' finds only product-management and container-image hits). NLP is well-covered (sequence-models-transformers + large-language-models). For a product-building tech company per the AI 'cover the complete AI system stack' hint, CV is the one major modality gap — consider a vision cluster or subdomain, or an explicit cite-and-defer note."
+    },
+    {
+      "severity": "info",
+      "area": "expected cross-domain duplication — physics/EE electromagnetism and device physics",
+      "issue": "phys.electromagnetism and ee.electromagnetics both cover Maxwell's equations / electrostatics / EM waves (ee adds transmission lines & waveguides) and both cite Griffiths; phys.semiconductor-device-physics, phys.condensed-matter, and hw.asic-vlsi share the device/silicon substrate. The earlier pre-build audit (build/audit.json) flagged a redundant ee.devices subdomain — that was correctly resolved (no ee.devices on disk; device physics lives in phys, design behavior in ee.electronics). The remaining EM/device overlap is the intended physics-vs-engineering framing per the EE seed hint, but the two EM subdomains should cross-reference each other (prereq pointer from ee.electromagnetics to phys.electromagnetism) rather than re-derive Maxwell independently."
+    },
+    {
+      "severity": "info",
+      "area": "cross-cutting prerequisite hygiene — cross-domain edges point at subdomains, not skills",
+      "issue": "Many foundational skills declare coarse subdomain/domain-level prerequisites (e.g. cs.programming-abstraction, cs.discrete-foundations) rather than specific skill IDs. This is valid (the loader/validator expand subdomain prereqs to all member skills for the acyclicity check) and keeps the graph readable, but it means cross-domain prerequisite precision is coarse — a learner is told to complete an entire subdomain to unlock one skill. Acceptable as a design choice; noting it because it makes the prereq graph less useful as a fine-grained learning-path tool and hid the fact that no end-to-end validation of fine-grained cross-links was occurring."
+    }
+  ]
+}

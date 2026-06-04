@@ -1,0 +1,190 @@
+{
+  "id": "phil.metaphysics-mind",
+  "name": "Metaphysics & Philosophy of Mind",
+  "description": "The fundamental nature of reality — existence, identity, causation, free will, time, and modality — and the mind-body problem, consciousness, personal identity, and theories of intentionality. Combines the Cambridge Tripos 'Metaphysics' and 'Philosophy of Mind' papers.",
+  "sources": [
+    {
+      "slug": "metaphysics-contemporary-intro",
+      "title": "Metaphysics: A Contemporary Introduction",
+      "type": "book",
+      "url": "https://www.routledge.com/Metaphysics-A-Contemporary-Introduction/Loux-Crisp/p/book/9781138639348",
+      "authors": "Michael J. Loux & Thomas M. Crisp"
+    },
+    {
+      "slug": "philosophy-of-mind-kim",
+      "title": "Philosophy of Mind",
+      "type": "book",
+      "url": "https://www.routledge.com/Philosophy-of-Mind/Kim/p/book/9780813344584",
+      "authors": "Jaegwon Kim"
+    },
+    {
+      "slug": "what-is-it-like-bat",
+      "title": "What Is It Like to Be a Bat?",
+      "type": "paper",
+      "url": "https://www.sas.upenn.edu/~cavitch/pdf-library/Nagel_Bat.pdf",
+      "authors": "Thomas Nagel"
+    },
+    {
+      "slug": "consciousness-sep",
+      "title": "Consciousness (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/consciousness/",
+      "authors": "Robert Van Gulick"
+    },
+    {
+      "slug": "metaphysics-van-inwagen",
+      "title": "Metaphysics (Fourth Edition)",
+      "type": "book",
+      "url": "https://www.routledge.com/Metaphysics/van-Inwagen-Sullivan-Bernstein/p/book/9780813349954",
+      "authors": "Peter van Inwagen, Meghan Sullivan & Sara Bernstein"
+    },
+    {
+      "slug": "naming-and-necessity",
+      "title": "Naming and Necessity",
+      "type": "book",
+      "url": "https://www.hup.harvard.edu/books/9780674598461",
+      "authors": "Saul A. Kripke"
+    },
+    {
+      "slug": "identity-personal-sep",
+      "title": "Personal Identity (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/identity-personal/",
+      "authors": "Eric T. Olson"
+    },
+    {
+      "slug": "reasons-and-persons",
+      "title": "Reasons and Persons",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/reasons-and-persons-9780198249085",
+      "authors": "Derek Parfit"
+    },
+    {
+      "slug": "free-will-sep",
+      "title": "Free Will (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/freewill/",
+      "authors": "Timothy O'Connor & Christopher Franklin"
+    },
+    {
+      "slug": "intentionality-sep",
+      "title": "Intentionality (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/intentionality/",
+      "authors": "Pierre Jacob"
+    },
+    {
+      "slug": "facing-up-hard-problem",
+      "title": "Facing Up to the Problem of Consciousness",
+      "type": "paper",
+      "url": "https://consc.net/papers/facing.pdf",
+      "authors": "David J. Chalmers"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.metaphysics-mind.ontology-existence",
+      "name": "Ontology: Existence, Being & Categories",
+      "description": "Frame the central question of metaphysics — what there is — and deploy the basic ontological vocabulary of existence, being, categories, and the realism/anti-realism divide that sets the agenda for every other topic. The learner can state what an ontological commitment is and why disputes over 'what exists' are substantive.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["metaphysics-contemporary-intro", "metaphysics-van-inwagen"]
+    },
+    {
+      "id": "phil.metaphysics-mind.universals-particulars",
+      "name": "The Problem of Universals",
+      "description": "Analyze how distinct things can share properties — evaluating metaphysical realism about universals against nominalist and trope alternatives, and the one-over-many and abstract-reference arguments. The learner can lay out the realism/nominalism debate and the costs of each position.",
+      "level": "intermediate",
+      "prerequisites": ["phil.metaphysics-mind.ontology-existence"],
+      "readings": ["metaphysics-contemporary-intro"]
+    },
+    {
+      "id": "phil.metaphysics-mind.concrete-particulars-substance",
+      "name": "Concrete Particulars: Substrata, Bundles & Substance",
+      "description": "Account for the nature of individual objects — whether a concrete particular is a bare substratum bearing properties, a bundle of properties, or an Aristotelian substance — and the problem of individuation. The learner can compare substratum, bundle, and substance theories and the objections each faces.",
+      "level": "intermediate",
+      "prerequisites": ["phil.metaphysics-mind.universals-particulars"],
+      "readings": ["metaphysics-contemporary-intro"]
+    },
+    {
+      "id": "phil.metaphysics-mind.modality-possible-worlds",
+      "name": "Modality: Necessity, Possibility & Possible Worlds",
+      "description": "Interpret claims about what must be, can be, and could have been using possible-worlds semantics, and distinguish the de dicto/de re, a priori/a posteriori, and necessary/contingent distinctions following Kripke. The learner can analyze a modal claim, fix its scope, and explain rigid designation and the necessity of identity.",
+      "level": "advanced",
+      "prerequisites": ["phil.metaphysics-mind.ontology-existence"],
+      "readings": ["metaphysics-contemporary-intro", "naming-and-necessity"]
+    },
+    {
+      "id": "phil.metaphysics-mind.causation",
+      "name": "Causation",
+      "description": "Evaluate competing theories of the causal relation — Humean regularity, counterfactual-dependence, and causal-process accounts — and the problems of causal direction, overdetermination, and preemption. The learner can apply a theory of causation to test cases and diagnose where it succeeds or fails.",
+      "level": "advanced",
+      "prerequisites": ["phil.metaphysics-mind.modality-possible-worlds"],
+      "readings": ["metaphysics-contemporary-intro", "metaphysics-van-inwagen"]
+    },
+    {
+      "id": "phil.metaphysics-mind.time-persistence",
+      "name": "Time, Change & Persistence Through Time",
+      "description": "Contrast the A-theory and B-theory of time and presentism vs. eternalism, and explain how objects persist through change via endurantism vs. perdurantism (the problem of temporary intrinsics). The learner can situate a view of identity-over-time within a stance on the metaphysics of time.",
+      "level": "advanced",
+      "prerequisites": ["phil.metaphysics-mind.concrete-particulars-substance", "phil.metaphysics-mind.modality-possible-worlds"],
+      "readings": ["metaphysics-contemporary-intro", "metaphysics-van-inwagen"]
+    },
+    {
+      "id": "phil.metaphysics-mind.mind-body-problem",
+      "name": "The Mind-Body Problem: Dualism, Behaviorism & Identity Theory",
+      "description": "Reconstruct the core options for the mind's place in nature — Cartesian substance dualism and the interaction/pairing problems, logical and ontological behaviorism, and the type/token mind-brain identity theory and multiple realizability. The learner can map a position onto the dualism-physicalism spectrum and state its decisive objection.",
+      "level": "foundational",
+      "prerequisites": ["phil.metaphysics-mind.ontology-existence"],
+      "readings": ["philosophy-of-mind-kim"]
+    },
+    {
+      "id": "phil.metaphysics-mind.functionalism-computational-mind",
+      "name": "Functionalism & the Computational Mind",
+      "description": "Explain mental states as functional roles defined by inputs, outputs, and other states, including machine functionalism and the mind-as-computer model, and assess Block's absent/inverted-qualia objections and Searle's Chinese Room. The learner can articulate why functionalism is the default in cognitive science and where it is contested.",
+      "level": "intermediate",
+      "prerequisites": ["phil.metaphysics-mind.mind-body-problem"],
+      "readings": ["philosophy-of-mind-kim"]
+    },
+    {
+      "id": "phil.metaphysics-mind.mental-causation-supervenience",
+      "name": "Mental Causation & Supervenience",
+      "description": "Address how mental states can cause physical behavior in a physically closed world — the exclusion problem, supervenience, and non-reductive physicalism vs. reductionism. The learner can state Kim's causal-exclusion argument and the main strategies for preserving mental efficacy.",
+      "level": "advanced",
+      "prerequisites": ["phil.metaphysics-mind.functionalism-computational-mind", "phil.metaphysics-mind.causation"],
+      "readings": ["philosophy-of-mind-kim"]
+    },
+    {
+      "id": "phil.metaphysics-mind.intentionality-mental-content",
+      "name": "Intentionality & Mental Content",
+      "description": "Analyze the 'aboutness' of mental states and theories of how content is fixed — causal/informational and teleological theories, plus internalism vs. content externalism (Putnam's Twin Earth, Burge's social externalism). The learner can explain the project of naturalizing content and the wide/narrow content distinction.",
+      "level": "advanced",
+      "prerequisites": ["phil.metaphysics-mind.functionalism-computational-mind"],
+      "readings": ["philosophy-of-mind-kim", "intentionality-sep"]
+    },
+    {
+      "id": "phil.metaphysics-mind.consciousness-hard-problem",
+      "name": "Consciousness & the Hard Problem",
+      "description": "Distinguish access from phenomenal consciousness and articulate the explanatory gap via Nagel's 'what it is like' and Jackson's knowledge argument, then assess responses from physicalism, property dualism, and illusionism to Chalmers' hard problem. The learner can frame why qualia resist functional explanation and evaluate the leading replies.",
+      "level": "advanced",
+      "prerequisites": ["phil.metaphysics-mind.intentionality-mental-content", "phil.metaphysics-mind.mental-causation-supervenience"],
+      "readings": ["what-is-it-like-bat", "consciousness-sep", "facing-up-hard-problem", "philosophy-of-mind-kim"]
+    },
+    {
+      "id": "phil.metaphysics-mind.personal-identity",
+      "name": "Personal Identity & Survival",
+      "description": "Evaluate what makes a person at one time identical to a person at another — psychological-continuity, bodily, and animalist criteria — using fission, teletransportation, and brain-transplant cases, and assess Parfit's claim that identity is not what matters in survival. The learner can apply a persistence criterion to a thought experiment and defend the verdict.",
+      "level": "expert",
+      "prerequisites": ["phil.metaphysics-mind.time-persistence", "phil.metaphysics-mind.consciousness-hard-problem"],
+      "readings": ["identity-personal-sep", "reasons-and-persons", "metaphysics-van-inwagen"]
+    },
+    {
+      "id": "phil.metaphysics-mind.free-will-determinism",
+      "name": "Free Will, Determinism & Moral Responsibility",
+      "description": "Locate a position in the free-will debate — hard determinism, libertarianism, and compatibilism — via the consequence argument and Frankfurt cases, and connect free agency to the grounds of moral responsibility. The learner can diagnose whether a given account makes responsibility compatible with causal determination.",
+      "level": "expert",
+      "prerequisites": ["phil.metaphysics-mind.causation", "phil.metaphysics-mind.personal-identity"],
+      "readings": ["free-will-sep", "metaphysics-van-inwagen"]
+    }
+  ]
+}

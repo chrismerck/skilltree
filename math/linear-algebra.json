@@ -1,0 +1,155 @@
+{
+  "id": "math.linear-algebra",
+  "name": "Linear & Multilinear Algebra",
+  "description": "Vector spaces, linear maps, matrices, eigenvalues, inner-product spaces, spectral theory, and tensor/multilinear constructions. The most broadly applied area of mathematics across science, engineering, and machine learning.",
+  "sources": [
+    {
+      "slug": "axler-lada",
+      "title": "Linear Algebra Done Right",
+      "authors": "Sheldon Axler",
+      "type": "book",
+      "url": "https://linear.axler.net/"
+    },
+    {
+      "slug": "strang-linalg",
+      "title": "Introduction to Linear Algebra",
+      "authors": "Gilbert Strang",
+      "type": "book",
+      "url": "https://math.mit.edu/~gs/linearalgebra/"
+    },
+    {
+      "slug": "mit-1806-ocw",
+      "title": "MIT 18.06 Linear Algebra (OCW)",
+      "authors": "Gilbert Strang / MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+    },
+    {
+      "slug": "horn-johnson",
+      "title": "Matrix Analysis",
+      "authors": "Roger A. Horn, Charles R. Johnson",
+      "type": "book",
+      "url": "https://www.cambridge.org/9780521548236"
+    },
+    {
+      "slug": "trefethen-bau",
+      "title": "Numerical Linear Algebra",
+      "authors": "Lloyd N. Trefethen, David Bau III",
+      "type": "book",
+      "url": "https://people.maths.ox.ac.uk/trefethen/text.html"
+    },
+    {
+      "slug": "golub-vanloan",
+      "title": "Matrix Computations",
+      "authors": "Gene H. Golub, Charles F. Van Loan",
+      "type": "book",
+      "url": "https://www.cs.cornell.edu/cv/GVL4/golubandvanloan.htm"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.linear-algebra.systems-elimination",
+      "name": "Linear Systems & Gaussian Elimination",
+      "description": "Solve systems of linear equations by Gaussian elimination, reduce matrices to row-echelon and reduced row-echelon form, and characterize solution sets (unique, none, or infinitely many) via pivots and free variables.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["strang-linalg", "mit-1806-ocw"]
+    },
+    {
+      "id": "math.linear-algebra.matrix-algebra",
+      "name": "Matrix Algebra & LU Factorization",
+      "description": "Perform matrix addition, multiplication, transposition, and inversion, and factor a matrix as A = LU (with partial pivoting, PA = LU) to organize elimination and solve systems efficiently.",
+      "level": "foundational",
+      "prerequisites": ["math.linear-algebra.systems-elimination"],
+      "readings": ["strang-linalg", "mit-1806-ocw"]
+    },
+    {
+      "id": "math.linear-algebra.vector-spaces",
+      "name": "Vector Spaces & Subspaces",
+      "description": "Work with abstract vector spaces and subspaces over a field, recognize spanning sets and linear combinations, and verify the vector-space axioms in concrete and abstract settings.",
+      "level": "foundational",
+      "prerequisites": ["math.linear-algebra.matrix-algebra", "math.foundations-proof"],
+      "readings": ["axler-lada", "strang-linalg"]
+    },
+    {
+      "id": "math.linear-algebra.basis-dimension",
+      "name": "Linear Independence, Basis & Dimension",
+      "description": "Determine linear independence, construct and change between bases, and compute the dimension of a vector space, using the fundamental relationship between spanning, independence, and basis size.",
+      "level": "foundational",
+      "prerequisites": ["math.linear-algebra.vector-spaces"],
+      "readings": ["axler-lada", "strang-linalg", "mit-1806-ocw"]
+    },
+    {
+      "id": "math.linear-algebra.linear-maps-rank",
+      "name": "Linear Maps, Rank & the Four Subspaces",
+      "description": "Represent linear maps by matrices, compute rank and nullity, apply the rank–nullity theorem, and identify the four fundamental subspaces (column space, null space, row space, left null space) and their orthogonality relations.",
+      "level": "intermediate",
+      "prerequisites": ["math.linear-algebra.basis-dimension"],
+      "readings": ["axler-lada", "strang-linalg", "mit-1806-ocw"]
+    },
+    {
+      "id": "math.linear-algebra.determinants",
+      "name": "Determinants",
+      "description": "Compute determinants via cofactor expansion and elimination, use their multiplicative and alternating-multilinear properties, and apply them to invertibility, Cramer's rule, and signed volume.",
+      "level": "intermediate",
+      "prerequisites": ["math.linear-algebra.linear-maps-rank"],
+      "readings": ["axler-lada", "strang-linalg", "horn-johnson"]
+    },
+    {
+      "id": "math.linear-algebra.inner-product-spaces",
+      "name": "Inner-Product Spaces & Orthogonality",
+      "description": "Use inner products, norms, and orthogonality, apply the Cauchy–Schwarz and triangle inequalities, and produce orthonormal bases via the Gram–Schmidt process and QR factorization.",
+      "level": "intermediate",
+      "prerequisites": ["math.linear-algebra.linear-maps-rank"],
+      "readings": ["axler-lada", "strang-linalg", "mit-1806-ocw"]
+    },
+    {
+      "id": "math.linear-algebra.projections-least-squares",
+      "name": "Orthogonal Projections & Least Squares",
+      "description": "Project vectors onto subspaces, solve overdetermined systems with the normal equations and QR, and apply least-squares fitting to regression and data-approximation problems.",
+      "level": "intermediate",
+      "prerequisites": ["math.linear-algebra.inner-product-spaces"],
+      "readings": ["strang-linalg", "mit-1806-ocw", "trefethen-bau"]
+    },
+    {
+      "id": "math.linear-algebra.eigenvalues-diagonalization",
+      "name": "Eigenvalues, Eigenvectors & Diagonalization",
+      "description": "Compute eigenvalues and eigenvectors via the characteristic polynomial, diagonalize matrices when possible, and use the eigendecomposition to evaluate matrix powers, exponentials, and the dynamics of linear recurrences and differential equations.",
+      "level": "advanced",
+      "prerequisites": ["math.linear-algebra.determinants"],
+      "readings": ["axler-lada", "strang-linalg", "horn-johnson"]
+    },
+    {
+      "id": "math.linear-algebra.spectral-theorem-svd",
+      "name": "Spectral Theorem, Symmetric Matrices & SVD",
+      "description": "Apply the spectral theorem to diagonalize self-adjoint and normal operators with orthonormal eigenbases, classify symmetric and positive-definite matrices, and compute and interpret the singular value decomposition for arbitrary matrices.",
+      "level": "advanced",
+      "prerequisites": ["math.linear-algebra.eigenvalues-diagonalization", "math.linear-algebra.inner-product-spaces"],
+      "readings": ["axler-lada", "strang-linalg", "horn-johnson", "trefethen-bau"]
+    },
+    {
+      "id": "math.linear-algebra.canonical-forms",
+      "name": "Generalized Eigenvectors & Canonical Forms",
+      "description": "Use minimal and characteristic polynomials, generalized eigenvectors, and nilpotent operators to derive the Jordan canonical form and understand the structure of operators that are not diagonalizable.",
+      "level": "advanced",
+      "prerequisites": ["math.linear-algebra.eigenvalues-diagonalization"],
+      "readings": ["axler-lada", "horn-johnson"]
+    },
+    {
+      "id": "math.linear-algebra.multilinear-tensors",
+      "name": "Multilinear Algebra & Tensors",
+      "description": "Work with bilinear and quadratic forms, dual spaces, tensor products, and alternating multilinear forms, building the multilinear foundations used in differential geometry, physics, and machine-learning tensor operations.",
+      "level": "expert",
+      "prerequisites": ["math.linear-algebra.spectral-theorem-svd", "math.linear-algebra.determinants"],
+      "readings": ["axler-lada", "horn-johnson"]
+    },
+    {
+      "id": "math.linear-algebra.numerical-linear-algebra",
+      "name": "Numerical Linear Algebra & Matrix Computations",
+      "description": "Analyze conditioning and numerical stability, and implement core algorithms — LU/QR/Cholesky factorizations, iterative methods, and eigenvalue/SVD solvers — for accurate, efficient computation on real machines.",
+      "level": "expert",
+      "prerequisites": ["math.linear-algebra.spectral-theorem-svd", "math.linear-algebra.projections-least-squares"],
+      "readings": ["trefethen-bau", "golub-vanloan"]
+    }
+  ]
+}

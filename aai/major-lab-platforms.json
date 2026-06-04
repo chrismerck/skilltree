@@ -1,0 +1,217 @@
+{
+  "id": "aai.major-lab-platforms",
+  "name": "Major-Lab Platforms: APIs, SDKs & Features",
+  "description": "Deep working fluency in the Anthropic and OpenAI developer platforms — the Messages/Responses APIs, official SDKs, tool/function calling, prompt caching, batch, files, and structured outputs — plus the surrounding documentation needed to ship on them.",
+  "sources": [
+    {
+      "slug": "claude-api-docs",
+      "title": "Claude API Documentation & Developer Reference",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/intro",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "anthropic-academy",
+      "title": "Anthropic Academy: Build with Claude",
+      "type": "course",
+      "url": "https://www.anthropic.com/learn/build-with-claude",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "openai-api-docs",
+      "title": "OpenAI API Documentation & Platform Reference",
+      "type": "docs",
+      "url": "https://platform.openai.com/docs/overview",
+      "authors": "OpenAI"
+    },
+    {
+      "slug": "claude-messages-api-ref",
+      "title": "Claude Messages API Reference",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/api/messages",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "openai-responses-migration",
+      "title": "Migrate to the Responses API",
+      "type": "docs",
+      "url": "https://developers.openai.com/api/docs/guides/migrate-to-responses",
+      "authors": "OpenAI"
+    },
+    {
+      "slug": "claude-tool-use",
+      "title": "Tool Use with Claude",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "openai-function-calling",
+      "title": "OpenAI Function Calling Guide",
+      "type": "docs",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "authors": "OpenAI"
+    },
+    {
+      "slug": "openai-structured-outputs",
+      "title": "OpenAI Structured Outputs Guide",
+      "type": "docs",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "authors": "OpenAI"
+    },
+    {
+      "slug": "claude-prompt-caching",
+      "title": "Prompt Caching with Claude",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "openai-prompt-caching",
+      "title": "OpenAI Prompt Caching Guide",
+      "type": "docs",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "authors": "OpenAI"
+    },
+    {
+      "slug": "claude-batch",
+      "title": "Batch Processing with Claude",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "openai-batch",
+      "title": "OpenAI Batch API Guide",
+      "type": "docs",
+      "url": "https://developers.openai.com/api/docs/guides/batch",
+      "authors": "OpenAI"
+    },
+    {
+      "slug": "claude-extended-thinking",
+      "title": "Building with Extended Thinking",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "openai-reasoning",
+      "title": "OpenAI Reasoning Models Guide",
+      "type": "docs",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning",
+      "authors": "OpenAI"
+    },
+    {
+      "slug": "claude-files-api",
+      "title": "Claude Files API, PDF & Vision Support",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "claude-usage-cost-api",
+      "title": "Claude Usage & Cost Admin API",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api",
+      "authors": "Anthropic"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.major-lab-platforms.platform-onboarding-sdks",
+      "name": "Platform Onboarding, SDKs & Authentication",
+      "description": "Create an account, provision and securely store API keys, install an official SDK (Anthropic Python/TypeScript, OpenAI Python/TypeScript), and make a first authenticated call against both the Claude and OpenAI platforms. Lets the learner get a working development environment and a hello-world completion on either lab's API.",
+      "level": "foundational",
+      "prerequisites": ["aai.foundations"],
+      "readings": ["claude-api-docs", "openai-api-docs", "anthropic-academy"]
+    },
+    {
+      "id": "aai.major-lab-platforms.core-request-apis",
+      "name": "Core Request APIs: Messages vs. Responses",
+      "description": "Send and interpret a basic generation request on the two primary endpoints — Anthropic's Messages API and OpenAI's Responses API (and its predecessor Chat Completions) — understanding the message-centric versus item-centric request/response shapes and when to use each. Equips the learner to read the API reference and construct correct requests on either platform.",
+      "level": "foundational",
+      "prerequisites": ["aai.major-lab-platforms.platform-onboarding-sdks"],
+      "readings": ["claude-messages-api-ref", "openai-responses-migration", "openai-api-docs"]
+    },
+    {
+      "id": "aai.major-lab-platforms.message-structure-roles",
+      "name": "Message Structure, Roles, System Prompts & Parameters",
+      "description": "Compose multi-turn requests using system/developer, user, and assistant roles, structured content blocks, and the core sampling parameters (max tokens, temperature, top-p, stop sequences), and parse the response object including stop reasons and usage. Lets the learner control conversation state and generation behavior precisely on both platforms.",
+      "level": "foundational",
+      "prerequisites": ["aai.major-lab-platforms.core-request-apis"],
+      "readings": ["claude-messages-api-ref", "openai-api-docs", "anthropic-academy"]
+    },
+    {
+      "id": "aai.major-lab-platforms.tokens-models-pricing",
+      "name": "Token Counting, Model Selection & Pricing on the Platforms",
+      "description": "Use each platform's token-counting endpoint and model catalog to estimate input/output token usage, map a workload to the right model and context-window tier, and compute expected cost from published per-token pricing. Lets the learner size requests, stay within limits, and forecast spend before shipping a feature.",
+      "level": "foundational",
+      "prerequisites": ["aai.major-lab-platforms.message-structure-roles"],
+      "readings": ["claude-api-docs", "openai-api-docs"]
+    },
+    {
+      "id": "aai.major-lab-platforms.streaming-responses",
+      "name": "Streaming Responses & Server-Sent Events",
+      "description": "Consume streamed responses over server-sent events, handling the incremental event types (content deltas, message/response lifecycle events, tool-call deltas) and accumulating them into a final result with the SDK's streaming helpers. Lets the learner build low-latency, responsive UIs and pipelines that render output token-by-token.",
+      "level": "intermediate",
+      "prerequisites": ["aai.major-lab-platforms.message-structure-roles"],
+      "readings": ["claude-messages-api-ref", "openai-api-docs"]
+    },
+    {
+      "id": "aai.major-lab-platforms.tool-function-calling",
+      "name": "Tool Use & Function Calling",
+      "description": "Define tools/functions with JSON Schema parameters, run the request-tool_use-execute-return loop, and handle parallel and multi-turn tool calls across both Anthropic tool use and OpenAI function calling, noting the differing request shapes and strict-mode behavior. Equips the learner to connect models to external functions and data as the foundation for agents and integrations.",
+      "level": "intermediate",
+      "prerequisites": ["aai.major-lab-platforms.message-structure-roles", "aai.major-lab-platforms.streaming-responses"],
+      "readings": ["claude-tool-use", "openai-function-calling"]
+    },
+    {
+      "id": "aai.major-lab-platforms.structured-outputs",
+      "name": "Structured Outputs & Schema-Constrained Generation",
+      "description": "Force models to return JSON that conforms to a supplied schema using OpenAI's structured outputs (text.format / response_format) and Anthropic's structured outputs and tool-parameter validation, including SDK parse helpers that deserialize directly into typed objects. Lets the learner get reliable, machine-parseable output for downstream code instead of free-form text.",
+      "level": "intermediate",
+      "prerequisites": ["aai.major-lab-platforms.tool-function-calling"],
+      "readings": ["openai-structured-outputs", "claude-tool-use", "claude-messages-api-ref"]
+    },
+    {
+      "id": "aai.major-lab-platforms.multimodal-files",
+      "name": "Multimodal Inputs, PDFs & the Files API",
+      "description": "Send images, documents, and PDFs to vision-capable models, manage large or reusable assets through each platform's Files API, and reason about document/image token costs and page/size limits. Lets the learner build features that read and reason over visual and document content rather than text alone.",
+      "level": "intermediate",
+      "prerequisites": ["aai.major-lab-platforms.tokens-models-pricing", "aai.major-lab-platforms.message-structure-roles"],
+      "readings": ["claude-files-api", "openai-api-docs"]
+    },
+    {
+      "id": "aai.major-lab-platforms.prompt-caching",
+      "name": "Prompt Caching for Cost & Latency",
+      "description": "Cut cost and latency by caching stable prompt prefixes — placing Anthropic cache_control breakpoints (and choosing 5-minute vs. 1-hour TTL) and leveraging OpenAI automatic prompt caching and retention controls — and structuring prompts to maximize cache-hit rate. Lets the learner reduce repeated-context spend on long system prompts, tools, and documents by an order of magnitude.",
+      "level": "advanced",
+      "prerequisites": ["aai.major-lab-platforms.tokens-models-pricing", "aai.major-lab-platforms.tool-function-calling"],
+      "readings": ["claude-prompt-caching", "openai-prompt-caching"]
+    },
+    {
+      "id": "aai.major-lab-platforms.batch-processing",
+      "name": "Batch & Asynchronous Processing",
+      "description": "Submit large volumes of requests asynchronously through the Message Batches and OpenAI Batch APIs — building the batch file, polling job status, retrieving and reconciling results, and combining batch with prompt caching — at roughly half the standard per-token price. Equips the learner to run high-throughput, cost-sensitive offline workloads such as bulk classification, evaluation, and dataset generation.",
+      "level": "advanced",
+      "prerequisites": ["aai.major-lab-platforms.prompt-caching"],
+      "readings": ["claude-batch", "openai-batch"]
+    },
+    {
+      "id": "aai.major-lab-platforms.reasoning-extended-thinking",
+      "name": "Extended Thinking & Reasoning Models",
+      "description": "Enable and tune the reasoning/extended-thinking capabilities of frontier models — Anthropic extended and adaptive thinking with interleaved thinking across tool calls, and OpenAI reasoning models with reasoning-effort controls — and account for the resulting reasoning-token cost and latency. Lets the learner extract stronger multi-step reasoning while managing the budget and behavior trade-offs it introduces.",
+      "level": "advanced",
+      "prerequisites": ["aai.major-lab-platforms.tool-function-calling", "aai.major-lab-platforms.tokens-models-pricing"],
+      "readings": ["claude-extended-thinking", "openai-reasoning"]
+    },
+    {
+      "id": "aai.major-lab-platforms.production-platform-operations",
+      "name": "Production Platform Operations: Limits, Errors & Admin APIs",
+      "description": "Operate against the platforms in production — handling rate limits and retries with backoff, interpreting error and HTTP status codes, managing organizations/workspaces and service tiers, and pulling programmatic spend and consumption data from the Usage & Cost Admin APIs. Equips the learner to run reliable, observable, and cost-governed integrations and to hand off cleanly to the evaluation/observability and governance subdomains.",
+      "level": "advanced",
+      "prerequisites": ["aai.major-lab-platforms.batch-processing", "aai.major-lab-platforms.tokens-models-pricing"],
+      "readings": ["claude-usage-cost-api", "claude-api-docs", "openai-api-docs"]
+    }
+  ]
+}

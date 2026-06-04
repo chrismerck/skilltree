@@ -1,0 +1,220 @@
+{
+  "id": "cs.logic",
+  "name": "Logic in Computer Science",
+  "description": "Formal logic as the foundation of reasoning, specification, and verification — propositional and predicate logic, proof systems and natural deduction, model theory, and modal/temporal logics used in program verification (Cambridge Logic & Proof; Huth–Ryan).",
+  "sources": [
+    {
+      "slug": "huth-ryan",
+      "title": "Logic in Computer Science: Modelling and Reasoning about Systems (2nd ed.)",
+      "authors": "Michael Huth, Mark Ryan",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/logic-in-computer-science/E20D374B5BC2C7CB3D17C8E7C0CF8C6A"
+    },
+    {
+      "slug": "paulson-logic-proof",
+      "title": "Logic and Proof (Cambridge Computer Science Tripos Part IB Notes)",
+      "authors": "Lawrence C. Paulson",
+      "type": "lectures",
+      "url": "https://www.cl.cam.ac.uk/teaching/1819/LogicProof/logic-notes.pdf"
+    },
+    {
+      "slug": "vandalen-logic",
+      "title": "Logic and Structure (5th ed.)",
+      "authors": "Dirk van Dalen",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-1-4471-4558-5"
+    },
+    {
+      "slug": "cam-logic-proof-course",
+      "title": "Cambridge Computer Science Tripos — Logic and Proof (Course Page)",
+      "authors": "Lawrence C. Paulson",
+      "type": "course",
+      "url": "https://www.cl.cam.ac.uk/teaching/2122/LogicProof/"
+    },
+    {
+      "slug": "harrison-handbook",
+      "title": "Handbook of Practical Logic and Automated Reasoning",
+      "authors": "John Harrison",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/handbook-of-practical-logic-and-automated-reasoning/EB6396296813CB562987E8C37AC4520D"
+    },
+    {
+      "slug": "kroening-decision-procedures",
+      "title": "Decision Procedures: An Algorithmic Point of View (2nd ed.)",
+      "authors": "Daniel Kroening, Ofer Strichman",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-3-662-50497-0"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.logic.propositional-syntax-semantics",
+      "name": "Propositional Logic: Syntax & Semantics",
+      "description": "Read and write well-formed propositional formulas over the standard connectives, evaluate them under truth assignments, and reason about validity, satisfiability, and logical equivalence using truth tables and the semantic notion of entailment. Translate informal English claims into precise propositional form.",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.discrete-foundations.propositional-predicate-logic"
+      ],
+      "readings": [
+        "huth-ryan",
+        "paulson-logic-proof",
+        "vandalen-logic"
+      ]
+    },
+    {
+      "id": "cs.logic.proof-systems-natural-deduction",
+      "name": "Proof Systems & Natural Deduction",
+      "description": "Carry out formal derivations in natural deduction (and a Hilbert-style or sequent calculus), applying introduction and elimination rules to construct proofs and managing assumptions, discharge, and the distinction between classical and intuitionistic reasoning. Build a syntactic, rule-based account of provability separate from semantics.",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.logic.propositional-syntax-semantics"
+      ],
+      "readings": [
+        "huth-ryan",
+        "vandalen-logic",
+        "paulson-logic-proof"
+      ]
+    },
+    {
+      "id": "cs.logic.soundness-completeness-normal-forms",
+      "name": "Soundness, Completeness & Normal Forms",
+      "description": "State and prove soundness and completeness for propositional logic, relating syntactic provability to semantic entailment, and convert formulas to conjunctive and disjunctive normal form, negation normal form, and Tseitin form. Use these results to justify why a proof procedure is both correct and exhaustive.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.logic.proof-systems-natural-deduction"
+      ],
+      "readings": [
+        "vandalen-logic",
+        "huth-ryan",
+        "paulson-logic-proof"
+      ]
+    },
+    {
+      "id": "cs.logic.predicate-logic",
+      "name": "Predicate (First-Order) Logic",
+      "description": "Formalize statements with quantifiers, predicates, functions, and equality, interpret first-order formulas over structures (models) with variable assignments, and reason about free vs. bound variables, capture-avoiding substitution, and quantifier equivalences. Extend natural deduction and sequent calculus to the quantifier rules.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.logic.proof-systems-natural-deduction",
+        "cs.discrete-foundations.sets-functions"
+      ],
+      "readings": [
+        "huth-ryan",
+        "vandalen-logic",
+        "paulson-logic-proof"
+      ]
+    },
+    {
+      "id": "cs.logic.model-theory-completeness",
+      "name": "First-Order Metatheory: Completeness, Compactness & Model Theory",
+      "description": "Prove the completeness theorem for first-order logic and apply the compactness and Löwenheim–Skolem theorems to construct and analyze models, including nonstandard models and the limits of first-order expressivity. Reason about logical consequence at the level of theories rather than individual formulas.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.logic.predicate-logic",
+        "cs.logic.soundness-completeness-normal-forms"
+      ],
+      "readings": [
+        "vandalen-logic",
+        "paulson-logic-proof"
+      ]
+    },
+    {
+      "id": "cs.logic.resolution-unification",
+      "name": "Resolution, Unification & Automated Theorem Proving",
+      "description": "Transform formulas to clausal form via prenex and Skolem normal form, apply the resolution rule with most-general unifiers, and use Herbrand's theorem to justify refutation-based first-order theorem proving and its connection to Prolog. Implement or hand-execute unification and resolution refinements.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.logic.predicate-logic",
+        "cs.logic.soundness-completeness-normal-forms"
+      ],
+      "readings": [
+        "paulson-logic-proof",
+        "harrison-handbook"
+      ]
+    },
+    {
+      "id": "cs.logic.sat-smt-decision-procedures",
+      "name": "SAT, SMT & Decision Procedures",
+      "description": "Decide propositional satisfiability with DPLL/CDCL solvers and extend reasoning to background theories (equality, linear arithmetic, arrays, bit-vectors) via SMT and the DPLL(T) framework. Encode practical specification and verification problems as SAT/SMT queries and interpret the solver's models and unsat cores.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.logic.soundness-completeness-normal-forms",
+        "cs.logic.predicate-logic"
+      ],
+      "readings": [
+        "kroening-decision-procedures",
+        "paulson-logic-proof",
+        "harrison-handbook"
+      ]
+    },
+    {
+      "id": "cs.logic.binary-decision-diagrams",
+      "name": "Binary Decision Diagrams",
+      "description": "Represent Boolean functions as reduced ordered binary decision diagrams (ROBDDs), perform the apply, restrict, and quantification operations, and exploit canonicity for equivalence checking and symbolic state-set representation. Understand variable-ordering effects on BDD size.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.logic.soundness-completeness-normal-forms"
+      ],
+      "readings": [
+        "huth-ryan",
+        "paulson-logic-proof"
+      ]
+    },
+    {
+      "id": "cs.logic.modal-logic",
+      "name": "Modal Logic",
+      "description": "Interpret modal formulas over Kripke possible-world semantics, relate frame conditions (reflexivity, transitivity, symmetry) to the standard axiom systems (K, T, S4, S5), and reason about necessity, possibility, knowledge, and belief. Provide the semantic groundwork for temporal and epistemic reasoning about systems and agents.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.logic.predicate-logic"
+      ],
+      "readings": [
+        "huth-ryan",
+        "paulson-logic-proof"
+      ]
+    },
+    {
+      "id": "cs.logic.temporal-logic-model-checking",
+      "name": "Temporal Logic & Model Checking",
+      "description": "Specify safety, liveness, and fairness properties of reactive systems in linear-time (LTL) and branching-time (CTL) temporal logic, and verify finite-state models against them using explicit-state and BDD-based symbolic model checking. Interpret counterexamples produced by a model checker as concrete execution traces.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.logic.modal-logic",
+        "cs.logic.binary-decision-diagrams"
+      ],
+      "readings": [
+        "huth-ryan"
+      ]
+    },
+    {
+      "id": "cs.logic.specification-verification-conditions",
+      "name": "Logical Specification & Verification-Condition Discharge",
+      "description": "Treat a program logic as a specification language: express pre/postconditions and loop invariants as first-order assertions, mechanically generate the verification conditions a Hoare-style proof outline reduces to, and discharge them with an SMT solver — diagnosing failed goals, missing invariants, and spurious models. This skill owns the logic-as-specification and VC-to-SMT view; the soundness of the underlying proof rules relative to operational semantics is established in cs.programming-languages.axiomatic-semantics.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.logic.predicate-logic",
+        "cs.logic.sat-smt-decision-procedures",
+        "cs.programming-languages.axiomatic-semantics-metatheory"
+      ],
+      "readings": [
+        "huth-ryan",
+        "kroening-decision-procedures",
+        "harrison-handbook"
+      ]
+    },
+    {
+      "id": "cs.logic.incompleteness-limits",
+      "name": "Gödel's Incompleteness & the Limits of Formal Logic",
+      "description": "Understand arithmetization and representability, the construction of self-referential sentences, and Gödel's first and second incompleteness theorems, together with their consequences for the undecidability of validity and the limits of automated verification. Situate formal-reasoning tools within what is provably impossible to fully automate.",
+      "level": "expert",
+      "prerequisites": [
+        "cs.logic.model-theory-completeness",
+        "cs.logic.resolution-unification"
+      ],
+      "readings": [
+        "vandalen-logic",
+        "paulson-logic-proof"
+      ]
+    }
+  ]
+}

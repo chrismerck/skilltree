@@ -1,0 +1,206 @@
+{
+  "id": "sec.reverse-engineering",
+  "name": "Reverse Engineering & Malware Analysis",
+  "description": "Understanding binaries without source: disassembly and decompilation, static and dynamic analysis, debugging, unpacking, and dissecting malware. Tooling-centric work with disassemblers/decompilers and sandboxes.",
+  "sources": [
+    {
+      "slug": "sikorski-pma",
+      "title": "Practical Malware Analysis: The Hands-On Guide to Dissecting Malicious Software",
+      "type": "book",
+      "authors": "Michael Sikorski, Andrew Honig",
+      "url": "https://nostarch.com/malware"
+    },
+    {
+      "slug": "eagle-ghidra",
+      "title": "The Ghidra Book: The Definitive Guide",
+      "type": "book",
+      "authors": "Chris Eagle, Kara Nance",
+      "url": "https://nostarch.com/GhidraBook"
+    },
+    {
+      "slug": "rpisec-mbe",
+      "title": "Modern Binary Exploitation (course materials)",
+      "type": "course",
+      "authors": "RPISEC",
+      "url": "https://github.com/RPISEC/MBE"
+    },
+    {
+      "slug": "eagle-ida-book",
+      "title": "The IDA Pro Book: The Unofficial Guide to the World's Most Popular Disassembler (2nd ed.)",
+      "type": "book",
+      "authors": "Chris Eagle",
+      "url": "https://nostarch.com/idapro2.htm"
+    },
+    {
+      "slug": "intel-sdm",
+      "title": "Intel 64 and IA-32 Architectures Software Developer's Manual (instruction set reference)",
+      "type": "docs",
+      "authors": "Intel Corporation",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+    },
+    {
+      "slug": "sysv-abi",
+      "title": "System V Application Binary Interface — AMD64 Architecture Processor Supplement",
+      "type": "docs",
+      "authors": "H.J. Lu et al. (psABI)",
+      "url": "https://gitlab.com/x86-psABIs/x86-64-ABI"
+    },
+    {
+      "slug": "uc-malware-re",
+      "title": "CS6038/CS5138 Malware Analysis (course lectures & labs)",
+      "type": "course",
+      "authors": "Coleman Kane, University of Cincinnati",
+      "url": "https://class.malware.re/"
+    },
+    {
+      "slug": "ligh-malware-cookbook",
+      "title": "Malware Analyst's Cookbook and DVD: Tools and Techniques for Fighting Malicious Code",
+      "type": "book",
+      "authors": "Michael Ligh, Steven Adair, Blake Hartstein, Matthew Richard",
+      "url": "https://www.wiley.com/en-us/Malware+Analyst's+Cookbook+and+DVD-p-9780470613030"
+    },
+    {
+      "slug": "art-mem-forensics",
+      "title": "The Art of Memory Forensics: Detecting Malware and Threats in Windows, Linux, and Mac Memory",
+      "type": "book",
+      "authors": "Michael Ligh, Andrew Case, Jamie Levy, Aaron Walters",
+      "url": "https://www.wiley.com/en-us/The+Art+of+Memory+Forensics-p-9781118825099"
+    },
+    {
+      "slug": "yara-docs",
+      "title": "YARA Documentation (pattern-matching rules for malware identification)",
+      "type": "docs",
+      "authors": "VirusTotal / YARA project",
+      "url": "https://yara.readthedocs.io/"
+    },
+    {
+      "slug": "ghidra-docs",
+      "title": "Ghidra Documentation & API (NSA open-source SRE framework)",
+      "type": "docs",
+      "authors": "NSA Research Directorate",
+      "url": "https://ghidra-sre.org/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.reverse-engineering.re-landscape-tooling",
+      "name": "RE Landscape, Workflow & Tooling",
+      "description": "Explain what reverse engineering is, the legal and ethical boundaries (rules of engagement, EULAs, safe-handling of live samples), and the categories of tooling — disassemblers, decompilers, debuggers, hex editors, and sandboxes — and choose the right approach for a given binary. The orientation that frames every later skill.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["eagle-ghidra", "sikorski-pma", "uc-malware-re"]
+    },
+    {
+      "id": "sec.reverse-engineering.x86-assembly-for-re",
+      "name": "x86/x86-64 Assembly for Reverse Engineering",
+      "description": "Read x86 and x86-64 assembly fluently — registers, addressing modes, the common instruction set, flags, and the stack — at the level needed to follow execution by eye. Distinct from writing assembly: the goal is recognizing what compiled code does. The literacy underpinning all static and dynamic analysis.",
+      "level": "foundational",
+      "prerequisites": ["sec.reverse-engineering.re-landscape-tooling"],
+      "readings": ["sikorski-pma", "intel-sdm", "rpisec-mbe"]
+    },
+    {
+      "id": "sec.reverse-engineering.executable-formats-abi",
+      "name": "Executable Formats, ABI & Calling Conventions",
+      "description": "Parse the structure of compiled binaries — PE (Windows) and ELF (Linux) headers, sections, imports/exports, and relocations — and apply ABI rules for calling conventions, stack frames, and argument passing to recover function boundaries and signatures from raw bytes.",
+      "level": "foundational",
+      "prerequisites": ["sec.reverse-engineering.x86-assembly-for-re"],
+      "readings": ["sysv-abi", "sikorski-pma", "eagle-ghidra"]
+    },
+    {
+      "id": "sec.reverse-engineering.recognizing-c-constructs",
+      "name": "Recognizing Source Constructs in Assembly",
+      "description": "Map assembly back to high-level source: identify if/else and switch dispatch, loops, function calls, local variables, arrays, structs, and global data in disassembly, and reconstruct the original program logic. The pattern-recognition skill that turns instructions into understood code.",
+      "level": "intermediate",
+      "prerequisites": ["sec.reverse-engineering.executable-formats-abi"],
+      "readings": ["sikorski-pma", "eagle-ghidra", "rpisec-mbe"]
+    },
+    {
+      "id": "sec.reverse-engineering.lab-setup-safe-handling",
+      "name": "Analysis Lab, VMs & Safe Sample Handling",
+      "description": "Build an isolated analysis environment — virtual machines, snapshots, host-only networking, and simulated internet services (INetSim/FakeNet) — and practice safe transfer, detonation, and disposal of live malware without infecting the host or leaking samples. The safety prerequisite for any dynamic work.",
+      "level": "foundational",
+      "prerequisites": ["sec.reverse-engineering.re-landscape-tooling"],
+      "readings": ["sikorski-pma", "ligh-malware-cookbook", "uc-malware-re"]
+    },
+    {
+      "id": "sec.reverse-engineering.basic-static-analysis",
+      "name": "Basic Static Analysis & Triage",
+      "description": "Triage an unknown binary without running it: hashing and AV/VirusTotal lookups, strings and embedded resources, import/export tables, packer detection, and writing YARA signatures to classify and family-match samples. The fast first pass that scopes deeper analysis.",
+      "level": "intermediate",
+      "prerequisites": ["sec.reverse-engineering.executable-formats-abi"],
+      "readings": ["sikorski-pma", "yara-docs", "ligh-malware-cookbook"]
+    },
+    {
+      "id": "sec.reverse-engineering.basic-dynamic-analysis",
+      "name": "Basic Dynamic Analysis & Behavioral Monitoring",
+      "description": "Detonate a sample in a sandbox and observe behavior with process, file, registry, and network monitors (Procmon, Process Hacker, Wireshark, automated sandboxes) to capture indicators of compromise and host/network artifacts without reading a single instruction.",
+      "level": "intermediate",
+      "prerequisites": ["sec.reverse-engineering.lab-setup-safe-handling", "sec.reverse-engineering.basic-static-analysis"],
+      "readings": ["sikorski-pma", "ligh-malware-cookbook", "uc-malware-re"]
+    },
+    {
+      "id": "sec.reverse-engineering.disassembly-decompilation",
+      "name": "Advanced Static Analysis: Disassemblers & Decompilers",
+      "description": "Drive a professional SRE platform (Ghidra, IDA Pro) to navigate disassembly and decompiler output: rename and retype variables, define structs and enums, follow cross-references and call graphs, and iteratively annotate a binary into readable pseudo-C. The core advanced-static workflow.",
+      "level": "advanced",
+      "prerequisites": ["sec.reverse-engineering.recognizing-c-constructs"],
+      "readings": ["eagle-ghidra", "eagle-ida-book", "ghidra-docs"]
+    },
+    {
+      "id": "sec.reverse-engineering.debugging-dynamic-tracing",
+      "name": "Debugging & Dynamic Tracing",
+      "description": "Use user-mode and kernel debuggers (x64dbg/OllyDbg, WinDbg, GDB) to set breakpoints, single-step, inspect and modify memory and registers, patch live code, and drive execution through branches that static analysis cannot resolve. Bridges static understanding with runtime ground truth.",
+      "level": "advanced",
+      "prerequisites": ["sec.reverse-engineering.disassembly-decompilation", "sec.reverse-engineering.basic-dynamic-analysis"],
+      "readings": ["sikorski-pma", "rpisec-mbe", "eagle-ida-book"]
+    },
+    {
+      "id": "sec.reverse-engineering.malware-functionality-c2",
+      "name": "Malware Functionality: Persistence, Injection & C2",
+      "description": "Recognize and reconstruct malware capabilities from code: persistence mechanisms, process injection and hooking, privilege escalation, keylogging, data encoding/exfiltration, and command-and-control protocols, then derive network and host signatures. Turns a disassembly into a behavioral report.",
+      "level": "advanced",
+      "prerequisites": ["sec.reverse-engineering.debugging-dynamic-tracing"],
+      "readings": ["sikorski-pma", "ligh-malware-cookbook", "uc-malware-re"]
+    },
+    {
+      "id": "sec.reverse-engineering.anti-analysis-evasion",
+      "name": "Anti-Analysis: Anti-Disassembly, Anti-Debug & Anti-VM",
+      "description": "Detect and defeat techniques malware uses to resist analysis — anti-disassembly tricks, anti-debugging checks, timing and VM/sandbox detection, and obfuscated/encoded data — and patch or script around them to force the sample to reveal its true behavior.",
+      "level": "advanced",
+      "prerequisites": ["sec.reverse-engineering.malware-functionality-c2"],
+      "readings": ["sikorski-pma", "eagle-ida-book", "uc-malware-re"]
+    },
+    {
+      "id": "sec.reverse-engineering.packing-unpacking",
+      "name": "Packers, Crypters & Manual Unpacking",
+      "description": "Identify packed and crypted binaries, understand how runtime packers compress/encrypt and reconstruct the import table, and manually unpack a sample — finding the original entry point, dumping the unpacked image, and rebuilding the IAT — to expose code that static tools cannot read.",
+      "level": "expert",
+      "prerequisites": ["sec.reverse-engineering.anti-analysis-evasion"],
+      "readings": ["sikorski-pma", "eagle-ida-book", "ligh-malware-cookbook"]
+    },
+    {
+      "id": "sec.reverse-engineering.shellcode-exploit-analysis",
+      "name": "Shellcode & Exploit Document Analysis",
+      "description": "Analyze position-independent shellcode and weaponized documents: locate and extract embedded payloads, resolve API hashing, emulate or step through self-loading code, and reconstruct multi-stage delivery. Connects reverse engineering to the exploitation primitives studied in sec.software-security.",
+      "level": "expert",
+      "prerequisites": ["sec.reverse-engineering.packing-unpacking", "sec.software-security"],
+      "readings": ["sikorski-pma", "rpisec-mbe", "ligh-malware-cookbook"]
+    },
+    {
+      "id": "sec.reverse-engineering.memory-forensics",
+      "name": "Memory Forensics for Malware",
+      "description": "Capture and analyze RAM images with a forensics framework (Volatility) to find injected code, hidden processes, hooked kernel structures, and unpacked payloads that exist only in memory — recovering artifacts that disk-based and static analysis miss.",
+      "level": "expert",
+      "prerequisites": ["sec.reverse-engineering.malware-functionality-c2"],
+      "readings": ["art-mem-forensics", "ligh-malware-cookbook", "uc-malware-re"]
+    },
+    {
+      "id": "sec.reverse-engineering.automation-scaling-scripting",
+      "name": "Automating & Scaling Analysis",
+      "description": "Script and extend analysis platforms (Ghidra/IDA APIs, headless batch runs, YARA at scale, automated sandboxes) to handle large sample sets: bulk triage, family clustering, and reproducible deobfuscation. The engineering discipline that turns manual RE into a production malware-analysis pipeline.",
+      "level": "expert",
+      "prerequisites": ["sec.reverse-engineering.disassembly-decompilation", "sec.reverse-engineering.anti-analysis-evasion"],
+      "readings": ["eagle-ghidra", "ghidra-docs", "yara-docs"]
+    }
+  ]
+}

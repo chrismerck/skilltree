@@ -1,0 +1,161 @@
+{
+  "id": "swe.dev-tooling-vcs",
+  "name": "Developer Tooling & Version Control",
+  "description": "The everyday toolchain: version control and branching workflows (Git), build systems and dependency management, debuggers and profilers, linters and formatters, and continuous integration / continuous delivery pipelines.",
+  "sources": [
+    {
+      "slug": "pro-git",
+      "title": "Pro Git (2nd ed.)",
+      "type": "book",
+      "url": "https://git-scm.com/book/en/v2",
+      "authors": "Scott Chacon, Ben Straub"
+    },
+    {
+      "slug": "missing-semester",
+      "title": "MIT: The Missing Semester of Your CS Education",
+      "type": "course",
+      "url": "https://missing.csail.mit.edu/",
+      "authors": "Anish Athalye, Jon Gjengset, Jose Javier Gonzalez Ortiz"
+    },
+    {
+      "slug": "continuous-delivery",
+      "title": "Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/continuous-delivery-reliable/9780321670250/",
+      "authors": "Jez Humble, David Farley"
+    },
+    {
+      "slug": "tlcl",
+      "title": "The Linux Command Line (2nd ed.)",
+      "type": "book",
+      "url": "https://linuxcommand.org/tlcl.php",
+      "authors": "William Shotts"
+    },
+    {
+      "slug": "friedl-regex",
+      "title": "Mastering Regular Expressions (3rd ed.)",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/mastering-regular-expressions/0596528124/",
+      "authors": "Jeffrey E. F. Friedl"
+    },
+    {
+      "slug": "art-of-debugging-gdb",
+      "title": "The Art of Debugging with GDB, DDD, and Eclipse",
+      "type": "book",
+      "url": "https://nostarch.com/debugging.htm",
+      "authors": "Norman Matloff, Peter Jay Salzman"
+    },
+    {
+      "slug": "gregg-systems-performance",
+      "title": "Systems Performance: Enterprise and the Cloud (2nd ed.)",
+      "type": "book",
+      "url": "https://www.brendangregg.com/systems-performance-2nd-edition-book.html",
+      "authors": "Brendan Gregg"
+    },
+    {
+      "slug": "github-actions-docs",
+      "title": "GitHub Actions Documentation",
+      "type": "docs",
+      "url": "https://docs.github.com/en/actions",
+      "authors": "GitHub"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.dev-tooling-vcs.shell-cli-fluency",
+      "name": "Shell & Command-Line Fluency",
+      "description": "Drive a Unix shell fluently: navigate the filesystem, compose commands with pipes and redirection, manage processes and job control, and write small shell scripts (variables, conditionals, loops, exit codes) to automate repetitive tasks. The learner can solve everyday work at the terminal instead of reaching for a GUI.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["missing-semester", "tlcl"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.text-processing-regex",
+      "name": "Text Processing & Regular Expressions",
+      "description": "Search and transform structured and unstructured text using regular expressions and the classic stream tools (grep, sed, awk, sort, uniq, cut), building pipelines that extract, filter, and reshape logs and data. The learner can turn raw text into the exact answer they need.",
+      "level": "foundational",
+      "prerequisites": ["swe.dev-tooling-vcs.shell-cli-fluency"],
+      "readings": ["missing-semester", "friedl-regex"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.dev-environment-dotfiles",
+      "name": "Development Environment, Editors & Dotfiles",
+      "description": "Build a productive, portable workstation: edit code efficiently in a modal editor or IDE (motions, multi-file navigation, refactoring affordances), customize the shell and tools through version-controlled dotfiles, manage SSH keys and remote sessions, and use terminal multiplexers to move quickly. The learner can reproduce their tuned environment on any new machine.",
+      "level": "foundational",
+      "prerequisites": ["swe.dev-tooling-vcs.shell-cli-fluency"],
+      "readings": ["missing-semester"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.git-fundamentals",
+      "name": "Git Fundamentals & the Commit Model",
+      "description": "Understand Git's snapshot-based object model (blobs, trees, commits, refs) and use the everyday workflow with confidence: initialize and clone repositories, stage and commit changes, write good commit messages, inspect history with log/diff/blame, ignore files, and undo mistakes in the working tree, index, and history. The learner can track their own work as an explicit graph of snapshots.",
+      "level": "foundational",
+      "prerequisites": ["swe.dev-tooling-vcs.shell-cli-fluency"],
+      "readings": ["pro-git", "missing-semester"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.branching-merging",
+      "name": "Branching & Merging",
+      "description": "Use branches as cheap, throwaway lines of development: create and switch branches, perform fast-forward and three-way merges, resolve merge conflicts deliberately, stash work in progress, and tag releases. The learner can develop several changes in parallel and integrate them cleanly into a mainline.",
+      "level": "intermediate",
+      "prerequisites": ["swe.dev-tooling-vcs.git-fundamentals"],
+      "readings": ["pro-git"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.distributed-collaboration-workflows",
+      "name": "Distributed Collaboration with Git",
+      "description": "Collaborate through remotes and a forge (GitHub/GitLab): fetch, pull, and push; work with forks, upstreams, and tracking branches; open and review pull/merge requests; and operate within a team's branching convention as a contributor. For the team-scale choice and operation of a branching strategy (GitFlow, GitHub Flow, trunk-based), see sys.infrastructure-devops.branching-strategies.",
+      "level": "intermediate",
+      "prerequisites": ["swe.dev-tooling-vcs.branching-merging"],
+      "readings": ["pro-git"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.build-systems-dependency-management",
+      "name": "Local Build Systems & Dependency Management",
+      "description": "Build a project reproducibly on your own machine: invoke and write rules for a build tool (make and a language-native builder), declare third-party dependencies, and pin them with lock files and semantic-version constraints so a clean checkout builds identically. For team-scale build automation, artifact repositories, and reproducible CI builds, see sys.infrastructure-devops.build-automation-dependency-management.",
+      "level": "intermediate",
+      "prerequisites": ["swe.dev-tooling-vcs.shell-cli-fluency"],
+      "readings": ["missing-semester"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.debuggers",
+      "name": "Interactive Debugging with Debuggers",
+      "description": "Diagnose defects with the right instrument instead of guesswork: use structured logging, drive an interactive source-level debugger (gdb/lldb/pdb) to set breakpoints and watchpoints, step through execution, inspect the call stack and variables, diagnose crashes from core dumps and stack traces, and reach for tools like strace and valgrind to observe system calls and memory errors. The learner can localize a root cause methodically.",
+      "level": "intermediate",
+      "prerequisites": ["swe.dev-tooling-vcs.shell-cli-fluency"],
+      "readings": ["missing-semester", "art-of-debugging-gdb"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.linters-formatters",
+      "name": "Linters, Formatters & Static Analysis",
+      "description": "Keep code clean and catch defects before runtime: run autoformatters (prettier, black, gofmt) for consistent style, configure linters and type checkers to flag bugs and bad patterns, and wire these checks into editor-save and pre-commit hooks so standards are enforced automatically. The learner can set up a project so a whole team's code stays consistent and statically vetted.",
+      "level": "intermediate",
+      "prerequisites": ["swe.dev-tooling-vcs.dev-environment-dotfiles", "swe.dev-tooling-vcs.git-fundamentals"],
+      "readings": ["missing-semester"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.profiling-performance-tooling",
+      "name": "Profiling & Performance Tooling",
+      "description": "Find out where a program actually spends its time and memory: distinguish sampling from tracing profilers, profile CPU, allocation, and per-line hot spots, read flame graphs, and use system monitoring tools (htop, perf, iostat, lsof) to attribute load to CPU, memory, disk, and network. The learner can measure before optimizing and target the true bottleneck.",
+      "level": "advanced",
+      "prerequisites": ["swe.dev-tooling-vcs.debuggers"],
+      "readings": ["missing-semester", "gregg-systems-performance"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.git-history-recovery",
+      "name": "Advanced Git: History Rewriting & Recovery",
+      "description": "Wield Git's advanced tools safely: curate a clean history with interactive rebase, squash, cherry-pick, and amend; understand reset and the difference between the working tree, index, and HEAD; recover apparently-lost work via the reflog; and locate a regression with git bisect. The learner can reshape and rescue history while understanding the danger of rewriting shared branches.",
+      "level": "advanced",
+      "prerequisites": ["swe.dev-tooling-vcs.distributed-collaboration-workflows"],
+      "readings": ["pro-git", "missing-semester"]
+    },
+    {
+      "id": "swe.dev-tooling-vcs.ci-workflow-as-contributor",
+      "name": "Authoring CI Checks as a Contributor",
+      "description": "Participate in continuous integration from the developer's side: read a CI configuration, add or edit a workflow file that builds, lints, and runs tests on every push, interpret failing status checks and logs, and reproduce a CI failure locally before pushing again. For designing the team's pipeline, deployment stages, and continuous delivery, see the Infrastructure & DevOps domain (sys.infrastructure-devops.continuous-integration and sys.infrastructure-devops.deployment-pipeline).",
+      "level": "advanced",
+      "prerequisites": ["swe.dev-tooling-vcs.build-systems-dependency-management", "swe.dev-tooling-vcs.linters-formatters", "swe.testing-quality"],
+      "readings": ["github-actions-docs", "continuous-delivery"]
+    }
+  ]
+}

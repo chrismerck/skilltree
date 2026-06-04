@@ -1,0 +1,126 @@
+{
+  "id": "ee.signals-systems",
+  "name": "Signals & Systems",
+  "description": "Continuous- and discrete-time linear time-invariant systems, convolution, Fourier series and transforms, Laplace and z-transforms, sampling, and frequency-domain analysis — the analytical core shared by communications, control, and DSP.",
+  "sources": [
+    {
+      "slug": "oppenheim-willsky",
+      "title": "Signals and Systems",
+      "authors": "Alan V. Oppenheim, Alan S. Willsky & S. Hamid Nawab",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/signals-and-systems/P200000003155"
+    },
+    {
+      "slug": "lathi-linear-systems",
+      "title": "Linear Systems and Signals",
+      "authors": "B. P. Lathi & Roger Green",
+      "type": "book",
+      "url": "https://global.oup.com/ushe/product/linear-systems-and-signals-9780190200176"
+    },
+    {
+      "slug": "mit-6003-signals",
+      "title": "6.003 Signals and Systems (OpenCourseWare)",
+      "authors": "MIT EECS",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.signals-systems.signal-fundamentals",
+      "name": "Signals & Independent-Variable Transformations",
+      "description": "Represent and manipulate continuous- and discrete-time signals — including complex exponentials, sinusoids, and the unit impulse/step — and apply time-shift, time-scaling, and time-reversal transformations along with even/odd, periodic, and energy/power decompositions.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.system-properties",
+      "name": "System Properties & the LTI Class",
+      "description": "Classify continuous- and discrete-time systems by memory, causality, stability (BIBO), time-invariance, and linearity, and recognize why the linear time-invariant (LTI) class admits a complete impulse-response and transform-based characterization.",
+      "level": "foundational",
+      "prerequisites": ["ee.signals-systems.signal-fundamentals"],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.convolution",
+      "name": "Impulse Response & Convolution",
+      "description": "Characterize an LTI system by its impulse response and compute system outputs via the convolution sum (DT) and convolution integral (CT), using convolution properties (commutativity, associativity, distributivity) to analyze series and parallel interconnections.",
+      "level": "foundational",
+      "prerequisites": ["ee.signals-systems.system-properties"],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.lccde",
+      "name": "Differential & Difference Equation Models",
+      "description": "Model LTI systems with linear constant-coefficient differential and difference equations, solve for the zero-input and zero-state responses, and connect natural/forced responses and system modes to block-diagram and feedback realizations.",
+      "level": "intermediate",
+      "prerequisites": ["ee.signals-systems.convolution"],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.fourier-series",
+      "name": "Continuous-Time Fourier Series",
+      "description": "Represent periodic continuous-time signals as sums of harmonically related complex exponentials, compute Fourier series coefficients, reason about convergence (Gibbs phenomenon), and use the eigenfunction property of complex exponentials in LTI systems.",
+      "level": "intermediate",
+      "prerequisites": ["ee.signals-systems.convolution"],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.fourier-transform-ct",
+      "name": "Continuous-Time Fourier Transform",
+      "description": "Apply the continuous-time Fourier transform to aperiodic (and periodic) signals, use its core properties — linearity, time/frequency shifting, scaling, duality, convolution, and multiplication — and analyze LTI systems through their frequency response.",
+      "level": "intermediate",
+      "prerequisites": ["ee.signals-systems.fourier-series"],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.dt-fourier",
+      "name": "Discrete-Time Fourier Series & Transform",
+      "description": "Build the discrete-time Fourier series and discrete-time Fourier transform (DTFT) for periodic and aperiodic sequences, exploit their 2π-periodicity and property tables, and analyze discrete-time LTI systems in the frequency domain.",
+      "level": "intermediate",
+      "prerequisites": ["ee.signals-systems.fourier-transform-ct"],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.frequency-response-filtering",
+      "name": "Frequency Response & Filtering",
+      "description": "Interpret a system's frequency response via its magnitude and phase, distinguish ideal from non-ideal frequency-selective filters, analyze first- and second-order systems, and relate time-domain behavior (rise time, ringing) to frequency-domain shape.",
+      "level": "intermediate",
+      "prerequisites": ["ee.signals-systems.dt-fourier"],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.sampling",
+      "name": "Sampling & Reconstruction",
+      "description": "Apply the Nyquist sampling theorem to bridge continuous- and discrete-time signals, reconstruct signals by interpolation, diagnose and avoid aliasing through undersampling, and reason about discrete-time processing of continuous-time signals.",
+      "level": "advanced",
+      "prerequisites": ["ee.signals-systems.frequency-response-filtering"],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.laplace-transform",
+      "name": "Laplace Transform & System Functions",
+      "description": "Use the (bilateral and unilateral) Laplace transform with its region of convergence to analyze continuous-time LTI systems, evaluate the frequency response from pole-zero plots, and use system-function algebra and block diagrams to assess stability and causality.",
+      "level": "advanced",
+      "prerequisites": ["ee.signals-systems.fourier-transform-ct", "ee.signals-systems.lccde"],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.z-transform",
+      "name": "z-Transform & Discrete System Analysis",
+      "description": "Use the (bilateral and unilateral) z-transform with its region of convergence to analyze discrete-time LTI systems, perform inverse transforms, evaluate frequency response from the pole-zero plot, and reason about stability and causality of discrete systems.",
+      "level": "advanced",
+      "prerequisites": ["ee.signals-systems.dt-fourier", "ee.signals-systems.lccde"],
+      "readings": ["oppenheim-willsky", "lathi-linear-systems", "mit-6003-signals"]
+    },
+    {
+      "id": "ee.signals-systems.state-space",
+      "name": "State-Space Representation of LTI Systems",
+      "description": "Represent continuous- and discrete-time LTI systems in state-variable form, derive state equations from differential/difference equations, solve them via the state-transition matrix, and assess controllability and observability and the link to transfer-function models.",
+      "level": "advanced",
+      "prerequisites": ["ee.signals-systems.laplace-transform", "ee.signals-systems.z-transform"],
+      "readings": ["lathi-linear-systems"]
+    }
+  ]
+}

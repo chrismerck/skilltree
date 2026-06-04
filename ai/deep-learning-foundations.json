@@ -1,0 +1,231 @@
+{
+  "id": "ai.deep-learning-foundations",
+  "name": "Deep Learning Foundations",
+  "description": "Neural network building blocks and the training recipe: feedforward and convolutional networks, activations, regularization and normalization, optimization (SGD, Adam), and practical training methodology.",
+  "sources": [
+    {
+      "slug": "goodfellow-dl-part2",
+      "title": "Deep Learning, Part II: Modern Practical Deep Networks (feedforward, regularization, optimization, convolutional nets, practical methodology)",
+      "type": "book",
+      "url": "https://www.deeplearningbook.org/contents/TOC.html",
+      "authors": "Goodfellow, Bengio & Courville"
+    },
+    {
+      "slug": "cmu-11785",
+      "title": "11-785 Introduction to Deep Learning (lectures)",
+      "type": "course",
+      "url": "https://deeplearning.cs.cmu.edu/",
+      "authors": "Carnegie Mellon University"
+    },
+    {
+      "slug": "cs231n-notes",
+      "title": "CS231n: Deep Learning for Computer Vision — Course Notes (neural networks, backprop, CNNs, training)",
+      "type": "lectures",
+      "url": "https://cs231n.github.io/",
+      "authors": "Stanford University (Karpathy, Li, Johnson et al.)"
+    },
+    {
+      "slug": "krizhevsky-alexnet",
+      "title": "ImageNet Classification with Deep Convolutional Neural Networks (AlexNet)",
+      "type": "paper",
+      "url": "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks",
+      "authors": "Krizhevsky, Sutskever & Hinton"
+    },
+    {
+      "slug": "kingma-adam",
+      "title": "Adam: A Method for Stochastic Optimization",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1412.6980",
+      "authors": "Kingma & Ba"
+    },
+    {
+      "slug": "he-init-prelu",
+      "title": "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification (PReLU & He initialization)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1502.01852",
+      "authors": "He, Zhang, Ren & Sun"
+    },
+    {
+      "slug": "srivastava-dropout",
+      "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+      "type": "paper",
+      "url": "https://jmlr.org/papers/v15/srivastava14a.html",
+      "authors": "Srivastava, Hinton, Krizhevsky, Sutskever & Salakhutdinov"
+    },
+    {
+      "slug": "ioffe-batchnorm",
+      "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1502.03167",
+      "authors": "Ioffe & Szegedy"
+    },
+    {
+      "slug": "he-resnet",
+      "title": "Deep Residual Learning for Image Recognition (ResNet)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1512.03385",
+      "authors": "He, Zhang, Ren & Sun"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.deep-learning-foundations.feedforward-mlp",
+      "name": "Feedforward Networks & the Multilayer Perceptron",
+      "description": "Build a feedforward network as a stack of affine transformations and nonlinearities, and explain how depth and width yield a universal function approximator. Implement a forward pass that maps inputs to outputs through hidden layers.",
+      "level": "foundational",
+      "prerequisites": [
+        "ai.math-of-intelligence.computational-graphs-backpropagation"
+      ],
+      "readings": [
+        "goodfellow-dl-part2",
+        "cmu-11785",
+        "cs231n-notes"
+      ]
+    },
+    {
+      "id": "ai.deep-learning-foundations.activations-output-units-losses",
+      "name": "Activation Functions, Output Units & Loss Functions",
+      "description": "Choose hidden activations (ReLU, leaky/parametric ReLU, GELU, sigmoid, tanh) and matching output units (linear, sigmoid, softmax) with their loss functions (MSE, binary/categorical cross-entropy). Explain saturation, dead units, and why ReLU-family units dominate deep nets.",
+      "level": "foundational",
+      "prerequisites": [
+        "ai.deep-learning-foundations.feedforward-mlp"
+      ],
+      "readings": [
+        "goodfellow-dl-part2",
+        "he-init-prelu",
+        "cs231n-notes"
+      ]
+    },
+    {
+      "id": "ai.deep-learning-foundations.backprop-in-practice",
+      "name": "Backpropagation in Practice",
+      "description": "Apply backpropagation to train real networks: organize forward/backward passes, verify gradients with numerical gradient checking, and diagnose vanishing and exploding gradients. Focuses on the practical and diagnostic use of backprop rather than re-deriving the chain rule (owned by Math of Intelligence).",
+      "level": "intermediate",
+      "prerequisites": [
+        "ai.deep-learning-foundations.activations-output-units-losses",
+        "ai.math-of-intelligence.automatic-differentiation"
+      ],
+      "readings": [
+        "goodfellow-dl-part2",
+        "cmu-11785",
+        "cs231n-notes"
+      ]
+    },
+    {
+      "id": "ai.deep-learning-foundations.weight-initialization",
+      "name": "Weight Initialization",
+      "description": "Initialize network weights to preserve activation and gradient variance across layers using Xavier/Glorot and He/Kaiming schemes, and explain why all-zero or poorly scaled initialization breaks training. Match initialization to the chosen activation function.",
+      "level": "intermediate",
+      "prerequisites": [
+        "ai.deep-learning-foundations.backprop-in-practice"
+      ],
+      "readings": [
+        "he-init-prelu",
+        "goodfellow-dl-part2",
+        "cs231n-notes"
+      ]
+    },
+    {
+      "id": "ai.deep-learning-foundations.sgd-momentum",
+      "name": "Stochastic Gradient Descent & Momentum",
+      "description": "Train networks with minibatch stochastic gradient descent, reasoning about batch size, learning rate, and the noise/variance tradeoff, and accelerate convergence with classical and Nesterov momentum. Explain how SGD navigates non-convex loss surfaces.",
+      "level": "intermediate",
+      "prerequisites": [
+        "ai.deep-learning-foundations.backprop-in-practice",
+        "ai.math-of-intelligence.continuous-optimization-gradient-descent"
+      ],
+      "readings": [
+        "goodfellow-dl-part2",
+        "cmu-11785",
+        "cs231n-notes"
+      ]
+    },
+    {
+      "id": "ai.deep-learning-foundations.adaptive-optimizers",
+      "name": "Adaptive Optimizers & Learning-Rate Schedules",
+      "description": "Apply adaptive per-parameter optimizers (AdaGrad, RMSProp, Adam, AdamW) and learning-rate schedules (warmup, step/cosine decay) to train deep models robustly. Explain how Adam combines momentum with adaptive scaling and when to prefer plain SGD.",
+      "level": "intermediate",
+      "prerequisites": [
+        "ai.deep-learning-foundations.sgd-momentum"
+      ],
+      "readings": [
+        "kingma-adam",
+        "goodfellow-dl-part2",
+        "cs231n-notes"
+      ]
+    },
+    {
+      "id": "ai.deep-learning-foundations.regularization",
+      "name": "Regularization for Deep Learning",
+      "description": "Combat overfitting with weight decay (L2/L1), dropout, early stopping, label smoothing, and data augmentation, and explain each as a constraint on model capacity or an injection of noise. Tune regularization strength against the bias-variance tradeoff.",
+      "level": "intermediate",
+      "prerequisites": [
+        "ai.deep-learning-foundations.sgd-momentum",
+        "ai.classical-machine-learning.bias-variance-generalization"
+      ],
+      "readings": [
+        "srivastava-dropout",
+        "goodfellow-dl-part2",
+        "cs231n-notes"
+      ]
+    },
+    {
+      "id": "ai.deep-learning-foundations.normalization-layers",
+      "name": "Normalization Layers",
+      "description": "Insert batch, layer, group, and instance normalization to stabilize and accelerate training, and explain how normalizing activations smooths the loss landscape and reduces sensitivity to initialization. Reason about train/inference differences and where normalization sits relative to the nonlinearity.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.deep-learning-foundations.weight-initialization",
+        "ai.deep-learning-foundations.regularization"
+      ],
+      "readings": [
+        "ioffe-batchnorm",
+        "goodfellow-dl-part2",
+        "cs231n-notes"
+      ]
+    },
+    {
+      "id": "ai.deep-learning-foundations.convolutional-networks",
+      "name": "Convolutional Neural Networks",
+      "description": "Build CNNs from convolution, pooling, stride, and padding, exploiting parameter sharing and translation equivariance for grid-structured data. Reason about receptive fields and channel/spatial dimensions through a vision pipeline.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.deep-learning-foundations.normalization-layers"
+      ],
+      "readings": [
+        "krizhevsky-alexnet",
+        "goodfellow-dl-part2",
+        "cs231n-notes"
+      ]
+    },
+    {
+      "id": "ai.deep-learning-foundations.deep-architectures-residual",
+      "name": "Deep Architectures & Residual Connections",
+      "description": "Compose deep convolutional architectures (AlexNet, VGG, Inception, ResNet) and use skip/residual connections to train very deep networks by preserving gradient flow. Explain the degradation problem that residual learning solves.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.deep-learning-foundations.convolutional-networks"
+      ],
+      "readings": [
+        "he-resnet",
+        "krizhevsky-alexnet",
+        "cs231n-notes"
+      ]
+    },
+    {
+      "id": "ai.deep-learning-foundations.practical-training-methodology",
+      "name": "Practical Training Methodology & Hyperparameter Tuning",
+      "description": "Run a disciplined training workflow: establish baselines, monitor train/validation curves, diagnose under- vs overfitting, and tune hyperparameters (learning rate, batch size, capacity, regularization) systematically. Decide which knob to turn next from error analysis rather than guesswork.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.deep-learning-foundations.adaptive-optimizers",
+        "ai.deep-learning-foundations.deep-architectures-residual"
+      ],
+      "readings": [
+        "goodfellow-dl-part2",
+        "cmu-11785",
+        "cs231n-notes"
+      ]
+    }
+  ]
+}

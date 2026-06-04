@@ -1,0 +1,154 @@
+{
+  "id": "math.probability",
+  "name": "Probability Theory",
+  "description": "The mathematics of randomness: probability spaces, random variables, distributions, expectation, limit theorems (law of large numbers, central limit theorem), Markov chains, and an introduction to stochastic processes. The theoretical basis for statistics and information theory.",
+  "sources": [
+    {
+      "slug": "ross-probability",
+      "title": "A First Course in Probability",
+      "type": "book",
+      "authors": "Sheldon Ross",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/first-course-in-probability-a/P200000006334"
+    },
+    {
+      "slug": "durrett-probability",
+      "title": "Probability: Theory and Examples",
+      "type": "book",
+      "authors": "Rick Durrett",
+      "url": "https://services.math.duke.edu/~rtd/PTE/pte.html"
+    },
+    {
+      "slug": "blitzstein-hwang",
+      "title": "Introduction to Probability",
+      "type": "book",
+      "authors": "Joseph K. Blitzstein, Jessica Hwang",
+      "url": "https://projects.iq.harvard.edu/stat110/home"
+    },
+    {
+      "slug": "grimmett-stirzaker",
+      "title": "Probability and Random Processes",
+      "type": "book",
+      "authors": "Geoffrey Grimmett, David Stirzaker",
+      "url": "https://global.oup.com/academic/product/probability-and-random-processes-9780198572220"
+    },
+    {
+      "slug": "billingsley-probability",
+      "title": "Probability and Measure",
+      "type": "book",
+      "authors": "Patrick Billingsley",
+      "url": "https://www.wiley.com/en-us/Probability+and+Measure%2C+Anniversary+Edition-p-9781118122372"
+    },
+    {
+      "slug": "norris-markov-chains",
+      "title": "Markov Chains",
+      "type": "book",
+      "authors": "James R. Norris",
+      "url": "https://www.cambridge.org/core/books/markov-chains/A3F966B10633A32C8F06F37158031739"
+    },
+    {
+      "slug": "bertsekas-tsitsiklis",
+      "title": "Introduction to Probability",
+      "type": "book",
+      "authors": "Dimitri P. Bertsekas, John N. Tsitsiklis",
+      "url": "http://www.athenasc.com/probbook.html"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.probability.spaces-axioms",
+      "name": "Probability Spaces & the Axioms",
+      "description": "Model a random experiment as a sample space with events and a probability measure, and derive consequences of Kolmogorov's axioms such as inclusion-exclusion, monotonicity, and continuity of probability. Foundation for all rigorous probabilistic reasoning.",
+      "level": "foundational",
+      "prerequisites": ["math.foundations-proof"],
+      "readings": ["blitzstein-hwang", "ross-probability", "bertsekas-tsitsiklis"]
+    },
+    {
+      "id": "math.probability.combinatorics-counting",
+      "name": "Combinatorial Probability & Counting",
+      "description": "Compute probabilities in equiprobable sample spaces using permutations, combinations, the multiplication and addition rules, and the inclusion-exclusion principle. The toolkit for classical finite probability problems.",
+      "level": "foundational",
+      "prerequisites": ["math.probability.spaces-axioms", "math.discrete-combinatorics"],
+      "readings": ["ross-probability", "blitzstein-hwang"]
+    },
+    {
+      "id": "math.probability.conditional-independence",
+      "name": "Conditional Probability & Independence",
+      "description": "Apply the definition of conditional probability, the multiplication rule, the law of total probability, and Bayes' theorem, and reason correctly about independence and conditional independence of events. The core of probabilistic updating and inference.",
+      "level": "foundational",
+      "prerequisites": ["math.probability.spaces-axioms"],
+      "readings": ["blitzstein-hwang", "ross-probability", "bertsekas-tsitsiklis"]
+    },
+    {
+      "id": "math.probability.random-variables-distributions",
+      "name": "Random Variables & Distributions",
+      "description": "Define discrete and continuous random variables and work fluently with probability mass functions, density functions, and cumulative distribution functions, including the standard families (Bernoulli, binomial, geometric, Poisson, uniform, exponential, normal, gamma, beta). The working vocabulary of applied probability.",
+      "level": "foundational",
+      "prerequisites": ["math.probability.conditional-independence", "math.calculus"],
+      "readings": ["blitzstein-hwang", "ross-probability", "bertsekas-tsitsiklis"]
+    },
+    {
+      "id": "math.probability.expectation-moments",
+      "name": "Expectation, Variance & Moments",
+      "description": "Compute expectations, variances, higher moments, and covariances; apply linearity of expectation, the law of the unconscious statistician, and standard inequalities (Markov, Chebyshev, Jensen, Cauchy-Schwarz). The quantitative summaries that drive most probabilistic estimates.",
+      "level": "intermediate",
+      "prerequisites": ["math.probability.random-variables-distributions"],
+      "readings": ["blitzstein-hwang", "ross-probability", "grimmett-stirzaker"]
+    },
+    {
+      "id": "math.probability.joint-distributions-transformations",
+      "name": "Joint Distributions & Transformations",
+      "description": "Handle multiple random variables via joint, marginal, and conditional distributions; compute distributions of sums and functions of random variables using convolution and the change-of-variables (Jacobian) method; and work with multivariate normal vectors. The bridge from univariate to multivariate randomness.",
+      "level": "intermediate",
+      "prerequisites": ["math.probability.expectation-moments", "math.linear-algebra"],
+      "readings": ["blitzstein-hwang", "ross-probability", "grimmett-stirzaker"]
+    },
+    {
+      "id": "math.probability.generating-characteristic-functions",
+      "name": "Generating & Characteristic Functions",
+      "description": "Use probability generating functions, moment generating functions, and characteristic functions to compute moments, identify distributions, and analyze sums of independent random variables via products of transforms. The analytic engine behind limit theorems.",
+      "level": "intermediate",
+      "prerequisites": ["math.probability.joint-distributions-transformations"],
+      "readings": ["grimmett-stirzaker", "ross-probability", "durrett-probability"]
+    },
+    {
+      "id": "math.probability.convergence-limit-theorems",
+      "name": "Convergence & Limit Theorems",
+      "description": "Distinguish the modes of convergence (almost sure, in probability, in L^p, in distribution) and apply the weak and strong laws of large numbers and the central limit theorem, including the Borel-Cantelli lemmas. The theoretical justification for statistical estimation and Monte Carlo methods.",
+      "level": "advanced",
+      "prerequisites": ["math.probability.generating-characteristic-functions"],
+      "readings": ["ross-probability", "grimmett-stirzaker", "blitzstein-hwang"]
+    },
+    {
+      "id": "math.probability.markov-chains",
+      "name": "Markov Chains",
+      "description": "Model memoryless dynamics with discrete-time Markov chains: build transition matrices, classify states (recurrence, transience, periodicity), and compute stationary distributions and limiting behavior via the ergodic theorem. Underpins MCMC, queueing, and randomized algorithms.",
+      "level": "intermediate",
+      "prerequisites": ["math.probability.conditional-independence", "math.linear-algebra"],
+      "readings": ["norris-markov-chains", "blitzstein-hwang", "grimmett-stirzaker"]
+    },
+    {
+      "id": "math.probability.stochastic-processes-intro",
+      "name": "Introduction to Stochastic Processes",
+      "description": "Analyze fundamental continuous-parameter random processes: Poisson processes and their interarrival/order-statistics structure, continuous-time Markov chains, and the definition and basic properties of Brownian motion. The entry point to the theory of random processes used across queueing, finance, and the physical sciences.",
+      "level": "advanced",
+      "prerequisites": ["math.probability.markov-chains", "math.probability.convergence-limit-theorems"],
+      "readings": ["grimmett-stirzaker", "durrett-probability", "ross-probability"]
+    },
+    {
+      "id": "math.probability.measure-theoretic-foundations",
+      "name": "Measure-Theoretic Foundations of Probability",
+      "description": "Build probability on rigorous measure theory: sigma-algebras, measures, measurable functions as random variables, the Lebesgue integral as expectation, product measures and Fubini's theorem, and the Radon-Nikodym derivative. The rigorous footing required for graduate probability and advanced stochastics.",
+      "level": "expert",
+      "prerequisites": ["math.probability.convergence-limit-theorems", "math.real-complex-analysis"],
+      "readings": ["durrett-probability", "billingsley-probability"]
+    },
+    {
+      "id": "math.probability.conditional-expectation-martingales",
+      "name": "Conditional Expectation & Martingales",
+      "description": "Compute and apply conditional expectation as a random variable, including the tower property and conditional variance; define martingales and apply Doob's inequalities, the optional stopping theorem, and martingale convergence. Central to modern probability and to stochastic finance.",
+      "level": "expert",
+      "prerequisites": ["math.probability.measure-theoretic-foundations"],
+      "readings": ["durrett-probability", "grimmett-stirzaker", "billingsley-probability"]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "swe.refactoring-maintenance",
+  "name": "Refactoring & Legacy Maintenance",
+  "description": "Improving the design of existing code safely through behavior-preserving transformations, managing technical debt, reading and changing unfamiliar code, and bringing untested legacy systems under test.",
+  "sources": [
+    {
+      "slug": "refactoring",
+      "title": "Refactoring: Improving the Design of Existing Code (2nd ed.)",
+      "type": "book",
+      "url": "https://martinfowler.com/books/refactoring.html",
+      "authors": "Martin Fowler"
+    },
+    {
+      "slug": "working-effectively-legacy",
+      "title": "Working Effectively with Legacy Code",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/working-effectively-with/0131177052/",
+      "authors": "Michael Feathers"
+    },
+    {
+      "slug": "clean-code",
+      "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/clean-code-a/9780136083238/",
+      "authors": "Robert C. Martin"
+    },
+    {
+      "slug": "refactoring-catalog",
+      "title": "Refactoring Catalog (online companion to Refactoring 2nd ed.)",
+      "type": "docs",
+      "url": "https://refactoring.com/catalog/",
+      "authors": "Martin Fowler"
+    },
+    {
+      "slug": "design-smells-tech-debt",
+      "title": "Refactoring for Software Design Smells: Managing Technical Debt",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/refactoring-for-software/9780128013977/",
+      "authors": "Girish Suryanarayana, Ganesh Samarthyam, Tushar Sharma"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.refactoring-maintenance.what-is-refactoring",
+      "name": "What Refactoring Is (and Isn't)",
+      "description": "Define refactoring as a disciplined, behavior-preserving change to internal structure, distinguish it from adding features or fixing bugs, and articulate when to refactor (the rule of three, preparatory, comprehension, and litter-pickup refactoring) and when to stop.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["refactoring"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.recognizing-code-smells",
+      "name": "Recognizing Code Smells",
+      "description": "Diagnose the named symptoms of poor design — duplicated code, long functions, large classes, long parameter lists, feature envy, primitive obsession, shotgun surgery, and divergent change — and map each smell to the refactorings that address it.",
+      "level": "foundational",
+      "prerequisites": ["swe.refactoring-maintenance.what-is-refactoring"],
+      "readings": ["refactoring", "clean-code"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.tests-as-safety-net",
+      "name": "Building a Test Safety Net",
+      "description": "Establish fast, self-checking tests around the code about to change so that any behavior regression is caught immediately, treating a green test suite as the precondition that makes refactoring safe rather than risky.",
+      "level": "foundational",
+      "prerequisites": ["swe.refactoring-maintenance.what-is-refactoring"],
+      "readings": ["refactoring", "working-effectively-legacy"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.core-refactoring-catalog",
+      "name": "Core Refactoring Moves",
+      "description": "Apply the everyday composing-method refactorings — Extract/Inline Function, Extract Variable, Rename, Change Function Declaration, Encapsulate Variable, and Replace Temp with Query — as small, mechanical, reversible steps that each leave the suite green.",
+      "level": "intermediate",
+      "prerequisites": ["swe.refactoring-maintenance.recognizing-code-smells", "swe.refactoring-maintenance.tests-as-safety-net"],
+      "readings": ["refactoring", "refactoring-catalog"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.moving-features-organizing-data",
+      "name": "Moving Features & Organizing Data",
+      "description": "Relocate behavior and state to where they belong using Move Function/Field, Extract Class, Inline Class, Encapsulate Record/Collection, Replace Primitive with Object, and Combine Functions into a Class to fix misplaced responsibilities and clarify data ownership.",
+      "level": "intermediate",
+      "prerequisites": ["swe.refactoring-maintenance.core-refactoring-catalog"],
+      "readings": ["refactoring", "refactoring-catalog"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.simplifying-logic-and-inheritance",
+      "name": "Simplifying Conditionals & Inheritance",
+      "description": "Tame tangled control flow and class hierarchies with Decompose Conditional, Replace Nested Conditional with Guard Clauses, Replace Conditional with Polymorphism, Pull Up/Push Down Member, Extract Superclass, and Replace Inheritance with Delegation.",
+      "level": "intermediate",
+      "prerequisites": ["swe.refactoring-maintenance.moving-features-organizing-data"],
+      "readings": ["refactoring", "refactoring-catalog"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.understanding-legacy-code",
+      "name": "Understanding Unfamiliar Code",
+      "description": "Build a working mental model of code you didn't write and that lacks tests, using sketching, scratch refactoring, effect-tracing, and reading by feature, so you can locate the right place to change before touching anything.",
+      "level": "intermediate",
+      "prerequisites": ["swe.refactoring-maintenance.recognizing-code-smells"],
+      "readings": ["working-effectively-legacy"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.characterization-testing",
+      "name": "Characterization Testing",
+      "description": "Pin down the actual present behavior of untested legacy code by writing characterization tests that assert whatever the code currently does, creating the feedback loop needed before any change and converting unknown behavior into documented behavior.",
+      "level": "advanced",
+      "prerequisites": ["swe.refactoring-maintenance.understanding-legacy-code", "swe.refactoring-maintenance.tests-as-safety-net"],
+      "readings": ["working-effectively-legacy"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.seams-dependency-breaking",
+      "name": "Seams & Dependency-Breaking",
+      "description": "Find seams — places where behavior can be altered without editing in place — and apply dependency-breaking techniques (Extract Interface, Parameterize Constructor, Subclass and Override, Extract and Override Call) to get tangled classes into a test harness.",
+      "level": "advanced",
+      "prerequisites": ["swe.refactoring-maintenance.characterization-testing"],
+      "readings": ["working-effectively-legacy"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.legacy-change-algorithm",
+      "name": "Changing Legacy Code Safely",
+      "description": "Drive real changes into legacy systems with Feathers' algorithm — identify change points, find test points and break dependencies, get tests in place, then make the change and refactor — handling sprout/wrap methods and classes when you cannot test in place.",
+      "level": "advanced",
+      "prerequisites": ["swe.refactoring-maintenance.seams-dependency-breaking", "swe.refactoring-maintenance.simplifying-logic-and-inheritance"],
+      "readings": ["working-effectively-legacy"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.managing-technical-debt",
+      "name": "Managing Technical Debt",
+      "description": "Treat design smells and shortcuts as quantifiable technical debt, making deliberate trade-offs about incurring and repaying it, prioritizing remediation by interest and risk, and integrating continuous, opportunistic refactoring into normal delivery rather than as a separate project.",
+      "level": "advanced",
+      "prerequisites": ["swe.refactoring-maintenance.recognizing-code-smells"],
+      "readings": ["design-smells-tech-debt", "refactoring"]
+    },
+    {
+      "id": "swe.refactoring-maintenance.large-scale-refactoring",
+      "name": "Large-Scale & Architectural Refactoring",
+      "description": "Plan and execute refactorings too big for one sitting — branch-by-abstraction, parallel-change (expand/migrate/contract), strangler-fig replacement, and incremental module extraction — keeping the system shippable throughout and coordinating the change across a team.",
+      "level": "expert",
+      "prerequisites": ["swe.refactoring-maintenance.legacy-change-algorithm", "swe.refactoring-maintenance.managing-technical-debt"],
+      "readings": ["refactoring", "design-smells-tech-debt"]
+    }
+  ]
+}

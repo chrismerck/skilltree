@@ -1,0 +1,175 @@
+{
+  "id": "comm.interpersonal-collaboration",
+  "name": "Interpersonal Communication & Collaboration",
+  "description": "Communicating effectively with colleagues: active listening, giving and receiving feedback, difficult and high-stakes conversations, conflict resolution, and the practices of healthy team collaboration.",
+  "sources": [
+    {
+      "slug": "stone-difficult-conversations",
+      "title": "Difficult Conversations: How to Discuss What Matters Most",
+      "type": "book",
+      "url": "https://www.amazon.com/Difficult-Conversations-Discuss-What-Matters/dp/0143118447",
+      "authors": "Douglas Stone, Bruce Patton, Sheila Heen"
+    },
+    {
+      "slug": "patterson-crucial-conversations",
+      "title": "Crucial Conversations: Tools for Talking When Stakes Are High",
+      "type": "book",
+      "url": "https://www.amazon.com/Crucial-Conversations-Tools-Talking-Stakes/dp/1260474186",
+      "authors": "Kerry Patterson, Joseph Grenny, Ron McMillan, Al Switzler"
+    },
+    {
+      "slug": "rosenberg-nvc",
+      "title": "Nonviolent Communication: A Language of Life",
+      "type": "book",
+      "url": "https://www.nonviolentcommunication.com/product/nvc3/",
+      "authors": "Marshall B. Rosenberg"
+    },
+    {
+      "slug": "scott-radical-candor",
+      "title": "Radical Candor: Be a Kick-Ass Boss Without Losing Your Humanity",
+      "type": "book",
+      "url": "https://www.radicalcandor.com/the-book/",
+      "authors": "Kim Scott"
+    },
+    {
+      "slug": "stone-thanks-for-the-feedback",
+      "title": "Thanks for the Feedback: The Science and Art of Receiving Feedback Well",
+      "type": "book",
+      "url": "https://www.stoneandheen.com/thanks-feedback",
+      "authors": "Douglas Stone, Sheila Heen"
+    },
+    {
+      "slug": "lencioni-five-dysfunctions",
+      "title": "The Five Dysfunctions of a Team: A Leadership Fable",
+      "type": "book",
+      "url": "https://www.tablegroup.com/product/dysfunctions/",
+      "authors": "Patrick Lencioni"
+    },
+    {
+      "slug": "goleman-emotional-intelligence",
+      "title": "Emotional Intelligence: Why It Can Matter More Than IQ",
+      "type": "book",
+      "url": "https://www.danielgoleman.info/topics/emotional-intelligence/",
+      "authors": "Daniel Goleman"
+    },
+    {
+      "slug": "edmondson-fearless-organization",
+      "title": "The Fearless Organization: Creating Psychological Safety in the Workplace for Learning, Innovation, and Growth",
+      "type": "book",
+      "url": "https://www.amazon.com/Fearless-Organization-Psychological-Workplace-Innovation/dp/1119477247",
+      "authors": "Amy C. Edmondson"
+    },
+    {
+      "slug": "adler-interplay",
+      "title": "Interplay: The Process of Interpersonal Communication",
+      "type": "book",
+      "url": "https://global.oup.com/ushe/product/interplay-9780190646257/",
+      "authors": "Ronald B. Adler, Lawrence B. Rosenfeld, Russell F. Proctor II"
+    },
+    {
+      "slug": "patterson-crucial-accountability",
+      "title": "Crucial Accountability: Tools for Resolving Violated Expectations, Broken Commitments, and Bad Behavior",
+      "type": "book",
+      "url": "https://www.amazon.com/Crucial-Accountability-Resolving-Expectations-Commitments/dp/0071829318",
+      "authors": "Kerry Patterson, Joseph Grenny, Ron McMillan, Al Switzler, David Maxfield"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.interpersonal-collaboration.communication-model-self-awareness",
+      "name": "The Interpersonal Communication Model & Self-Awareness",
+      "description": "Explain the transactional model of interpersonal communication (sender, receiver, channel, noise, feedback, context) and recognize how self-concept, perception, and personal filters shape what we say and hear. The learner can diagnose where a message breaks down between people.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["adler-interplay"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.emotional-intelligence",
+      "name": "Emotional Intelligence & Self-Regulation",
+      "description": "Recognize one's own emotions in the moment, manage reactivity under stress, and read the emotional state of others (empathy). The learner can stay composed and intentional rather than hijacked during charged interactions.",
+      "level": "foundational",
+      "prerequisites": ["comm.interpersonal-collaboration.communication-model-self-awareness"],
+      "readings": ["goleman-emotional-intelligence"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.active-listening",
+      "name": "Active & Empathic Listening",
+      "description": "Listen to understand rather than to reply: paraphrase, ask clarifying questions, reflect feeling, and withhold judgment so the speaker feels heard. The learner can accurately summarize another person's position before responding to it.",
+      "level": "foundational",
+      "prerequisites": ["comm.interpersonal-collaboration.communication-model-self-awareness"],
+      "readings": ["adler-interplay", "stone-difficult-conversations"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.nonverbal-communication",
+      "name": "Nonverbal Communication & Rapport",
+      "description": "Interpret and use tone, facial expression, posture, eye contact, and silence, and build rapport across in-person, video, and text channels where nonverbal cues are reduced or absent. The learner can detect mismatches between words and body language and adjust accordingly.",
+      "level": "foundational",
+      "prerequisites": ["comm.interpersonal-collaboration.active-listening"],
+      "readings": ["adler-interplay"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.assertive-i-statements",
+      "name": "Assertive Communication & I-Statements",
+      "description": "Express one's own needs, boundaries, and disagreements directly and respectfully using observation/feeling/need language rather than passive avoidance or aggressive blame. The learner can state a hard message that is candid without being personal.",
+      "level": "intermediate",
+      "prerequisites": ["comm.interpersonal-collaboration.emotional-intelligence", "comm.interpersonal-collaboration.active-listening"],
+      "readings": ["rosenberg-nvc", "adler-interplay"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.nonviolent-communication",
+      "name": "Nonviolent Communication (Observations, Feelings, Needs, Requests)",
+      "description": "Apply Rosenberg's four-component framework — separating observation from evaluation, naming feelings, identifying underlying needs, and making concrete requests — to defuse tension and connect across disagreement. The learner can reframe a blaming complaint into a need-based request.",
+      "level": "intermediate",
+      "prerequisites": ["comm.interpersonal-collaboration.assertive-i-statements"],
+      "readings": ["rosenberg-nvc"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.giving-feedback",
+      "name": "Giving Effective Feedback",
+      "description": "Deliver specific, timely, behavior-focused feedback — both praise and criticism — using the Radical Candor model of caring personally while challenging directly. The learner can give a peer or report actionable critical feedback that is heard and not merely deflected.",
+      "level": "intermediate",
+      "prerequisites": ["comm.interpersonal-collaboration.assertive-i-statements", "comm.interpersonal-collaboration.active-listening"],
+      "readings": ["scott-radical-candor"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.receiving-feedback",
+      "name": "Receiving Feedback Well",
+      "description": "Take in feedback with curiosity rather than defensiveness, distinguishing appreciation, coaching, and evaluation, and identifying the truth in feedback even when it triggers a truth, relationship, or identity reaction. The learner can extract value from poorly delivered or unwelcome feedback.",
+      "level": "intermediate",
+      "prerequisites": ["comm.interpersonal-collaboration.emotional-intelligence", "comm.interpersonal-collaboration.active-listening"],
+      "readings": ["stone-thanks-for-the-feedback"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.difficult-conversations",
+      "name": "Navigating Difficult Conversations",
+      "description": "Disentangle the three layers of any hard conversation — the 'What Happened' story, the feelings, and the identity stakes — moving from blame to contribution and from certainty to a learning stance. The learner can plan and hold a conversation about a sensitive issue without it derailing.",
+      "level": "advanced",
+      "prerequisites": ["comm.interpersonal-collaboration.giving-feedback", "comm.interpersonal-collaboration.receiving-feedback", "comm.interpersonal-collaboration.nonviolent-communication"],
+      "readings": ["stone-difficult-conversations"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.crucial-high-stakes-conversations",
+      "name": "Crucial & High-Stakes Conversations",
+      "description": "Hold conversations where stakes are high, opinions vary, and emotions run strong: start with heart, make it safe, master your stories, and share your path while inviting dialogue to keep ideas flowing into a shared pool of meaning. The learner can keep a high-pressure discussion in dialogue rather than silence or violence.",
+      "level": "advanced",
+      "prerequisites": ["comm.interpersonal-collaboration.difficult-conversations"],
+      "readings": ["patterson-crucial-conversations"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.conflict-resolution",
+      "name": "Conflict Resolution & Accountability",
+      "description": "Diagnose conflict styles, surface the real interests behind positions, address violated commitments and broken expectations, and mediate disputes toward a workable agreement. The learner can resolve a recurring interpersonal or accountability conflict on a team without escalation or avoidance.",
+      "level": "advanced",
+      "prerequisites": ["comm.interpersonal-collaboration.crucial-high-stakes-conversations"],
+      "readings": ["patterson-crucial-accountability", "patterson-crucial-conversations"]
+    },
+    {
+      "id": "comm.interpersonal-collaboration.psychological-safety-team-collaboration",
+      "name": "Psychological Safety & Team Collaboration",
+      "description": "Build the conditions for healthy teamwork — vulnerability-based trust, productive conflict, commitment, and accountability — and cultivate psychological safety so members speak up, admit mistakes, and challenge ideas without fear. The learner can shape team norms and rituals that make candor and collaboration the default.",
+      "level": "expert",
+      "prerequisites": ["comm.interpersonal-collaboration.conflict-resolution", "comm.interpersonal-collaboration.giving-feedback"],
+      "readings": ["lencioni-five-dysfunctions", "edmondson-fearless-organization"]
+    }
+  ]
+}

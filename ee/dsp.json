@@ -1,0 +1,147 @@
+{
+  "id": "ee.dsp",
+  "name": "Digital Signal Processing",
+  "description": "Discrete-time signal processing in practice: the DFT/FFT, digital filter design (FIR/IIR), multirate processing, spectral estimation, and fixed-point/real-time implementation on DSPs and FPGAs.",
+  "sources": [
+    {
+      "slug": "oppenheim-schafer-dsp",
+      "title": "Discrete-Time Signal Processing",
+      "authors": "Alan V. Oppenheim & Ronald W. Schafer",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/discrete-time-signal-processing/P200000003226"
+    },
+    {
+      "slug": "proakis-manolakis-dsp",
+      "title": "Digital Signal Processing: Principles, Algorithms, and Applications",
+      "authors": "John G. Proakis & Dimitris G. Manolakis",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/digital-signal-processing/P200000003379"
+    },
+    {
+      "slug": "smith-dsp-guide",
+      "title": "The Scientist and Engineer's Guide to Digital Signal Processing",
+      "authors": "Steven W. Smith",
+      "type": "book",
+      "url": "https://www.dspguide.com/"
+    },
+    {
+      "slug": "lyons-understanding-dsp",
+      "title": "Understanding Digital Signal Processing",
+      "authors": "Richard G. Lyons",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/understanding-digital-signal-processing/P200000009431"
+    },
+    {
+      "slug": "vaidyanathan-multirate",
+      "title": "Multirate Systems and Filter Banks",
+      "authors": "P. P. Vaidyanathan",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/multirate-systems-and-filter-banks/P200000003419"
+    },
+    {
+      "slug": "mit-6341-dtsp",
+      "title": "MIT 6.341 Discrete-Time Signal Processing (OpenCourseWare)",
+      "authors": "Alan V. Oppenheim",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.dsp.discrete-time-signals-systems",
+      "name": "Discrete-Time Signals & LTI Systems",
+      "description": "Represent and manipulate discrete-time sequences and analyze discrete-time LTI systems via convolution, difference equations, and frequency response. Reason about stability, causality, and the discrete-time Fourier transform (DTFT) as the bridge from continuous signal theory into the digital domain.",
+      "level": "foundational",
+      "prerequisites": ["ee.signals-systems"],
+      "readings": ["oppenheim-schafer-dsp", "proakis-manolakis-dsp", "smith-dsp-guide"]
+    },
+    {
+      "id": "ee.dsp.sampling-reconstruction",
+      "name": "Sampling, Aliasing & Reconstruction",
+      "description": "Apply the Nyquist-Shannon sampling theorem to relate continuous and discrete signals, predict and prevent aliasing, and design anti-alias and reconstruction filters. Analyze discrete-time processing of continuous-time signals and the round-trip A/D-to-D/A chain.",
+      "level": "foundational",
+      "prerequisites": ["ee.dsp.discrete-time-signals-systems"],
+      "readings": ["oppenheim-schafer-dsp", "proakis-manolakis-dsp", "smith-dsp-guide"]
+    },
+    {
+      "id": "ee.dsp.z-transform",
+      "name": "The z-Transform & Transform Analysis",
+      "description": "Use the z-transform and its region of convergence to analyze LTI systems through poles and zeros, derive system functions from difference equations, and assess stability and causality. Characterize magnitude/phase response, group delay, and minimum-phase and all-pass systems.",
+      "level": "intermediate",
+      "prerequisites": ["ee.dsp.discrete-time-signals-systems"],
+      "readings": ["oppenheim-schafer-dsp", "proakis-manolakis-dsp"]
+    },
+    {
+      "id": "ee.dsp.dft",
+      "name": "The Discrete Fourier Transform",
+      "description": "Compute and interpret the DFT, understanding circular convolution, spectral leakage, zero-padding, and the windowing trade-off between resolution and sidelobes. Perform fast (block) linear filtering via overlap-add and overlap-save.",
+      "level": "intermediate",
+      "prerequisites": ["ee.dsp.discrete-time-signals-systems", "ee.dsp.sampling-reconstruction"],
+      "readings": ["oppenheim-schafer-dsp", "proakis-manolakis-dsp", "smith-dsp-guide"]
+    },
+    {
+      "id": "ee.dsp.fft",
+      "name": "Fast Fourier Transform Algorithms",
+      "description": "Derive and implement radix-2 decimation-in-time and decimation-in-frequency FFTs, and reason about their O(N log N) cost, bit-reversal, and in-place computation. Select among mixed-radix, split-radix, and real-input FFT variants for a given length and platform.",
+      "level": "intermediate",
+      "prerequisites": ["ee.dsp.dft"],
+      "readings": ["oppenheim-schafer-dsp", "proakis-manolakis-dsp", "smith-dsp-guide"]
+    },
+    {
+      "id": "ee.dsp.fir-filter-design",
+      "name": "FIR Filter Design",
+      "description": "Design linear-phase FIR filters using the window method, frequency sampling, and the Parks-McClellan (Remez) equiripple algorithm, trading filter length against passband ripple and stopband attenuation. Exploit the symmetry that guarantees exactly linear phase.",
+      "level": "intermediate",
+      "prerequisites": ["ee.dsp.z-transform", "ee.dsp.dft"],
+      "readings": ["oppenheim-schafer-dsp", "proakis-manolakis-dsp", "lyons-understanding-dsp"]
+    },
+    {
+      "id": "ee.dsp.iir-filter-design",
+      "name": "IIR Filter Design",
+      "description": "Design IIR filters by transforming analog Butterworth, Chebyshev, and elliptic prototypes via the bilinear transform and impulse invariance, and apply frequency transformations for lowpass/highpass/bandpass conversion. Weigh IIR efficiency against FIR's exact linear phase.",
+      "level": "intermediate",
+      "prerequisites": ["ee.dsp.z-transform", "ee.control"],
+      "readings": ["oppenheim-schafer-dsp", "proakis-manolakis-dsp", "lyons-understanding-dsp"]
+    },
+    {
+      "id": "ee.dsp.filter-structures-fixed-point",
+      "name": "Filter Structures & Fixed-Point Effects",
+      "description": "Realize digital filters in direct, cascade, parallel, and lattice forms via signal flow graphs, and analyze how finite word length introduces coefficient-quantization error, roundoff noise, overflow, and limit cycles. Choose number formats and scaling to meet a fixed-point noise budget.",
+      "level": "advanced",
+      "prerequisites": ["ee.dsp.fir-filter-design", "ee.dsp.iir-filter-design"],
+      "readings": ["oppenheim-schafer-dsp", "proakis-manolakis-dsp"]
+    },
+    {
+      "id": "ee.dsp.multirate",
+      "name": "Multirate Signal Processing",
+      "description": "Perform decimation, interpolation, and rational sample-rate conversion, and implement them efficiently with polyphase filter structures and filter banks. Design noble-identity-based multirate chains and quadrature-mirror/two-channel filter banks.",
+      "level": "advanced",
+      "prerequisites": ["ee.dsp.fir-filter-design", "ee.dsp.sampling-reconstruction"],
+      "readings": ["vaidyanathan-multirate", "proakis-manolakis-dsp", "oppenheim-schafer-dsp"]
+    },
+    {
+      "id": "ee.dsp.spectral-estimation",
+      "name": "Spectral Estimation & Random Signals",
+      "description": "Estimate the power spectrum of stochastic signals using nonparametric (periodogram, Welch, Blackman-Tukey) and parametric (AR/MA/ARMA, linear-prediction) methods, trading bias, variance, and resolution. Apply the Levinson-Durbin recursion for all-pole modeling.",
+      "level": "advanced",
+      "prerequisites": ["ee.dsp.dft", "ee.dsp.z-transform"],
+      "readings": ["proakis-manolakis-dsp", "oppenheim-schafer-dsp"]
+    },
+    {
+      "id": "ee.dsp.adaptive-filtering",
+      "name": "Adaptive & Optimum Filtering",
+      "description": "Design optimum Wiener filters and adapt them online with the LMS and recursive-least-squares (RLS) algorithms, analyzing convergence, step-size, and misadjustment. Apply adaptive filtering to system identification, noise cancellation, channel equalization, and echo cancellation.",
+      "level": "advanced",
+      "prerequisites": ["ee.dsp.spectral-estimation", "ee.dsp.filter-structures-fixed-point"],
+      "readings": ["proakis-manolakis-dsp"]
+    },
+    {
+      "id": "ee.dsp.realtime-implementation",
+      "name": "Real-Time DSP & FPGA Implementation",
+      "description": "Map signal-processing algorithms onto fixed-point DSP processors and FPGAs, exploiting MAC pipelines, circular buffers, block/streaming processing, and parallel/pipelined architectures to meet real-time throughput and latency constraints. Profile, optimize, and verify implementations against a numerical reference.",
+      "level": "expert",
+      "prerequisites": ["ee.dsp.filter-structures-fixed-point", "ee.dsp.fft", "ee.digital-design"],
+      "readings": ["lyons-understanding-dsp", "smith-dsp-guide", "proakis-manolakis-dsp"]
+    }
+  ]
+}

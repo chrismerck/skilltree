@@ -1,0 +1,257 @@
+{
+  "id": "aai.rag",
+  "name": "Retrieval-Augmented Generation & Knowledge Systems",
+  "description": "Grounding model outputs in external knowledge: embeddings, vector and hybrid retrieval, chunking and indexing, reranking, retrieval optimization, and extending RAG beyond text. The core pattern for connecting models to proprietary data.",
+  "sources": [
+    {
+      "slug": "huyen-rag",
+      "title": "AI Engineering, Ch. 6: RAG and Agents",
+      "authors": "Chip Huyen",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"
+    },
+    {
+      "slug": "rag-paper",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "authors": "Lewis et al. (Meta AI)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "slug": "dpr-paper",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "authors": "Karpukhin et al.",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2004.04906"
+    },
+    {
+      "slug": "rag-survey",
+      "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+      "authors": "Gao et al.",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2312.10997"
+    },
+    {
+      "slug": "anthropic-contextual-retrieval",
+      "title": "Introducing Contextual Retrieval",
+      "authors": "Anthropic",
+      "type": "docs",
+      "url": "https://www.anthropic.com/news/contextual-retrieval"
+    },
+    {
+      "slug": "colbert-paper",
+      "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+      "authors": "Khattab & Zaharia",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2004.12832"
+    },
+    {
+      "slug": "hyde-paper",
+      "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)",
+      "authors": "Gao et al.",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2212.10496"
+    },
+    {
+      "slug": "hnsw-paper",
+      "title": "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs",
+      "authors": "Malkov & Yashunin",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1603.09320"
+    },
+    {
+      "slug": "ragas-paper",
+      "title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+      "authors": "Es et al.",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2309.15217"
+    },
+    {
+      "slug": "graphrag-paper",
+      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "authors": "Edge et al. (Microsoft Research)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2404.16130"
+    },
+    {
+      "slug": "pinecone-rag-guide",
+      "title": "Retrieval-Augmented Generation (RAG) Learning Guide",
+      "authors": "Pinecone",
+      "type": "docs",
+      "url": "https://www.pinecone.io/learn/retrieval-augmented-generation/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.rag.architecture-motivation",
+      "name": "RAG Architecture & Motivation",
+      "description": "Explain why and when to ground a model in external knowledge, and diagram the canonical RAG pipeline — indexing, retrieval, augmentation, generation — versus alternatives like long-context stuffing or fine-tuning.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.foundations"
+      ],
+      "readings": [
+        "rag-paper",
+        "huyen-rag",
+        "pinecone-rag-guide"
+      ]
+    },
+    {
+      "id": "aai.rag.embeddings-similarity",
+      "name": "Embeddings & Semantic Similarity",
+      "description": "Generate text embeddings, reason about embedding dimensionality and model choice, and use cosine/dot-product similarity to rank semantic relevance between a query and candidate passages.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.rag.architecture-motivation"
+      ],
+      "readings": [
+        "dpr-paper",
+        "huyen-rag",
+        "pinecone-rag-guide"
+      ]
+    },
+    {
+      "id": "aai.rag.chunking-indexing",
+      "name": "Chunking & Document Indexing",
+      "description": "Parse, clean, and segment source documents into retrievable chunks, selecting chunk size, overlap, and structure-aware strategies; attach metadata and build the index that retrieval queries against.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.rag.embeddings-similarity"
+      ],
+      "readings": [
+        "huyen-rag",
+        "rag-survey",
+        "pinecone-rag-guide"
+      ]
+    },
+    {
+      "id": "aai.rag.sparse-dense-retrieval",
+      "name": "Sparse & Dense Retrieval",
+      "description": "Implement and contrast term-based sparse retrieval (TF-IDF, BM25) with embedding-based dense retrieval, understanding the lexical-vs-semantic trade-offs and when each recalls the right passages.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.rag.embeddings-similarity",
+        "aai.rag.chunking-indexing"
+      ],
+      "readings": [
+        "dpr-paper",
+        "huyen-rag",
+        "rag-survey"
+      ]
+    },
+    {
+      "id": "aai.rag.vector-databases-ann",
+      "name": "Vector Databases & Approximate Nearest Neighbor Search",
+      "description": "Choose and operate a vector store, configuring approximate nearest-neighbor indexes (e.g. HNSW, IVF) and tuning the recall/latency/memory trade-offs that govern retrieval at scale.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.rag.sparse-dense-retrieval"
+      ],
+      "readings": [
+        "hnsw-paper",
+        "pinecone-rag-guide",
+        "huyen-rag"
+      ]
+    },
+    {
+      "id": "aai.rag.hybrid-search-reranking",
+      "name": "Hybrid Search & Reranking",
+      "description": "Fuse sparse and dense results (e.g. reciprocal rank fusion) and apply a cross-encoder reranker to re-score a candidate set, materially improving precision over single-method first-pass retrieval.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.rag.sparse-dense-retrieval",
+        "aai.rag.vector-databases-ann"
+      ],
+      "readings": [
+        "colbert-paper",
+        "rag-survey",
+        "huyen-rag"
+      ]
+    },
+    {
+      "id": "aai.rag.query-transformation",
+      "name": "Query Transformation & Optimization",
+      "description": "Improve retrieval upstream of the index with query rewriting, expansion, decomposition, and hypothetical-document embedding (HyDE) to bridge the gap between user phrasing and indexed content.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.rag.hybrid-search-reranking",
+        "aai.prompting"
+      ],
+      "readings": [
+        "hyde-paper",
+        "rag-survey",
+        "huyen-rag"
+      ]
+    },
+    {
+      "id": "aai.rag.contextual-retrieval",
+      "name": "Contextual Retrieval & Chunk Enrichment",
+      "description": "Reduce retrieval failures from context-poor chunks by prepending chunk-specific context before indexing (contextual embeddings and contextual BM25), and combine with reranking for large-corpus accuracy.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.rag.chunking-indexing",
+        "aai.rag.hybrid-search-reranking"
+      ],
+      "readings": [
+        "anthropic-contextual-retrieval",
+        "huyen-rag"
+      ]
+    },
+    {
+      "id": "aai.rag.evaluation",
+      "name": "RAG Evaluation",
+      "description": "Measure a RAG system end to end — retrieval quality (context precision/recall) and generation quality (faithfulness, answer relevance) — using metric frameworks and LLM-as-judge to drive iterative tuning.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.rag.hybrid-search-reranking"
+      ],
+      "readings": [
+        "ragas-paper",
+        "huyen-rag",
+        "rag-survey"
+      ]
+    },
+    {
+      "id": "aai.rag.multimodal-structured",
+      "name": "Multimodal & Structured-Data RAG",
+      "description": "Extend retrieval beyond plain text to images, tables, and structured/tabular sources, selecting embedding and parsing strategies that preserve modality-specific signal in the index.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.rag.vector-databases-ann",
+        "aai.rag.chunking-indexing"
+      ],
+      "readings": [
+        "huyen-rag",
+        "rag-survey"
+      ]
+    },
+    {
+      "id": "aai.rag.graph-knowledge-rag",
+      "name": "Graph & Knowledge-Graph RAG",
+      "description": "Represent a corpus as an entity-relation graph and retrieve via graph traversal and community summarization to answer multi-hop and global-summarization questions that flat vector retrieval misses.",
+      "level": "expert",
+      "prerequisites": [
+        "aai.rag.contextual-retrieval",
+        "aai.rag.evaluation"
+      ],
+      "readings": [
+        "graphrag-paper",
+        "rag-survey"
+      ]
+    },
+    {
+      "id": "aai.rag.agentic-retrieval",
+      "name": "Agentic & Adaptive Retrieval",
+      "description": "Design retrieval that adapts at runtime — routing by query type, deciding whether and what to retrieve, and iterating with self-correction (Self-RAG, CRAG, adaptive RAG) inside an agent loop.",
+      "level": "expert",
+      "prerequisites": [
+        "aai.rag.query-transformation",
+        "aai.rag.evaluation"
+      ],
+      "readings": [
+        "rag-survey",
+        "huyen-rag"
+      ]
+    }
+  ]
+}

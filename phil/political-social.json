@@ -1,0 +1,231 @@
+{
+  "id": "phil.political-social",
+  "name": "Political & Social Philosophy",
+  "description": "Theories of justice, rights, liberty, equality, and legitimate authority — the social contract tradition, liberalism and its critics, and distributive justice. Covers the Cambridge 'Political Philosophy' paper and MIT's Justice (24.04J).",
+  "sources": [
+    {
+      "slug": "theory-of-justice",
+      "title": "A Theory of Justice",
+      "authors": "John Rawls",
+      "type": "book",
+      "url": "https://www.hup.harvard.edu/books/9780674000780"
+    },
+    {
+      "slug": "anarchy-state-utopia",
+      "title": "Anarchy, State, and Utopia",
+      "authors": "Robert Nozick",
+      "type": "book",
+      "url": "https://www.basicbooks.com/titles/robert-nozick/anarchy-state-and-utopia/9780465051007/"
+    },
+    {
+      "slug": "on-liberty",
+      "title": "On Liberty",
+      "authors": "John Stuart Mill",
+      "type": "book",
+      "url": "https://www.gutenberg.org/ebooks/34901"
+    },
+    {
+      "slug": "political-philosophy-sep",
+      "title": "Political Philosophy: Methodology (Stanford Encyclopedia of Philosophy)",
+      "authors": "Christian Schemmel",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/political-philosophy-methodology/"
+    },
+    {
+      "slug": "kymlicka-contemporary",
+      "title": "Contemporary Political Philosophy: An Introduction (2nd ed.)",
+      "authors": "Will Kymlicka",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/contemporary-political-philosophy-9780198782742"
+    },
+    {
+      "slug": "mit-2404j-justice",
+      "title": "24.04J Justice — MIT OpenCourseWare (Spring 2012)",
+      "authors": "MIT Linguistics and Philosophy",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/24-04j-justice-spring-2012/"
+    },
+    {
+      "slug": "leviathan",
+      "title": "Leviathan",
+      "authors": "Thomas Hobbes",
+      "type": "book",
+      "url": "https://www.gutenberg.org/ebooks/3207"
+    },
+    {
+      "slug": "locke-second-treatise",
+      "title": "Second Treatise of Government",
+      "authors": "John Locke",
+      "type": "book",
+      "url": "https://www.gutenberg.org/ebooks/7370"
+    },
+    {
+      "slug": "rousseau-social-contract",
+      "title": "The Social Contract",
+      "authors": "Jean-Jacques Rousseau",
+      "type": "book",
+      "url": "https://www.gutenberg.org/ebooks/46333"
+    },
+    {
+      "slug": "utilitarianism-mill",
+      "title": "Utilitarianism",
+      "authors": "John Stuart Mill",
+      "type": "book",
+      "url": "https://www.gutenberg.org/ebooks/11224"
+    },
+    {
+      "slug": "spheres-of-justice",
+      "title": "Spheres of Justice: A Defense of Pluralism and Equality",
+      "authors": "Michael Walzer",
+      "type": "book",
+      "url": "https://www.basicbooks.com/titles/michael-walzer/spheres-of-justice/9780465081899/"
+    },
+    {
+      "slug": "sandel-liberalism-limits",
+      "title": "Liberalism and the Limits of Justice (2nd ed.)",
+      "authors": "Michael J. Sandel",
+      "type": "book",
+      "url": "https://www.cambridge.org/9780521567411"
+    },
+    {
+      "slug": "cohen-self-ownership",
+      "title": "Self-Ownership, Freedom, and Equality",
+      "authors": "G. A. Cohen",
+      "type": "book",
+      "url": "https://www.cambridge.org/9780521477512"
+    },
+    {
+      "slug": "okin-justice-gender-family",
+      "title": "Justice, Gender, and the Family",
+      "authors": "Susan Moller Okin",
+      "type": "book",
+      "url": "https://www.basicbooks.com/titles/susan-moller-okin/justice-gender-and-the-family/9780465037032/"
+    },
+    {
+      "slug": "kymlicka-multicultural-citizenship",
+      "title": "Multicultural Citizenship: A Liberal Theory of Minority Rights",
+      "authors": "Will Kymlicka",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/multicultural-citizenship-9780198290919"
+    },
+    {
+      "slug": "beitz-political-equality",
+      "title": "Political Equality: An Essay in Democratic Theory",
+      "authors": "Charles R. Beitz",
+      "type": "book",
+      "url": "https://press.princeton.edu/books/paperback/9780691024363/political-equality"
+    },
+    {
+      "slug": "pogge-world-poverty",
+      "title": "World Poverty and Human Rights (2nd ed.)",
+      "authors": "Thomas Pogge",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/World+Poverty+and+Human+Rights%2C+2nd+Edition-p-9780745641447"
+    },
+    {
+      "slug": "legitimacy-sep",
+      "title": "Legitimacy (Stanford Encyclopedia of Philosophy)",
+      "authors": "Fabienne Peter",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/legitimacy/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.political-social.foundations-and-method",
+      "name": "Foundations & Method of Political Philosophy",
+      "description": "Distinguish the central questions of political philosophy (justice, authority, liberty, equality) from descriptive political science, and explain methodological tools such as reflective equilibrium, ideal vs. non-ideal theory, and normative justification. The learner can frame a political question as a normative argument and identify what kind of evidence and reasoning would settle it.",
+      "level": "foundational",
+      "prerequisites": ["phil.critical-reasoning"],
+      "readings": ["political-philosophy-sep", "kymlicka-contemporary"]
+    },
+    {
+      "id": "phil.political-social.social-contract-tradition",
+      "name": "The Social Contract Tradition",
+      "description": "Reconstruct and compare the contractarian arguments of Hobbes, Locke, and Rousseau — the state of nature, the problem of order, consent, and the transfer of natural rights to a sovereign or general will. The learner can explain how each derives the legitimacy of the state from a hypothetical or actual agreement among the governed.",
+      "level": "foundational",
+      "prerequisites": ["phil.political-social.foundations-and-method"],
+      "readings": ["leviathan", "locke-second-treatise", "rousseau-social-contract"]
+    },
+    {
+      "id": "phil.political-social.liberty-and-the-harm-principle",
+      "name": "Liberty & the Harm Principle",
+      "description": "Analyze Mill's harm principle, the distinction between negative and positive liberty, and the limits of state and social coercion over the individual, including liberty of thought, speech, and individuality. The learner can apply the harm principle to contested cases (paternalism, offense, free expression) and articulate its strengths and limits.",
+      "level": "foundational",
+      "prerequisites": ["phil.political-social.foundations-and-method"],
+      "readings": ["on-liberty"]
+    },
+    {
+      "id": "phil.political-social.utilitarian-political-theory",
+      "name": "Utilitarianism as a Political Theory",
+      "description": "Explain aggregate-welfare utilitarianism as a public philosophy — its account of rights, distribution, and policy as maximization of utility — and the standard objections (separateness of persons, distribution-insensitivity, demandingness). The learner can construct and critique a utilitarian justification for a law or institution.",
+      "level": "intermediate",
+      "prerequisites": ["phil.political-social.foundations-and-method", "phil.normative-ethics"],
+      "readings": ["utilitarianism-mill", "kymlicka-contemporary", "mit-2404j-justice"]
+    },
+    {
+      "id": "phil.political-social.justice-as-fairness",
+      "name": "Justice as Fairness (Rawls)",
+      "description": "Work through Rawls's theory: the original position and veil of ignorance, the two principles of justice (equal basic liberties and the difference principle), the priority rules, and the contrast with utilitarian aggregation. The learner can derive the principles from the original position and evaluate the argument's premises.",
+      "level": "intermediate",
+      "prerequisites": ["phil.political-social.social-contract-tradition", "phil.political-social.utilitarian-political-theory"],
+      "readings": ["theory-of-justice", "kymlicka-contemporary", "mit-2404j-justice"]
+    },
+    {
+      "id": "phil.political-social.libertarianism-and-entitlement",
+      "name": "Libertarianism & Entitlement Theory",
+      "description": "Reconstruct Nozick's rights-based libertarianism — self-ownership, the entitlement theory of justice in acquisition and transfer, the Wilt Chamberlain argument against patterned distribution, and the minimal state — together with G. A. Cohen's egalitarian critique of self-ownership. The learner can stage and adjudicate the Rawls–Nozick debate over redistribution.",
+      "level": "intermediate",
+      "prerequisites": ["phil.political-social.justice-as-fairness"],
+      "readings": ["anarchy-state-utopia", "cohen-self-ownership", "mit-2404j-justice"]
+    },
+    {
+      "id": "phil.political-social.equality-and-distributive-justice",
+      "name": "Equality & Distributive Justice",
+      "description": "Map the space of egalitarian theories — equality of what (welfare, resources, capabilities, opportunity), luck egalitarianism, sufficiency and priority views, and Walzer's pluralist 'spheres' of distribution. The learner can locate a distributive policy within this taxonomy and argue for a currency and pattern of equality.",
+      "level": "advanced",
+      "prerequisites": ["phil.political-social.justice-as-fairness", "phil.political-social.libertarianism-and-entitlement"],
+      "readings": ["spheres-of-justice", "kymlicka-contemporary", "theory-of-justice"]
+    },
+    {
+      "id": "phil.political-social.marxism-and-critiques-of-liberalism",
+      "name": "Marxism & Radical Critiques of Liberalism",
+      "description": "Explain the Marxist critique of liberal justice — exploitation, alienation, ideology, class, and the claim that justice is a remedial virtue for a society of scarcity and conflict — and analytical Marxism's reconstruction of these claims. The learner can assess whether liberal distributive theories address or obscure structural and economic power.",
+      "level": "advanced",
+      "prerequisites": ["phil.political-social.equality-and-distributive-justice"],
+      "readings": ["kymlicka-contemporary", "cohen-self-ownership"]
+    },
+    {
+      "id": "phil.political-social.communitarianism-and-the-self",
+      "name": "Communitarianism & the Situated Self",
+      "description": "Articulate the communitarian critique of liberalism — the priority of the right over the good, the 'unencumbered self,' and the role of community, tradition, and shared meanings in constituting identity and obligation — as developed by Sandel, Taylor, MacIntyre, and Walzer. The learner can evaluate whether liberal neutrality presupposes a defensible conception of the person.",
+      "level": "advanced",
+      "prerequisites": ["phil.political-social.justice-as-fairness"],
+      "readings": ["sandel-liberalism-limits", "spheres-of-justice", "kymlicka-contemporary"]
+    },
+    {
+      "id": "phil.political-social.feminism-multiculturalism-identity",
+      "name": "Feminism, Multiculturalism & the Politics of Identity",
+      "description": "Analyze critiques and extensions of liberal justice from feminist theory (the public/private divide, gender and the family, the ethics of care) and multiculturalism (group-differentiated rights, recognition, the limits of liberal neutrality). The learner can assess how justice claims based on gender, culture, and group membership relate to individual rights.",
+      "level": "advanced",
+      "prerequisites": ["phil.political-social.equality-and-distributive-justice", "phil.political-social.communitarianism-and-the-self"],
+      "readings": ["okin-justice-gender-family", "kymlicka-multicultural-citizenship", "kymlicka-contemporary"]
+    },
+    {
+      "id": "phil.political-social.authority-legitimacy-democracy",
+      "name": "Political Authority, Legitimacy & Democracy",
+      "description": "Distinguish political legitimacy, authority, and political obligation; survey theories of legitimacy (consent, democratic, instrumental) and the justification of democracy (intrinsic political equality vs. epistemic/instrumental value). The learner can argue when a state has the right to rule and a citizen a duty to obey, and what makes collective decisions binding.",
+      "level": "advanced",
+      "prerequisites": ["phil.political-social.social-contract-tradition", "phil.political-social.liberty-and-the-harm-principle"],
+      "readings": ["legitimacy-sep", "beitz-political-equality", "rousseau-social-contract"]
+    },
+    {
+      "id": "phil.political-social.global-justice",
+      "name": "Global Justice & Cosmopolitanism",
+      "description": "Extend theories of justice beyond the nation-state — cosmopolitan vs. statist views, global distributive duties, human rights, immigration and borders, and institutional responsibility for world poverty. The learner can argue whether and how principles of domestic justice apply across borders and evaluate competing accounts of global obligation.",
+      "level": "expert",
+      "prerequisites": ["phil.political-social.equality-and-distributive-justice", "phil.political-social.authority-legitimacy-democracy"],
+      "readings": ["pogge-world-poverty", "kymlicka-contemporary", "mit-2404j-justice"]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "bus.product-management",
+  "name": "Product Management",
+  "description": "Discovering, defining, and delivering technology products: product discovery, roadmapping and prioritization, metrics and product analytics, and working with engineering and design. The discipline of figuring out the right product to build and getting it built.",
+  "sources": [
+    {
+      "slug": "cagan-inspired",
+      "title": "Inspired: How to Create Tech Products Customers Love",
+      "authors": "Marty Cagan",
+      "type": "book",
+      "url": "https://www.svpg.com/inspired-how-to-create-products-customers-love/"
+    },
+    {
+      "slug": "bryar-carr-working-backwards",
+      "title": "Working Backwards: Insights, Stories, and Secrets from Inside Amazon",
+      "authors": "Colin Bryar, Bill Carr",
+      "type": "book",
+      "url": "https://www.workingbackwards.com/"
+    },
+    {
+      "slug": "olsen-lean-product-playbook",
+      "title": "The Lean Product Playbook: How to Innovate with Minimum Viable Products and Rapid Customer Feedback",
+      "authors": "Dan Olsen",
+      "type": "book",
+      "url": "https://leanproductplaybook.com/"
+    },
+    {
+      "slug": "torres-continuous-discovery-habits",
+      "title": "Continuous Discovery Habits: Discover Products that Create Customer Value and Business Value",
+      "authors": "Teresa Torres",
+      "type": "book",
+      "url": "https://www.producttalk.org/2021/06/continuous-discovery-habits/"
+    },
+    {
+      "slug": "cagan-empowered",
+      "title": "Empowered: Ordinary People, Extraordinary Products",
+      "authors": "Marty Cagan, Chris Jones",
+      "type": "book",
+      "url": "https://www.svpg.com/empowered-ordinary-people-extraordinary-products/"
+    },
+    {
+      "slug": "christensen-competing-against-luck",
+      "title": "Competing Against Luck: The Story of Innovation and Customer Choice",
+      "authors": "Clayton M. Christensen, Taddy Hall, Karen Dillon, David S. Duncan",
+      "type": "book",
+      "url": "https://www.christenseninstitute.org/jobs-to-be-done/"
+    },
+    {
+      "slug": "doerr-measure-what-matters",
+      "title": "Measure What Matters: How Google, Bono, and the Gates Foundation Rock the World with OKRs",
+      "authors": "John Doerr",
+      "type": "book",
+      "url": "https://www.whatmatters.com/the-book"
+    },
+    {
+      "slug": "perri-escaping-build-trap",
+      "title": "Escaping the Build Trap: How Effective Product Management Creates Real Value",
+      "authors": "Melissa Perri",
+      "type": "book",
+      "url": "https://melissaperri.com/book"
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.product-management.product-management-role-empowered-teams",
+      "name": "The Product Manager Role & Empowered Product Teams",
+      "description": "Articulate what a product manager does versus product marketing, project management, design, and engineering, and how empowered cross-functional product teams (the product trio) are organized to solve problems rather than ship features on order. The learner can describe the PM's responsibilities and how a healthy product organization operates.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["cagan-inspired", "cagan-empowered", "perri-escaping-build-trap"]
+    },
+    {
+      "id": "bus.product-management.outcomes-vs-outputs-build-trap",
+      "name": "Outcomes vs. Outputs & Escaping the Build Trap",
+      "description": "Frame product work around business and customer outcomes instead of feature output, recognizing the 'build trap' where teams measure success by shipping rather than value created. The learner can reframe a feature request as the outcome it is meant to drive and push for problems to solve over solutions to build.",
+      "level": "foundational",
+      "prerequisites": ["bus.product-management.product-management-role-empowered-teams"],
+      "readings": ["perri-escaping-build-trap", "cagan-inspired"]
+    },
+    {
+      "id": "bus.product-management.jobs-to-be-done-customer-needs",
+      "name": "Jobs-to-Be-Done & Modeling Customer Needs",
+      "description": "Use the Jobs-to-Be-Done lens and a structured needs hierarchy to understand the functional, emotional, and social progress customers are trying to make, distinguishing problem space from solution space. The learner can interview for jobs, map underserved needs, and articulate why customers would switch to a product.",
+      "level": "intermediate",
+      "prerequisites": ["bus.product-management.outcomes-vs-outputs-build-trap"],
+      "readings": ["christensen-competing-against-luck", "olsen-lean-product-playbook"]
+    },
+    {
+      "id": "bus.product-management.continuous-discovery-opportunity-solution-trees",
+      "name": "Continuous Discovery & Opportunity-Solution Trees",
+      "description": "Run a sustainable weekly discovery cadence inside an existing, empowered product team: regular trio touchpoints with customers, mapping a desired outcome to opportunities and candidate solutions via an opportunity-solution tree, and prioritizing which opportunity to pursue. The learner can structure ongoing discovery on a live product rather than a one-time market search (the lean-startup search-for-a-business-model craft is owned by bus.entrepreneurship-venture).",
+      "level": "intermediate",
+      "prerequisites": ["bus.product-management.jobs-to-be-done-customer-needs"],
+      "readings": ["torres-continuous-discovery-habits", "cagan-inspired"]
+    },
+    {
+      "id": "bus.product-management.assumption-testing-product-validation",
+      "name": "Assumption Testing & Product Validation",
+      "description": "Surface the desirability, viability, usability, and feasibility assumptions behind a proposed solution and design small, fast tests (prototypes, concierge tests, fake-door, live-data tests) to de-risk them before committing engineering effort. The learner can validate a solution idea on an existing product with the lightest credible test, deferring zero-to-one MVP build-measure-learn experimentation to bus.entrepreneurship-venture.",
+      "level": "intermediate",
+      "prerequisites": ["bus.product-management.continuous-discovery-opportunity-solution-trees"],
+      "readings": ["torres-continuous-discovery-habits", "cagan-inspired", "olsen-lean-product-playbook"]
+    },
+    {
+      "id": "bus.product-management.product-vision-strategy",
+      "name": "Product Vision & Strategy",
+      "description": "Craft a compelling product vision and translate company strategy into a focused product strategy: a small set of insight-driven bets, target customers, and a coherent set of choices about where to play and how to win. The learner can write a vision and a strategy that gives a team a clear, prioritized direction.",
+      "level": "advanced",
+      "prerequisites": ["bus.product-management.jobs-to-be-done-customer-needs", "bus.strategy"],
+      "readings": ["cagan-inspired", "cagan-empowered", "perri-escaping-build-trap"]
+    },
+    {
+      "id": "bus.product-management.working-backwards-prfaq",
+      "name": "Working Backwards: PR/FAQ & Narrative Definition",
+      "description": "Define a product by working backwards from the customer: write a mock press release and an FAQ (the Amazon PR/FAQ) and use a six-page narrative instead of slideware to pressure-test whether an idea is worth building and to align stakeholders on it. The learner can draft a PR/FAQ early in discovery to sharpen and decide on what to build.",
+      "level": "advanced",
+      "prerequisites": ["bus.product-management.jobs-to-be-done-customer-needs", "bus.product-management.continuous-discovery-opportunity-solution-trees"],
+      "readings": ["bryar-carr-working-backwards"]
+    },
+    {
+      "id": "bus.product-management.roadmapping-prioritization",
+      "name": "Roadmapping & Prioritization",
+      "description": "Build and maintain an outcome-oriented roadmap and prioritize opportunities and features using explicit frameworks (e.g., cost-of-delay, RICE/weighted scoring, the Kano model) under real engineering and time constraints. The learner can sequence work to maximize outcome per unit of effort and communicate the plan to stakeholders.",
+      "level": "advanced",
+      "prerequisites": ["bus.product-management.product-vision-strategy", "bus.product-management.assumption-testing-product-validation"],
+      "readings": ["cagan-inspired", "perri-escaping-build-trap", "olsen-lean-product-playbook"]
+    },
+    {
+      "id": "bus.product-management.product-spec-prd-writing",
+      "name": "Writing the Product Spec / PRD",
+      "description": "Author a clear product requirements document or spec that frames the problem, the target user and outcome, scope and non-goals, user stories with acceptance criteria, and success metrics, so engineering and design can build the right thing. The learner can write a spec that aligns a team on what to build and why without over-specifying the how.",
+      "level": "advanced",
+      "prerequisites": ["bus.product-management.roadmapping-prioritization"],
+      "readings": ["cagan-inspired", "olsen-lean-product-playbook"]
+    },
+    {
+      "id": "bus.product-management.working-with-engineering-design-delivery",
+      "name": "Working with Engineering & Design: Agile Delivery",
+      "description": "Partner with engineering and design through an agile delivery cycle: managing a backlog, slicing user stories, applying core UX principles, and steering tradeoffs so that validated solutions ship reliably. The learner can run delivery alongside continuous discovery and get features into customers' hands (software-engineering practice itself is owned by swe).",
+      "level": "advanced",
+      "prerequisites": ["bus.product-management.product-spec-prd-writing", "swe"],
+      "readings": ["cagan-inspired", "olsen-lean-product-playbook"]
+    },
+    {
+      "id": "bus.product-management.product-metrics-analytics",
+      "name": "Product Metrics, OKRs & Analytics",
+      "description": "Instrument a product and choose the metrics that matter: define the North Star and supporting metrics, structure goals with OKRs, build a funnel/cohort/retention view, and use analytics and experimentation results to decide what to do next. The learner can set goals and read product data to drive decisions (rigorous experiment design and statistics are owned by bus.business-analytics).",
+      "level": "advanced",
+      "prerequisites": ["bus.product-management.roadmapping-prioritization", "bus.business-analytics"],
+      "readings": ["doerr-measure-what-matters", "olsen-lean-product-playbook", "cagan-inspired"]
+    },
+    {
+      "id": "bus.product-management.stakeholder-management-influence",
+      "name": "Stakeholder Management & Influencing Without Authority",
+      "description": "Align executives, sales, marketing, support, and engineering leadership around a product direction through written narratives, persuasive communication, and managing expectations across functions — leading by influence rather than formal authority. The learner can build cross-functional buy-in and keep stakeholders aligned through a product's lifecycle.",
+      "level": "advanced",
+      "prerequisites": ["bus.product-management.product-vision-strategy", "bus.leadership-organizational-behavior"],
+      "readings": ["cagan-empowered", "cagan-inspired", "bryar-carr-working-backwards"]
+    },
+    {
+      "id": "bus.product-management.launch-readiness-cross-functional-coordination",
+      "name": "Launch Readiness & Cross-Functional Coordination",
+      "description": "Coordinate a product launch as the PM: deciding rollout strategy (gentle/staged deploy, beta, full release), running a launch checklist, and aligning marketing, sales, and support so the team is ready on launch day. The learner can drive a launch operationally; go-to-market motion selection, positioning, and pricing are owned by bus.marketing-sales and are prerequisites here, not re-taught.",
+      "level": "advanced",
+      "prerequisites": ["bus.product-management.working-with-engineering-design-delivery", "bus.product-management.product-metrics-analytics", "bus.marketing-sales"],
+      "readings": ["cagan-inspired", "bryar-carr-working-backwards"]
+    }
+  ]
+}

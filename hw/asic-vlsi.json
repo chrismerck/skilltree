@@ -1,0 +1,155 @@
+{
+  "id": "hw.asic-vlsi",
+  "name": "ASIC & VLSI Design",
+  "description": "Digital integrated-circuit design from standard cells to tape-out: CMOS logic, the synthesis-to-GDSII flow, timing closure, low-power techniques, and test. The custom-silicon path (Berkeley EECS 151 ASIC lab, CMU/Stanford VLSI, Weste & Harris).",
+  "sources": [
+    {
+      "slug": "weste-harris-cmos",
+      "title": "CMOS VLSI Design: A Circuits and Systems Perspective, 4th Edition",
+      "authors": "Neil H. E. Weste & David Money Harris",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/cmos-vlsi-design-a-circuits-and-systems-perspective/P200000003443"
+    },
+    {
+      "slug": "rabaey-digital-ic",
+      "title": "Digital Integrated Circuits: A Design Perspective, 2nd Edition",
+      "authors": "Jan M. Rabaey, Anantha Chandrakasan & Borivoje Nikolic",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/digital-integrated-circuits/P200000003489"
+    },
+    {
+      "slug": "berkeley-eecs151-asic",
+      "title": "Berkeley EECS 151/251A ASIC Lab",
+      "authors": "UC Berkeley EECS",
+      "type": "course",
+      "url": "https://inst.eecs.berkeley.edu/~eecs151/sp18/"
+    },
+    {
+      "slug": "cornell-ece5745",
+      "title": "Cornell ECE 5745: Complex Digital ASIC Design",
+      "authors": "Christopher Batten, Cornell University ECE",
+      "type": "course",
+      "url": "https://www.csl.cornell.edu/courses/ece5745/"
+    },
+    {
+      "slug": "kahng-vlsi-physical-design",
+      "title": "VLSI Physical Design: From Graph Partitioning to Timing Closure",
+      "authors": "Andrew B. Kahng, Jens Lienig, Igor L. Markov & Jin Hu",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-3-030-96415-3"
+    },
+    {
+      "slug": "bushnell-agrawal-test",
+      "title": "Essentials of Electronic Testing for Digital, Memory and Mixed-Signal VLSI Circuits",
+      "authors": "Michael L. Bushnell & Vishwani D. Agrawal",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/b117406"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.asic-vlsi.cmos-logic-stick-diagrams",
+      "name": "CMOS Logic & Stick Diagrams",
+      "description": "Build static CMOS gates (inverter, NAND, NOR, compound AOI/OAI gates) from complementary pull-up/pull-down transistor networks, and sketch their topology as stick diagrams. The transistor-level vocabulary of every standard cell.",
+      "level": "foundational",
+      "prerequisites": ["hw.digital-logic"],
+      "readings": ["weste-harris-cmos", "rabaey-digital-ic"]
+    },
+    {
+      "id": "hw.asic-vlsi.mos-transistor-theory",
+      "name": "MOS Transistor Theory & DC Characteristics",
+      "description": "Model the MOSFET as a switch and as an analog device: long-channel I-V equations, the CMOS inverter DC transfer curve, noise margins, beta ratio, and nonideal effects such as velocity saturation, channel-length modulation, and leakage. The device physics behind gate behavior.",
+      "level": "foundational",
+      "prerequisites": ["hw.asic-vlsi.cmos-logic-stick-diagrams"],
+      "readings": ["weste-harris-cmos", "rabaey-digital-ic"]
+    },
+    {
+      "id": "hw.asic-vlsi.cmos-fabrication-process",
+      "name": "CMOS Fabrication & Process Technology",
+      "description": "Explain how chips are made: wafer formation, photolithography, well and channel formation, oxide growth, gate and source/drain formation, contacts, and metallization layers — and how the process defines what the designer can build. Foundation for layout and design rules.",
+      "level": "foundational",
+      "prerequisites": ["hw.asic-vlsi.mos-transistor-theory"],
+      "readings": ["weste-harris-cmos", "rabaey-digital-ic"]
+    },
+    {
+      "id": "hw.asic-vlsi.layout-design-rules-drc-lvs",
+      "name": "Layout, Design Rules, DRC & LVS",
+      "description": "Draw mask-level layout of cells, apply lambda/micron design rules, and verify a layout against its schematic using design-rule check (DRC) and layout-versus-schematic (LVS). Includes parasitic extraction to feed back into timing. The bridge from logic to physical geometry.",
+      "level": "intermediate",
+      "prerequisites": ["hw.asic-vlsi.cmos-fabrication-process"],
+      "readings": ["weste-harris-cmos", "rabaey-digital-ic", "berkeley-eecs151-asic"]
+    },
+    {
+      "id": "hw.asic-vlsi.delay-logical-effort",
+      "name": "Delay, Logical Effort & Interconnect Modeling",
+      "description": "Estimate gate and path delay with the RC (Elmore) model and use the method of logical effort to size gates, choose the number of stages, and optimize critical-path speed. Model on-chip wires as distributed RC (and RLC) networks and reason about interconnect delay, crosstalk, and repeater insertion — at modern nodes the wire, not the gate, often dominates delay.",
+      "level": "intermediate",
+      "prerequisites": ["hw.asic-vlsi.mos-transistor-theory"],
+      "readings": ["weste-harris-cmos", "rabaey-digital-ic"]
+    },
+    {
+      "id": "hw.asic-vlsi.power-analysis-low-power",
+      "name": "Power Analysis & Low-Power Design",
+      "description": "Account for dynamic (switching and short-circuit) and static (leakage) power, and apply low-power techniques: voltage scaling, clock gating, power gating, multi-threshold cells, and energy-delay optimization. Power is now the dominant design constraint.",
+      "level": "intermediate",
+      "prerequisites": ["hw.asic-vlsi.delay-logical-effort"],
+      "readings": ["weste-harris-cmos", "rabaey-digital-ic"]
+    },
+    {
+      "id": "hw.asic-vlsi.standard-cell-libraries",
+      "name": "Standard Cells, Libraries & Characterization",
+      "description": "Understand the standard-cell methodology: cell layout with shared power rails and pitch matching, what a Liberty (.lib) timing/power library and LEF abstract contain, and how cells are characterized across process/voltage/temperature corners. The building blocks synthesis and place-and-route consume.",
+      "level": "advanced",
+      "prerequisites": ["hw.asic-vlsi.layout-design-rules-drc-lvs", "hw.asic-vlsi.delay-logical-effort"],
+      "readings": ["weste-harris-cmos", "cornell-ece5745", "rabaey-digital-ic"]
+    },
+    {
+      "id": "hw.asic-vlsi.logic-synthesis",
+      "name": "Logic Synthesis",
+      "description": "Drive a synthesis tool to translate synthesizable RTL into a gate-level netlist mapped to a standard-cell library, writing timing/area/power constraints (SDC) and reading reports to guide optimization. The first step of the ASIC implementation flow, consuming the .lib/LEF views of the cell library.",
+      "level": "advanced",
+      "prerequisites": ["hw.hdl-rtl-design", "hw.asic-vlsi.standard-cell-libraries"],
+      "readings": ["berkeley-eecs151-asic", "cornell-ece5745", "weste-harris-cmos"]
+    },
+    {
+      "id": "hw.asic-vlsi.place-and-route",
+      "name": "Floorplanning, Placement, Clock-Tree Synthesis & Routing",
+      "description": "Take a synthesized netlist through physical design: floorplanning, power-grid planning, standard-cell placement, clock-tree synthesis to balance clock skew, and global/detailed routing using an industrial place-and-route tool. Where the abstract netlist becomes real geometry.",
+      "level": "advanced",
+      "prerequisites": ["hw.asic-vlsi.logic-synthesis", "hw.asic-vlsi.standard-cell-libraries", "hw.asic-vlsi.delay-logical-effort"],
+      "readings": ["berkeley-eecs151-asic", "kahng-vlsi-physical-design", "cornell-ece5745"]
+    },
+    {
+      "id": "hw.asic-vlsi.static-timing-closure",
+      "name": "Static Timing Analysis & Timing Closure",
+      "description": "Verify a design meets timing without simulation: setup/hold checks, clock skew and uncertainty, false and multicycle paths, on-chip variation, and iterating synthesis/placement to close timing across corners. The sign-off discipline that decides whether a chip will run at speed.",
+      "level": "advanced",
+      "prerequisites": ["hw.asic-vlsi.place-and-route"],
+      "readings": ["kahng-vlsi-physical-design", "weste-harris-cmos", "cornell-ece5745"]
+    },
+    {
+      "id": "hw.asic-vlsi.memory-sram-arrays",
+      "name": "Memory & SRAM Array Integration",
+      "description": "Design and integrate on-chip memory: the 6T SRAM cell, array organization with decoders and sense amplifiers, and instantiating hard memory macros from a compiler into the floorplan with their own placement, routing, and verification. Memory is the densest and most timing-critical block on most chips.",
+      "level": "advanced",
+      "prerequisites": ["hw.asic-vlsi.place-and-route"],
+      "readings": ["weste-harris-cmos", "rabaey-digital-ic", "berkeley-eecs151-asic"]
+    },
+    {
+      "id": "hw.asic-vlsi.dft-scan-bist",
+      "name": "Design for Testability: Scan, ATPG & BIST",
+      "description": "Make a chip testable after manufacture: stuck-at and transition fault models, scan-chain insertion, automatic test-pattern generation (ATPG), fault coverage, and built-in self-test (BIST) for logic and memory. Silicon that cannot be tested cannot be shipped.",
+      "level": "advanced",
+      "prerequisites": ["hw.asic-vlsi.logic-synthesis"],
+      "readings": ["bushnell-agrawal-test", "weste-harris-cmos", "cornell-ece5745"]
+    },
+    {
+      "id": "hw.asic-vlsi.signoff-tapeout-gdsii",
+      "name": "Sign-Off & Tape-Out to GDSII",
+      "description": "Bring a design to manufacturing: final DRC/LVS sign-off, antenna and density rules, IR-drop and electromigration checks, formal equivalence between RTL and netlist, and streaming out the GDSII handed to the foundry. The capstone that turns a design into a fabricated chip.",
+      "level": "expert",
+      "prerequisites": ["hw.asic-vlsi.static-timing-closure", "hw.asic-vlsi.memory-sram-arrays", "hw.asic-vlsi.dft-scan-bist"],
+      "readings": ["berkeley-eecs151-asic", "kahng-vlsi-physical-design", "weste-harris-cmos"]
+    }
+  ]
+}

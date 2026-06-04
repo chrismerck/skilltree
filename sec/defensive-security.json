@@ -1,0 +1,218 @@
+{
+  "id": "sec.defensive-security",
+  "name": "Defensive Security & Operations",
+  "description": "Blue-team practice: logging and detection engineering, SIEM, incident response and forensics, threat hunting, and security monitoring (SOC). The operational discipline of detecting, containing, and recovering from intrusions.",
+  "sources": [
+    {
+      "slug": "applied-ns-monitoring",
+      "title": "Applied Network Security Monitoring: Collection, Detection, and Analysis",
+      "type": "book",
+      "authors": "Chris Sanders, Jason Smith",
+      "url": "https://www.elsevier.com/books/applied-network-security-monitoring/sanders/978-0-12-417208-1"
+    },
+    {
+      "slug": "nist-800-61",
+      "title": "NIST SP 800-61 Computer Security Incident Handling Guide",
+      "type": "docs",
+      "authors": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+    },
+    {
+      "slug": "art-of-mem-forensics",
+      "title": "The Art of Memory Forensics: Detecting Malware and Threats in Windows, Linux, and Mac Memory",
+      "type": "book",
+      "authors": "Michael Hale Ligh, Andrew Case, Jamie Levy, AAron Walters",
+      "url": "https://www.wiley.com/en-us/The+Art+of+Memory+Forensics-p-9781118825099"
+    },
+    {
+      "slug": "sans-sec450",
+      "title": "SANS SEC450: SOC Analyst Training - Applied Skills for Cyber Defense Operations",
+      "type": "course",
+      "authors": "John Hubbard / SANS Institute",
+      "url": "https://www.sans.org/cyber-security-courses/soc-analyst-training-applied-skills-cyber-defense-operations"
+    },
+    {
+      "slug": "sans-sec555",
+      "title": "SANS SEC555: Detection Engineering and SIEM Analytics",
+      "type": "course",
+      "authors": "Justin Henderson, John Hubbard / SANS Institute",
+      "url": "https://www.sans.org/cyber-security-courses/detection-engineering-siem-analytics"
+    },
+    {
+      "slug": "bejtlich-pnsm",
+      "title": "The Practice of Network Security Monitoring: Understanding Incident Detection and Response",
+      "type": "book",
+      "authors": "Richard Bejtlich",
+      "url": "https://nostarch.com/nsm"
+    },
+    {
+      "slug": "lm-kill-chain",
+      "title": "Intelligence-Driven Computer Network Defense Informed by Analysis of Adversary Campaigns and Intrusion Kill Chains",
+      "type": "paper",
+      "authors": "Eric M. Hutchins, Michael J. Cloppert, Rohan M. Amin (Lockheed Martin)",
+      "url": "https://www.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/cyber/LM-White-Paper-Intel-Driven-Defense.pdf"
+    },
+    {
+      "slug": "diamond-model",
+      "title": "The Diamond Model of Intrusion Analysis",
+      "type": "paper",
+      "authors": "Sergio Caltagirone, Andrew Pendergast, Christopher Betz",
+      "url": "https://www.threatintel.academy/wp-content/uploads/2020/07/diamond-model.pdf"
+    },
+    {
+      "slug": "mitre-attack",
+      "title": "MITRE ATT&CK Knowledge Base",
+      "type": "docs",
+      "authors": "MITRE",
+      "url": "https://attack.mitre.org/"
+    },
+    {
+      "slug": "bianco-pyramid-of-pain",
+      "title": "The Pyramid of Pain",
+      "type": "docs",
+      "authors": "David J. Bianco",
+      "url": "https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html"
+    },
+    {
+      "slug": "sigma-spec",
+      "title": "Sigma: Generic Signature Format for SIEM Systems (specification & rule repository)",
+      "type": "docs",
+      "authors": "SigmaHQ",
+      "url": "https://github.com/SigmaHQ/sigma"
+    },
+    {
+      "slug": "sqrrl-threat-hunting",
+      "title": "A Framework for Cyber Threat Hunting (Hunting Maturity Model)",
+      "type": "paper",
+      "authors": "David J. Bianco / Sqrrl",
+      "url": "https://www.threathunting.net/files/framework-for-threat-hunting-whitepaper.pdf"
+    },
+    {
+      "slug": "ir-computer-forensics",
+      "title": "Incident Response & Computer Forensics (3rd ed.)",
+      "type": "book",
+      "authors": "Jason T. Luttgens, Matthew Pepe, Kevin Mandia",
+      "url": "https://www.mhprofessional.com/incident-response-computer-forensics-third-edition-9780071798686-usa"
+    },
+    {
+      "slug": "nist-800-92-logs",
+      "title": "NIST SP 800-92 Guide to Computer Security Log Management",
+      "type": "docs",
+      "authors": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/92/final"
+    },
+    {
+      "slug": "heuer-psych-intel",
+      "title": "Psychology of Intelligence Analysis",
+      "type": "book",
+      "authors": "Richards J. Heuer, Jr. (CIA Center for the Study of Intelligence)",
+      "url": "https://www.cia.gov/static/9a5f1162fd0932c29bfed1c030edf4ae/Pyschology-of-Intelligence-Analysis.pdf"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.defensive-security.soc-operations-fundamentals",
+      "name": "SOC Operations & the Blue-Team Mission",
+      "description": "Explain the structure, tiers, workflows, and tooling of a Security Operations Center (SIEM, SOAR, case/ticketing, EDR, threat-intel platforms) and place detection, triage, response, and hunting within the defensive lifecycle. The learner can describe how an alert flows from sensor to closed case and what each role contributes.",
+      "level": "foundational",
+      "prerequisites": ["sec.foundations"],
+      "readings": ["sans-sec450", "bejtlich-pnsm"]
+    },
+    {
+      "id": "sec.defensive-security.threat-informed-defense-frameworks",
+      "name": "Threat-Informed Defense Frameworks",
+      "description": "Use adversary-centric models - the Lockheed Martin Cyber Kill Chain, the Diamond Model of Intrusion Analysis, and MITRE ATT&CK tactics/techniques - to describe intrusions, map detections to attacker behavior, and reason about defensive coverage. The learner can decompose an incident into kill-chain phases and ATT&CK techniques.",
+      "level": "foundational",
+      "prerequisites": ["sec.defensive-security.soc-operations-fundamentals"],
+      "readings": ["lm-kill-chain", "diamond-model", "mitre-attack"]
+    },
+    {
+      "id": "sec.defensive-security.log-management-telemetry",
+      "name": "Log Management & Security Telemetry",
+      "description": "Design what to collect and how to manage it: endpoint, OS, application, cloud, and network telemetry; log generation, transport, parsing, normalization, retention, and integrity per NIST 800-92. The learner can plan a log-source inventory and build a collection pipeline that feeds detection and investigation.",
+      "level": "foundational",
+      "prerequisites": ["sec.defensive-security.soc-operations-fundamentals"],
+      "readings": ["nist-800-92-logs", "applied-ns-monitoring", "sans-sec450"]
+    },
+    {
+      "id": "sec.defensive-security.siem-analytics",
+      "name": "SIEM & Security Analytics",
+      "description": "Operate a SIEM to centralize and correlate telemetry: write queries, build dashboards and correlation searches, enrich events, and surface analytics across host, network, and cloud data. The learner can pivot through normalized logs in a SIEM to reconstruct activity and answer investigative questions.",
+      "level": "intermediate",
+      "prerequisites": ["sec.defensive-security.log-management-telemetry"],
+      "readings": ["sans-sec555", "sans-sec450"]
+    },
+    {
+      "id": "sec.defensive-security.network-traffic-analysis",
+      "name": "Network Traffic Analysis & Hunting",
+      "description": "Perform analyst-driven investigation of network evidence: PCAP and protocol-metadata analysis (Zeek logs, flow records), spotting command-and-control, exfiltration, and lateral movement, and reasoning about encrypted traffic without decryption. Scoped to analysis and hunting over traffic; signature/rule authoring is ceded to detection-engineering and IDS/IPS sensor deployment and tuning to sec.network-security.",
+      "level": "intermediate",
+      "prerequisites": ["sec.defensive-security.threat-informed-defense-frameworks", "sec.network-security"],
+      "readings": ["applied-ns-monitoring", "bejtlich-pnsm"]
+    },
+    {
+      "id": "sec.defensive-security.endpoint-host-analysis",
+      "name": "Endpoint & Host Analysis",
+      "description": "Investigate endpoints using OS and EDR telemetry: process creation, command lines, persistence mechanisms, authentication events, and Windows/Linux artifacts, correlated to ATT&CK techniques. The learner can determine from host evidence what an attacker did on a system and whether activity is malicious.",
+      "level": "intermediate",
+      "prerequisites": ["sec.defensive-security.siem-analytics", "sec.defensive-security.threat-informed-defense-frameworks"],
+      "readings": ["sans-sec450", "ir-computer-forensics"]
+    },
+    {
+      "id": "sec.defensive-security.alert-triage-analysis",
+      "name": "Alert Triage & Structured Analysis",
+      "description": "Triage and investigate alerts efficiently and rigorously: prioritize by risk, gather and weigh evidence, reach a verdict, and document findings, applying structured analytic techniques (e.g., analysis of competing hypotheses) and guarding against cognitive bias. The learner can take a raw alert to a defensible true/false-positive decision with an evidence trail.",
+      "level": "intermediate",
+      "prerequisites": ["sec.defensive-security.siem-analytics", "sec.defensive-security.endpoint-host-analysis"],
+      "readings": ["sans-sec450", "heuer-psych-intel", "bejtlich-pnsm"]
+    },
+    {
+      "id": "sec.defensive-security.cyber-threat-intelligence",
+      "name": "Cyber Threat Intelligence",
+      "description": "Run the CTI lifecycle as a named input to defense: collect and evaluate intel sources/feeds, manage the IOC lifecycle, track threat actors and their TTPs, share via STIX/TAXII, and apply the Pyramid of Pain to prioritize durable (behavior-level) over brittle (atomic) indicators. The learner can convert intelligence into prioritized detection and hunting requirements.",
+      "level": "intermediate",
+      "prerequisites": ["sec.defensive-security.threat-informed-defense-frameworks", "sec.defensive-security.alert-triage-analysis"],
+      "readings": ["bianco-pyramid-of-pain", "diamond-model", "mitre-attack", "lm-kill-chain"]
+    },
+    {
+      "id": "sec.defensive-security.detection-engineering",
+      "name": "Detection Engineering",
+      "description": "Engineer high-fidelity detections as code: author and test Sigma/YARA rules and SIEM analytics mapped to ATT&CK, manage false-positive rate through a tuning lifecycle, version and deploy detection content, and measure coverage. The learner can turn an intel- or hunt-derived hypothesis into a maintained, low-noise detection, and owns signature/rule authoring for network analytics as well.",
+      "level": "advanced",
+      "prerequisites": ["sec.defensive-security.cyber-threat-intelligence", "sec.defensive-security.network-traffic-analysis"],
+      "readings": ["sigma-spec", "sans-sec555", "mitre-attack"]
+    },
+    {
+      "id": "sec.defensive-security.threat-hunting",
+      "name": "Threat Hunting",
+      "description": "Proactively hunt for adversaries that evade existing detections: form intel- and ATT&CK-driven hypotheses, search telemetry to confirm or refute them, and feed findings back into detection content, guided by the Sqrrl Hunting Maturity Model and hunting loop. The learner can run a structured, hypothesis-driven hunt and operationalize its results.",
+      "level": "advanced",
+      "prerequisites": ["sec.defensive-security.cyber-threat-intelligence", "sec.defensive-security.detection-engineering"],
+      "readings": ["sqrrl-threat-hunting", "mitre-attack", "applied-ns-monitoring"]
+    },
+    {
+      "id": "sec.defensive-security.incident-response-process",
+      "name": "Incident Response Process",
+      "description": "Run the incident-response lifecycle per NIST 800-61: preparation, detection and analysis, containment, eradication, recovery, and post-incident lessons learned, including escalation, scoping, communications, and coordination. The learner can lead an incident from declaration through closure and produce a defensible timeline and report.",
+      "level": "advanced",
+      "prerequisites": ["sec.defensive-security.alert-triage-analysis"],
+      "readings": ["nist-800-61", "ir-computer-forensics"]
+    },
+    {
+      "id": "sec.defensive-security.digital-forensics",
+      "name": "Digital Forensics & Evidence Acquisition",
+      "description": "Acquire and analyze incident evidence soundly: order of volatility, disk and live-response imaging, sound acquisition of volatile memory (RAM), chain of custody, filesystem/registry/log artifacts, and timeline reconstruction - then hand off captured memory images and malware samples to sec.reverse-engineering for deep RAM-internals and malware analysis. The learner can collect forensically sound evidence and reconstruct attacker activity to support response.",
+      "level": "advanced",
+      "prerequisites": ["sec.defensive-security.incident-response-process", "sec.defensive-security.endpoint-host-analysis"],
+      "readings": ["ir-computer-forensics", "art-of-mem-forensics", "nist-800-61"]
+    },
+    {
+      "id": "sec.defensive-security.soar-automation-metrics",
+      "name": "SOAR Automation & SOC Metrics",
+      "description": "Mature and measure SOC operations: design SOAR playbooks and automation/enrichment to scale triage and response, and define and track program metrics (MTTD/MTTR, detection coverage, false-positive rate, alert volume) while managing analyst workload and burnout. The learner can automate repetitive response and use metrics to drive continuous improvement.",
+      "level": "expert",
+      "prerequisites": ["sec.defensive-security.detection-engineering", "sec.defensive-security.incident-response-process"],
+      "readings": ["sans-sec450", "sans-sec555"]
+    }
+  ]
+}

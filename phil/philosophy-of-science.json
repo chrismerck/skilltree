@@ -1,0 +1,160 @@
+{
+  "id": "phil.philosophy-of-science",
+  "name": "Philosophy of Science",
+  "description": "The nature of scientific theories, explanation, confirmation, and the demarcation of science — covering induction, falsification, paradigms and scientific revolutions, realism vs. anti-realism, and probabilistic/Bayesian confirmation theory.",
+  "sources": [
+    {
+      "slug": "theory-and-reality",
+      "title": "Theory and Reality: An Introduction to the Philosophy of Science",
+      "type": "book",
+      "url": "https://press.uchicago.edu/ucp/books/book/chicago/T/bo3624086.html",
+      "authors": "Peter Godfrey-Smith"
+    },
+    {
+      "slug": "structure-scientific-revolutions",
+      "title": "The Structure of Scientific Revolutions",
+      "type": "book",
+      "url": "https://press.uchicago.edu/ucp/books/book/chicago/S/bo13179781.html",
+      "authors": "Thomas S. Kuhn"
+    },
+    {
+      "slug": "logic-of-scientific-discovery",
+      "title": "The Logic of Scientific Discovery",
+      "type": "book",
+      "url": "https://www.routledge.com/The-Logic-of-Scientific-Discovery/Popper/p/book/9780415278447",
+      "authors": "Karl Popper"
+    },
+    {
+      "slug": "scientific-method-sep",
+      "title": "Scientific Method (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/scientific-method/",
+      "authors": "Brian Hepburn & Hanne Andersen"
+    },
+    {
+      "slug": "representing-and-intervening",
+      "title": "Representing and Intervening: Introductory Topics in the Philosophy of Natural Science",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/representing-and-intervening/F6506B708BB5A8B6A5D884BDCF28E7B7",
+      "authors": "Ian Hacking"
+    },
+    {
+      "slug": "scientific-realism-sep",
+      "title": "Scientific Realism (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/scientific-realism/",
+      "authors": "Anjan Chakravartty"
+    },
+    {
+      "slug": "problem-of-induction-sep",
+      "title": "The Problem of Induction (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/induction-problem/",
+      "authors": "John Vickers & Leah Henderson"
+    },
+    {
+      "slug": "scientific-explanation-sep",
+      "title": "Scientific Explanation (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/scientific-explanation/",
+      "authors": "James Woodward & Lauren Ross"
+    },
+    {
+      "slug": "bayes-theorem-sep",
+      "title": "Bayes' Theorem (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/bayes-theorem/",
+      "authors": "James Joyce"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.philosophy-of-science.aims-and-scope",
+      "name": "Aims of Science & the Demarcation Problem",
+      "description": "Frame the central questions of the field — what science aims at, how scientific knowledge differs from common sense and pseudoscience, and what (if anything) demarcates science from non-science. Provides the map of debates that organizes everything that follows.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["theory-and-reality", "scientific-method-sep"]
+    },
+    {
+      "id": "phil.philosophy-of-science.empiricism-and-logical-positivism",
+      "name": "Empiricism, Logical Positivism & the Verifiability Criterion",
+      "description": "Explain the empiricist tradition and the Vienna Circle's program — the analytic/synthetic and observation/theory distinctions, the verifiability theory of meaning, and why logical positivism collapsed under its own criterion. The historical baseline against which Popper and Kuhn react.",
+      "level": "foundational",
+      "prerequisites": ["phil.philosophy-of-science.aims-and-scope"],
+      "readings": ["theory-and-reality", "scientific-method-sep"]
+    },
+    {
+      "id": "phil.philosophy-of-science.problem-of-induction",
+      "name": "The Problem of Induction",
+      "description": "State Hume's problem of induction and the new riddle (Goodman's 'grue'), and assess the leading responses — inductive justification, pragmatic vindication, and reliabilist replies. The skeptical challenge that motivates all theories of evidence and confirmation.",
+      "level": "intermediate",
+      "prerequisites": ["phil.philosophy-of-science.empiricism-and-logical-positivism"],
+      "readings": ["problem-of-induction-sep", "theory-and-reality"]
+    },
+    {
+      "id": "phil.philosophy-of-science.confirmation-and-evidence",
+      "name": "Confirmation, Evidence & the Hypothetico-Deductive Method",
+      "description": "Analyze how evidence bears on hypotheses using the hypothetico-deductive model and Hempel's instance criterion, and work through the paradoxes of confirmation — the raven paradox and Goodman's paradox — that show qualitative confirmation is harder than it looks. Sets up the need for a probabilistic account.",
+      "level": "intermediate",
+      "prerequisites": ["phil.philosophy-of-science.problem-of-induction"],
+      "readings": ["theory-and-reality", "scientific-method-sep"]
+    },
+    {
+      "id": "phil.philosophy-of-science.falsificationism",
+      "name": "Popper's Falsificationism",
+      "description": "Reconstruct Popper's solution to demarcation and induction — conjecture and refutation, falsifiability as the mark of science, and corroboration versus probability — and weigh the standard objections (the Duhem-Quine problem, ad hoc rescues, the status of probabilistic theories). A touchstone for how working scientists describe their own method.",
+      "level": "intermediate",
+      "prerequisites": ["phil.philosophy-of-science.confirmation-and-evidence"],
+      "readings": ["logic-of-scientific-discovery", "theory-and-reality", "scientific-method-sep"]
+    },
+    {
+      "id": "phil.philosophy-of-science.paradigms-and-revolutions",
+      "name": "Kuhn: Paradigms & Scientific Revolutions",
+      "description": "Lay out Kuhn's account of normal science, anomaly, crisis, revolution, and paradigm shift, and grapple with the harder theses of incommensurability and theory-ladenness of observation. Reframes science as a historically situated, community-driven activity rather than pure logic.",
+      "level": "advanced",
+      "prerequisites": ["phil.philosophy-of-science.falsificationism"],
+      "readings": ["structure-scientific-revolutions", "theory-and-reality"]
+    },
+    {
+      "id": "phil.philosophy-of-science.underdetermination-and-social-studies",
+      "name": "Underdetermination & the Social Dimensions of Science",
+      "description": "Articulate the underdetermination of theory by evidence (Duhem-Quine) and trace its use in the sociology of scientific knowledge and the science wars, distinguishing defensible social-epistemology claims from radical social constructivism. Connects to debates over objectivity and to data ethics in real research.",
+      "level": "advanced",
+      "prerequisites": ["phil.philosophy-of-science.paradigms-and-revolutions"],
+      "readings": ["theory-and-reality", "scientific-method-sep"]
+    },
+    {
+      "id": "phil.philosophy-of-science.scientific-realism-and-antirealism",
+      "name": "Scientific Realism vs. Anti-Realism",
+      "description": "Evaluate the realism debate — the no-miracles argument and inference to the best explanation for realism against the pessimistic meta-induction, van Fraassen's constructive empiricism, and instrumentalism — and locate experimental (entity) realism. Decides what, if anything, our best theories tell us about unobservable reality.",
+      "level": "advanced",
+      "prerequisites": ["phil.philosophy-of-science.underdetermination-and-social-studies"],
+      "readings": ["scientific-realism-sep", "representing-and-intervening", "theory-and-reality"]
+    },
+    {
+      "id": "phil.philosophy-of-science.explanation-laws-causation",
+      "name": "Explanation, Laws & Causation",
+      "description": "Compare the major models of scientific explanation — the deductive-nomological and statistical-relevance models, causal-mechanical accounts, and unificationism — and connect them to debates over what makes a regularity a law of nature and how causal claims are grounded. Core to interpreting any scientific or engineering model.",
+      "level": "advanced",
+      "prerequisites": ["phil.philosophy-of-science.confirmation-and-evidence"],
+      "readings": ["scientific-explanation-sep", "theory-and-reality"]
+    },
+    {
+      "id": "phil.philosophy-of-science.bayesian-confirmation",
+      "name": "Bayesian Confirmation Theory",
+      "description": "Use the probability calculus and Bayes' theorem to model degrees of belief, evidential support, and theory updating, and apply it to classic puzzles (the ravens, the base-rate fallacy, the value of varied evidence) while noting the problem of priors and old-evidence objections. The dominant modern framework, and the bridge to statistical and machine-learning practice.",
+      "level": "expert",
+      "prerequisites": ["phil.philosophy-of-science.confirmation-and-evidence", "math.probability"],
+      "readings": ["bayes-theorem-sep", "theory-and-reality", "scientific-method-sep"]
+    },
+    {
+      "id": "phil.philosophy-of-science.values-models-and-future",
+      "name": "Values, Models & Idealization in Science",
+      "description": "Assess the role of values in science (the value-free ideal and inductive risk), how idealized models and simulations represent reality, and the place of simplicity and truth in theory choice — synthesizing the course into a working philosophy of contemporary scientific practice. Directly informs how to reason about scientific and data-driven products responsibly.",
+      "level": "expert",
+      "prerequisites": ["phil.philosophy-of-science.scientific-realism-and-antirealism", "phil.philosophy-of-science.bayesian-confirmation"],
+      "readings": ["theory-and-reality", "scientific-method-sep"]
+    }
+  ]
+}

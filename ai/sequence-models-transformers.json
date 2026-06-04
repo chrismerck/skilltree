@@ -1,0 +1,211 @@
+{
+  "id": "ai.sequence-models-transformers",
+  "name": "Sequence Models & Transformers",
+  "description": "Modeling sequential data: from RNNs/LSTMs and word embeddings to attention and the Transformer architecture that underpins modern AI, framed by classical NLP sequence modeling.",
+  "sources": [
+    {
+      "slug": "jurafsky-slp3",
+      "title": "Speech and Language Processing (SLP3), Deep Learning Architectures for Sequence Processing chapter",
+      "type": "book",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/old_aug24/9.pdf",
+      "authors": "Jurafsky & Martin"
+    },
+    {
+      "slug": "slp3-seq-labeling",
+      "title": "Speech and Language Processing (SLP3), Sequence Labeling for Parts of Speech and Named Entities chapter",
+      "type": "book",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/8.pdf",
+      "authors": "Jurafsky & Martin"
+    },
+    {
+      "slug": "slp3-ngram-lm",
+      "title": "Speech and Language Processing (SLP3), N-gram Language Models chapter",
+      "type": "book",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+      "authors": "Jurafsky & Martin"
+    },
+    {
+      "slug": "vaswani-attention",
+      "title": "Attention Is All You Need",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "authors": "Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser & Polosukhin"
+    },
+    {
+      "slug": "devlin-bert",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1810.04805",
+      "authors": "Devlin, Chang, Lee & Toutanova"
+    },
+    {
+      "slug": "cs224n",
+      "title": "CS224N: Natural Language Processing with Deep Learning",
+      "type": "course",
+      "url": "https://web.stanford.edu/class/cs224n/",
+      "authors": "Stanford University"
+    },
+    {
+      "slug": "mikolov-word2vec",
+      "title": "Efficient Estimation of Word Representations in Vector Space (word2vec)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1301.3781",
+      "authors": "Mikolov, Chen, Corrado & Dean"
+    },
+    {
+      "slug": "pennington-glove",
+      "title": "GloVe: Global Vectors for Word Representation",
+      "type": "paper",
+      "url": "https://nlp.stanford.edu/pubs/glove.pdf",
+      "authors": "Pennington, Socher & Manning"
+    },
+    {
+      "slug": "bahdanau-attention",
+      "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1409.0473",
+      "authors": "Bahdanau, Cho & Bengio"
+    },
+    {
+      "slug": "sutskever-seq2seq",
+      "title": "Sequence to Sequence Learning with Neural Networks",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1409.3215",
+      "authors": "Sutskever, Vinyals & Le"
+    },
+    {
+      "slug": "sennrich-bpe",
+      "title": "Neural Machine Translation of Rare Words with Subword Units (BPE)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1508.07909",
+      "authors": "Sennrich, Haddow & Birch"
+    },
+    {
+      "slug": "alammar-illustrated-transformer",
+      "title": "The Illustrated Transformer",
+      "type": "docs",
+      "url": "https://jalammar.github.io/illustrated-transformer/",
+      "authors": "Jay Alammar"
+    },
+    {
+      "slug": "voita-nlp-course",
+      "title": "NLP Course | For You — Seq2Seq, Attention & Transformers",
+      "type": "course",
+      "url": "https://lena-voita.github.io/nlp_course.html",
+      "authors": "Lena Voita"
+    },
+    {
+      "slug": "radford-gpt2",
+      "title": "Language Models are Unsupervised Multitask Learners (GPT-2)",
+      "type": "paper",
+      "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+      "authors": "Radford, Wu, Child, Luan, Amodei & Sutskever"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.sequence-models-transformers.language-modeling-basics",
+      "name": "N-gram Language Models & Smoothing",
+      "description": "Build a classical n-gram language model by estimating conditional token probabilities from counts and apply smoothing (add-k, Kneser-Ney) and backoff/interpolation. The learner can construct a baseline LM and articulate the data-sparsity, fixed-context, and zero-probability limits that motivate neural sequence models.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["slp3-ngram-lm", "cs224n"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.word-embeddings",
+      "name": "Word Vectors & Distributional Semantics",
+      "description": "Represent words as dense vectors that capture meaning from co-occurrence, training and using word2vec (skip-gram / CBOW with negative sampling) and GloVe, and probing the resulting vector-space analogies. The learner can build, evaluate, and apply static word embeddings as input features, and explain their single-static-vector-per-word limitation.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["mikolov-word2vec", "pennington-glove", "jurafsky-slp3", "cs224n"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.recurrent-neural-networks",
+      "name": "Recurrent Neural Networks & RNN Language Models",
+      "description": "Process variable-length sequences with recurrent hidden states, build an RNN language model, and train it with backpropagation through time. The learner can implement and train simple RNNs and explain the vanishing/exploding-gradient problem that limits learning long-range dependencies.",
+      "level": "intermediate",
+      "prerequisites": ["ai.sequence-models-transformers.language-modeling-basics", "ai.sequence-models-transformers.word-embeddings", "ai.deep-learning-foundations"],
+      "readings": ["jurafsky-slp3", "cs224n", "voita-nlp-course"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.lstm-gru",
+      "name": "LSTMs, GRUs & Gated Recurrence",
+      "description": "Use gated recurrent units (LSTM, GRU) with cell state and input/forget/output gates to carry information across long sequences, and stack or bidirectionally combine recurrent layers. The learner can build gated RNNs that mitigate vanishing gradients and choose between unidirectional and bidirectional encoders.",
+      "level": "intermediate",
+      "prerequisites": ["ai.sequence-models-transformers.recurrent-neural-networks"],
+      "readings": ["jurafsky-slp3", "cs224n", "voita-nlp-course"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.sequence-labeling",
+      "name": "Sequence Labeling: POS Tagging & NER",
+      "description": "Apply recurrent and bidirectional encoders to the canonical sequence-labeling tasks — part-of-speech tagging and named-entity recognition — using BIO/BIOES tagging schemes, per-token classification, and a CRF output layer for label-consistency. The learner can build and evaluate a tagger with span-level precision/recall/F1.",
+      "level": "intermediate",
+      "prerequisites": ["ai.sequence-models-transformers.lstm-gru"],
+      "readings": ["slp3-seq-labeling", "cs224n"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.seq2seq-encoder-decoder",
+      "name": "Sequence-to-Sequence & Encoder-Decoder Models",
+      "description": "Map an input sequence to an output sequence with an encoder-decoder architecture, training with teacher forcing for tasks like machine translation and summarization. The learner can build a basic seq2seq model and explain the fixed-vector information-bottleneck that limits long-sequence performance.",
+      "level": "intermediate",
+      "prerequisites": ["ai.sequence-models-transformers.lstm-gru"],
+      "readings": ["sutskever-seq2seq", "jurafsky-slp3", "cs224n"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.attention-mechanism",
+      "name": "The Attention Mechanism",
+      "description": "Add attention to a seq2seq decoder so it dynamically attends over all encoder states (Bahdanau/additive and Luong/multiplicative scoring), removing the fixed-vector bottleneck and yielding interpretable alignments. The learner can implement attention and explain it as a learned, content-based weighted average.",
+      "level": "advanced",
+      "prerequisites": ["ai.sequence-models-transformers.seq2seq-encoder-decoder"],
+      "readings": ["bahdanau-attention", "jurafsky-slp3", "voita-nlp-course"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.subword-tokenization",
+      "name": "Subword Tokenization (BPE, WordPiece & SentencePiece)",
+      "description": "Segment text into subword units with byte-pair encoding, WordPiece, and Unigram/SentencePiece (including byte-level variants) to bound vocabulary size and eliminate out-of-vocabulary words. The learner can train and apply a tokenizer and reason about its effects on sequence length, rare words, and multilingual coverage. This skill is the AI domain's owner of subword tokenization; the large-language-models subdomain points here rather than re-teaching it.",
+      "level": "intermediate",
+      "prerequisites": ["ai.sequence-models-transformers.word-embeddings"],
+      "readings": ["sennrich-bpe", "jurafsky-slp3", "cs224n"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.self-attention-transformer",
+      "name": "Self-Attention & the Transformer Architecture",
+      "description": "Replace recurrence with self-attention: scaled dot-product attention with queries/keys/values, multi-head attention, the encoder-decoder Transformer stack, and the full block (residual connections, layer norm, position-wise feedforward). The learner can derive and implement a Transformer layer from scratch.",
+      "level": "advanced",
+      "prerequisites": ["ai.sequence-models-transformers.attention-mechanism", "ai.sequence-models-transformers.subword-tokenization"],
+      "readings": ["vaswani-attention", "alammar-illustrated-transformer", "jurafsky-slp3", "cs224n"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.positional-encoding",
+      "name": "Positional Encoding & Order Modeling",
+      "description": "Inject sequence order into the permutation-invariant attention mechanism using sinusoidal, learned absolute, and relative/rotary (RoPE) positional encodings, and reason about their length-generalization tradeoffs. The learner can choose and implement a positional scheme appropriate to a model and context length.",
+      "level": "advanced",
+      "prerequisites": ["ai.sequence-models-transformers.self-attention-transformer"],
+      "readings": ["vaswani-attention", "jurafsky-slp3"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.training-transformers",
+      "name": "Training Transformers & Masked vs. Causal Attention",
+      "description": "Train Transformers in practice: causal (decoder) masking for autoregressive LMs vs. bidirectional (encoder) attention, warmup/learning-rate schedules, label smoothing, dropout, and the engineering that makes training stable. The learner can configure and train a Transformer and diagnose common training failures.",
+      "level": "advanced",
+      "prerequisites": ["ai.sequence-models-transformers.positional-encoding", "ai.deep-learning-foundations"],
+      "readings": ["vaswani-attention", "cs224n", "jurafsky-slp3"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.pretraining-bert-gpt",
+      "name": "Pretraining Paradigms: BERT, GPT & Contextual Embeddings",
+      "description": "Pretrain Transformers with self-supervised objectives — masked language modeling (BERT, bidirectional encoders) and autoregressive next-token prediction (GPT, decoders) — and fine-tune or prompt them to produce contextual embeddings for downstream tasks. The learner can choose an encoder vs. decoder paradigm and adapt a pretrained model.",
+      "level": "advanced",
+      "prerequisites": ["ai.sequence-models-transformers.training-transformers"],
+      "readings": ["devlin-bert", "radford-gpt2", "cs224n", "jurafsky-slp3"]
+    },
+    {
+      "id": "ai.sequence-models-transformers.decoding-strategies",
+      "name": "Decoding & Generation Strategies",
+      "description": "Generate sequences from autoregressive models with greedy and beam search, and sampling methods (temperature, top-k, nucleus/top-p), trading off quality, diversity, and repetition. The learner can select and tune a decoding strategy for a given generation task and explain its failure modes.",
+      "level": "advanced",
+      "prerequisites": ["ai.sequence-models-transformers.pretraining-bert-gpt"],
+      "readings": ["radford-gpt2", "jurafsky-slp3", "cs224n"]
+    }
+  ]
+}

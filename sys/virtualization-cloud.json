@@ -1,0 +1,190 @@
+{
+  "id": "sys.virtualization-cloud",
+  "name": "Virtualization & Cloud Computing",
+  "description": "The abstractions that power modern infrastructure: hypervisors and virtual machines, containers, the IaaS/PaaS/SaaS service models, data-center architecture, and the major public-cloud platforms.",
+  "sources": [
+    {
+      "slug": "comer-cloud",
+      "title": "The Cloud Computing Book: The Future of Computing Explained",
+      "type": "book",
+      "url": "https://www.routledge.com/The-Cloud-Computing-Book-The-Future-of-Computing-Explained/Comer/p/book/9780367706845",
+      "authors": "Douglas E. Comer"
+    },
+    {
+      "slug": "cmu-15619",
+      "title": "CMU 15-319/15-619: Cloud Computing",
+      "type": "course",
+      "url": "https://csd.cmu.edu/course/15619/s24",
+      "authors": "Majd Sakr, Carnegie Mellon University"
+    },
+    {
+      "slug": "borg-paper",
+      "title": "Large-scale cluster management at Google with Borg",
+      "type": "paper",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/43438.pdf",
+      "authors": "Abhishek Verma, Luis Pedrosa, Madhukar Korupolu, David Oppenheimer, Eric Tune, John Wilkes"
+    },
+    {
+      "slug": "k8s-docs",
+      "title": "Kubernetes Documentation",
+      "type": "docs",
+      "url": "https://kubernetes.io/docs/concepts/",
+      "authors": "The Kubernetes Authors"
+    },
+    {
+      "slug": "popek-goldberg",
+      "title": "Formal Requirements for Virtualizable Third Generation Architectures",
+      "type": "paper",
+      "url": "https://dl.acm.org/doi/10.1145/361011.361073",
+      "authors": "Gerald J. Popek, Robert P. Goldberg"
+    },
+    {
+      "slug": "nist-cloud-def",
+      "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/145/final",
+      "authors": "Peter Mell, Timothy Grance (NIST)"
+    },
+    {
+      "slug": "barroso-datacenter",
+      "title": "The Datacenter as a Computer: Designing Warehouse-Scale Machines (3rd ed.)",
+      "type": "book",
+      "url": "https://www.morganclaypool.com/doi/10.2200/S00874ED3V01Y201809CAC046",
+      "authors": "Luiz André Barroso, Urs Hölzle, Parthasarathy Ranganathan"
+    },
+    {
+      "slug": "oci-runtime-spec",
+      "title": "Open Container Initiative (OCI) Runtime & Image Specifications",
+      "type": "docs",
+      "url": "https://github.com/opencontainers/runtime-spec/blob/main/spec.md",
+      "authors": "The Open Container Initiative"
+    },
+    {
+      "slug": "docker-docs",
+      "title": "Docker Documentation: Build, Images, and Container Runtime",
+      "type": "docs",
+      "url": "https://docs.docker.com/get-started/docker-overview/",
+      "authors": "Docker, Inc."
+    },
+    {
+      "slug": "aws-well-architected",
+      "title": "AWS Well-Architected Framework",
+      "type": "docs",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      "authors": "Amazon Web Services"
+    },
+    {
+      "slug": "berkeley-serverless",
+      "title": "Cloud Programming Simplified: A Berkeley View on Serverless Computing",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1902.03383",
+      "authors": "Eric Jonas, Johann Schleier-Smith, Vikram Sreekanti, et al. (UC Berkeley)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.virtualization-cloud.cloud-fundamentals-service-models",
+      "name": "Cloud Fundamentals & Service/Deployment Models",
+      "description": "Define cloud computing by its essential characteristics (on-demand self-service, elasticity, measured service, resource pooling) and distinguish the IaaS, PaaS, and SaaS service models and public/private/hybrid deployment models, choosing the right abstraction level for a workload.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["nist-cloud-def", "comer-cloud", "cmu-15619"]
+    },
+    {
+      "id": "sys.virtualization-cloud.datacenter-architecture",
+      "name": "Data-Center & Warehouse-Scale Architecture",
+      "description": "Describe the physical and logical organization of a cloud data center — racks, top-of-rack and spine-leaf networking, power and cooling, PUE and energy efficiency, redundancy and availability zones — and reason about the warehouse-scale computer as the unit of deployment.",
+      "level": "foundational",
+      "prerequisites": ["sys.virtualization-cloud.cloud-fundamentals-service-models"],
+      "readings": ["barroso-datacenter", "comer-cloud", "cmu-15619"]
+    },
+    {
+      "id": "sys.virtualization-cloud.machine-virtualization-hypervisors",
+      "name": "Machine Virtualization & Hypervisors",
+      "description": "Explain how a hypervisor multiplexes physical hardware among guest VMs — the Popek-Goldberg virtualizability criteria, trap-and-emulate, the distinction between Type-1 (bare-metal) and Type-2 (hosted) hypervisors, and full vs. paravirtualization — and why x86 needed hardware support to be virtualizable.",
+      "level": "intermediate",
+      "prerequisites": ["sys.virtualization-cloud.cloud-fundamentals-service-models", "sys.operating-systems"],
+      "readings": ["popek-goldberg", "comer-cloud", "cmu-15619"]
+    },
+    {
+      "id": "sys.virtualization-cloud.cpu-memory-io-virtualization",
+      "name": "CPU, Memory & I/O Virtualization",
+      "description": "Describe how hardware-assisted virtualization (Intel VT-x/AMD-V with VMX root/non-root modes, VMEXIT/VMENTRY), nested/shadow page tables (EPT) for memory, and device models, paravirtualized drivers, and SR-IOV for I/O let unmodified guests run with low overhead.",
+      "level": "intermediate",
+      "prerequisites": ["sys.virtualization-cloud.machine-virtualization-hypervisors", "sys.operating-systems"],
+      "readings": ["comer-cloud", "cmu-15619", "popek-goldberg"]
+    },
+    {
+      "id": "sys.virtualization-cloud.containers-os-virtualization",
+      "name": "Containers & OS-Level Virtualization",
+      "description": "Explain how containers provide lightweight, OS-level isolation using Linux namespaces (pid, net, mount, uts, ipc, user) and cgroups for resource limits, contrast containers with full VMs on isolation and overhead, and build and run a container with Docker or Podman.",
+      "level": "intermediate",
+      "prerequisites": ["sys.virtualization-cloud.machine-virtualization-hypervisors", "sys.operating-systems"],
+      "readings": ["docker-docs", "comer-cloud", "cmu-15619"]
+    },
+    {
+      "id": "sys.virtualization-cloud.container-images-registries-oci",
+      "name": "Container Images, Registries & OCI Standards",
+      "description": "Author Dockerfiles that produce layered, content-addressed images, understand the OCI image and runtime specifications and the containerd/runc runtime stack, and push, pull, tag, and version images through a registry as part of a build pipeline.",
+      "level": "intermediate",
+      "prerequisites": ["sys.virtualization-cloud.containers-os-virtualization"],
+      "readings": ["oci-runtime-spec", "docker-docs", "comer-cloud"]
+    },
+    {
+      "id": "sys.virtualization-cloud.cloud-compute-storage-networking",
+      "name": "Cloud Compute, Storage & Networking Services",
+      "description": "Provision and configure the core IaaS building blocks on a public cloud — virtual machine instances, block/object/file storage (e.g. EBS, S3, EFS), virtual private clouds, subnets, security groups, and load balancers — and assemble them into a working multi-tier deployment.",
+      "level": "intermediate",
+      "prerequisites": ["sys.virtualization-cloud.datacenter-architecture", "sys.virtualization-cloud.cpu-memory-io-virtualization", "sys.computer-networking"],
+      "readings": ["cmu-15619", "aws-well-architected", "comer-cloud"]
+    },
+    {
+      "id": "sys.virtualization-cloud.elasticity-autoscaling",
+      "name": "Elasticity & Autoscaling",
+      "description": "Design systems that scale horizontally and vertically in response to load using autoscaling groups, scaling policies and metrics, and load balancing, and reason about the trade-offs between elasticity, cost, cold-start latency, and capacity headroom.",
+      "level": "intermediate",
+      "prerequisites": ["sys.virtualization-cloud.cloud-compute-storage-networking"],
+      "readings": ["cmu-15619", "aws-well-architected", "comer-cloud"]
+    },
+    {
+      "id": "sys.virtualization-cloud.cluster-management-orchestration",
+      "name": "Cluster Management & Container Orchestration",
+      "description": "Explain how a cluster manager schedules containerized workloads onto a pool of machines for utilization and fault tolerance — drawing on Google's Borg — and operate Kubernetes: its control-plane/node architecture, the declarative reconciliation model, and pods, deployments, and services.",
+      "level": "advanced",
+      "prerequisites": ["sys.virtualization-cloud.container-images-registries-oci", "sys.distributed-systems"],
+      "readings": ["borg-paper", "k8s-docs", "cmu-15619"]
+    },
+    {
+      "id": "sys.virtualization-cloud.kubernetes-workloads-networking",
+      "name": "Kubernetes Workloads, Networking & Storage",
+      "description": "Deploy and operate real workloads on Kubernetes — Deployments, StatefulSets, DaemonSets, and Jobs; Services, Ingress, and the cluster networking model; ConfigMaps and Secrets; and persistent volumes — using declarative manifests and the operator/controller pattern.",
+      "level": "advanced",
+      "prerequisites": ["sys.virtualization-cloud.cluster-management-orchestration"],
+      "readings": ["k8s-docs", "comer-cloud", "cmu-15619"]
+    },
+    {
+      "id": "sys.virtualization-cloud.serverless-faas",
+      "name": "Serverless Computing & Function-as-a-Service",
+      "description": "Build event-driven applications on serverless platforms (AWS Lambda, Azure Functions, serverless containers), reason about statelessness, cold starts, concurrency limits, and consumption-based pricing, and identify the workloads for which FaaS is and is not a good fit.",
+      "level": "advanced",
+      "prerequisites": ["sys.virtualization-cloud.containers-os-virtualization", "sys.virtualization-cloud.elasticity-autoscaling"],
+      "readings": ["berkeley-serverless", "comer-cloud", "aws-well-architected"]
+    },
+    {
+      "id": "sys.virtualization-cloud.cloud-economics-architecture",
+      "name": "Cloud Economics, SLAs & Well-Architected Design",
+      "description": "Evaluate cloud architectures against cost, reliability, security, performance, and operational-excellence pillars; model pricing (on-demand, reserved, spot), capacity vs. cost trade-offs, and SLA/SLO guarantees; and weigh vendor lock-in and multi-cloud/hybrid strategies.",
+      "level": "advanced",
+      "prerequisites": ["sys.virtualization-cloud.cloud-compute-storage-networking", "sys.virtualization-cloud.elasticity-autoscaling"],
+      "readings": ["aws-well-architected", "nist-cloud-def", "comer-cloud"]
+    },
+    {
+      "id": "sys.virtualization-cloud.cloud-native-capstone",
+      "name": "Designing & Deploying a Cloud-Native Application",
+      "description": "Integrate the full stack — containerized microservices, an orchestrator or managed services, cloud storage and networking, autoscaling, and cost/SLA-aware design — to architect, deploy, and operate a scalable, fault-tolerant cloud-native application end to end.",
+      "level": "expert",
+      "prerequisites": ["sys.virtualization-cloud.kubernetes-workloads-networking", "sys.virtualization-cloud.serverless-faas", "sys.virtualization-cloud.cloud-economics-architecture"],
+      "readings": ["cmu-15619", "aws-well-architected", "comer-cloud"]
+    }
+  ]
+}

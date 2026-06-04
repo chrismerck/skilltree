@@ -1,0 +1,176 @@
+{
+  "id": "sys.computer-networking",
+  "name": "Computer Networking",
+  "description": "How data moves across networks: the layered Internet model, IP routing, TCP/UDP transport, DNS, HTTP, and the protocols and architectures that connect machines.",
+  "sources": [
+    {
+      "slug": "tanenbaum-networks",
+      "title": "Computer Networks",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/computer-networks/P200000003502",
+      "authors": "Andrew S. Tanenbaum, Nick Feamster, David J. Wetherall"
+    },
+    {
+      "slug": "kurose-ross",
+      "title": "Computer Networking: A Top-Down Approach",
+      "type": "book",
+      "url": "https://gaia.cs.umass.edu/kurose_ross/index.php",
+      "authors": "James F. Kurose, Keith W. Ross"
+    },
+    {
+      "slug": "tcpip-illustrated",
+      "title": "TCP/IP Illustrated, Volume 1: The Protocols (2nd ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/tcpip-illustrated-volume-1-the-protocols/P200000009069",
+      "authors": "Kevin R. Fall, W. Richard Stevens"
+    },
+    {
+      "slug": "cs144-stanford",
+      "title": "CS 144: Introduction to Computer Networking (Stanford)",
+      "type": "course",
+      "url": "https://cs144.github.io/",
+      "authors": "Philip Levis, Nick McKeown, et al."
+    },
+    {
+      "slug": "stevens-unix-network-programming",
+      "title": "Unix Network Programming, Volume 1: The Sockets Networking API (3rd ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/unix-network-programming-volume-1-the-sockets-networking-api/P200000009491",
+      "authors": "W. Richard Stevens, Bill Fenner, Andrew M. Rudoff"
+    },
+    {
+      "slug": "high-performance-browser-networking",
+      "title": "High Performance Browser Networking",
+      "type": "book",
+      "url": "https://hpbn.co/",
+      "authors": "Ilya Grigorik"
+    },
+    {
+      "slug": "rfc-9110-http-semantics",
+      "title": "RFC 9110: HTTP Semantics",
+      "type": "docs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "authors": "IETF HTTP Working Group"
+    },
+    {
+      "slug": "rfc-9293-tcp",
+      "title": "RFC 9293: Transmission Control Protocol (TCP)",
+      "type": "docs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "authors": "IETF Internet Engineering Task Force"
+    },
+    {
+      "slug": "rfc-3550-rtp",
+      "title": "RFC 3550: RTP — A Transport Protocol for Real-Time Applications",
+      "type": "docs",
+      "url": "https://www.rfc-editor.org/rfc/rfc3550.html",
+      "authors": "IETF Audio-Video Transport Working Group"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.computer-networking.internet-architecture-layering",
+      "name": "Internet Architecture and the Layered Model",
+      "description": "Explain how the Internet is structured as a layered protocol stack (link, network, transport, application) and how encapsulation, multiplexing, and the end-to-end principle let independent protocols interoperate. The learner can trace a packet's headers down and up the stack and reason about which layer owns which responsibility.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["kurose-ross", "tanenbaum-networks", "cs144-stanford"]
+    },
+    {
+      "id": "sys.computer-networking.socket-programming",
+      "name": "Socket Programming",
+      "description": "Write client and server programs using the Berkeley sockets API for both TCP (stream) and UDP (datagram) communication, handling addresses, ports, blocking versus non-blocking I/O, and basic connection lifecycle. The learner can build a working networked application from scratch.",
+      "level": "foundational",
+      "prerequisites": ["sys.computer-networking.internet-architecture-layering"],
+      "readings": ["stevens-unix-network-programming", "kurose-ross", "cs144-stanford"]
+    },
+    {
+      "id": "sys.computer-networking.http-and-the-web",
+      "name": "HTTP and the Web",
+      "description": "Describe how the web works at the protocol level: HTTP request/response semantics, methods, status codes, headers, cookies, caching, persistent connections, and the evolution from HTTP/1.1 to HTTP/2 and HTTP/3. The learner can debug web traffic and design well-behaved HTTP APIs and clients.",
+      "level": "intermediate",
+      "prerequisites": ["sys.computer-networking.socket-programming"],
+      "readings": ["rfc-9110-http-semantics", "high-performance-browser-networking", "kurose-ross"]
+    },
+    {
+      "id": "sys.computer-networking.dns",
+      "name": "DNS and Name Resolution",
+      "description": "Explain how the Domain Name System maps names to addresses through a distributed, hierarchical, cached namespace: resolvers, authoritative servers, record types, recursion versus iteration, TTLs, and how DNS underpins load balancing and CDNs. The learner can diagnose name-resolution failures and reason about DNS's role in availability and performance.",
+      "level": "intermediate",
+      "prerequisites": ["sys.computer-networking.internet-architecture-layering"],
+      "readings": ["kurose-ross", "tcpip-illustrated", "tanenbaum-networks"]
+    },
+    {
+      "id": "sys.computer-networking.transport-layer-tcp-udp",
+      "name": "Transport Layer: TCP, UDP, and Reliable Data Transfer",
+      "description": "Contrast UDP's connectionless datagram service with TCP's reliable, ordered, byte-stream service, and explain the mechanisms that build reliability on an unreliable network: sequence numbers, acknowledgments, retransmission timers, sliding-window flow control, and the connection handshake and teardown. The learner can choose the right transport and reason about its behavior under loss and reordering.",
+      "level": "intermediate",
+      "prerequisites": ["sys.computer-networking.socket-programming"],
+      "readings": ["rfc-9293-tcp", "kurose-ross", "tcpip-illustrated", "cs144-stanford"]
+    },
+    {
+      "id": "sys.computer-networking.congestion-control",
+      "name": "Congestion Control",
+      "description": "Explain why congestion control is necessary and how TCP achieves it: AIMD, slow start, congestion avoidance, fast retransmit/recovery, and the distinction from flow control, plus an awareness of modern algorithms (CUBIC, BBR) and active queue management. The learner can interpret a packet trace's throughput and latency behavior and diagnose congestion-related protocol problems at the transport level.",
+      "level": "advanced",
+      "prerequisites": ["sys.computer-networking.transport-layer-tcp-udp"],
+      "readings": ["kurose-ross", "tcpip-illustrated", "cs144-stanford"]
+    },
+    {
+      "id": "sys.computer-networking.network-layer-ip-addressing",
+      "name": "Network Layer: IP, Addressing, and Forwarding",
+      "description": "Describe the network-layer data plane: the IP datagram, IPv4 and IPv6 addressing, subnetting and CIDR, longest-prefix-match forwarding, fragmentation, NAT, DHCP, and ICMP. The learner can plan an address scheme, read a forwarding/routing table, and reason about how a packet is forwarded hop by hop.",
+      "level": "intermediate",
+      "prerequisites": ["sys.computer-networking.internet-architecture-layering"],
+      "readings": ["kurose-ross", "tcpip-illustrated", "tanenbaum-networks"]
+    },
+    {
+      "id": "sys.computer-networking.link-layer-lans",
+      "name": "Link Layer, Ethernet, and LANs",
+      "description": "Explain how nodes share a physical medium and deliver frames locally: error detection (parity, checksums, CRC), multiple-access protocols (CSMA/CD, CSMA/CA), Ethernet framing and MAC addressing, ARP, learning switches, and VLANs. The learner can reason about a local network's topology and diagnose layer-2 connectivity problems.",
+      "level": "intermediate",
+      "prerequisites": ["sys.computer-networking.network-layer-ip-addressing"],
+      "readings": ["kurose-ross", "tanenbaum-networks", "tcpip-illustrated"]
+    },
+    {
+      "id": "sys.computer-networking.routing-control-plane",
+      "name": "Routing and the Control Plane",
+      "description": "Explain how forwarding tables are computed: link-state (Dijkstra/OSPF) and distance-vector (Bellman-Ford/RIP) intra-domain routing, inter-domain routing with BGP and its policy and path-vector model, and the shift toward software-defined networking (SDN) and a separated control plane. The learner can reason about route propagation, convergence, and Internet-scale routing policy.",
+      "level": "advanced",
+      "prerequisites": ["sys.computer-networking.network-layer-ip-addressing"],
+      "readings": ["kurose-ross", "tanenbaum-networks", "cs144-stanford"]
+    },
+    {
+      "id": "sys.computer-networking.wireless-mobile",
+      "name": "Wireless and Mobile Networks",
+      "description": "Describe the characteristics of wireless links (signal attenuation, interference, hidden terminals) and the operation of 802.11 Wi-Fi and cellular (4G/5G) networks, including the CSMA/CA MAC, association, and mobility/handoff management. The learner can reason about why wireless performance differs from wired and how mobility is supported.",
+      "level": "intermediate",
+      "prerequisites": ["sys.computer-networking.link-layer-lans"],
+      "readings": ["kurose-ross", "tanenbaum-networks"]
+    },
+    {
+      "id": "sys.computer-networking.multimedia-qos",
+      "name": "Multimedia Networking and Quality of Service",
+      "description": "Characterize the latency, jitter, and loss requirements of real-time and streaming media and the mechanisms that meet them: client buffering and adaptive (DASH) streaming, RTP/RTSP/SIP for VoIP and conferencing, and network QoS via scheduling, policing, and the IntServ/DiffServ service models. The learner can reason about why interactive media stresses a best-effort network and how to engineer for it.",
+      "level": "advanced",
+      "prerequisites": ["sys.computer-networking.transport-layer-tcp-udp", "sys.computer-networking.network-layer-ip-addressing"],
+      "readings": ["kurose-ross", "rfc-3550-rtp", "tanenbaum-networks"]
+    },
+    {
+      "id": "sys.computer-networking.network-security-tls",
+      "name": "Network Security and TLS",
+      "description": "Explain the threat model for network communication and the protocols that secure it: confidentiality, integrity, and authentication via TLS, the certificate/PKI trust model, plus IPsec, VPNs, and common attacks (spoofing, man-in-the-middle, DoS, DNS poisoning) and defenses (firewalls). The learner can deploy and debug TLS and reason about where in the stack security belongs.",
+      "level": "advanced",
+      "prerequisites": ["sys.computer-networking.transport-layer-tcp-udp", "sys.computer-networking.http-and-the-web", "sec.cryptography", "sec.network-security"],
+      "readings": ["kurose-ross", "high-performance-browser-networking", "tanenbaum-networks"]
+    },
+    {
+      "id": "sys.computer-networking.network-measurement-diagnosis",
+      "name": "Network Measurement and Diagnosis",
+      "description": "Use packet capture and diagnostic tools (Wireshark/tcpdump, ping, traceroute, dig, ss/netstat) to observe real traffic and systematically localize faults across the stack, reading a packet trace to confirm which protocol layer is misbehaving. The learner can diagnose connectivity and protocol-level problems from the wire rather than from system-level metrics.",
+      "level": "intermediate",
+      "prerequisites": ["sys.computer-networking.transport-layer-tcp-udp", "sys.computer-networking.network-layer-ip-addressing"],
+      "readings": ["tcpip-illustrated", "kurose-ross", "high-performance-browser-networking"]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "sec.foundations",
+  "name": "Security Foundations & Threat Modeling",
+  "description": "Core security principles, threat models, attacker capabilities, security policies, and the CIA triad that frame every other subdomain. Establishes how to reason about adversaries, trust boundaries, and the economics of attack and defense.",
+  "sources": [
+    {
+      "slug": "anderson-sec-eng",
+      "title": "Security Engineering: A Guide to Building Dependable Distributed Systems (3rd ed.)",
+      "type": "book",
+      "url": "https://www.cl.cam.ac.uk/~rja14/book.html",
+      "authors": "Ross Anderson"
+    },
+    {
+      "slug": "saltzer-schroeder",
+      "title": "The Protection of Information in Computer Systems",
+      "type": "paper",
+      "url": "https://www.cs.virginia.edu/~evans/cs551/saltzer/",
+      "authors": "Jerome H. Saltzer, Michael D. Schroeder"
+    },
+    {
+      "slug": "cs161",
+      "title": "CS 161: Computer Security (course notes & lectures)",
+      "type": "course",
+      "url": "https://sp25.cs161.org/",
+      "authors": "UC Berkeley EECS"
+    },
+    {
+      "slug": "shostack-threat-modeling",
+      "title": "Threat Modeling: Designing for Security",
+      "type": "book",
+      "url": "https://shostack.org/books/threat-modeling-book",
+      "authors": "Adam Shostack"
+    },
+    {
+      "slug": "anderson-econ-infosec",
+      "title": "Why Information Security is Hard — An Economic Perspective",
+      "type": "paper",
+      "url": "https://www.acsac.org/2001/papers/110.pdf",
+      "authors": "Ross Anderson"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.foundations.security-goals-cia",
+      "name": "Security Goals and the CIA Triad",
+      "description": "Define and distinguish confidentiality, integrity, and availability, and extend them with authenticity, accountability, and non-repudiation to state precise security goals for a system. Translates vague notions of being secure into testable properties an asset must uphold.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["cs161", "anderson-sec-eng"]
+    },
+    {
+      "id": "sec.foundations.assets-trust-boundaries",
+      "name": "Assets, Principals and Trust Boundaries",
+      "description": "Identify the assets worth protecting, the principals (users, services, processes) that act on a system, and the trust boundaries where control or assumptions change. Lets the learner draw what they are defending and where trust is granted or revoked.",
+      "level": "foundational",
+      "prerequisites": ["sec.foundations.security-goals-cia"],
+      "readings": ["anderson-sec-eng", "shostack-threat-modeling"]
+    },
+    {
+      "id": "sec.foundations.adversary-models",
+      "name": "Adversary Models and Attacker Capabilities",
+      "description": "Specify who the adversary is and what they can do — passive vs. active, network vs. local, insider vs. outsider, and bounded vs. unbounded resources — including canonical models like the Dolev-Yao network attacker. Forces every security claim to be stated relative to an explicit threat model rather than an undefined attacker.",
+      "level": "foundational",
+      "prerequisites": ["sec.foundations.assets-trust-boundaries"],
+      "readings": ["cs161", "anderson-sec-eng"]
+    },
+    {
+      "id": "sec.foundations.security-policies",
+      "name": "Security Policies and Models",
+      "description": "Distinguish a security policy (what must hold) from the mechanisms that enforce it, and read classic formal policy models such as Bell-LaPadula for confidentiality and Biba for integrity. Equips the learner to write a clear policy statement before choosing controls.",
+      "level": "intermediate",
+      "prerequisites": ["sec.foundations.security-goals-cia", "sec.foundations.adversary-models"],
+      "readings": ["anderson-sec-eng", "saltzer-schroeder"]
+    },
+    {
+      "id": "sec.foundations.saltzer-schroeder-principles",
+      "name": "Saltzer-Schroeder Design Principles",
+      "description": "Apply the eight classic protection design principles — economy of mechanism, fail-safe defaults, complete mediation, open design, separation of privilege, least privilege, least common mechanism, and psychological acceptability. Provides the timeless checklist for critiquing and improving any system's protection design.",
+      "level": "intermediate",
+      "prerequisites": ["sec.foundations.security-policies"],
+      "readings": ["saltzer-schroeder", "anderson-sec-eng"]
+    },
+    {
+      "id": "sec.foundations.reference-monitor",
+      "name": "Reference Monitor and Access-Control Matrix",
+      "description": "Explain the reference-monitor concept — a tamperproof, always-invoked, verifiable mediator of every access — expressed over an access-control matrix of subjects, objects, and rights. Gives the learner the canonical yardstick for judging whether a mechanism actually enforces a policy through complete mediation.",
+      "level": "intermediate",
+      "prerequisites": ["sec.foundations.saltzer-schroeder-principles"],
+      "readings": ["saltzer-schroeder", "anderson-sec-eng"]
+    },
+    {
+      "id": "sec.foundations.defense-in-depth",
+      "name": "Defense in Depth and Fail-Safe Design",
+      "description": "Layer independent controls so that no single failure is catastrophic, and design systems to fail closed, minimize attack surface, and contain blast radius. Moves the learner from single-mechanism thinking to resilient, layered architectures.",
+      "level": "intermediate",
+      "prerequisites": ["sec.foundations.saltzer-schroeder-principles"],
+      "readings": ["anderson-sec-eng", "cs161"]
+    },
+    {
+      "id": "sec.foundations.threat-modeling-process",
+      "name": "Structured Threat Modeling",
+      "description": "Run Shostack's four-question process — what are we building, what can go wrong, what are we going to do about it, did we do a good job — using data-flow diagrams to map the system. Gives the learner a repeatable workflow for finding threats during design rather than after deployment.",
+      "level": "intermediate",
+      "prerequisites": ["sec.foundations.assets-trust-boundaries", "sec.foundations.adversary-models"],
+      "readings": ["shostack-threat-modeling", "cs161"]
+    },
+    {
+      "id": "sec.foundations.stride-attack-trees",
+      "name": "STRIDE and Attack Trees",
+      "description": "Enumerate threats systematically with STRIDE (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege) and decompose attacker goals into alternative paths using attack trees. Turns ad hoc brainstorming into structured, auditable threat enumeration tied to system elements.",
+      "level": "advanced",
+      "prerequisites": ["sec.foundations.threat-modeling-process"],
+      "readings": ["shostack-threat-modeling", "anderson-sec-eng"]
+    },
+    {
+      "id": "sec.foundations.risk-prioritization",
+      "name": "Risk Prioritization from Threats",
+      "description": "Rank the threats surfaced by threat modeling using a conceptual likelihood-by-impact framing so finite defensive effort targets the highest-priority risks. This bridges STRIDE and attack-tree output to a ranked threat list; program-level risk methodologies and risk-treatment decisions are owned by Governance, Risk and Compliance.",
+      "level": "advanced",
+      "prerequisites": ["sec.foundations.stride-attack-trees"],
+      "readings": ["shostack-threat-modeling", "anderson-sec-eng"]
+    },
+    {
+      "id": "sec.foundations.economics-of-security",
+      "name": "Economics and Incentives of Security",
+      "description": "Analyze how misaligned incentives, externalities, asymmetric information, moral hazard, and liability dumping shape real-world (in)security, and reason about the cost-benefit balance of attack and defense. Explains why technically sound systems still fail and where defensive investment pays off.",
+      "level": "advanced",
+      "prerequisites": ["sec.foundations.risk-prioritization"],
+      "readings": ["anderson-econ-infosec", "anderson-sec-eng"]
+    },
+    {
+      "id": "sec.foundations.human-factors",
+      "name": "Human Factors and Usable Security",
+      "description": "Account for how real people interact with security — why users fall for deception, why warnings are ignored, and how cognitive load defeats controls — and design mechanisms usable enough that people apply them correctly. Ensures defenses survive contact with real human behavior, the most common point of failure.",
+      "level": "advanced",
+      "prerequisites": ["sec.foundations.saltzer-schroeder-principles", "sec.foundations.economics-of-security"],
+      "readings": ["anderson-sec-eng", "cs161"]
+    }
+  ]
+}

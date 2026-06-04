@@ -1,0 +1,153 @@
+{
+  "id": "ee.digital-design",
+  "name": "Digital Electronics & High-Speed Circuit Design",
+  "description": "The EE circuits view of digital systems: the electrical behavior of digital signals — logic families, levels, and noise margins; the CMOS gate as an electronic circuit; on-chip clock-generation circuits; and chip-to-chip I/O, signaling, and high-speed-link (SerDes) circuit design. Logic design, the HDL/RTL flow, and the synthesis-to-GDSII ASIC implementation flow are owned by Hardware & Embedded (hw.digital-logic, hw.hdl-rtl-design, hw.asic-vlsi) and are pulled in as prerequisites rather than re-taught here.",
+  "sources": [
+    {
+      "slug": "harris-cmos-vlsi",
+      "title": "CMOS VLSI Design: A Circuits and Systems Perspective",
+      "type": "book",
+      "authors": "Neil H. E. Weste & David Money Harris",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/cmos-vlsi-design-a-circuits-and-systems-perspective/P200000003198"
+    },
+    {
+      "slug": "harris-digital-design",
+      "title": "Digital Design and Computer Architecture",
+      "type": "book",
+      "authors": "David Money Harris & Sarah L. Harris",
+      "url": "https://www.elsevier.com/books/digital-design-and-computer-architecture/harris/978-0-12-800056-4"
+    },
+    {
+      "slug": "rabaey-digital-ic",
+      "title": "Digital Integrated Circuits: A Design Perspective",
+      "type": "book",
+      "authors": "Jan M. Rabaey, Anantha Chandrakasan & Borivoje Nikolic",
+      "url": "https://bwrcs.eecs.berkeley.edu/Classes/icdesign/ee141_f05/"
+    },
+    {
+      "slug": "mit-6374-digital-ic",
+      "title": "6.374 Analysis and Design of Digital Integrated Circuits (OpenCourseWare)",
+      "type": "course",
+      "authors": "MIT OpenCourseWare (Anantha Chandrakasan et al.)",
+      "url": "https://ocw.mit.edu/courses/6-374-analysis-and-design-of-digital-integrated-circuits-fall-2003/"
+    },
+    {
+      "slug": "dally-poulton-dse",
+      "title": "Digital Systems Engineering",
+      "type": "book",
+      "authors": "William J. Dally & John W. Poulton",
+      "url": "https://www.cambridge.org/core/books/digital-systems-engineering/84DDF38D23ED9CF381C605F6F9F62AA6"
+    },
+    {
+      "slug": "razavi-optical-ic",
+      "title": "Design of Integrated Circuits for Optical Communications",
+      "type": "book",
+      "authors": "Behzad Razavi",
+      "url": "https://www.wiley.com/en-us/Design+of+Integrated+Circuits+for+Optical+Communications,+2nd+Edition-p-9781118439456"
+    },
+    {
+      "slug": "berkeley-ee141",
+      "title": "UC Berkeley EE 141: Introduction to Digital Integrated Circuits",
+      "type": "course",
+      "authors": "Jan M. Rabaey et al., UC Berkeley EECS",
+      "url": "https://www2.eecs.berkeley.edu/Courses/EE141/"
+    },
+    {
+      "slug": "stanford-ee371",
+      "title": "Stanford EE371: Advanced VLSI Circuit Design (High-Speed I/O & Links)",
+      "type": "course",
+      "authors": "Mark Horowitz et al., Stanford University",
+      "url": "https://web.stanford.edu/class/archive/ee/ee371/ee371.1066/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.digital-design.digital-abstraction-noise-margins",
+      "name": "The Digital Abstraction as an Electrical Phenomenon",
+      "description": "Treat a logic value as a band of real voltages: define VOH/VOL/VIH/VIL, compute high and low noise margins from a gate's voltage-transfer characteristic, and reason about the static discipline, regenerative restoration, and what makes a signal safely interpretable as a 0 or 1. The electrical foundation that separates this EE-circuits subdomain from logic design.",
+      "level": "foundational",
+      "prerequisites": ["ee.circuit-analysis"],
+      "readings": ["rabaey-digital-ic", "harris-digital-design", "berkeley-ee141"]
+    },
+    {
+      "id": "ee.digital-design.logic-families-levels",
+      "name": "Logic Families, Levels & Interfacing",
+      "description": "Compare the major logic families (CMOS, TTL, ECL/CML, LVDS and other low-swing standards) by supply, logic levels, noise margin, fan-out, power, and speed, and design level-shifting and interface circuits to connect parts that use different I/O standards. The practical EE skill of making real digital chips talk to each other electrically.",
+      "level": "foundational",
+      "prerequisites": ["ee.digital-design.digital-abstraction-noise-margins"],
+      "readings": ["harris-digital-design", "rabaey-digital-ic", "dally-poulton-dse"]
+    },
+    {
+      "id": "ee.digital-design.cmos-inverter-circuit",
+      "name": "The CMOS Inverter as an Electronic Circuit",
+      "description": "Analyze the static CMOS inverter as the canonical digital-electronic circuit: derive its DC transfer curve and switching threshold from MOS I-V behavior, find the beta ratio for a symmetric VTC, and explain the regions of operation. Bridges analog device models into digital switching behavior.",
+      "level": "intermediate",
+      "prerequisites": ["ee.digital-design.digital-abstraction-noise-margins", "ee.electronics"],
+      "readings": ["rabaey-digital-ic", "harris-cmos-vlsi", "berkeley-ee141"]
+    },
+    {
+      "id": "ee.digital-design.cmos-gate-switching-dynamics",
+      "name": "CMOS Gate Switching Dynamics & Transient Behavior",
+      "description": "Model the dynamic behavior of CMOS gates: charging/discharging an RC load to obtain propagation delay, rise/fall times, and the impact of input slope, and build static complementary gates (NAND, NOR, AOI/OAI) sized for balanced drive. Treats the gate as a switching electronic circuit, deferring fabrication, layout, and design rules to hw.asic-vlsi.",
+      "level": "intermediate",
+      "prerequisites": ["ee.digital-design.cmos-inverter-circuit", "hw.digital-logic"],
+      "readings": ["rabaey-digital-ic", "harris-cmos-vlsi", "mit-6374-digital-ic"]
+    },
+    {
+      "id": "ee.digital-design.delay-optimization-logical-effort",
+      "name": "Delay Optimization & Logical Effort",
+      "description": "Estimate path delay with switch-level RC (Elmore) models, characterize logical effort and parasitic delay, and size gates and design optimal multistage paths and buffer/driver chains to minimize delay. The quantitative core of fast digital-circuit design, applied here at the circuit level rather than inside a synthesis tool.",
+      "level": "advanced",
+      "prerequisites": ["ee.digital-design.cmos-gate-switching-dynamics"],
+      "readings": ["harris-cmos-vlsi", "mit-6374-digital-ic", "rabaey-digital-ic"]
+    },
+    {
+      "id": "ee.digital-design.alternative-circuit-families",
+      "name": "Alternative Digital Circuit Families",
+      "description": "Evaluate non-static-CMOS digital circuit styles — ratioed, pass-transistor and transmission-gate logic, and dynamic/domino logic — for their speed, area, power, charge-sharing, and noise-robustness tradeoffs, and choose a circuit family for a given block. Circuit-level design choices that sit below the logic netlist.",
+      "level": "advanced",
+      "prerequisites": ["ee.digital-design.cmos-gate-switching-dynamics"],
+      "readings": ["rabaey-digital-ic", "harris-cmos-vlsi"]
+    },
+    {
+      "id": "ee.digital-design.sequencing-element-circuits",
+      "name": "Sequencing-Element Circuits & Timing Margin",
+      "description": "Design the circuit-level structure of latches, edge-triggered flip-flops, and pulsed latches, characterize their setup/hold time, clock-to-Q, and aperture, and budget timing across a pipeline stage including clock skew and jitter at the circuit level. The electronic realization of the storage elements whose logical role is owned by hw.digital-logic.",
+      "level": "advanced",
+      "prerequisites": ["ee.digital-design.delay-optimization-logical-effort", "hw.digital-logic"],
+      "readings": ["harris-cmos-vlsi", "rabaey-digital-ic", "mit-6374-digital-ic"]
+    },
+    {
+      "id": "ee.digital-design.power-energy-circuits",
+      "name": "Power, Energy & Low-Power Circuit Techniques",
+      "description": "Decompose power into dynamic switching, short-circuit, and leakage components, estimate energy per operation and the energy-delay tradeoff, and apply circuit-level low-power techniques: supply/threshold voltage scaling, transistor stacking, clock gating, and power gating. Power as a circuit-design constraint, complementing the design-flow low-power view in hw.asic-vlsi.",
+      "level": "advanced",
+      "prerequisites": ["ee.digital-design.delay-optimization-logical-effort"],
+      "readings": ["rabaey-digital-ic", "mit-6374-digital-ic", "harris-cmos-vlsi"]
+    },
+    {
+      "id": "ee.digital-design.clock-generation-pll-dll",
+      "name": "On-Chip Clock Generation: PLLs & DLLs",
+      "description": "Design the circuits that make and distribute clocks on a chip: charge-pump PLLs and DLLs, voltage-controlled and current-starved ring/LC oscillators, phase detectors and loop filters, and clock-distribution buffers, and reason about jitter and phase noise. The mixed-signal clocking circuitry that synchronous digital systems depend on.",
+      "level": "expert",
+      "prerequisites": ["ee.digital-design.sequencing-element-circuits", "ee.electronics"],
+      "readings": ["razavi-optical-ic", "harris-cmos-vlsi", "stanford-ee371"]
+    },
+    {
+      "id": "ee.digital-design.chip-io-signaling-circuits",
+      "name": "Chip I/O & Signaling Circuits",
+      "description": "Design the electrical interface at the edge of a chip: output drivers and pre-drivers, input receivers and comparators, on-die termination, ESD-protected I/O pads, and single-ended versus differential signaling conventions (voltage- and current-mode). The circuit that drives a real, lossy, reflective channel — distinct from the board-level signal integrity owned by hw.signal-power-integrity.",
+      "level": "expert",
+      "prerequisites": ["ee.digital-design.power-energy-circuits", "ee.electronics"],
+      "readings": ["dally-poulton-dse", "stanford-ee371", "harris-cmos-vlsi"]
+    },
+    {
+      "id": "ee.digital-design.high-speed-links-serdes",
+      "name": "High-Speed Links & SerDes Circuit Design",
+      "description": "Architect a multi-gigabit serial link at the circuit level: serializer/deserializer datapaths, transmit pre-emphasis/de-emphasis and receive equalization (CTLE, DFE), and clock-and-data-recovery (CDR) loops with phase detectors and recovered-clock generation. The advanced EE-circuit discipline (Stanford EE371) behind USB/PCIe/Ethernet PHYs.",
+      "level": "expert",
+      "prerequisites": ["ee.digital-design.clock-generation-pll-dll", "ee.digital-design.chip-io-signaling-circuits"],
+      "readings": ["dally-poulton-dse", "razavi-optical-ic", "stanford-ee371"]
+    }
+  ]
+}

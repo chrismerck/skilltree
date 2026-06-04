@@ -1,0 +1,182 @@
+{
+  "id": "ai.data-and-evaluation",
+  "name": "Data & Evaluation",
+  "description": "The data and measurement backbone of AI: dataset construction, labeling and curation, cleaning and deduplication, plus benchmarks, metrics, held-out and contamination-aware evaluation, and LLM-as-judge methods.",
+  "sources": [
+    {
+      "slug": "gebru-datasheets",
+      "title": "Datasheets for Datasets",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1803.09010",
+      "authors": "Gebru, Morgenstern, Vecchione, Vaughan, Wallach, Daumé III & Crawford"
+    },
+    {
+      "slug": "hendrycks-mmlu",
+      "title": "Measuring Massive Multitask Language Understanding (MMLU)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2009.03300",
+      "authors": "Hendrycks, Burns, Basart, Zou, Mazeika, Song & Steinhardt"
+    },
+    {
+      "slug": "liang-helm",
+      "title": "Holistic Evaluation of Language Models (HELM)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2211.09110",
+      "authors": "Liang, Bommasani, Lee, et al."
+    },
+    {
+      "slug": "sambasivan-data-cascades",
+      "title": "Everyone Wants to Do the Model Work, Not the Data Work: Data Cascades in High-Stakes AI",
+      "type": "paper",
+      "url": "https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/",
+      "authors": "Sambasivan, Kapania, Highfill, Akrong, Paritosh & Aroyo"
+    },
+    {
+      "slug": "mit-dcai",
+      "title": "Introduction to Data-Centric AI (course & lecture notes)",
+      "type": "course",
+      "url": "https://dcai.csail.mit.edu/",
+      "authors": "Northcutt et al., MIT"
+    },
+    {
+      "slug": "northcutt-confident-learning",
+      "title": "Confident Learning: Estimating Uncertainty in Dataset Labels",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1911.00068",
+      "authors": "Northcutt, Jiang & Chuang"
+    },
+    {
+      "slug": "northcutt-label-errors",
+      "title": "Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2103.14749",
+      "authors": "Northcutt, Athalye & Mueller"
+    },
+    {
+      "slug": "lee-dedup",
+      "title": "Deduplicating Training Data Makes Language Models Better",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2107.06499",
+      "authors": "Lee, Ippolito, Nystrom, Zhang, Eck, Callison-Burch & Carlini"
+    },
+    {
+      "slug": "mitchell-model-cards",
+      "title": "Model Cards for Model Reporting",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1810.03993",
+      "authors": "Mitchell, Wu, Zaldivar, et al."
+    },
+    {
+      "slug": "zheng-llm-judge",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "authors": "Zheng, Chiang, Sheng, et al."
+    },
+    {
+      "slug": "artstein-iaa",
+      "title": "Inter-Coder Agreement for Computational Linguistics",
+      "type": "paper",
+      "url": "https://aclanthology.org/J08-4004/",
+      "authors": "Artstein & Poesio"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.data-and-evaluation.data-centric-mindset",
+      "name": "Data-Centric vs. Model-Centric AI",
+      "description": "Frame AI development around systematically improving the data rather than only the model, and recognize how upstream data problems propagate downstream as compounding 'data cascades' in deployed systems. The learner can decide when to invest in data work versus model work and articulate the data lifecycle behind a project.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["mit-dcai", "sambasivan-data-cascades"]
+    },
+    {
+      "id": "ai.data-and-evaluation.dataset-construction-curation",
+      "name": "Dataset Construction & Curation",
+      "description": "Design and assemble a dataset end to end: define the target task and label space, choose sampling and sourcing strategies, write annotation specifications, and curate splits that faithfully reflect the deployment distribution. The learner can plan and execute a principled dataset-creation pipeline rather than scraping data ad hoc.",
+      "level": "foundational",
+      "prerequisites": ["ai.data-and-evaluation.data-centric-mindset"],
+      "readings": ["mit-dcai", "sambasivan-data-cascades"]
+    },
+    {
+      "id": "ai.data-and-evaluation.labeling-annotation",
+      "name": "Labeling, Annotation & Inter-Annotator Agreement",
+      "description": "Run a labeling operation: author clear annotation guidelines with edge-case rules, organize crowdsourced or expert workforces, and measure label reliability with inter-annotator agreement metrics such as Cohen's and Fleiss' kappa and Krippendorff's alpha. The learner can produce consistent labels and diagnose when low agreement signals ambiguous instructions rather than bad annotators.",
+      "level": "intermediate",
+      "prerequisites": ["ai.data-and-evaluation.dataset-construction-curation"],
+      "readings": ["artstein-iaa", "mit-dcai"]
+    },
+    {
+      "id": "ai.data-and-evaluation.data-cleaning-quality",
+      "name": "Data Cleaning, Label Errors & Outliers",
+      "description": "Find and fix the dirt in real datasets: detect mislabeled examples with confident learning, surface outliers and out-of-distribution points, handle class imbalance, and rank which datapoints most deserve correction effort. The learner can raise dataset quality programmatically and clean benchmark test sets whose label errors otherwise distort model rankings.",
+      "level": "intermediate",
+      "prerequisites": ["ai.data-and-evaluation.labeling-annotation"],
+      "readings": ["northcutt-confident-learning", "northcutt-label-errors", "mit-dcai"]
+    },
+    {
+      "id": "ai.data-and-evaluation.dedup-filtering",
+      "name": "Deduplication & Large-Scale Data Filtering",
+      "description": "Clean web-scale corpora for pretraining: remove exact and near-duplicate documents with suffix arrays and MinHash/LSH, apply quality and toxicity filters, and understand how deduplication reduces memorization and speeds convergence. The learner can build a scalable filtering pipeline and reason about its effect on model quality and privacy.",
+      "level": "advanced",
+      "prerequisites": ["ai.data-and-evaluation.data-cleaning-quality"],
+      "readings": ["lee-dedup", "mit-dcai"]
+    },
+    {
+      "id": "ai.data-and-evaluation.data-documentation-governance",
+      "name": "Data Documentation & Governance",
+      "description": "Make datasets transparent and accountable by writing datasheets that record motivation, composition, collection process, and intended uses, and model cards that report performance across demographic and operational slices. The learner can document data and models for reproducibility, ethics review, and regulatory compliance.",
+      "level": "intermediate",
+      "prerequisites": ["ai.data-and-evaluation.dataset-construction-curation"],
+      "readings": ["gebru-datasheets", "mitchell-model-cards"]
+    },
+    {
+      "id": "ai.data-and-evaluation.evaluation-metrics",
+      "name": "Evaluation Metrics & Statistical Significance",
+      "description": "Choose and compute the right metric for a task: accuracy, precision/recall/F1, and ROC/PR-AUC for classification; calibration and proper scoring rules for probabilistic outputs; and task-specific metrics for ranking, generation, and retrieval, all reported with confidence intervals. The learner can select metrics that match the real objective and quantify whether a difference is statistically meaningful.",
+      "level": "intermediate",
+      "prerequisites": ["ai.data-and-evaluation.data-centric-mindset", "ai.math-of-intelligence"],
+      "readings": ["mit-dcai", "liang-helm"]
+    },
+    {
+      "id": "ai.data-and-evaluation.held-out-splits-cross-validation",
+      "name": "Held-Out Splits, Cross-Validation & Leakage",
+      "description": "Build evaluation protocols that estimate true generalization: train/validation/test discipline, k-fold and stratified cross-validation, grouped and temporal splits, and detecting the feature- and split-level leakage that silently inflates scores. The learner can design splits that don't lie and audit a pipeline for leakage.",
+      "level": "intermediate",
+      "prerequisites": ["ai.data-and-evaluation.evaluation-metrics"],
+      "readings": ["mit-dcai", "northcutt-label-errors"]
+    },
+    {
+      "id": "ai.data-and-evaluation.slice-based-evaluation",
+      "name": "Slice-Based & Subpopulation Evaluation",
+      "description": "Go beyond a single aggregate number by evaluating performance across data slices and cohorts, discovering underperforming subgroups through loss-based error analysis and clustering, and acting on disparities by collecting targeted data or reweighting. The learner can detect and remediate model inequity that an overall accuracy figure hides.",
+      "level": "advanced",
+      "prerequisites": ["ai.data-and-evaluation.evaluation-metrics", "ai.data-and-evaluation.data-cleaning-quality"],
+      "readings": ["mit-dcai", "mitchell-model-cards"]
+    },
+    {
+      "id": "ai.data-and-evaluation.benchmarks-holistic-eval",
+      "name": "Benchmarks & Holistic Model Evaluation",
+      "description": "Understand how foundation models are measured at scale: multi-task knowledge benchmarks like MMLU, multi-metric multi-scenario frameworks like HELM, and the design tradeoffs (coverage, metrics beyond accuracy, standardized prompting) behind a credible leaderboard. The learner can run, interpret, and critique standardized benchmark suites.",
+      "level": "advanced",
+      "prerequisites": ["ai.data-and-evaluation.held-out-splits-cross-validation", "ai.data-and-evaluation.slice-based-evaluation"],
+      "readings": ["hendrycks-mmlu", "liang-helm"]
+    },
+    {
+      "id": "ai.data-and-evaluation.contamination-aware-eval",
+      "name": "Benchmark Contamination & Held-Out Integrity",
+      "description": "Defend evaluation validity in the era of web-scale pretraining: detect train/test overlap and benchmark leakage, apply decontamination and n-gram/overlap checks, and use fresh, private, or contamination-limited test sets so reported scores reflect generalization rather than memorization. The learner can audit an LLM benchmark for contamination and design leakage-resistant evaluations.",
+      "level": "expert",
+      "prerequisites": ["ai.data-and-evaluation.benchmarks-holistic-eval", "ai.data-and-evaluation.dedup-filtering"],
+      "readings": ["hendrycks-mmlu", "lee-dedup", "liang-helm"]
+    },
+    {
+      "id": "ai.data-and-evaluation.llm-as-judge",
+      "name": "LLM-as-Judge & Human Evaluation",
+      "description": "Evaluate open-ended generation where exact-match metrics fail: design human evaluation protocols, use pairwise and pointwise LLM judges, validate them against human agreement, and mitigate position, verbosity, and self-enhancement biases. The learner can build a scalable, trustworthy automated-judging pipeline for chat and reasoning models.",
+      "level": "expert",
+      "prerequisites": ["ai.data-and-evaluation.benchmarks-holistic-eval", "ai.data-and-evaluation.labeling-annotation"],
+      "readings": ["zheng-llm-judge", "liang-helm"]
+    }
+  ]
+}

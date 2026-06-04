@@ -1,0 +1,154 @@
+{
+  "id": "ee.electronics",
+  "name": "Analog & Integrated-Circuit Electronics",
+  "description": "Design of analog circuits and integrated circuits: amplifiers, op-amps, feedback, filters, oscillators, data converters, and the diode/BJT/MOSFET behavioral models needed for design (device fabrication physics is owned by Physics).",
+  "sources": [
+    {
+      "slug": "horowitz-hill-aoe",
+      "title": "The Art of Electronics",
+      "authors": "Paul Horowitz & Winfield Hill",
+      "type": "book",
+      "url": "https://artofelectronics.net/"
+    },
+    {
+      "slug": "sedra-smith",
+      "title": "Microelectronic Circuits",
+      "authors": "Adel S. Sedra & Kenneth C. Smith",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/microelectronic-circuits-9780190853464"
+    },
+    {
+      "slug": "razavi-analog-cmos",
+      "title": "Design of Analog CMOS Integrated Circuits",
+      "authors": "Behzad Razavi",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/design-analog-cmos-integrated-circuits-razavi/M9780072524932.html"
+    },
+    {
+      "slug": "gray-meyer",
+      "title": "Analysis and Design of Analog Integrated Circuits",
+      "authors": "Paul R. Gray, Paul J. Hurst, Stephen H. Lewis & Robert G. Meyer",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Analysis+and+Design+of+Analog+Integrated+Circuits%2C+5th+Edition-p-9780470245996"
+    },
+    {
+      "slug": "razavi-fundamentals",
+      "title": "Fundamentals of Microelectronics",
+      "authors": "Behzad Razavi",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Fundamentals+of+Microelectronics%2C+2nd+Edition-p-9781118156322"
+    },
+    {
+      "slug": "mit-6012",
+      "title": "MIT 6.012 Microelectronic Devices and Circuits (OpenCourseWare)",
+      "authors": "Charles G. Sodini et al.",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/"
+    },
+    {
+      "slug": "ti-data-conversion-handbook",
+      "title": "Data Conversion Handbook",
+      "authors": "Walt Kester (ed.), Analog Devices",
+      "type": "book",
+      "url": "https://www.analog.com/en/resources/technical-books/data-conversion-handbook.html"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.electronics.diode-models-circuits",
+      "name": "Diode Models & Circuits",
+      "description": "Use the ideal, constant-voltage-drop, and small-signal models of the pn-junction diode to analyze and design rectifiers, clippers, clamps, peak detectors, voltage references, and limiters. Understands the exponential i-v law well enough to predict behavior and pick operating points.",
+      "level": "foundational",
+      "prerequisites": ["ee.circuit-analysis"],
+      "readings": ["sedra-smith", "horowitz-hill-aoe", "razavi-fundamentals"]
+    },
+    {
+      "id": "ee.electronics.transistor-models",
+      "name": "BJT & MOSFET Device Models",
+      "description": "Apply large-signal and small-signal (hybrid-pi) behavioral models of the BJT and MOSFET to find DC operating points, transconductance, and output resistance. Reasons about cutoff/triode/saturation regions, body effect, and channel-length modulation as needed for design, deferring fabrication physics to Physics.",
+      "level": "foundational",
+      "prerequisites": ["ee.electronics.diode-models-circuits"],
+      "readings": ["sedra-smith", "razavi-analog-cmos", "razavi-fundamentals", "mit-6012"]
+    },
+    {
+      "id": "ee.electronics.biasing-single-stage-amps",
+      "name": "Biasing & Single-Stage Amplifiers",
+      "description": "Design stable DC bias networks and analyze the three canonical single-transistor stages (common-source/emitter, common-gate/base, source/emitter follower) for gain, input/output impedance, and signal swing. Selects a topology to meet gain and loading requirements.",
+      "level": "intermediate",
+      "prerequisites": ["ee.electronics.transistor-models"],
+      "readings": ["sedra-smith", "razavi-analog-cmos", "horowitz-hill-aoe"]
+    },
+    {
+      "id": "ee.electronics.opamp-applications",
+      "name": "Op-Amp Circuits & Applications",
+      "description": "Design with the ideal and first-order non-ideal op-amp: inverting/non-inverting amplifiers, summers, integrators, differentiators, instrumentation amplifiers, and active rectifiers. Accounts for offset, bias current, finite gain-bandwidth, and slew-rate limits in real designs.",
+      "level": "intermediate",
+      "prerequisites": ["ee.electronics.biasing-single-stage-amps"],
+      "readings": ["sedra-smith", "horowitz-hill-aoe"]
+    },
+    {
+      "id": "ee.electronics.diff-pairs-current-mirrors",
+      "name": "Differential Pairs, Current Mirrors & IC Building Blocks",
+      "description": "Analyze and size the MOS/BJT differential pair, current mirrors and active loads, cascodes, and biasing current sources that form the building blocks of integrated amplifiers. Quantifies differential/common-mode gain, CMRR, and systematic offset.",
+      "level": "advanced",
+      "prerequisites": ["ee.electronics.biasing-single-stage-amps"],
+      "readings": ["razavi-analog-cmos", "gray-meyer", "sedra-smith"]
+    },
+    {
+      "id": "ee.electronics.frequency-response",
+      "name": "Frequency Response of Amplifiers",
+      "description": "Determine the bandwidth of amplifiers using the Miller effect, open-circuit/short-circuit time constants, and pole-zero analysis. Identifies dominant poles and applies cascode/feedforward techniques to extend bandwidth.",
+      "level": "advanced",
+      "prerequisites": ["ee.electronics.diff-pairs-current-mirrors", "ee.signals-systems"],
+      "readings": ["razavi-analog-cmos", "sedra-smith", "gray-meyer"]
+    },
+    {
+      "id": "ee.electronics.feedback-stability",
+      "name": "Feedback Amplifiers & Stability",
+      "description": "Apply the four feedback topologies to set precise gain, impedance, and linearity, and analyze loop gain, phase margin, and compensation to guarantee stability. Diagnoses oscillation risk and adds dominant-pole or pole-zero compensation.",
+      "level": "advanced",
+      "prerequisites": ["ee.electronics.frequency-response", "ee.control"],
+      "readings": ["razavi-analog-cmos", "sedra-smith", "gray-meyer"]
+    },
+    {
+      "id": "ee.electronics.active-filters",
+      "name": "Active Filters",
+      "description": "Design active RC and switched-capacitor filters (Sallen-Key, multiple-feedback, biquad, ladder) realizing Butterworth/Chebyshev/Bessel responses to a specified order and corner frequency. Translates a frequency-domain spec into a buildable cascade of stages.",
+      "level": "intermediate",
+      "prerequisites": ["ee.electronics.opamp-applications", "ee.signals-systems"],
+      "readings": ["sedra-smith", "horowitz-hill-aoe"]
+    },
+    {
+      "id": "ee.electronics.oscillators-plls",
+      "name": "Oscillators & PLLs",
+      "description": "Design sinusoidal oscillators (Wien-bridge, LC, crystal) and relaxation/multivibrator circuits using the Barkhausen criterion and amplitude-stabilization techniques, and understand phase-locked-loop building blocks for frequency synthesis. (RF-specific VCO/PLL design lives in RF & Wireless.)",
+      "level": "advanced",
+      "prerequisites": ["ee.electronics.feedback-stability"],
+      "readings": ["sedra-smith", "horowitz-hill-aoe", "razavi-analog-cmos"]
+    },
+    {
+      "id": "ee.electronics.output-stages-noise-references",
+      "name": "Output Stages, Noise & References",
+      "description": "Design class A/AB/B output stages and power amplifiers with thermal and distortion budgets, analyze electronic noise (thermal, shot, flicker) and noise figure, and build bandgap voltage references and precision biasing. Manages the practical limits that bound real analog ICs.",
+      "level": "advanced",
+      "prerequisites": ["ee.electronics.diff-pairs-current-mirrors"],
+      "readings": ["razavi-analog-cmos", "gray-meyer", "sedra-smith", "horowitz-hill-aoe"]
+    },
+    {
+      "id": "ee.electronics.data-converters",
+      "name": "Data Converters (ADC/DAC)",
+      "description": "Specify and design data converters across the dominant architectures (flash, SAR, pipeline, sigma-delta DACs and ADCs), reasoning about resolution, sampling, quantization noise, INL/DNL, and oversampling trade-offs. Selects an architecture for a given speed/resolution/power target.",
+      "level": "advanced",
+      "prerequisites": ["ee.electronics.feedback-stability", "ee.electronics.active-filters"],
+      "readings": ["ti-data-conversion-handbook", "sedra-smith", "razavi-analog-cmos"]
+    },
+    {
+      "id": "ee.electronics.analog-ic-capstone",
+      "name": "Analog IC Design Capstone",
+      "description": "Architect and hand-design a complete multi-stage analog IC such as a two-stage CMOS op-amp or LDO regulator, trading off gain, bandwidth, noise, power, and stability, and verify the design with SPICE-class simulation across process/voltage/temperature corners. Integrates every prior skill into a manufacturable cell.",
+      "level": "expert",
+      "prerequisites": ["ee.electronics.feedback-stability", "ee.electronics.output-stages-noise-references", "ee.electronics.data-converters"],
+      "readings": ["razavi-analog-cmos", "gray-meyer", "sedra-smith"]
+    }
+  ]
+}

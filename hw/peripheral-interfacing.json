@@ -1,0 +1,170 @@
+{
+  "id": "hw.peripheral-interfacing",
+  "name": "Peripheral & Mixed-Signal Interfacing",
+  "description": "Connecting digital systems to the analog and external world: serial buses (I2C, SPI, UART, CAN, USB), GPIO and timers, ADCs/DACs, and sensor and actuator interfacing. The glue layer between firmware and real hardware peripherals (CMU 18-349 sensor/peripheral labs).",
+  "sources": [
+    {
+      "slug": "ti-interface-appnotes",
+      "title": "Texas Instruments Serial Interface (I2C/SPI/UART) Design Application Notes",
+      "authors": "Texas Instruments",
+      "type": "docs",
+      "url": "https://www.ti.com/interface/i2c/overview.html"
+    },
+    {
+      "slug": "usb-spec",
+      "title": "USB 2.0 / USB Type-C Specifications",
+      "authors": "USB Implementers Forum",
+      "type": "docs",
+      "url": "https://www.usb.org/documents"
+    },
+    {
+      "slug": "kester-data-conversion",
+      "title": "Data Conversion Handbook",
+      "authors": "Walt Kester (ed.), Analog Devices",
+      "type": "book",
+      "url": "https://www.analog.com/en/resources/technical-books/data-conversion-handbook.html"
+    },
+    {
+      "slug": "valvano-embedded",
+      "title": "Embedded Systems: Introduction to ARM Cortex-M Microcontrollers",
+      "authors": "Jonathan W. Valvano",
+      "type": "book",
+      "url": "https://users.ece.utexas.edu/~valvano/arm/outline1.htm"
+    },
+    {
+      "slug": "i2c-spec",
+      "title": "I2C-bus Specification and User Manual (UM10204)",
+      "authors": "NXP Semiconductors",
+      "type": "docs",
+      "url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+    },
+    {
+      "slug": "bosch-can-spec",
+      "title": "CAN Specification Version 2.0",
+      "authors": "Robert Bosch GmbH",
+      "type": "docs",
+      "url": "http://esd.cs.ucr.edu/webres/can20.pdf"
+    },
+    {
+      "slug": "analog-sensor-conditioning",
+      "title": "Sensor Signal Conditioning (Practical Design Techniques for Sensor Signal Conditioning)",
+      "authors": "Walt Kester (ed.), Analog Devices",
+      "type": "book",
+      "url": "https://www.analog.com/en/resources/technical-books/sensor-signal-conditioning.html"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.peripheral-interfacing.gpio-digital-io",
+      "name": "GPIO & Digital I/O",
+      "description": "Configure microcontroller general-purpose I/O pins — direction, drive strength, pull-up/pull-down, alternate functions, and pin multiplexing — and read switches and drive LEDs through direct register and memory-mapped access. The foundational pin-level interface to the outside world.",
+      "level": "foundational",
+      "prerequisites": ["hw.microcontrollers-firmware"],
+      "readings": ["valvano-embedded", "ti-interface-appnotes"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.io-interrupts-events",
+      "name": "Pin & Peripheral I/O Interrupts",
+      "description": "Configure pin and peripheral interrupt sources as I/O events — edge- and level-triggered GPIO interrupts and per-peripheral interrupt-enable flags — and choose polled versus interrupt-driven service for an interface based on its latency and throughput needs. Consumes the NVIC/ISR/priority mechanism owned by the firmware subdomain rather than redefining it.",
+      "level": "foundational",
+      "prerequisites": ["hw.peripheral-interfacing.gpio-digital-io", "hw.microcontrollers-firmware"],
+      "readings": ["valvano-embedded"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.timers-counters-pwm",
+      "name": "Timers, Counters & PWM",
+      "description": "Use hardware timer/counter blocks to generate periodic interrupts, measure pulse widths and frequencies via input capture, and produce precise output waveforms with output compare and pulse-width modulation. Underpins fixed-rate sampling, software clocks, and analog-like output for motor and LED control.",
+      "level": "foundational",
+      "prerequisites": ["hw.peripheral-interfacing.io-interrupts-events"],
+      "readings": ["valvano-embedded"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.uart-async-serial",
+      "name": "UART & Asynchronous Serial",
+      "description": "Configure and use a UART for asynchronous serial links: baud rate, framing (start/stop/parity bits), FIFOs, flow control, and the RS-232/RS-485 physical layers. Implement reliable transmit/receive with interrupts. The simplest and most ubiquitous serial console and inter-board link.",
+      "level": "intermediate",
+      "prerequisites": ["hw.peripheral-interfacing.io-interrupts-events"],
+      "readings": ["ti-interface-appnotes", "valvano-embedded"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.spi-bus",
+      "name": "SPI Bus Interfacing",
+      "description": "Drive synchronous SPI peripherals as a controller: clock polarity/phase (CPOL/CPHA) modes, chip-select management, and full-duplex data exchange. The go-to bus for fast sensors, displays, and flash memory.",
+      "level": "intermediate",
+      "prerequisites": ["hw.peripheral-interfacing.io-interrupts-events"],
+      "readings": ["ti-interface-appnotes", "valvano-embedded"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.i2c-bus",
+      "name": "I2C Bus Interfacing",
+      "description": "Communicate over the two-wire I2C bus: addressing, start/stop/repeated-start conditions, ACK/NACK, clock stretching, multi-controller arbitration, and standard/fast/fast-plus modes. Diagnose bus hangs and pull-up sizing. The dominant low-pin-count bus for sensors and configuration devices.",
+      "level": "intermediate",
+      "prerequisites": ["hw.peripheral-interfacing.io-interrupts-events"],
+      "readings": ["i2c-spec", "ti-interface-appnotes"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.peripheral-dma",
+      "name": "Peripheral DMA Transfer",
+      "description": "Move peripheral data without CPU intervention: configure DMA channels with source/destination, transfer size, and circular/ping-pong buffers, link DMA requests to UART/SPI/I2C/ADC peripherals, and service half-transfer and transfer-complete interrupts. The standard production pattern for high-throughput, low-overhead bus and converter I/O.",
+      "level": "advanced",
+      "prerequisites": ["hw.peripheral-interfacing.spi-bus", "hw.peripheral-interfacing.uart-async-serial"],
+      "readings": ["valvano-embedded"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.can-bus",
+      "name": "CAN Bus & Robust Field Networking",
+      "description": "Build nodes on a CAN/CAN FD network: differential physical layer, message frames and identifiers, non-destructive bitwise arbitration, acknowledgment, error detection and fault confinement, and acceptance filtering. The robust multi-drop bus for automotive, industrial, and distributed-control systems.",
+      "level": "advanced",
+      "prerequisites": ["hw.peripheral-interfacing.io-interrupts-events"],
+      "readings": ["bosch-can-spec", "ti-interface-appnotes"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.usb-device-interfacing",
+      "name": "USB Device Interfacing",
+      "description": "Interface a microcontroller to USB: the tiered bus topology, transfer types (control, bulk, interrupt, isochronous), endpoints and the enumeration/descriptor process, and standard device classes (CDC, HID, MSC). Optionally handle USB Type-C and power delivery. The standard host-connectivity layer for modern devices.",
+      "level": "advanced",
+      "prerequisites": ["hw.peripheral-interfacing.io-interrupts-events"],
+      "readings": ["usb-spec"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.adc-data-acquisition",
+      "name": "ADC & Data Acquisition",
+      "description": "Capture analog signals correctly: quantization and resolution, sampling theory and the Nyquist criterion, anti-alias filtering, sample-and-hold, and the trade-offs among SAR, sigma-delta, and flash ADC architectures. Configure timer-triggered, DMA-driven sampling and interpret converter AC/DC error specs.",
+      "level": "advanced",
+      "prerequisites": ["hw.peripheral-interfacing.timers-counters-pwm", "hw.peripheral-interfacing.io-interrupts-events"],
+      "readings": ["kester-data-conversion", "valvano-embedded"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.dac-analog-output",
+      "name": "DAC & Analog Output",
+      "description": "Generate analog outputs from digital values: DAC architectures (R-2R, string, sigma-delta), output reconstruction and deglitching, settling and glitch energy, and using DACs plus PWM-and-filter techniques with timer/DMA-paced streams for waveform, audio, and control-voltage generation. The output half of the mixed-signal interface.",
+      "level": "advanced",
+      "prerequisites": ["hw.peripheral-interfacing.timers-counters-pwm"],
+      "readings": ["kester-data-conversion", "valvano-embedded"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.sensor-signal-conditioning",
+      "name": "Sensor Interfacing & Signal Conditioning",
+      "description": "Connect real sensors to an ADC: amplify and buffer low-level signals, design bridge and current-loop front ends, filter and reject noise, handle ratiometric references and offset/gain, and apply calibration and linearization. Bridges the gap between a raw transducer and clean digital data.",
+      "level": "advanced",
+      "prerequisites": ["hw.peripheral-interfacing.adc-data-acquisition", "hw.signal-power-integrity"],
+      "readings": ["analog-sensor-conditioning", "kester-data-conversion"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.actuator-drive-interfaces",
+      "name": "Actuator Drive & Power Interfaces",
+      "description": "Drive physical actuators from logic-level outputs: transistor and MOSFET switches, H-bridges and motor drivers, relays and solenoids, flyback/snubber protection, and PWM speed/position control of DC, servo, and stepper motors with optional encoder feedback. Turns firmware decisions into motion and power.",
+      "level": "advanced",
+      "prerequisites": ["hw.peripheral-interfacing.timers-counters-pwm"],
+      "readings": ["valvano-embedded", "analog-sensor-conditioning"]
+    },
+    {
+      "id": "hw.peripheral-interfacing.device-driver-architecture",
+      "name": "Peripheral Driver & Bus Debugging",
+      "description": "Architect peripheral/bus drivers with buffered, interrupt- and DMA-backed transfer paths, robust error/timeout handling, and clean async APIs over raw serial peripherals, and debug bus traffic with logic analyzers and protocol decoders to isolate timing, framing, addressing, and electrical faults. Builds on the register-level HAL abstractions owned by the firmware subdomain.",
+      "level": "expert",
+      "prerequisites": ["hw.peripheral-interfacing.spi-bus", "hw.peripheral-interfacing.i2c-bus", "hw.peripheral-interfacing.peripheral-dma", "hw.microcontrollers-firmware"],
+      "readings": ["valvano-embedded", "ti-interface-appnotes"]
+    }
+  ]
+}

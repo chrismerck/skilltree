@@ -1,0 +1,232 @@
+{
+  "id": "sec.authn-identity",
+  "name": "Authentication, Identity & Access",
+  "description": "Verifying who and what may act: passwords and hashing, multi-factor and passwordless (WebAuthn/FIDO2), federated identity, OAuth 2.0 and OpenID Connect, authorization models (RBAC/ABAC), and zero-trust access. The identity layer underpinning application and enterprise security.",
+  "sources": [
+    {
+      "slug": "nist-800-63",
+      "title": "NIST SP 800-63 Digital Identity Guidelines",
+      "type": "docs",
+      "authors": "NIST",
+      "url": "https://pages.nist.gov/800-63-3/"
+    },
+    {
+      "slug": "rfc6749-oauth2",
+      "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "type": "docs",
+      "authors": "D. Hardt (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749"
+    },
+    {
+      "slug": "webauthn",
+      "title": "Web Authentication: An API for accessing Public Key Credentials (WebAuthn Level 2)",
+      "type": "docs",
+      "authors": "W3C",
+      "url": "https://www.w3.org/TR/webauthn-2/"
+    },
+    {
+      "slug": "richer-oauth2-action",
+      "title": "OAuth 2 in Action",
+      "type": "book",
+      "authors": "Justin Richer, Antonio Sanso",
+      "url": "https://www.manning.com/books/oauth-2-in-action"
+    },
+    {
+      "slug": "oidc-core",
+      "title": "OpenID Connect Core 1.0",
+      "type": "docs",
+      "authors": "N. Sakimura et al. (OpenID Foundation)",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+    },
+    {
+      "slug": "rfc7519-jwt",
+      "title": "RFC 7519: JSON Web Token (JWT)",
+      "type": "docs",
+      "authors": "M. Jones, J. Bradley, N. Sakimura (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7519"
+    },
+    {
+      "slug": "rfc7636-pkce",
+      "title": "RFC 7636: Proof Key for Code Exchange by OAuth Public Clients (PKCE)",
+      "type": "docs",
+      "authors": "N. Sakimura, J. Bradley, N. Agarwal (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7636"
+    },
+    {
+      "slug": "rfc9700-oauth-bcp",
+      "title": "RFC 9700: Best Current Practice for OAuth 2.0 Security",
+      "type": "docs",
+      "authors": "T. Lodderstedt et al. (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700"
+    },
+    {
+      "slug": "rfc7662-introspection",
+      "title": "RFC 7662: OAuth 2.0 Token Introspection",
+      "type": "docs",
+      "authors": "J. Richer (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7662"
+    },
+    {
+      "slug": "rfc7009-revocation",
+      "title": "RFC 7009: OAuth 2.0 Token Revocation",
+      "type": "docs",
+      "authors": "T. Lodderstedt, S. Dronia, M. Scurtescu (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7009"
+    },
+    {
+      "slug": "ctap2",
+      "title": "Client to Authenticator Protocol (CTAP) — FIDO2",
+      "type": "docs",
+      "authors": "FIDO Alliance",
+      "url": "https://fidoalliance.org/specs/fido-v2.1-ps-20210615/fido-client-to-authenticator-protocol-v2.1-ps-20210615.html"
+    },
+    {
+      "slug": "saml-core",
+      "title": "Assertions and Protocols for the OASIS Security Assertion Markup Language (SAML) V2.0",
+      "type": "docs",
+      "authors": "OASIS Security Services TC",
+      "url": "http://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf"
+    },
+    {
+      "slug": "scim-rfc7644",
+      "title": "RFC 7644: System for Cross-domain Identity Management (SCIM) Protocol",
+      "type": "docs",
+      "authors": "P. Hunt, K. Grizzle, M. Ansari, et al. (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7644"
+    },
+    {
+      "slug": "incits-359-rbac",
+      "title": "INCITS 359-2012 / NIST Role-Based Access Control",
+      "type": "docs",
+      "authors": "ANSI/INCITS, NIST (R. Sandhu et al.)",
+      "url": "https://csrc.nist.gov/projects/role-based-access-control"
+    },
+    {
+      "slug": "nist-800-162-abac",
+      "title": "NIST SP 800-162: Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+      "type": "docs",
+      "authors": "V. Hu et al. (NIST)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-162.pdf"
+    },
+    {
+      "slug": "nist-800-207-zta",
+      "title": "NIST SP 800-207: Zero Trust Architecture",
+      "type": "docs",
+      "authors": "S. Rose et al. (NIST)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+    },
+    {
+      "slug": "owasp-authn-cheatsheet",
+      "title": "OWASP Authentication & Session Management Cheat Sheets",
+      "type": "docs",
+      "authors": "OWASP Foundation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.authn-identity.identity-lifecycle-assurance",
+      "name": "Digital Identity Model & Assurance Levels",
+      "description": "Distinguish identification, authentication, and authorization, and map a system's needs onto the NIST identity-proofing (IAL), authenticator (AAL), and federation (FAL) assurance levels, including the move toward risk-based digital identity. The learner can frame an identity system's requirements and select appropriate assurance levels for a given risk.",
+      "level": "foundational",
+      "prerequisites": ["sec.foundations"],
+      "readings": ["nist-800-63"]
+    },
+    {
+      "id": "sec.authn-identity.password-authentication",
+      "name": "Password Authentication & Credential Policy",
+      "description": "Build a password-based login that follows modern NIST/OWASP guidance — length over forced complexity, breached-password screening, and login throttling — while delegating safe credential storage to the password-hashing primitives covered in applied cryptography. The learner can design a password authentication system and critique outdated password-complexity policies.",
+      "level": "foundational",
+      "prerequisites": ["sec.authn-identity.identity-lifecycle-assurance", "sec.applied-crypto"],
+      "readings": ["nist-800-63", "owasp-authn-cheatsheet"]
+    },
+    {
+      "id": "sec.authn-identity.server-session-management",
+      "name": "Server-Side Session & Authentication State",
+      "description": "Establish and govern the post-authentication session abstraction at the identity provider and resource server: stateful server-side sessions vs. stateless self-contained tokens, idle and absolute lifetime policy, session revocation and global logout, and step-up (re-authentication) for sensitive operations. The learner can design where authentication state lives and how it is bounded and invalidated. Browser-side cookie attributes (HttpOnly, Secure, SameSite) and session-fixation/hijacking exploitation are owned by sec.web-security.session-cookies and assumed here rather than re-taught.",
+      "level": "foundational",
+      "prerequisites": ["sec.authn-identity.password-authentication", "sec.web-security.session-cookies"],
+      "readings": ["owasp-authn-cheatsheet", "nist-800-63"]
+    },
+    {
+      "id": "sec.authn-identity.account-recovery",
+      "name": "Account Recovery & Credential Reset",
+      "description": "Treat account recovery as a first-class, high-risk authentication path: design password-reset and lost-second-factor flows, recovery codes and backup authenticators, and re-proofing that resists the recovery channel becoming the weakest link or an account-takeover vector. The learner can build recovery flows whose assurance matches the primary login and reason about social-engineering and enumeration risks.",
+      "level": "intermediate",
+      "prerequisites": ["sec.authn-identity.server-session-management"],
+      "readings": ["nist-800-63", "owasp-authn-cheatsheet"]
+    },
+    {
+      "id": "sec.authn-identity.mfa-and-otp",
+      "name": "Multi-Factor Authentication & One-Time Passwords",
+      "description": "Add second factors — TOTP/HOTP authenticator apps, push approvals, hardware tokens, and recovery codes — while understanding why SMS OTP is weak, and counter MFA fatigue and prompt-bombing attacks. The learner can deploy MFA that materially raises authenticator assurance and reason about each factor's threat model.",
+      "level": "intermediate",
+      "prerequisites": ["sec.authn-identity.server-session-management"],
+      "readings": ["nist-800-63", "owasp-authn-cheatsheet"]
+    },
+    {
+      "id": "sec.authn-identity.webauthn-fido2-passkeys",
+      "name": "WebAuthn, FIDO2 & Passkeys (Passwordless)",
+      "description": "Implement phishing-resistant passwordless authentication with the WebAuthn API and FIDO2/CTAP authenticators: registration (attestation) and authentication (assertion) ceremonies, challenge handling, origin/RP-ID binding, user verification, and synced vs. device-bound passkeys. The learner can build a passwordless flow and explain why public-key credentials defeat credential phishing and server breaches.",
+      "level": "intermediate",
+      "prerequisites": ["sec.authn-identity.mfa-and-otp", "sec.applied-crypto"],
+      "readings": ["webauthn", "ctap2"]
+    },
+    {
+      "id": "sec.authn-identity.oauth2-framework",
+      "name": "OAuth 2.0 Authorization Framework",
+      "description": "Model delegated authorization with OAuth 2.0 roles (resource owner, client, authorization server, resource server), the authorization-code grant and its front/back channels, scopes, and access/refresh tokens, while recognizing the deprecation of the implicit and password grants. The learner can integrate an OAuth client and reason about the token exchange end to end.",
+      "level": "intermediate",
+      "prerequisites": ["sec.authn-identity.server-session-management"],
+      "readings": ["rfc6749-oauth2", "richer-oauth2-action"]
+    },
+    {
+      "id": "sec.authn-identity.jwt-token-lifecycle",
+      "name": "JWT, Token Validation & Lifecycle (JOSE)",
+      "description": "Issue and validate JSON Web Tokens using JOSE (signing with JWS, claims, audience/issuer/expiry checks, key rotation via JWKS) and manage the token lifecycle at the authorization server with introspection (RFC 7662) and revocation (RFC 7009), choosing bearer vs. sender-constrained tokens. The learner avoids pitfalls like alg:none, weak HMAC secrets, and skipped signature verification, and can correctly verify, scope, introspect, and revoke tokens.",
+      "level": "intermediate",
+      "prerequisites": ["sec.authn-identity.oauth2-framework", "sec.applied-crypto"],
+      "readings": ["rfc7519-jwt", "rfc7662-introspection", "rfc7009-revocation", "richer-oauth2-action"]
+    },
+    {
+      "id": "sec.authn-identity.oidc-federated-identity",
+      "name": "OpenID Connect & Federated Identity",
+      "description": "Layer authentication on top of OAuth 2.0 with OpenID Connect — ID tokens, the UserInfo endpoint, discovery, and the relying-party/identity-provider relationship — and contrast it with SAML 2.0 assertions for enterprise SSO. The learner can implement social/enterprise sign-in as a relying party and choose between OIDC and SAML for a federation scenario.",
+      "level": "advanced",
+      "prerequisites": ["sec.authn-identity.jwt-token-lifecycle"],
+      "readings": ["oidc-core", "saml-core", "richer-oauth2-action"]
+    },
+    {
+      "id": "sec.authn-identity.oauth-oidc-security",
+      "name": "OAuth/OIDC Security & PKCE",
+      "description": "Harden OAuth and OIDC deployments against the canonical attacks — authorization-code interception, CSRF on the redirect, open redirectors, mix-up, and token leakage — using PKCE, the state/nonce parameters, exact redirect-URI matching, and sender-constrained tokens per the OAuth security BCP. The learner can audit an OAuth integration and apply the current best-practice mitigations.",
+      "level": "advanced",
+      "prerequisites": ["sec.authn-identity.oidc-federated-identity"],
+      "readings": ["rfc7636-pkce", "rfc9700-oauth-bcp", "richer-oauth2-action"]
+    },
+    {
+      "id": "sec.authn-identity.application-authorization-rbac-abac",
+      "name": "Application Authorization: RBAC, ABAC & Policy-as-Code",
+      "description": "Design the application and enterprise authorization layer on top of the access-control foundations owned by sec.systems-security: the NIST/INCITS RBAC model (roles, hierarchies, separation of duty), attribute- and policy-based access control (ABAC, XACML), policy-as-code engines (OPA/Rego), and the policy decision/enforcement/administration-point (PDP/PEP/PAP) pattern. The learner can choose and model an authorization scheme and externalize enforcement. The access-control matrix and DAC/MAC theory are prerequisites from systems-security and are not re-derived here.",
+      "level": "advanced",
+      "prerequisites": ["sec.foundations", "sec.systems-security"],
+      "readings": ["incits-359-rbac", "nist-800-162-abac"]
+    },
+    {
+      "id": "sec.authn-identity.enterprise-iam-provisioning",
+      "name": "Enterprise IAM, Directories & Provisioning",
+      "description": "Operate enterprise identity infrastructure: directory services (LDAP/Active Directory), single sign-on, lifecycle and joiner-mover-leaver provisioning with SCIM, access reviews and governance, privileged access management, and service/machine (workload) identity. The learner can architect centralized identity governance across an organization's applications and accounts.",
+      "level": "advanced",
+      "prerequisites": ["sec.authn-identity.oidc-federated-identity", "sec.authn-identity.application-authorization-rbac-abac"],
+      "readings": ["scim-rfc7644", "nist-800-63", "saml-core"]
+    },
+    {
+      "id": "sec.authn-identity.zero-trust-access",
+      "name": "Zero-Trust Access Architecture",
+      "description": "Apply the zero-trust model — never trust, always verify — with per-request authentication and authorization, device posture and context signals, continuous evaluation, and the policy engine/administrator/enforcement-point pattern of NIST SP 800-207. The learner can design context-aware, identity-centric access that replaces implicit network-perimeter trust.",
+      "level": "expert",
+      "prerequisites": ["sec.authn-identity.enterprise-iam-provisioning", "sec.authn-identity.oauth-oidc-security"],
+      "readings": ["nist-800-207-zta"]
+    }
+  ]
+}

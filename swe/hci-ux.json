@@ -1,0 +1,161 @@
+{
+  "id": "swe.hci-ux",
+  "name": "HCI, UX & Interaction Design",
+  "description": "Designing usable, accessible interfaces and the front-end craft to build them: interaction-design and usability principles, user research and prototyping, accessibility (WCAG/ARIA), and design systems. Front-end engineering of polished UI is shared with web/mobile development.",
+  "sources": [
+    {
+      "slug": "design-of-everyday-things",
+      "title": "The Design of Everyday Things (Revised & Expanded ed.)",
+      "type": "book",
+      "url": "https://mitpress.mit.edu/9780262525671/the-design-of-everyday-things/",
+      "authors": "Don Norman"
+    },
+    {
+      "slug": "stanford-cs147",
+      "title": "Stanford CS147: Introduction to Human-Computer Interaction Design",
+      "type": "course",
+      "url": "https://hci.stanford.edu/courses/cs147/",
+      "authors": "Stanford HCI Group"
+    },
+    {
+      "slug": "wcag",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "type": "docs",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "authors": "W3C"
+    },
+    {
+      "slug": "interaction-design-book",
+      "title": "Interaction Design: Beyond Human-Computer Interaction (5th ed.)",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Interaction+Design%3A+Beyond+Human+Computer+Interaction%2C+5th+Edition-p-9781119547259",
+      "authors": "Helen Sharp, Jennifer Preece, Yvonne Rogers"
+    },
+    {
+      "slug": "nielsen-10-heuristics",
+      "title": "10 Usability Heuristics for User Interface Design",
+      "type": "docs",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "authors": "Jakob Nielsen (Nielsen Norman Group)"
+    },
+    {
+      "slug": "nngroup-heuristic-evaluation",
+      "title": "How to Conduct a Heuristic Evaluation",
+      "type": "docs",
+      "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/",
+      "authors": "Nielsen Norman Group"
+    },
+    {
+      "slug": "aria-authoring-practices",
+      "title": "ARIA Authoring Practices Guide (APG)",
+      "type": "docs",
+      "url": "https://www.w3.org/WAI/ARIA/apg/",
+      "authors": "W3C Web Accessibility Initiative"
+    },
+    {
+      "slug": "refactoring-ui",
+      "title": "Refactoring UI",
+      "type": "book",
+      "url": "https://www.refactoringui.com/",
+      "authors": "Adam Wathan, Steve Schoger"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.hci-ux.design-principles-affordances",
+      "name": "Design Principles, Affordances & Mental Models",
+      "description": "Apply Norman's foundational principles — affordances, signifiers, mappings, constraints, feedback, and conceptual models — to explain why interfaces succeed or fail and to make everyday interactions discoverable and understandable.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["design-of-everyday-things", "interaction-design-book"]
+    },
+    {
+      "id": "swe.hci-ux.user-centered-design-process",
+      "name": "User-Centered & Human-Centered Design Process",
+      "description": "Frame product work as an iterative cycle of understanding users and context, specifying requirements, designing alternatives, and evaluating, keeping real human needs (not technology) at the center of every decision.",
+      "level": "foundational",
+      "prerequisites": ["swe.hci-ux.design-principles-affordances"],
+      "readings": ["interaction-design-book", "stanford-cs147", "design-of-everyday-things"]
+    },
+    {
+      "id": "swe.hci-ux.cognitive-perceptual-foundations",
+      "name": "Cognitive & Perceptual Foundations",
+      "description": "Use models of human perception, attention, memory, and mental processing — and Gestalt grouping principles — to design interfaces that match human cognitive capacities and avoid overload and error.",
+      "level": "foundational",
+      "prerequisites": ["swe.hci-ux.design-principles-affordances"],
+      "readings": ["interaction-design-book", "design-of-everyday-things"]
+    },
+    {
+      "id": "swe.hci-ux.user-research-needfinding",
+      "name": "User Research & Needfinding",
+      "description": "Plan and run user research — interviews, contextual inquiry, observation, surveys, and diary studies — to uncover user goals, tasks, and pain points, and synthesize raw data into actionable insights and a clear point of view.",
+      "level": "intermediate",
+      "prerequisites": ["swe.hci-ux.user-centered-design-process"],
+      "readings": ["interaction-design-book", "stanford-cs147"]
+    },
+    {
+      "id": "swe.hci-ux.requirements-personas-scenarios",
+      "name": "Requirements, Personas & Scenarios",
+      "description": "Translate research findings into design requirements, personas, scenarios, user journeys, and use cases that ground design decisions and align a team on who is being designed for and why.",
+      "level": "intermediate",
+      "prerequisites": ["swe.hci-ux.user-research-needfinding"],
+      "readings": ["interaction-design-book", "stanford-cs147"]
+    },
+    {
+      "id": "swe.hci-ux.prototyping-wireframing",
+      "name": "Prototyping & Wireframing",
+      "description": "Produce low- to high-fidelity prototypes — sketches, paper prototypes, wireframes, and interactive mockups — choosing fidelity to fit the question being asked, to explore and communicate interaction ideas before committing to code.",
+      "level": "intermediate",
+      "prerequisites": ["swe.hci-ux.requirements-personas-scenarios", "swe.hci-ux.cognitive-perceptual-foundations"],
+      "readings": ["interaction-design-book", "stanford-cs147"]
+    },
+    {
+      "id": "swe.hci-ux.interaction-design-patterns",
+      "name": "Interaction Design & UI Patterns",
+      "description": "Select appropriate interface types and apply established interaction patterns (navigation, forms, direct manipulation, feedback, error prevention and recovery) to design flows that are efficient, forgiving, and consistent.",
+      "level": "intermediate",
+      "prerequisites": ["swe.hci-ux.prototyping-wireframing"],
+      "readings": ["interaction-design-book", "design-of-everyday-things"]
+    },
+    {
+      "id": "swe.hci-ux.visual-design-typography",
+      "name": "Visual Design, Typography & Layout",
+      "description": "Apply visual-design fundamentals — hierarchy, spacing, color, contrast, and typography — to make interfaces legible, scannable, and aesthetically coherent, and to give raw functionality a polished, professional look.",
+      "level": "intermediate",
+      "prerequisites": ["swe.hci-ux.cognitive-perceptual-foundations"],
+      "readings": ["refactoring-ui", "stanford-cs147"]
+    },
+    {
+      "id": "swe.hci-ux.usability-evaluation-heuristics",
+      "name": "Usability Evaluation & Heuristic Inspection",
+      "description": "Evaluate interfaces using inspection methods — heuristic evaluation against Nielsen's heuristics and cognitive walkthroughs — and structured design critique to find and prioritize usability problems without recruiting users.",
+      "level": "intermediate",
+      "prerequisites": ["swe.hci-ux.interaction-design-patterns"],
+      "readings": ["nielsen-10-heuristics", "nngroup-heuristic-evaluation", "interaction-design-book"]
+    },
+    {
+      "id": "swe.hci-ux.usability-testing-evaluation-studies",
+      "name": "Usability Testing & Evaluation Studies",
+      "description": "Plan and run usability tests, controlled experiments, field studies, and analytics/A-B tests, measuring effectiveness and satisfaction, and turn observed problems into prioritized, evidence-backed design improvements.",
+      "level": "advanced",
+      "prerequisites": ["swe.hci-ux.usability-evaluation-heuristics", "swe.hci-ux.user-research-needfinding"],
+      "readings": ["interaction-design-book", "stanford-cs147"]
+    },
+    {
+      "id": "swe.hci-ux.accessibility-wcag-aria",
+      "name": "Accessibility: WCAG & ARIA",
+      "description": "Design and audit interfaces for accessibility against WCAG 2.2 success criteria (perceivable, operable, understandable, robust), apply ARIA roles and patterns correctly, and support assistive technology, keyboard, and inclusive interaction.",
+      "level": "advanced",
+      "prerequisites": ["swe.hci-ux.interaction-design-patterns", "swe.hci-ux.visual-design-typography"],
+      "readings": ["wcag", "aria-authoring-practices"]
+    },
+    {
+      "id": "swe.hci-ux.design-systems",
+      "name": "Design Systems & Component Libraries",
+      "description": "Build and govern a design system — design tokens, reusable components, accessibility baked in, and usage guidelines — so that a product or organization can ship consistent, accessible, maintainable interfaces at scale.",
+      "level": "advanced",
+      "prerequisites": ["swe.hci-ux.visual-design-typography", "swe.hci-ux.interaction-design-patterns", "swe.hci-ux.accessibility-wcag-aria"],
+      "readings": ["refactoring-ui", "aria-authoring-practices"]
+    }
+  ]
+}

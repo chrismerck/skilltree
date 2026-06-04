@@ -1,0 +1,154 @@
+{
+  "id": "math.geometry-topology",
+  "name": "Geometry & Topology",
+  "description": "Point-set and algebraic topology, differential geometry of curves, surfaces, and manifolds, and the global properties of spaces invariant under continuous deformation. Underlies general relativity, geometric data analysis, and modern theoretical physics.",
+  "sources": [
+    {
+      "slug": "munkres-topology",
+      "title": "Topology",
+      "authors": "James R. Munkres",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/topology/P200000006299"
+    },
+    {
+      "slug": "docarmo-curves-surfaces",
+      "title": "Differential Geometry of Curves and Surfaces",
+      "authors": "Manfredo P. do Carmo",
+      "type": "book",
+      "url": "https://store.doverpublications.com/products/9780486806990"
+    },
+    {
+      "slug": "hatcher-at",
+      "title": "Algebraic Topology",
+      "authors": "Allen Hatcher",
+      "type": "book",
+      "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html"
+    },
+    {
+      "slug": "lee-smooth-manifolds",
+      "title": "Introduction to Smooth Manifolds",
+      "authors": "John M. Lee",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-1-4419-9982-5"
+    },
+    {
+      "slug": "lee-riemannian-manifolds",
+      "title": "Introduction to Riemannian Manifolds",
+      "authors": "John M. Lee",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-3-319-91755-9"
+    },
+    {
+      "slug": "mit-1890-topology",
+      "title": "18.901 Introduction to Topology (MIT OpenCourseWare)",
+      "authors": "MIT Mathematics",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/"
+    },
+    {
+      "slug": "mit-18905-algebraic-topology",
+      "title": "18.905 Algebraic Topology I (MIT OpenCourseWare)",
+      "authors": "MIT Mathematics",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.geometry-topology.topological-spaces",
+      "name": "Topological Spaces & Continuous Maps",
+      "description": "Define topologies via open sets, bases, and subbases; construct subspace, product, and quotient topologies; and characterize continuity, homeomorphism, and topological invariants intrinsically rather than through a metric. The learner can decide when two spaces are 'the same' up to continuous deformation.",
+      "level": "foundational",
+      "prerequisites": ["math.foundations-proof"],
+      "readings": ["munkres-topology", "mit-1890-topology"]
+    },
+    {
+      "id": "math.geometry-topology.connectedness-compactness",
+      "name": "Connectedness, Compactness & Separation Axioms",
+      "description": "Prove and apply the core structural theorems of point-set topology: connectedness and path-connectedness, compactness (including Heine-Borel and Tychonoff), the separation axioms, and metrization criteria. The learner can establish global properties of spaces and recognize when limits, extrema, and covers behave well.",
+      "level": "foundational",
+      "prerequisites": ["math.geometry-topology.topological-spaces"],
+      "readings": ["munkres-topology", "mit-1890-topology"]
+    },
+    {
+      "id": "math.geometry-topology.curves",
+      "name": "Theory of Curves",
+      "description": "Parametrize regular curves by arc length and compute the local invariants of curvature and torsion via the Frenet-Serret frame. The learner can describe the bending and twisting of a space curve and apply the fundamental theorem of curves.",
+      "level": "foundational",
+      "prerequisites": ["math.calculus", "math.linear-algebra"],
+      "readings": ["docarmo-curves-surfaces"]
+    },
+    {
+      "id": "math.geometry-topology.regular-surfaces-gauss-map",
+      "name": "Regular Surfaces & the Gauss Map",
+      "description": "Work with regular surfaces in R^3 via parametrizations, tangent planes, and the first and second fundamental forms, and compute Gaussian and mean curvature from the differential of the Gauss map. The learner can quantify how a surface curves in ambient space and classify points as elliptic, hyperbolic, or parabolic.",
+      "level": "intermediate",
+      "prerequisites": ["math.geometry-topology.curves", "math.calculus"],
+      "readings": ["docarmo-curves-surfaces"]
+    },
+    {
+      "id": "math.geometry-topology.intrinsic-geometry-gauss-bonnet",
+      "name": "Intrinsic Geometry & the Gauss-Bonnet Theorem",
+      "description": "Distinguish intrinsic from extrinsic geometry using Gauss's Theorema Egregium, geodesics, parallel transport, and geodesic curvature, culminating in the global Gauss-Bonnet theorem linking total curvature to the Euler characteristic. The learner can connect local curvature to the topology of a surface.",
+      "level": "intermediate",
+      "prerequisites": ["math.geometry-topology.regular-surfaces-gauss-map"],
+      "readings": ["docarmo-curves-surfaces"]
+    },
+    {
+      "id": "math.geometry-topology.fundamental-group-covering-spaces",
+      "name": "Fundamental Group & Covering Spaces",
+      "description": "Compute the fundamental group via loops up to homotopy, apply the Seifert-van Kampen theorem to build groups of glued spaces, and use the Galois-style correspondence between covering spaces and subgroups. The learner can detect holes in a space using its first algebraic invariant.",
+      "level": "intermediate",
+      "prerequisites": ["math.geometry-topology.connectedness-compactness", "math.abstract-algebra"],
+      "readings": ["hatcher-at", "munkres-topology"]
+    },
+    {
+      "id": "math.geometry-topology.smooth-manifolds",
+      "name": "Smooth Manifolds & Tangent Vectors",
+      "description": "Define smooth manifolds via atlases and charts, work with smooth maps, tangent and cotangent spaces, the differential, submanifolds, and immersions/submersions, and apply the inverse and rank theorems. The learner can do calculus on curved spaces and recognize regular level sets as manifolds.",
+      "level": "intermediate",
+      "prerequisites": ["math.geometry-topology.connectedness-compactness", "math.real-complex-analysis", "math.linear-algebra"],
+      "readings": ["lee-smooth-manifolds"]
+    },
+    {
+      "id": "math.geometry-topology.vector-fields-tensors",
+      "name": "Vector Fields, Tensors & Lie Theory",
+      "description": "Manipulate vector and tensor fields, flows and integral curves, the Lie bracket and Lie derivative, vector bundles, and the structure of Lie groups and their algebras. The learner can express dynamics and symmetry on manifolds and reason about infinitesimal transformations.",
+      "level": "advanced",
+      "prerequisites": ["math.geometry-topology.smooth-manifolds"],
+      "readings": ["lee-smooth-manifolds"]
+    },
+    {
+      "id": "math.geometry-topology.differential-forms-de-rham",
+      "name": "Differential Forms, Integration & de Rham Cohomology",
+      "description": "Manipulate differential forms with the exterior derivative and wedge product, integrate over oriented manifolds via the generalized Stokes theorem, and compute de Rham cohomology to detect global topology analytically. The learner can unify the classical vector-calculus theorems and bridge smooth geometry to topology via the de Rham theorem.",
+      "level": "advanced",
+      "prerequisites": ["math.geometry-topology.vector-fields-tensors", "math.calculus"],
+      "readings": ["lee-smooth-manifolds"]
+    },
+    {
+      "id": "math.geometry-topology.singular-homology-cohomology",
+      "name": "Singular Homology & Cohomology",
+      "description": "Construct singular and simplicial/CW homology, apply the Eilenberg-Steenrod axioms, Mayer-Vietoris, and excision to compute invariants, and use cohomology with the cup product and Poincare duality. The learner can algebraically distinguish spaces that the fundamental group cannot and read off the structure of manifolds.",
+      "level": "advanced",
+      "prerequisites": ["math.geometry-topology.fundamental-group-covering-spaces", "math.abstract-algebra"],
+      "readings": ["hatcher-at", "mit-18905-algebraic-topology"]
+    },
+    {
+      "id": "math.geometry-topology.homotopy-theory",
+      "name": "Higher Homotopy & Homotopy Theory",
+      "description": "Work with higher homotopy groups, fibrations and the long exact sequence, CW approximation, the Hurewicz and Whitehead theorems, and obstruction-theoretic methods. The learner can reason about spaces up to homotopy equivalence and tackle classification problems at the frontier of algebraic topology.",
+      "level": "expert",
+      "prerequisites": ["math.geometry-topology.singular-homology-cohomology"],
+      "readings": ["hatcher-at", "mit-18905-algebraic-topology"]
+    },
+    {
+      "id": "math.geometry-topology.riemannian-geometry",
+      "name": "Riemannian Geometry: Connections, Geodesics & Curvature",
+      "description": "Equip manifolds with Riemannian metrics, work with the Levi-Civita connection, covariant derivatives, geodesics, and the Riemann curvature tensor (sectional, Ricci, and scalar curvature), and relate curvature to global geometry via comparison and local-to-global theorems. The learner has the geometric foundation for general relativity and geometric analysis.",
+      "level": "advanced",
+      "prerequisites": ["math.geometry-topology.differential-forms-de-rham", "math.geometry-topology.intrinsic-geometry-gauss-bonnet"],
+      "readings": ["lee-riemannian-manifolds", "docarmo-curves-surfaces"]
+    }
+  ]
+}

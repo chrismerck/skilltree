@@ -1,0 +1,156 @@
+{
+  "id": "phys.oscillations-waves-optics",
+  "name": "Oscillations, Waves & Optics",
+  "description": "Simple, damped, driven, and coupled oscillators; wave propagation, interference and diffraction; and geometric and physical optics including Fourier methods.",
+  "sources": [
+    {
+      "slug": "french-vibrations",
+      "title": "Vibrations and Waves",
+      "authors": "A. P. French",
+      "type": "book",
+      "url": "https://www.routledge.com/Vibrations-and-Waves/French/p/book/9780748744473"
+    },
+    {
+      "slug": "hecht-optics",
+      "title": "Optics (5th ed.)",
+      "authors": "Eugene Hecht",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/optics/P200000006875"
+    },
+    {
+      "slug": "mit-803-waves",
+      "title": "8.03 Physics III: Vibrations and Waves (OCW)",
+      "authors": "MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/"
+    },
+    {
+      "slug": "morin-waves",
+      "title": "Introduction to Classical Mechanics & Waves (Waves chapters, online draft)",
+      "authors": "David Morin (Harvard)",
+      "type": "book",
+      "url": "https://scholar.harvard.edu/david-morin/waves"
+    },
+    {
+      "slug": "pedrotti-optics",
+      "title": "Introduction to Optics (3rd ed.)",
+      "authors": "Frank L. Pedrotti, Leno M. Pedrotti, Leno S. Pedrotti",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/introduction-to-optics/0D6E22D7D7AF31E2729D31E4BE5BBD46"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.oscillations-waves-optics.simple-harmonic-motion",
+      "name": "Simple Harmonic Motion & Complex Representation",
+      "description": "Set up and solve the equation of motion for an undamped harmonic oscillator, and represent oscillations using complex exponentials and phasors to track amplitude, phase, and energy.",
+      "level": "foundational",
+      "prerequisites": ["phys.classical-mechanics"],
+      "readings": ["french-vibrations", "mit-803-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.superposition-beats",
+      "name": "Superposition of Periodic Motions & Beats",
+      "description": "Add harmonic motions of equal and unequal frequency to predict beats, Lissajous figures, and the superposition of perpendicular oscillations, mastering the sinusoid algebra that underlies all of wave physics.",
+      "level": "foundational",
+      "prerequisites": ["phys.oscillations-waves-optics.simple-harmonic-motion"],
+      "readings": ["french-vibrations", "mit-803-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.damped-oscillations",
+      "name": "Damped Oscillations",
+      "description": "Analyze free oscillators with linear damping, distinguishing underdamped, critically damped, and overdamped regimes, and compute decay rates, quality factor Q, and energy dissipation.",
+      "level": "foundational",
+      "prerequisites": ["phys.oscillations-waves-optics.simple-harmonic-motion"],
+      "readings": ["french-vibrations", "mit-803-waves", "morin-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.driven-oscillations-resonance",
+      "name": "Driven Oscillations & Resonance",
+      "description": "Solve the driven damped oscillator for steady-state and transient response, derive the resonance curve and phase lag, and relate bandwidth and power absorption to Q for resonant systems.",
+      "level": "intermediate",
+      "prerequisites": ["phys.oscillations-waves-optics.damped-oscillations"],
+      "readings": ["french-vibrations", "mit-803-waves", "morin-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.coupled-oscillators-normal-modes",
+      "name": "Coupled Oscillators & Normal Modes",
+      "description": "Find the normal modes and characteristic frequencies of coupled oscillator systems by solving the eigenvalue problem, and decompose arbitrary motion into modal contributions — the bridge from discrete systems to continuous waves.",
+      "level": "intermediate",
+      "prerequisites": ["phys.oscillations-waves-optics.driven-oscillations-resonance", "math.linear-algebra"],
+      "readings": ["french-vibrations", "mit-803-waves", "morin-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.wave-equation-traveling-standing-waves",
+      "name": "Wave Equation, Traveling & Standing Waves",
+      "description": "Take the continuum limit of coupled oscillators to obtain the wave equation, and construct traveling- and standing-wave solutions on strings and in air with appropriate boundary conditions to find the modes of one-dimensional systems.",
+      "level": "intermediate",
+      "prerequisites": ["phys.oscillations-waves-optics.coupled-oscillators-normal-modes"],
+      "readings": ["french-vibrations", "mit-803-waves", "morin-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.energy-impedance-reflection-transmission",
+      "name": "Wave Energy, Impedance & Boundary Reflection",
+      "description": "Compute energy and power transport in mechanical waves, define characteristic impedance, and predict reflection and transmission at a junction between media — the one-dimensional mechanical analog of the optical Fresnel relations and the basis of impedance matching.",
+      "level": "intermediate",
+      "prerequisites": ["phys.oscillations-waves-optics.wave-equation-traveling-standing-waves"],
+      "readings": ["french-vibrations", "mit-803-waves", "morin-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.sound-waves-doppler",
+      "name": "Acoustic Waves & the Doppler Effect",
+      "description": "Treat sound as a longitudinal pressure wave in a fluid, relate sound speed to medium properties, and compute frequency shifts from the Doppler effect for moving sources and observers, including the onset of shock fronts.",
+      "level": "intermediate",
+      "prerequisites": ["phys.oscillations-waves-optics.wave-equation-traveling-standing-waves"],
+      "readings": ["french-vibrations", "mit-803-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.fourier-analysis-dispersion",
+      "name": "Fourier Analysis, Wave Packets & Dispersion",
+      "description": "Use Fourier series and transforms to decompose periodic motion and pulses into harmonics, distinguish phase and group velocity in dispersive versus non-dispersive media, and analyze wave-packet spreading and the bandwidth-duration relation.",
+      "level": "advanced",
+      "prerequisites": ["phys.oscillations-waves-optics.wave-equation-traveling-standing-waves", "math.calculus"],
+      "readings": ["french-vibrations", "mit-803-waves", "morin-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.geometric-optics",
+      "name": "Geometric Optics: Reflection, Refraction & Imaging",
+      "description": "Apply Fermat's principle, Snell's law, and the paraxial approximation to trace rays through mirrors, lenses, and multi-element systems, computing image formation, magnification, aberrations, and instrument design with ray-transfer matrices.",
+      "level": "intermediate",
+      "prerequisites": [],
+      "readings": ["hecht-optics", "pedrotti-optics"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.electromagnetic-waves-polarization",
+      "name": "Light as an EM Wave & Polarization Optics",
+      "description": "Treat light as a transverse electromagnetic wave to compute irradiance and the E-B-propagation relation, and manipulate linear, circular, and elliptical polarization with polarizers, wave plates, and Jones-style analysis — taking the underlying Maxwell plane-wave derivation as given from electromagnetism.",
+      "level": "advanced",
+      "prerequisites": ["phys.oscillations-waves-optics.fourier-analysis-dispersion", "phys.electromagnetism"],
+      "readings": ["hecht-optics", "pedrotti-optics", "mit-803-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.reflection-transmission-fresnel",
+      "name": "Reflection, Refraction & Fresnel Relations",
+      "description": "Use the Fresnel equations to compute reflected and transmitted amplitudes and intensities at a dielectric interface, and apply them to Brewster's angle, total internal reflection and evanescent waves, and thin-film and antireflection coatings as optical phenomena, building on the electromagnetism boundary-condition derivation.",
+      "level": "advanced",
+      "prerequisites": ["phys.oscillations-waves-optics.electromagnetic-waves-polarization", "phys.oscillations-waves-optics.geometric-optics"],
+      "readings": ["hecht-optics", "pedrotti-optics"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.interference-coherence",
+      "name": "Interference & Coherence",
+      "description": "Predict the fringe patterns of two-beam and multiple-beam interference (Young's slits, thin films, Michelson and Fabry-Perot interferometers), and relate fringe visibility to the temporal and spatial coherence of the source.",
+      "level": "advanced",
+      "prerequisites": ["phys.oscillations-waves-optics.reflection-transmission-fresnel"],
+      "readings": ["hecht-optics", "pedrotti-optics", "mit-803-waves"]
+    },
+    {
+      "id": "phys.oscillations-waves-optics.diffraction-fourier-optics",
+      "name": "Diffraction & Fourier Optics",
+      "description": "Compute Fraunhofer and Fresnel diffraction patterns for apertures and gratings, apply the Rayleigh resolution criterion, and use the Fourier-transform relationship between an aperture and its far field — including Gaussian-beam profiles, spatial filtering, and holography — to understand imaging and image formation.",
+      "level": "expert",
+      "prerequisites": ["phys.oscillations-waves-optics.interference-coherence", "phys.oscillations-waves-optics.fourier-analysis-dispersion"],
+      "readings": ["hecht-optics", "pedrotti-optics", "mit-803-waves"]
+    }
+  ]
+}

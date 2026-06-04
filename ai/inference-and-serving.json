@@ -1,0 +1,196 @@
+{
+  "id": "ai.inference-and-serving",
+  "name": "Inference & Serving",
+  "description": "Running trained models efficiently: KV-caching and attention optimizations, batching and throughput, quantization and distillation, and serving systems that turn a model into a low-latency, high-throughput service.",
+  "sources": [
+    {
+      "slug": "kwon-vllm",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "authors": "Kwon et al."
+    },
+    {
+      "slug": "dao-flashattention",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "authors": "Dao et al."
+    },
+    {
+      "slug": "dettmers-llm-int8",
+      "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2208.07339",
+      "authors": "Dettmers et al."
+    },
+    {
+      "slug": "hinton-distillation",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1503.02531",
+      "authors": "Hinton, Vinyals & Dean"
+    },
+    {
+      "slug": "mit-6.5940",
+      "title": "MIT 6.5940: TinyML and Efficient Deep Learning Computing (lectures on quantization, pruning, distillation, and LLM inference/serving)",
+      "type": "course",
+      "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+      "authors": "Song Han, MIT HAN Lab"
+    },
+    {
+      "slug": "cmu-11868",
+      "title": "CMU 11-868: Large Language Model Systems (GPU programming, distributed training, compression, and inference serving)",
+      "type": "course",
+      "url": "https://llmsystem.github.io/llmsystem2024spring/",
+      "authors": "Carnegie Mellon University"
+    },
+    {
+      "slug": "yu-orca",
+      "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models (iteration-level scheduling, continuous batching)",
+      "type": "paper",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "authors": "Yu et al."
+    },
+    {
+      "slug": "frantar-gptq",
+      "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2210.17323",
+      "authors": "Frantar, Ashkboos, Hoefler & Alistarh"
+    },
+    {
+      "slug": "lin-awq",
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2306.00978",
+      "authors": "Lin et al."
+    },
+    {
+      "slug": "leviathan-speculative",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2211.17192",
+      "authors": "Leviathan, Kalman & Matias"
+    },
+    {
+      "slug": "dao-flashattention2",
+      "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2307.08691",
+      "authors": "Tri Dao"
+    },
+    {
+      "slug": "agrawal-sarathi",
+      "title": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve (chunked prefill, prefill-decode disaggregation)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2403.02310",
+      "authors": "Agrawal et al."
+    },
+    {
+      "slug": "han-deep-compression",
+      "title": "Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1510.00149",
+      "authors": "Han, Mao & Dally"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.inference-and-serving.autoregressive-inference-fundamentals",
+      "name": "Autoregressive Inference Fundamentals",
+      "description": "Explain how a trained transformer generates text one token at a time, distinguishing the compute-bound prefill phase from the memory-bound decode phase, and reason about the per-token forward pass that inference must repeat. Identify why naive generation re-reads the whole sequence each step.",
+      "level": "foundational",
+      "prerequisites": ["ai.sequence-models-transformers"],
+      "readings": ["mit-6.5940", "cmu-11868"]
+    },
+    {
+      "id": "ai.inference-and-serving.latency-throughput-metrics",
+      "name": "Latency, Throughput & Serving SLOs",
+      "description": "Define and measure the core serving metrics — time-to-first-token, inter-token latency, tokens/sec, and request throughput — and reason about the latency-vs-throughput tradeoff and roofline (compute- vs memory-bound) limits set by hardware. Set service-level objectives that drive serving design decisions.",
+      "level": "foundational",
+      "prerequisites": ["ai.inference-and-serving.autoregressive-inference-fundamentals"],
+      "readings": ["agrawal-sarathi", "cmu-11868"]
+    },
+    {
+      "id": "ai.inference-and-serving.kv-cache",
+      "name": "KV-Caching",
+      "description": "Explain why caching the key and value tensors of past tokens turns quadratic-recompute decoding into a single per-token forward pass, and compute the resulting KV-cache memory footprint as a function of model size, sequence length, and batch. Reason about why KV-cache memory, not compute, bounds serving capacity.",
+      "level": "foundational",
+      "prerequisites": ["ai.inference-and-serving.autoregressive-inference-fundamentals"],
+      "readings": ["kwon-vllm", "mit-6.5940"]
+    },
+    {
+      "id": "ai.inference-and-serving.flash-attention",
+      "name": "FlashAttention & IO-Aware Attention",
+      "description": "Explain how IO-aware, tiled attention fuses the softmax and avoids materializing the full attention matrix in HBM, cutting memory traffic to make exact attention fast for both training and long-context inference. Reason about the GPU memory hierarchy (HBM vs SRAM) that motivates the algorithm.",
+      "level": "intermediate",
+      "prerequisites": ["ai.inference-and-serving.kv-cache"],
+      "readings": ["dao-flashattention", "dao-flashattention2"]
+    },
+    {
+      "id": "ai.inference-and-serving.continuous-batching",
+      "name": "Continuous Batching & Iteration-Level Scheduling",
+      "description": "Explain how iteration-level (continuous) batching dynamically admits and retires requests each decode step instead of waiting for a whole batch to finish, and how selective batching handles variable-length attention, dramatically raising GPU utilization. Configure batching to balance throughput against tail latency.",
+      "level": "intermediate",
+      "prerequisites": ["ai.inference-and-serving.latency-throughput-metrics", "ai.inference-and-serving.kv-cache"],
+      "readings": ["yu-orca", "kwon-vllm"]
+    },
+    {
+      "id": "ai.inference-and-serving.paged-attention-memory",
+      "name": "PagedAttention & KV-Cache Memory Management",
+      "description": "Explain how virtual-memory-style paging of the KV cache into fixed-size blocks near-eliminates fragmentation and enables sharing across requests, and relate this to how vLLM achieves high serving throughput. Estimate the effective batch size a GPU can sustain under paged memory management.",
+      "level": "intermediate",
+      "prerequisites": ["ai.inference-and-serving.continuous-batching"],
+      "readings": ["kwon-vllm"]
+    },
+    {
+      "id": "ai.inference-and-serving.prefix-caching-chunked-prefill",
+      "name": "Prefix Caching & Chunked Prefill",
+      "description": "Apply prefix/KV-cache reuse to share the KV of identical prompt prefixes across requests, and use chunked prefill plus prefill-decode disaggregation to keep long prompts from stalling ongoing decodes. Tune these to hit time-to-first-token and inter-token-latency targets simultaneously.",
+      "level": "advanced",
+      "prerequisites": ["ai.inference-and-serving.paged-attention-memory"],
+      "readings": ["agrawal-sarathi", "kwon-vllm"]
+    },
+    {
+      "id": "ai.inference-and-serving.quantization",
+      "name": "Quantization for Inference",
+      "description": "Apply post-training quantization to shrink weights and activations to INT8/INT4/FP8, using outlier-aware schemes (LLM.int8(), GPTQ, AWQ) to preserve accuracy, and reason about the memory-bandwidth and throughput gains. Choose a quantization recipe given an accuracy budget and target hardware.",
+      "level": "advanced",
+      "prerequisites": ["ai.inference-and-serving.latency-throughput-metrics", "ai.classical-machine-learning"],
+      "readings": ["dettmers-llm-int8", "frantar-gptq", "lin-awq", "mit-6.5940"]
+    },
+    {
+      "id": "ai.inference-and-serving.distillation-pruning",
+      "name": "Distillation, Pruning & Sparsity",
+      "description": "Compress a model by training a smaller student to match a larger teacher's soft targets, and by pruning weights or structures and exploiting sparsity, to cut inference cost while retaining quality. Decide when distillation or pruning beats quantization for a given deployment.",
+      "level": "advanced",
+      "prerequisites": ["ai.inference-and-serving.quantization", "ai.deep-learning-foundations"],
+      "readings": ["hinton-distillation", "han-deep-compression", "mit-6.5940"]
+    },
+    {
+      "id": "ai.inference-and-serving.speculative-decoding",
+      "name": "Speculative Decoding",
+      "description": "Use a small draft model (or self-speculation) to propose multiple tokens that the target model verifies in parallel, accelerating latency-bound decoding without changing the output distribution. Reason about acceptance rate, draft-model choice, and when speculation helps versus hurts under batching.",
+      "level": "advanced",
+      "prerequisites": ["ai.inference-and-serving.continuous-batching"],
+      "readings": ["leviathan-speculative"]
+    },
+    {
+      "id": "ai.inference-and-serving.serving-systems-distributed-inference",
+      "name": "Serving Systems & Distributed Inference",
+      "description": "Architect an end-to-end serving stack: request scheduling and admission, tensor/pipeline parallelism to shard models too large for one GPU, multi-replica autoscaling, and stack components (vLLM, TGI, TensorRT-LLM). Compose batching, paging, and parallelism into a low-latency, high-throughput service.",
+      "level": "expert",
+      "prerequisites": ["ai.inference-and-serving.paged-attention-memory", "ai.inference-and-serving.quantization", "ai.large-language-models"],
+      "readings": ["kwon-vllm", "yu-orca", "cmu-11868"]
+    },
+    {
+      "id": "ai.inference-and-serving.inference-benchmarking-profiling",
+      "name": "Inference Benchmarking & Profiling",
+      "description": "Design load tests and profile a serving deployment to find bottlenecks, building throughput-latency (Pareto) curves under realistic request distributions to make capacity and cost-per-token decisions. Validate that optimizations preserve output quality, not just speed.",
+      "level": "expert",
+      "prerequisites": ["ai.inference-and-serving.serving-systems-distributed-inference", "ai.data-and-evaluation"],
+      "readings": ["agrawal-sarathi", "cmu-11868"]
+    }
+  ]
+}

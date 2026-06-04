@@ -1,0 +1,169 @@
+{
+  "id": "phys.modern-frontier-physics",
+  "name": "Modern & Frontier Physics",
+  "description": "A survey of the frontiers beyond the core curriculum — nuclear and particle physics, general relativity and cosmology, and astrophysics — providing context for how the foundational pillars extend to the largest and smallest scales.",
+  "sources": [
+    {
+      "slug": "griffiths-particles",
+      "title": "Introduction to Elementary Particles (2nd ed.)",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Introduction+to+Elementary+Particles%2C+2nd+Edition-p-9783527406012",
+      "authors": "David J. Griffiths"
+    },
+    {
+      "slug": "hartle-gravity",
+      "title": "Gravity: An Introduction to Einstein's General Relativity",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/gravity/",
+      "authors": "James B. Hartle"
+    },
+    {
+      "slug": "carroll-ostlie-astro",
+      "title": "An Introduction to Modern Astrophysics (2nd ed.)",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/an-introduction-to-modern-astrophysics/",
+      "authors": "Bradley W. Carroll, Dale A. Ostlie"
+    },
+    {
+      "slug": "krane-nuclear",
+      "title": "Introductory Nuclear Physics",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Introductory+Nuclear+Physics-p-9780471805533",
+      "authors": "Kenneth S. Krane"
+    },
+    {
+      "slug": "ryden-cosmology",
+      "title": "Introduction to Cosmology (2nd ed.)",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/introduction-to-cosmology/",
+      "authors": "Barbara Ryden"
+    },
+    {
+      "slug": "carroll-sgrst",
+      "title": "Spacetime and Geometry: An Introduction to General Relativity",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/spacetime-and-geometry/",
+      "authors": "Sean M. Carroll"
+    },
+    {
+      "slug": "mit-8701-nuclear-particle",
+      "title": "MIT 8.701 Introduction to Nuclear and Particle Physics (OCW)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/",
+      "authors": "Markus Klute (MIT OpenCourseWare)"
+    },
+    {
+      "slug": "pdg-neutrino-mixing",
+      "title": "Review of Particle Physics: Neutrino Masses, Mixing, and Oscillations",
+      "type": "docs",
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrino-mixing.pdf",
+      "authors": "Particle Data Group (M. C. Gonzalez-Garcia et al.)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.modern-frontier-physics.nuclear-structure-radioactivity",
+      "name": "Nuclear Structure & Radioactivity",
+      "description": "Characterize nuclei using binding energy, the semi-empirical mass formula, and the shell model, and predict decay modes, half-lives, and Q-values for alpha, beta, and gamma processes via the radioactive decay law.",
+      "level": "foundational",
+      "prerequisites": ["phys.quantum-mechanics"],
+      "readings": ["krane-nuclear", "mit-8701-nuclear-particle"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.nuclear-reactions-fission-fusion",
+      "name": "Nuclear Reactions, Fission & Fusion",
+      "description": "Analyze nuclear reactions, cross sections, and reaction kinematics, and explain the energetics of fission and fusion including stellar nucleosynthesis and reactor and weapon energy release.",
+      "level": "intermediate",
+      "prerequisites": ["phys.modern-frontier-physics.nuclear-structure-radioactivity"],
+      "readings": ["krane-nuclear"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.particle-physics-observables",
+      "name": "Cross Sections, Decay Rates & Collider Observables",
+      "description": "Convert between the experimentally measured quantities of particle physics — cross sections, luminosity, decay rates, lifetimes, and branching ratios — and the kinematic variables that parametrize a process, using Mandelstam variables and the collider versus fixed-target conventions for available center-of-mass energy.",
+      "level": "intermediate",
+      "prerequisites": ["phys.special-relativity"],
+      "readings": ["griffiths-particles", "mit-8701-nuclear-particle"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.standard-model-particles-forces",
+      "name": "The Standard Model: Particles & Forces",
+      "description": "Classify the fundamental fermions and gauge bosons, organize hadrons via the quark model and flavor symmetry, and identify which of the strong, weak, and electromagnetic interactions governs a given process.",
+      "level": "intermediate",
+      "prerequisites": ["phys.modern-frontier-physics.particle-physics-observables"],
+      "readings": ["griffiths-particles", "mit-8701-nuclear-particle"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.feynman-diagrams-interactions",
+      "name": "Feynman Diagrams & Fundamental Interactions",
+      "description": "Construct lowest-order Feynman diagrams for QED, QCD, and weak processes, apply conservation laws and selection rules to determine allowed reactions, and estimate relative interaction strengths and lifetimes.",
+      "level": "advanced",
+      "prerequisites": ["phys.modern-frontier-physics.standard-model-particles-forces"],
+      "readings": ["griffiths-particles"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.neutrino-physics-oscillations",
+      "name": "Neutrino Physics & Oscillations",
+      "description": "Connect neutrinos to nuclear beta decay and the weak interaction, derive flavor oscillation as quantum interference governed by mass-squared splittings and the PMNS mixing matrix, and explain how oscillation experiments established that neutrinos have nonzero mass — the first laboratory evidence for physics beyond the Standard Model.",
+      "level": "advanced",
+      "prerequisites": ["phys.modern-frontier-physics.standard-model-particles-forces", "phys.quantum-mechanics"],
+      "readings": ["griffiths-particles", "pdg-neutrino-mixing", "mit-8701-nuclear-particle"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.curved-spacetime-einstein-equation",
+      "name": "Curved Spacetime & the Einstein Equation",
+      "description": "Work with the metric, geodesics, and curvature to describe gravity as spacetime geometry, and state the Einstein field equation relating curvature to the stress-energy of matter.",
+      "level": "advanced",
+      "prerequisites": ["phys.special-relativity", "phys.classical-mechanics"],
+      "readings": ["hartle-gravity", "carroll-sgrst"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.schwarzschild-black-holes",
+      "name": "Schwarzschild Solution & Black Holes",
+      "description": "Derive orbits and light-bending from the Schwarzschild metric, compute the classic solar-system tests of general relativity, and analyze event horizons and the causal structure of non-rotating and rotating black holes.",
+      "level": "advanced",
+      "prerequisites": ["phys.modern-frontier-physics.curved-spacetime-einstein-equation"],
+      "readings": ["hartle-gravity", "carroll-sgrst"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.gravitational-waves",
+      "name": "Gravitational Waves",
+      "description": "Use the linearized Einstein equations to describe gravitational radiation in the transverse-traceless gauge, estimate emission from compact-binary sources, and explain interferometric detection as realized by LIGO and Virgo.",
+      "level": "advanced",
+      "prerequisites": ["phys.modern-frontier-physics.curved-spacetime-einstein-equation"],
+      "readings": ["hartle-gravity", "carroll-sgrst"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.cosmology-frw-big-bang",
+      "name": "FRW Cosmology & the Big Bang",
+      "description": "Solve the Friedmann equations for an expanding universe, relate redshift, scale factor, and cosmic distances, and reconstruct the thermal history from Big Bang nucleosynthesis through the cosmic microwave background.",
+      "level": "advanced",
+      "prerequisites": ["phys.modern-frontier-physics.curved-spacetime-einstein-equation", "phys.thermo-stat-mech"],
+      "readings": ["ryden-cosmology", "hartle-gravity", "carroll-ostlie-astro"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.dark-matter-dark-energy",
+      "name": "Dark Matter & Dark Energy",
+      "description": "Marshal the observational evidence for dark matter and accelerated expansion — rotation curves, lensing, CMB anisotropies, and supernova distances — and interpret them within the LambdaCDM concordance model.",
+      "level": "expert",
+      "prerequisites": ["phys.modern-frontier-physics.cosmology-frw-big-bang"],
+      "readings": ["ryden-cosmology", "carroll-ostlie-astro"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.stellar-structure-evolution",
+      "name": "Stellar Structure & Evolution",
+      "description": "Apply hydrostatic equilibrium, energy transport, and nuclear energy generation to model stellar interiors, and trace a star's evolution across the Hertzsprung-Russell diagram from formation to its post-main-sequence fate.",
+      "level": "intermediate",
+      "prerequisites": ["phys.thermo-stat-mech", "phys.modern-frontier-physics.nuclear-reactions-fission-fusion"],
+      "readings": ["carroll-ostlie-astro"]
+    },
+    {
+      "id": "phys.modern-frontier-physics.compact-objects-galaxies",
+      "name": "Compact Objects, Galaxies & Large-Scale Structure",
+      "description": "Describe the supernova endpoints of stellar evolution — white dwarfs, neutron stars, and stellar-mass black holes — and survey the structure of galaxies and the large-scale distribution of matter in the universe.",
+      "level": "advanced",
+      "prerequisites": ["phys.modern-frontier-physics.stellar-structure-evolution", "phys.modern-frontier-physics.schwarzschild-black-holes"],
+      "readings": ["carroll-ostlie-astro"]
+    }
+  ]
+}

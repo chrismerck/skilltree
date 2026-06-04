@@ -1,0 +1,155 @@
+{
+  "id": "math.discrete-combinatorics",
+  "name": "Discrete Mathematics & Combinatorics",
+  "description": "Enumerative and structural combinatorics, graph theory, generating functions, and the probabilistic method. Supplies the discrete-structure toolkit that pure mathematics shares with computer science (here treated as mathematics rather than algorithm design).",
+  "sources": [
+    {
+      "slug": "stanley-ec1",
+      "title": "Enumerative Combinatorics, Volume 1",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/enumerative-combinatorics/6E40D71D5F4A2A4DD8E10E2DDAB4DA1E",
+      "authors": "Richard P. Stanley"
+    },
+    {
+      "slug": "bondy-murty-graph",
+      "title": "Graph Theory",
+      "type": "book",
+      "url": "https://link.springer.com/book/9781846289699",
+      "authors": "J. A. Bondy, U. S. R. Murty"
+    },
+    {
+      "slug": "vanlint-wilson",
+      "title": "A Course in Combinatorics",
+      "type": "book",
+      "url": "https://www.cambridge.org/9780521006019",
+      "authors": "J. H. van Lint, R. M. Wilson"
+    },
+    {
+      "slug": "concrete-math",
+      "title": "Concrete Mathematics: A Foundation for Computer Science",
+      "type": "book",
+      "url": "https://www-cs-faculty.stanford.edu/~knuth/gkp.html",
+      "authors": "Ronald L. Graham, Donald E. Knuth, Oren Patashnik"
+    },
+    {
+      "slug": "wilf-genfunc",
+      "title": "generatingfunctionology",
+      "type": "book",
+      "url": "https://www2.math.upenn.edu/~wilf/gfology2.pdf",
+      "authors": "Herbert S. Wilf"
+    },
+    {
+      "slug": "alon-spencer-prob",
+      "title": "The Probabilistic Method",
+      "type": "book",
+      "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781119061943",
+      "authors": "Noga Alon, Joel H. Spencer"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.discrete-combinatorics.counting-principles",
+      "name": "Basic Counting Principles",
+      "description": "Apply the sum, product, and bijection rules together with permutations and combinations to count finite sets, distinguishing ordered vs. unordered and with- vs. without-repetition selections. The learner can set up and solve elementary counting problems and recognize twelvefold-way patterns.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["stanley-ec1", "concrete-math"]
+    },
+    {
+      "id": "math.discrete-combinatorics.binomial-coefficients",
+      "name": "Binomial Coefficients & Combinatorial Identities",
+      "description": "Manipulate binomial and multinomial coefficients, prove identities via Pascal's rule, the binomial theorem, and combinatorial (bijective) arguments, and evaluate sums involving them. The learner can derive and verify identities such as Vandermonde's convolution.",
+      "level": "foundational",
+      "prerequisites": ["math.discrete-combinatorics.counting-principles"],
+      "readings": ["concrete-math", "stanley-ec1"]
+    },
+    {
+      "id": "math.discrete-combinatorics.pigeonhole-double-counting",
+      "name": "Pigeonhole Principle & Double Counting",
+      "description": "Use the pigeonhole principle and double-counting (counting a set two ways) as proof techniques to establish existence and equality results in combinatorics. The learner can construct elegant non-constructive arguments and apply (foundations) induction to discrete problems.",
+      "level": "foundational",
+      "prerequisites": ["math.discrete-combinatorics.counting-principles", "math.foundations-proof"],
+      "readings": ["vanlint-wilson", "stanley-ec1"]
+    },
+    {
+      "id": "math.discrete-combinatorics.inclusion-exclusion",
+      "name": "Inclusion-Exclusion & Sieve Methods",
+      "description": "Apply the principle of inclusion-exclusion and its generalizations (sieve methods, Bonferroni inequalities) to count objects avoiding forbidden properties, computing derangements, surjections, and Euler's totient. The learner can model constraint-counting problems with overlapping conditions.",
+      "level": "intermediate",
+      "prerequisites": ["math.discrete-combinatorics.binomial-coefficients"],
+      "readings": ["stanley-ec1", "vanlint-wilson"]
+    },
+    {
+      "id": "math.discrete-combinatorics.recurrence-relations",
+      "name": "Recurrence Relations",
+      "description": "Formulate counting problems as linear and nonlinear recurrences and solve them by characteristic equations, telescoping, and substitution, including the Fibonacci, Catalan, and Stirling recurrences. The learner can find closed forms and asymptotic growth of recursively defined sequences.",
+      "level": "intermediate",
+      "prerequisites": ["math.discrete-combinatorics.binomial-coefficients"],
+      "readings": ["concrete-math", "wilf-genfunc"]
+    },
+    {
+      "id": "math.discrete-combinatorics.generating-functions",
+      "name": "Generating Functions",
+      "description": "Encode sequences as ordinary and exponential generating functions, manipulate them as formal power series to solve recurrences, prove identities, and enumerate structures via the symbolic method. The learner can extract coefficients and use partial fractions and rational generating functions to obtain closed forms.",
+      "level": "intermediate",
+      "prerequisites": ["math.discrete-combinatorics.recurrence-relations", "math.discrete-combinatorics.inclusion-exclusion"],
+      "readings": ["wilf-genfunc", "stanley-ec1", "concrete-math"]
+    },
+    {
+      "id": "math.discrete-combinatorics.permutations-partitions",
+      "name": "Permutations & Integer Partitions",
+      "description": "Analyze permutation statistics (cycles, inversions, descents, q-analogues), set partitions and Stirling numbers, and integer partitions via Ferrers diagrams and partition-generating functions. The learner can enumerate these classical structures and prove partition identities bijectively.",
+      "level": "intermediate",
+      "prerequisites": ["math.discrete-combinatorics.generating-functions"],
+      "readings": ["stanley-ec1", "vanlint-wilson"]
+    },
+    {
+      "id": "math.discrete-combinatorics.polya-enumeration",
+      "name": "Group Actions & Pólya Enumeration",
+      "description": "Count combinatorial objects up to symmetry by applying Burnside's lemma and the Pólya (Redfield-Pólya) enumeration theorem via cycle-index polynomials of permutation groups. The learner can enumerate colorings, necklaces, and unlabeled structures invariant under a group of symmetries.",
+      "level": "advanced",
+      "prerequisites": ["math.discrete-combinatorics.generating-functions", "math.abstract-algebra"],
+      "readings": ["vanlint-wilson", "stanley-ec1"]
+    },
+    {
+      "id": "math.discrete-combinatorics.graph-theory-fundamentals",
+      "name": "Graph Theory Fundamentals",
+      "description": "Work with graphs, subgraphs, walks, paths, and cycles; characterize trees and spanning trees; and apply degree-sum, connectivity, and Euler/Hamilton tour concepts. The learner can model relationships as graphs and prove basic structural theorems.",
+      "level": "intermediate",
+      "prerequisites": ["math.discrete-combinatorics.pigeonhole-double-counting"],
+      "readings": ["bondy-murty-graph", "vanlint-wilson"]
+    },
+    {
+      "id": "math.discrete-combinatorics.graph-structure-coloring",
+      "name": "Connectivity, Matchings, Planarity & Coloring",
+      "description": "Apply the deeper structural theory of graphs: vertex/edge connectivity and Menger's theorem, matchings via Hall's and König's theorems, planarity and Euler's formula, and vertex/edge coloring with the four-color and Brooks/Vizing theorems. The learner can prove and apply the central structural results of graph theory.",
+      "level": "advanced",
+      "prerequisites": ["math.discrete-combinatorics.graph-theory-fundamentals"],
+      "readings": ["bondy-murty-graph"]
+    },
+    {
+      "id": "math.discrete-combinatorics.posets-lattices",
+      "name": "Partially Ordered Sets & Lattices",
+      "description": "Analyze partially ordered sets and lattices, chains and antichains (Dilworth's and Mirsky's theorems), Möbius functions and Möbius inversion, and distributive lattices. The learner can use order-theoretic structure to prove enumerative and structural results.",
+      "level": "advanced",
+      "prerequisites": ["math.discrete-combinatorics.permutations-partitions", "math.discrete-combinatorics.graph-theory-fundamentals"],
+      "readings": ["stanley-ec1"]
+    },
+    {
+      "id": "math.discrete-combinatorics.probabilistic-method",
+      "name": "The Probabilistic Method",
+      "description": "Prove existence of combinatorial structures non-constructively by showing a random construction has positive probability of the desired property, using expectation/first-moment, second-moment, the local lemma, and alteration arguments. The learner can derive bounds in Ramsey theory, graph coloring, and extremal problems.",
+      "level": "advanced",
+      "prerequisites": ["math.discrete-combinatorics.graph-structure-coloring", "math.probability.expectation-moments", "math.probability.spaces-axioms"],
+      "readings": ["alon-spencer-prob", "bondy-murty-graph"]
+    },
+    {
+      "id": "math.discrete-combinatorics.extremal-ramsey-design",
+      "name": "Extremal, Ramsey & Design Theory",
+      "description": "Apply extremal combinatorics (Turán's and the Erdős-Ko-Rado theorems), Ramsey theory for graphs and integers, and combinatorial design theory (block designs, Steiner systems, Hadamard matrices, finite geometries). The learner can establish thresholds for unavoidable structure and construct balanced configurations.",
+      "level": "advanced",
+      "prerequisites": ["math.discrete-combinatorics.probabilistic-method", "math.discrete-combinatorics.posets-lattices"],
+      "readings": ["vanlint-wilson", "alon-spencer-prob"]
+    }
+  ]
+}

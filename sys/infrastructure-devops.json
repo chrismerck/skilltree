@@ -1,0 +1,168 @@
+{
+  "id": "sys.infrastructure-devops",
+  "name": "Infrastructure & DevOps",
+  "description": "The practice of building and delivering software to production: version control, CI/CD pipelines, infrastructure as code, configuration management, and the cultural practices of DevOps.",
+  "sources": [
+    {
+      "slug": "phoenix-project",
+      "title": "The Phoenix Project: A Novel about IT, DevOps, and Helping Your Business Win",
+      "type": "book",
+      "authors": "Gene Kim, Kevin Behr, George Spafford",
+      "url": "https://itrevolution.com/product/the-phoenix-project/"
+    },
+    {
+      "slug": "accelerate",
+      "title": "Accelerate: The Science of Lean Software and DevOps",
+      "type": "book",
+      "authors": "Nicole Forsgren, Jez Humble, Gene Kim",
+      "url": "https://itrevolution.com/product/accelerate/"
+    },
+    {
+      "slug": "terraform-up-running",
+      "title": "Terraform: Up & Running (3rd ed.)",
+      "type": "book",
+      "authors": "Yevgeniy Brikman",
+      "url": "https://www.terraformupandrunning.com/"
+    },
+    {
+      "slug": "continuous-delivery",
+      "title": "Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation",
+      "type": "book",
+      "authors": "Jez Humble, David Farley",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/continuous-delivery-reliable-software-releases-through-build-test-and-deployment-automation/P200000009415"
+    },
+    {
+      "slug": "pro-git",
+      "title": "Pro Git (2nd ed.)",
+      "type": "book",
+      "authors": "Scott Chacon, Ben Straub",
+      "url": "https://git-scm.com/book/en/v2"
+    },
+    {
+      "slug": "trunk-based-development",
+      "title": "Trunk Based Development (reference site)",
+      "type": "docs",
+      "authors": "Paul Hammant",
+      "url": "https://trunkbaseddevelopment.com/"
+    },
+    {
+      "slug": "cmu-17646-devops",
+      "title": "17-646: DevOps: Continuous Integration and Delivery (syllabus)",
+      "type": "course",
+      "authors": "Carnegie Mellon University, School of Computer Science (S3D)",
+      "url": "https://mse.s3d.cmu.edu/0_documents/syllabi/sp2024/17646-sp2024-devops.pdf"
+    },
+    {
+      "slug": "dora-metrics-guide",
+      "title": "DORA's Software Delivery Performance Metrics (the Four Keys)",
+      "type": "docs",
+      "authors": "DORA / Google Cloud",
+      "url": "https://dora.dev/guides/dora-metrics-four-keys/"
+    },
+    {
+      "slug": "docker-deep-dive",
+      "title": "Docker Deep Dive",
+      "type": "book",
+      "authors": "Nigel Poulton",
+      "url": "https://nigelpoulton.com/books/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.infrastructure-devops.version-control-git",
+      "name": "Version Control with Git",
+      "description": "Model a project's history as a graph of commits and use Git's everyday workflow — staging, committing, inspecting history, branching, merging (fast-forward, three-way), resolving conflicts, and synchronizing with remotes. The learner can confidently manage their own and a team's source history in a distributed VCS.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["pro-git"]
+    },
+    {
+      "id": "sys.infrastructure-devops.devops-principles-flow",
+      "name": "DevOps Principles & the Theory of Flow",
+      "description": "Explain why siloed dev-versus-ops handoffs create bottlenecks, unplanned work, and brittle releases, and articulate the cultural and systems-thinking principles (flow, fast feedback, continual learning) that DevOps applies to fix them. The learner can diagnose organizational delivery dysfunction and name the practices that address it.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["phoenix-project", "accelerate"]
+    },
+    {
+      "id": "sys.infrastructure-devops.build-automation-dependency-management",
+      "name": "Build Automation & Dependency Management",
+      "description": "Turn source into reproducible, versioned artifacts using a build tool, managing declared dependencies, build scripts, and an artifact repository so that any commit can be built identically on any machine. The learner can author a build that produces a single deployable artifact from a clean checkout.",
+      "level": "foundational",
+      "prerequisites": ["sys.infrastructure-devops.version-control-git"],
+      "readings": ["continuous-delivery", "cmu-17646-devops"]
+    },
+    {
+      "id": "sys.infrastructure-devops.continuous-integration",
+      "name": "Continuous Integration",
+      "description": "Set up automated builds and tests that run on every commit to a shared mainline, keeping the build green and surfacing integration defects within minutes. The learner can configure a CI server, gate merges on passing builds, and instill the discipline of committing small, frequent, tested changes.",
+      "level": "intermediate",
+      "prerequisites": ["sys.infrastructure-devops.build-automation-dependency-management"],
+      "readings": ["continuous-delivery", "cmu-17646-devops"]
+    },
+    {
+      "id": "sys.infrastructure-devops.branching-strategies",
+      "name": "Branching Strategies & Trunk-Based Development",
+      "description": "Compare branching models (GitFlow, GitHub Flow, trunk-based development) and apply trunk-based development with short-lived branches and feature flags to keep code permanently close to releasable while still integrating continuously. The learner can choose and operate a branching strategy that supports a team's release cadence.",
+      "level": "intermediate",
+      "prerequisites": ["sys.infrastructure-devops.continuous-integration"],
+      "readings": ["trunk-based-development", "continuous-delivery"]
+    },
+    {
+      "id": "sys.infrastructure-devops.deployment-pipeline",
+      "name": "The Deployment Pipeline & Continuous Delivery",
+      "description": "Design a deployment pipeline as a sequence of automated stages (commit, automated acceptance, capacity, manual, production) through which each change must pass, giving rising confidence that a build is releasable. The learner can model the path from check-in to production and keep software in a continuously deployable state.",
+      "level": "intermediate",
+      "prerequisites": ["sys.infrastructure-devops.continuous-integration"],
+      "readings": ["continuous-delivery", "cmu-17646-devops"]
+    },
+    {
+      "id": "sys.infrastructure-devops.infrastructure-as-code",
+      "name": "Infrastructure as Code",
+      "description": "Provision and manage servers, networks, and cloud resources declaratively with version-controlled code (e.g. Terraform), using plan/apply workflows, modules, and shared state so that infrastructure is reproducible, reviewable, and disposable. The learner can stand up and tear down environments entirely from code.",
+      "level": "intermediate",
+      "prerequisites": ["sys.infrastructure-devops.version-control-git", "sys.virtualization-cloud"],
+      "readings": ["terraform-up-running", "cmu-17646-devops"]
+    },
+    {
+      "id": "sys.infrastructure-devops.configuration-management",
+      "name": "Configuration Management",
+      "description": "Bring servers and applications to a desired, idempotent state and manage application configuration and secrets across environments, separating config from build artifacts so the same artifact is promoted unchanged from test to production. The learner can eliminate configuration drift and snowflake servers.",
+      "level": "intermediate",
+      "prerequisites": ["sys.infrastructure-devops.infrastructure-as-code"],
+      "readings": ["continuous-delivery", "cmu-17646-devops"]
+    },
+    {
+      "id": "sys.infrastructure-devops.containerized-delivery",
+      "name": "Containerized Build & Delivery",
+      "description": "Package an application and its dependencies into a portable container image, build images reproducibly, push them to a registry, and run them as the unit of deployment through the pipeline. The learner can containerize a service and integrate image build, scan, and promotion into CI/CD.",
+      "level": "intermediate",
+      "prerequisites": ["sys.infrastructure-devops.deployment-pipeline", "sys.virtualization-cloud"],
+      "readings": ["docker-deep-dive", "cmu-17646-devops"]
+    },
+    {
+      "id": "sys.infrastructure-devops.release-deployment-strategies",
+      "name": "Release & Deployment Strategies",
+      "description": "Push changes to production safely using strategies that decouple deploy from release — blue-green, canary, rolling deployments, feature flags — and define automated rollback so failed changes are reverted quickly with minimal user impact. The learner can deploy frequently to production with low change-failure risk.",
+      "level": "advanced",
+      "prerequisites": ["sys.infrastructure-devops.deployment-pipeline", "sys.infrastructure-devops.configuration-management"],
+      "readings": ["continuous-delivery", "accelerate"]
+    },
+    {
+      "id": "sys.infrastructure-devops.pipeline-security-supply-chain",
+      "name": "Pipeline Security & Software Supply Chain",
+      "description": "Harden the delivery pipeline itself: manage credentials and secrets, integrate dependency and image vulnerability scanning and policy gates, and ensure artifact integrity and provenance across the build-and-release chain (the DevSecOps shift-left). The learner can build a pipeline that produces trustworthy, auditable artifacts.",
+      "level": "advanced",
+      "prerequisites": ["sys.infrastructure-devops.containerized-delivery", "sys.infrastructure-devops.configuration-management"],
+      "readings": ["cmu-17646-devops", "continuous-delivery"]
+    },
+    {
+      "id": "sys.infrastructure-devops.measuring-delivery-performance",
+      "name": "Measuring Delivery Performance (DORA)",
+      "description": "Instrument and reason about the four key software-delivery metrics — deployment frequency, lead time for changes, change-failure rate, and time to restore service — and use them to balance speed against stability and drive continuous improvement of the delivery system. The learner can evaluate a team's delivery performance with evidence and identify which capabilities to invest in.",
+      "level": "advanced",
+      "prerequisites": ["sys.infrastructure-devops.deployment-pipeline", "sys.infrastructure-devops.devops-principles-flow"],
+      "readings": ["accelerate", "dora-metrics-guide"]
+    }
+  ]
+}

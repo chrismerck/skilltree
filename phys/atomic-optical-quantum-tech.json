@@ -1,0 +1,155 @@
+{
+  "id": "phys.atomic-optical-quantum-tech",
+  "name": "Atomic, Optical & Quantum Technologies",
+  "description": "Atomic structure and spectra, light-matter interaction, lasers and quantum optics, and the physics enabling emerging quantum technologies such as qubits, sensors, and atomic clocks.",
+  "sources": [
+    {
+      "slug": "foot-atomic",
+      "title": "Atomic Physics",
+      "authors": "Christopher J. Foot",
+      "type": "book",
+      "url": "https://www.oup.com/academic/product/atomic-physics-9780198506966"
+    },
+    {
+      "slug": "fox-quantum-optics",
+      "title": "Quantum Optics: An Introduction",
+      "authors": "Mark Fox",
+      "type": "book",
+      "url": "https://www.oup.com/academic/product/quantum-optics-9780198566731"
+    },
+    {
+      "slug": "nielsen-chuang",
+      "title": "Quantum Computation and Quantum Information",
+      "authors": "Michael A. Nielsen, Isaac L. Chuang",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/quantum-computation-and-quantum-information/"
+    },
+    {
+      "slug": "metcalf-vanderstraten",
+      "title": "Laser Cooling and Trapping",
+      "authors": "Harold J. Metcalf, Peter van der Straten",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-1-4612-1470-0"
+    },
+    {
+      "slug": "siegman-lasers",
+      "title": "Lasers",
+      "authors": "Anthony E. Siegman",
+      "type": "book",
+      "url": "https://www.uscibooks.com/siegman.htm"
+    },
+    {
+      "slug": "degen-quantum-sensing",
+      "title": "Quantum Sensing (Reviews of Modern Physics 89, 035002)",
+      "authors": "C. L. Degen, F. Reinhard, P. Cappellaro",
+      "type": "paper",
+      "url": "https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.89.035002"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.atomic-optical-quantum-tech.atomic-structure-spectra",
+      "name": "Atomic Structure and Spectra",
+      "description": "Compute energy levels and spectral lines of hydrogen and hydrogen-like atoms, apply the Bohr model and quantum defects to alkalis and helium, and read an atomic spectrum in terms of allowed transitions and selection rules.",
+      "level": "foundational",
+      "prerequisites": ["phys.quantum-mechanics.qm-three-dimensions-hydrogen", "phys.quantum-mechanics.angular-momentum-spin"],
+      "readings": ["foot-atomic"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.fine-hyperfine-structure",
+      "name": "Fine and Hyperfine Structure",
+      "description": "Account for spin-orbit coupling, relativistic and Lamb-shift corrections, and the LS-coupling scheme to predict fine structure, and add nuclear spin to derive hyperfine splitting and isotope shifts.",
+      "level": "intermediate",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.atomic-structure-spectra"],
+      "readings": ["foot-atomic"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.atoms-in-fields",
+      "name": "Atoms in External Fields",
+      "description": "Predict how applied electric and magnetic fields shift and split atomic levels via the Zeeman and Stark effects, distinguishing the weak- and strong-field regimes, and exploit these shifts for state preparation and field sensing.",
+      "level": "intermediate",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.fine-hyperfine-structure", "phys.quantum-mechanics.time-independent-perturbation-theory"],
+      "readings": ["foot-atomic"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.light-matter-interaction",
+      "name": "Interaction of Atoms with Radiation",
+      "description": "Apply the semiclassical dipole interaction, Rabi oscillations, the rotating-wave approximation, and Einstein A and B coefficients to compute transition rates, linewidths, and saturation in a driven two-level atom.",
+      "level": "intermediate",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.atomic-structure-spectra", "phys.quantum-mechanics.time-dependent-perturbation-radiation"],
+      "readings": ["foot-atomic", "fox-quantum-optics"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.laser-spectroscopy",
+      "name": "Laser Spectroscopy",
+      "description": "Resolve atomic transitions below the Doppler limit using saturated-absorption and two-photon Doppler-free techniques, and interpret natural, Doppler, and pressure broadening of spectral lines.",
+      "level": "advanced",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.light-matter-interaction"],
+      "readings": ["foot-atomic"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.laser-physics",
+      "name": "Laser Physics and Coherent Light Sources",
+      "description": "Explain stimulated emission, population inversion, optical gain, and cavity modes to analyze how a laser oscillates, and characterize the coherence, linewidth, and beam properties of common laser sources.",
+      "level": "advanced",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.light-matter-interaction", "phys.oscillations-waves-optics.diffraction-fourier-optics"],
+      "readings": ["siegman-lasers", "fox-quantum-optics"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.laser-cooling-trapping",
+      "name": "Laser Cooling and Trapping",
+      "description": "Compute the radiation-pressure and dipole light forces and design Doppler cooling, optical molasses, and magneto-optical traps, accounting for the Doppler limit and sub-Doppler (Sisyphus) cooling mechanisms.",
+      "level": "advanced",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.light-matter-interaction", "phys.atomic-optical-quantum-tech.atoms-in-fields"],
+      "readings": ["foot-atomic", "metcalf-vanderstraten"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.cold-atoms-bec",
+      "name": "Cold Atoms, Magnetic Trapping and BEC",
+      "description": "Apply magnetic and optical-dipole trapping plus evaporative cooling to reach quantum degeneracy, and describe Bose-Einstein condensation and degenerate Fermi gases as macroscopic quantum systems.",
+      "level": "advanced",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.laser-cooling-trapping", "phys.thermo-stat-mech.quantum-statistics-ideal-gases"],
+      "readings": ["foot-atomic", "metcalf-vanderstraten"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.quantum-optics-photons",
+      "name": "Quantum Optics and Nonclassical Light",
+      "description": "Quantize the electromagnetic field and distinguish coherent, number (Fock), and squeezed states, and use photon-statistics measurements (g-squared correlations, antibunching) to identify single-photon and nonclassical light sources.",
+      "level": "advanced",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.light-matter-interaction", "phys.quantum-mechanics"],
+      "readings": ["fox-quantum-optics"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.cavity-qed",
+      "name": "Cavity Quantum Electrodynamics",
+      "description": "Apply the Jaynes-Cummings model and the strong-coupling regime to describe a single atom coupled to a cavity mode, predicting vacuum Rabi splitting and Purcell-enhanced emission for atom-photon interfaces.",
+      "level": "expert",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.quantum-optics-photons", "phys.atomic-optical-quantum-tech.laser-physics"],
+      "readings": ["fox-quantum-optics"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.atom-interferometry-clocks",
+      "name": "Atom Interferometry and Atomic Clocks",
+      "description": "Use Ramsey separated-field interrogation and matter-wave interferometry to measure frequencies, inertial forces, and fields, and explain how optical-lattice and ion clocks realize primary frequency standards.",
+      "level": "expert",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.cold-atoms-bec", "phys.atomic-optical-quantum-tech.laser-spectroscopy"],
+      "readings": ["foot-atomic", "degen-quantum-sensing"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.quantum-sensing",
+      "name": "Quantum Sensing and Metrology",
+      "description": "Use coherent quantum systems (spins, atoms, NV centers) as sensors, applying Ramsey and spin-echo protocols and the standard-quantum and Heisenberg limits to measure magnetic, electric, and inertial quantities at the quantum limit.",
+      "level": "expert",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.atom-interferometry-clocks", "phys.atomic-optical-quantum-tech.atoms-in-fields"],
+      "readings": ["degen-quantum-sensing", "foot-atomic"]
+    },
+    {
+      "id": "phys.atomic-optical-quantum-tech.physical-qubits-platforms",
+      "name": "Physical Qubit Platforms",
+      "description": "Implement single-qubit and two-qubit gates on real atomic and optical hardware (trapped ions, neutral-atom arrays, photonic qubits), analyzing decoherence, gate fidelity, and the DiVincenzo criteria for scalable quantum computing.",
+      "level": "expert",
+      "prerequisites": ["phys.atomic-optical-quantum-tech.cavity-qed", "phys.atomic-optical-quantum-tech.cold-atoms-bec"],
+      "readings": ["nielsen-chuang", "foot-atomic"]
+    }
+  ]
+}

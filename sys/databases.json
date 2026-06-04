@@ -1,0 +1,221 @@
+{
+  "id": "sys.databases",
+  "name": "Database Systems",
+  "description": "The internals and use of relational and non-relational databases: the relational model and SQL, storage and indexing, query processing and optimization, transactions, concurrency control, and recovery.",
+  "sources": [
+    {
+      "slug": "silberschatz-db",
+      "title": "Database System Concepts (7th ed.)",
+      "type": "book",
+      "authors": "Abraham Silberschatz, Henry F. Korth, S. Sudarshan",
+      "url": "https://www.db-book.com/"
+    },
+    {
+      "slug": "ramakrishnan-dbms",
+      "title": "Database Management Systems (3rd ed.)",
+      "type": "book",
+      "authors": "Raghu Ramakrishnan, Johannes Gehrke",
+      "url": "https://pages.cs.wisc.edu/~dbbook/"
+    },
+    {
+      "slug": "cmu-15445",
+      "title": "CMU 15-445/645: Database Systems",
+      "type": "course",
+      "authors": "Andy Pavlo, Carnegie Mellon University",
+      "url": "https://15445.courses.cs.cmu.edu/"
+    },
+    {
+      "slug": "berkeley-cs186",
+      "title": "UC Berkeley CS 186: Introduction to Database Systems",
+      "type": "course",
+      "authors": "Joseph M. Hellerstein et al., UC Berkeley",
+      "url": "https://cs186berkeley.net/"
+    },
+    {
+      "slug": "kleppmann-ddia",
+      "title": "Designing Data-Intensive Applications",
+      "type": "book",
+      "authors": "Martin Kleppmann",
+      "url": "https://dataintensive.net/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.databases.relational-model-algebra",
+      "name": "The Relational Model & Relational Algebra",
+      "description": "Model data as relations (sets of tuples) over typed attributes, enforce integrity with keys and referential constraints, and express queries in relational algebra using selection, projection, join, set operations, and renaming. The learner can reason formally about what a query computes, independent of how it is evaluated.",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.discrete-foundations"
+      ],
+      "readings": [
+        "silberschatz-db",
+        "ramakrishnan-dbms",
+        "cmu-15445"
+      ]
+    },
+    {
+      "id": "sys.databases.sql",
+      "name": "SQL: Querying & Data Manipulation",
+      "description": "Write SQL to define schemas (DDL) and to query and modify data (DML), including joins, grouping and aggregation, subqueries, set operations, null handling, views, and window functions. The learner can express realistic data-retrieval and update requirements in standard SQL.",
+      "level": "foundational",
+      "prerequisites": [
+        "sys.databases.relational-model-algebra"
+      ],
+      "readings": [
+        "silberschatz-db",
+        "ramakrishnan-dbms",
+        "cmu-15445"
+      ]
+    },
+    {
+      "id": "sys.databases.database-design-normalization",
+      "name": "Database Design: E-R Modeling & Normalization",
+      "description": "Design a schema from requirements using entity-relationship modeling, then refine it with functional dependencies and normalization (1NF through BCNF and 3NF) to eliminate redundancy and update anomalies while preserving dependencies and lossless joins. The learner can produce a sound, well-normalized relational schema.",
+      "level": "intermediate",
+      "prerequisites": [
+        "sys.databases.relational-model-algebra",
+        "sys.databases.sql"
+      ],
+      "readings": [
+        "silberschatz-db",
+        "ramakrishnan-dbms"
+      ]
+    },
+    {
+      "id": "sys.databases.storage-buffer-management",
+      "name": "Physical Storage, File Organization & Buffer Management",
+      "description": "Understand how a DBMS lays out tuples in disk pages and files (heap, clustered, and column-store layouts), manages the page cache through a buffer pool with replacement and dirty-page policies, and bridges the gap between in-memory and on-disk representations. The learner can reason about the I/O and memory behavior underlying every query.",
+      "level": "intermediate",
+      "prerequisites": [
+        "sys.databases.relational-model-algebra"
+      ],
+      "readings": [
+        "ramakrishnan-dbms",
+        "cmu-15445",
+        "berkeley-cs186"
+      ]
+    },
+    {
+      "id": "sys.databases.indexing",
+      "name": "Indexing: B+-Trees & Hash Indexes",
+      "description": "Build and choose access methods — B+-tree indexes for ordered and range access and hash indexes for equality lookup — and analyze how clustering, fan-out, and selectivity determine index effectiveness. The learner can design indexes that accelerate the queries a workload actually issues.",
+      "level": "intermediate",
+      "prerequisites": [
+        "sys.databases.storage-buffer-management",
+        "cs.data-structures"
+      ],
+      "readings": [
+        "silberschatz-db",
+        "ramakrishnan-dbms",
+        "cmu-15445",
+        "berkeley-cs186"
+      ]
+    },
+    {
+      "id": "sys.databases.query-execution",
+      "name": "Query Execution: Operators & Algorithms",
+      "description": "Implement and cost the physical operators of a query engine — sequential and index scans, external merge sort, hash and sort-merge joins, and grouping/aggregation — composed into iterator (Volcano) or vectorized execution pipelines. The learner can predict and explain how a query plan is run over the data.",
+      "level": "advanced",
+      "prerequisites": [
+        "sys.databases.indexing"
+      ],
+      "readings": [
+        "ramakrishnan-dbms",
+        "cmu-15445",
+        "berkeley-cs186"
+      ]
+    },
+    {
+      "id": "sys.databases.query-optimization",
+      "name": "Query Processing & Optimization",
+      "description": "Translate SQL into logical plans, enumerate equivalent physical plans, and choose among them using a cost model driven by table and column statistics, selectivity estimation, and join-order search (e.g. System R dynamic programming). The learner can read query plans and reason about why an optimizer picks one.",
+      "level": "advanced",
+      "prerequisites": [
+        "sys.databases.query-execution"
+      ],
+      "readings": [
+        "silberschatz-db",
+        "ramakrishnan-dbms",
+        "cmu-15445"
+      ]
+    },
+    {
+      "id": "sys.databases.transactions-acid",
+      "name": "Transactions, ACID & Isolation Levels",
+      "description": "Reason about transactions as units of atomic, consistent, isolated, and durable work, characterize anomalies (dirty reads, non-repeatable reads, phantoms, write skew) and the isolation levels and serializability notions (conflict and view serializability, snapshot isolation) that prevent them. The learner can choose a correct isolation level for an application's correctness needs.",
+      "level": "advanced",
+      "prerequisites": [
+        "sys.databases.sql"
+      ],
+      "readings": [
+        "silberschatz-db",
+        "ramakrishnan-dbms",
+        "cmu-15445",
+        "kleppmann-ddia"
+      ]
+    },
+    {
+      "id": "sys.databases.concurrency-control",
+      "name": "Concurrency Control Protocols",
+      "description": "Implement and compare the protocols that enforce isolation under concurrent execution — two-phase locking with deadlock detection, timestamp ordering, optimistic validation, and multi-version concurrency control (MVCC) — including index and predicate locking. The learner can analyze a protocol's correctness, contention, and throughput tradeoffs.",
+      "level": "advanced",
+      "prerequisites": [
+        "sys.databases.transactions-acid",
+        "sys.concurrency-parallelism"
+      ],
+      "readings": [
+        "silberschatz-db",
+        "ramakrishnan-dbms",
+        "cmu-15445"
+      ]
+    },
+    {
+      "id": "sys.databases.logging-recovery",
+      "name": "Logging & Crash Recovery",
+      "description": "Guarantee atomicity and durability across crashes using write-ahead logging and the ARIES protocol — log records, checkpoints, and the analysis, redo, and undo passes — together with steal/no-force buffer policies. The learner can explain how a database recovers a consistent state after failure.",
+      "level": "advanced",
+      "prerequisites": [
+        "sys.databases.transactions-acid",
+        "sys.databases.storage-buffer-management"
+      ],
+      "readings": [
+        "silberschatz-db",
+        "ramakrishnan-dbms",
+        "cmu-15445",
+        "berkeley-cs186"
+      ]
+    },
+    {
+      "id": "sys.databases.distributed-parallel-databases",
+      "name": "Parallel & Distributed Database Engines",
+      "description": "Apply distributed-systems primitives (commit protocols, consensus replication, and CAP/consistency tradeoffs taken as prerequisite) inside a database engine: parallelize query execution across cores and nodes, run partitioned (sharded) joins and aggregations, parallelize the optimizer, and architect OLTP versus OLAP (column-store/data-warehouse) systems. The learner can reason about how a single logical database executes queries spread over a cluster.",
+      "level": "expert",
+      "prerequisites": [
+        "sys.databases.concurrency-control",
+        "sys.databases.query-optimization",
+        "sys.distributed-systems"
+      ],
+      "readings": [
+        "silberschatz-db",
+        "ramakrishnan-dbms",
+        "cmu-15445",
+        "kleppmann-ddia"
+      ]
+    },
+    {
+      "id": "sys.databases.data-model-selection",
+      "name": "Data-Model Selection: Relational vs Non-Relational",
+      "description": "Choose the right data model for a workload — normalized relational versus document, key-value, wide-column, or graph — and decide when to denormalize for read performance, weighing schema flexibility, join needs, and query patterns against relational integrity and the engine internals each model implies. Storage-engine internals (LSM-trees, SSTables) and the specific NoSQL-store catalog are taken as prerequisite from the data-intensive sibling; this skill focuses on the modeling and relational-contrast decision.",
+      "level": "expert",
+      "prerequisites": [
+        "sys.databases.database-design-normalization",
+        "sys.databases.indexing"
+      ],
+      "readings": [
+        "silberschatz-db",
+        "kleppmann-ddia"
+      ]
+    }
+  ]
+}

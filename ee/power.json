@@ -1,0 +1,148 @@
+{
+  "id": "ee.power",
+  "name": "Power Electronics & Energy Systems",
+  "description": "Conversion and delivery of electrical energy: power semiconductor switches, DC-DC/DC-AC converters and motor drives, magnetics, three-phase systems and machines, and the power grid including renewable integration.",
+  "sources": [
+    {
+      "slug": "erickson-power-electronics",
+      "title": "Fundamentals of Power Electronics",
+      "authors": "Robert W. Erickson & Dragan Maksimovic",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-3-030-43881-4"
+    },
+    {
+      "slug": "mohan-power-electronics",
+      "title": "Power Electronics: Converters, Applications, and Design",
+      "authors": "Ned Mohan, Tore M. Undeland & William P. Robbins",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Power+Electronics%3A+Converters%2C+Applications%2C+and+Design%2C+3rd+Edition-p-9780471226932"
+    },
+    {
+      "slug": "fitzgerald-electric-machinery",
+      "title": "Electric Machinery",
+      "authors": "A. E. Fitzgerald, Charles Kingsley & Stephen Umans",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/electric-machinery-fitzgerald-kingsley/M9780073660097.html"
+    },
+    {
+      "slug": "mohan-drives",
+      "title": "Electric Machines and Drives: A First Course",
+      "authors": "Ned Mohan",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Electric+Machines+and+Drives%3A+A+First+Course-p-9781118074817"
+    },
+    {
+      "slug": "glover-power-system-analysis",
+      "title": "Power System Analysis and Design",
+      "authors": "J. Duncan Glover, Thomas J. Overbye, Mulukutla S. Sarma & Adam B. Birchfield",
+      "type": "book",
+      "url": "https://www.cengage.com/c/power-system-analysis-and-design-7e-glover/9780357676196/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.power.systems-overview-switching",
+      "name": "Power Conversion Concepts & the Switching Approach",
+      "description": "Frame power electronics as the efficient conversion of electrical energy by switching, and explain why ideal switches dissipate no power; classify converters by AC/DC port type (rectifier, inverter, DC-DC, AC-AC) and reason about efficiency, power density, and the role of the converter in a real system.",
+      "level": "foundational",
+      "prerequisites": ["ee.circuit-analysis"],
+      "readings": ["erickson-power-electronics", "mohan-power-electronics"]
+    },
+    {
+      "id": "ee.power.semiconductor-switches",
+      "name": "Power Semiconductor Switches",
+      "description": "Select and characterize power diodes, MOSFETs, IGBTs, and thyristors by their static (on-state drop, blocking voltage) and switching behavior, and reason about wide-bandgap (SiC/GaN) devices, switching loss, and safe operating area for a given converter.",
+      "level": "foundational",
+      "prerequisites": ["ee.power.systems-overview-switching", "ee.electronics"],
+      "readings": ["mohan-power-electronics", "erickson-power-electronics"]
+    },
+    {
+      "id": "ee.power.dc-dc-steady-state",
+      "name": "DC-DC Converters: Steady-State Analysis",
+      "description": "Analyze buck, boost, buck-boost, Cuk, and SEPIC converters in continuous conduction using inductor volt-second balance and capacitor charge balance to derive conversion ratios, ripple, and component stresses, and recognize discontinuous-conduction-mode behavior.",
+      "level": "intermediate",
+      "prerequisites": ["ee.power.semiconductor-switches"],
+      "readings": ["erickson-power-electronics", "mohan-power-electronics"]
+    },
+    {
+      "id": "ee.power.converter-modeling-losses",
+      "name": "Equivalent-Circuit Modeling, Losses & Efficiency",
+      "description": "Build averaged DC equivalent-circuit models that include conduction and switching losses, and predict converter efficiency, regulation, and the optimum operating point; quantify where energy is lost and how to improve it.",
+      "level": "intermediate",
+      "prerequisites": ["ee.power.dc-dc-steady-state"],
+      "readings": ["erickson-power-electronics"]
+    },
+    {
+      "id": "ee.power.magnetics-design",
+      "name": "Magnetics: Inductor & Transformer Design",
+      "description": "Apply core/winding magnetics theory to design filter inductors and high-frequency transformers: choose core material and size, manage flux saturation, account for copper and core loss, skin and proximity effects, and select for a target converter.",
+      "level": "intermediate",
+      "prerequisites": ["ee.power.dc-dc-steady-state", "ee.electromagnetics"],
+      "readings": ["erickson-power-electronics", "mohan-power-electronics"]
+    },
+    {
+      "id": "ee.power.isolated-converters-smps",
+      "name": "Isolated Converters & Switch-Mode Power Supplies",
+      "description": "Design transformer-isolated converters (flyback, forward, push-pull, half/full bridge) and integrate them into practical switch-mode power supplies with regulation, multiple outputs, and feedback isolation.",
+      "level": "intermediate",
+      "prerequisites": ["ee.power.converter-modeling-losses", "ee.power.magnetics-design"],
+      "readings": ["erickson-power-electronics", "mohan-power-electronics"]
+    },
+    {
+      "id": "ee.power.dynamics-control",
+      "name": "Converter Dynamics & Feedback Control",
+      "description": "Derive AC small-signal (averaged) models and control-to-output transfer functions for switching converters, then design voltage-mode and current-programmed feedback loops with adequate phase margin for stable, well-regulated operation.",
+      "level": "advanced",
+      "prerequisites": ["ee.power.converter-modeling-losses", "ee.control"],
+      "readings": ["erickson-power-electronics", "mohan-power-electronics"]
+    },
+    {
+      "id": "ee.power.rectifiers-pfc",
+      "name": "Rectifiers, Power Factor & Harmonics",
+      "description": "Analyze line-frequency diode and phase-controlled rectifiers, quantify harmonics and power factor in nonsinusoidal systems, and design active power-factor-correction (PFC) stages to meet low-harmonic line-current requirements.",
+      "level": "advanced",
+      "prerequisites": ["ee.power.dynamics-control"],
+      "readings": ["mohan-power-electronics", "erickson-power-electronics"]
+    },
+    {
+      "id": "ee.power.inverters-pwm",
+      "name": "DC-AC Inverters & PWM Techniques",
+      "description": "Design single- and three-phase voltage-source inverters and apply pulse-width-modulation strategies (sinusoidal PWM, space-vector PWM, selective harmonic elimination) to synthesize AC waveforms with controlled magnitude, frequency, and harmonic content.",
+      "level": "advanced",
+      "prerequisites": ["ee.power.dynamics-control"],
+      "readings": ["mohan-power-electronics"]
+    },
+    {
+      "id": "ee.power.gate-drive-thermal",
+      "name": "Gate Drives, Snubbers & Thermal Management",
+      "description": "Engineer the support circuitry that makes a converter reliable: gate/base drive design, snubbers and soft-switching, layout for low parasitic inductance and EMI, and heat-sink and thermal design from device junction to ambient.",
+      "level": "advanced",
+      "prerequisites": ["ee.power.semiconductor-switches", "ee.power.inverters-pwm"],
+      "readings": ["mohan-power-electronics"]
+    },
+    {
+      "id": "ee.power.machines-transformers",
+      "name": "Transformers, Three-Phase Systems & Electric Machines",
+      "description": "Apply magnetic-circuit and electromechanical-energy-conversion principles to model transformers and rotating machines (DC, induction, synchronous), and analyze balanced three-phase systems, per-phase equivalent circuits, and machine torque-speed behavior.",
+      "level": "advanced",
+      "prerequisites": ["ee.power.magnetics-design"],
+      "readings": ["fitzgerald-electric-machinery", "mohan-drives"]
+    },
+    {
+      "id": "ee.power.motor-drives",
+      "name": "Motor Drives & Field-Oriented Control",
+      "description": "Combine inverters with machines to build variable-speed drives: DC drives, V/f induction control, and field-oriented (vector) control of AC machines, including the sensing, modulation, and control loops needed for high-performance torque and speed regulation.",
+      "level": "expert",
+      "prerequisites": ["ee.power.inverters-pwm", "ee.power.machines-transformers", "ee.control"],
+      "readings": ["mohan-drives", "mohan-power-electronics"]
+    },
+    {
+      "id": "ee.power.grid-renewable-integration",
+      "name": "Power Grid & Renewable Integration",
+      "description": "Analyze the three-phase power grid using power-flow and per-unit methods, and design the power-electronic interfaces (grid-tied PV/battery inverters, grid-forming/grid-following control, HVDC, energy storage) that integrate renewable and distributed resources while maintaining stability and power quality.",
+      "level": "expert",
+      "prerequisites": ["ee.power.inverters-pwm", "ee.power.machines-transformers"],
+      "readings": ["glover-power-system-analysis", "mohan-power-electronics"]
+    }
+  ]
+}

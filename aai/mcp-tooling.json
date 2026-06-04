@@ -1,0 +1,281 @@
+{
+  "id": "aai.mcp-tooling",
+  "name": "Tool Integration & Model Context Protocol",
+  "description": "Connecting models and agents to external tools, data, and systems through standardized interfaces. Centers on the Model Context Protocol (MCP) — hosts, clients, servers, and resources — and the patterns for safe, efficient tool exposure including code execution.",
+  "sources": [
+    {
+      "slug": "mcp-docs",
+      "title": "Model Context Protocol — Documentation",
+      "type": "docs",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "authors": "Anthropic / MCP Project"
+    },
+    {
+      "slug": "mcp-intro",
+      "title": "Introducing the Model Context Protocol",
+      "type": "docs",
+      "url": "https://www.anthropic.com/news/model-context-protocol",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "mcp-code-exec",
+      "title": "Code Execution with MCP: Building More Efficient AI Agents",
+      "type": "docs",
+      "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "mcp-architecture",
+      "title": "MCP Architecture Overview — Participants, Layers & Data-Layer Protocol",
+      "type": "docs",
+      "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "authors": "Anthropic / MCP Project"
+    },
+    {
+      "slug": "mcp-spec",
+      "title": "Model Context Protocol Specification (latest)",
+      "type": "docs",
+      "url": "https://modelcontextprotocol.io/specification/latest",
+      "authors": "Anthropic / MCP Project"
+    },
+    {
+      "slug": "mcp-server-concepts",
+      "title": "MCP Server Concepts — Tools, Resources & Prompts",
+      "type": "docs",
+      "url": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+      "authors": "Anthropic / MCP Project"
+    },
+    {
+      "slug": "mcp-client-concepts",
+      "title": "MCP Client Concepts — Sampling, Elicitation, Roots & Logging",
+      "type": "docs",
+      "url": "https://modelcontextprotocol.io/docs/learn/client-concepts",
+      "authors": "Anthropic / MCP Project"
+    },
+    {
+      "slug": "mcp-build-server",
+      "title": "Build an MCP Server",
+      "type": "docs",
+      "url": "https://modelcontextprotocol.io/docs/develop/build-server",
+      "authors": "Anthropic / MCP Project"
+    },
+    {
+      "slug": "mcp-build-client",
+      "title": "Build an MCP Client",
+      "type": "docs",
+      "url": "https://modelcontextprotocol.io/docs/develop/build-client",
+      "authors": "Anthropic / MCP Project"
+    },
+    {
+      "slug": "mcp-transports",
+      "title": "MCP Transports — stdio & Streamable HTTP",
+      "type": "docs",
+      "url": "https://modelcontextprotocol.io/specification/latest/basic/transports",
+      "authors": "Anthropic / MCP Project"
+    },
+    {
+      "slug": "mcp-authorization",
+      "title": "MCP Authorization Specification (OAuth 2.1 Resource Server)",
+      "type": "docs",
+      "url": "https://modelcontextprotocol.io/specification/latest/basic/authorization",
+      "authors": "Anthropic / MCP Project"
+    },
+    {
+      "slug": "mcp-security-best-practices",
+      "title": "MCP Security Best Practices",
+      "type": "docs",
+      "url": "https://modelcontextprotocol.io/specification/latest/basic/security_best_practices",
+      "authors": "Anthropic / MCP Project"
+    },
+    {
+      "slug": "mcp-dlai-course",
+      "title": "MCP: Build Rich-Context AI Apps with Anthropic",
+      "type": "course",
+      "url": "https://www.deeplearning.ai/short-courses/mcp-build-rich-context-ai-apps-with-anthropic/",
+      "authors": "DeepLearning.AI & Anthropic (Elie Schoppik)"
+    },
+    {
+      "slug": "hf-mcp-course",
+      "title": "Hugging Face Model Context Protocol (MCP) Course",
+      "type": "course",
+      "url": "https://huggingface.co/learn/mcp-course/en/unit0/introduction",
+      "authors": "Hugging Face & Anthropic"
+    },
+    {
+      "slug": "mcp-inspector",
+      "title": "MCP Inspector — Developer Tool for Testing & Debugging Servers",
+      "type": "docs",
+      "url": "https://github.com/modelcontextprotocol/inspector",
+      "authors": "MCP Project"
+    },
+    {
+      "slug": "mcp-servers-repo",
+      "title": "MCP Reference Server Implementations",
+      "type": "docs",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "authors": "MCP Project"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.mcp-tooling.tool-integration-problem",
+      "name": "The Tool-Integration Problem",
+      "description": "Articulate why connecting models to external tools and data used to mean writing bespoke M×N glue for every model-tool pair, and how a standardized protocol turns that into an M+N integration surface. Lets the learner state the problem MCP exists to solve before touching any of its mechanics.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": [
+        "mcp-intro",
+        "mcp-docs"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.mcp-architecture",
+      "name": "MCP Architecture: Hosts, Clients & Servers",
+      "description": "Explain the client-server architecture of MCP — a host application spawns one MCP client per connection, each holding a dedicated link to one MCP server — and distinguish local from remote servers. Gives the learner the participant model that every other MCP concept hangs on.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.mcp-tooling.tool-integration-problem"
+      ],
+      "readings": [
+        "mcp-architecture",
+        "mcp-docs"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.data-transport-layers",
+      "name": "Data Layer & Transport Layer",
+      "description": "Separate MCP's two layers: the JSON-RPC 2.0 data layer that defines messages, lifecycle, and primitives, and the transport layer that carries them. Equips the learner to reason about the protocol independently of how bytes move, the foundation for understanding both message semantics and connection setup.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.mcp-tooling.mcp-architecture"
+      ],
+      "readings": [
+        "mcp-architecture",
+        "mcp-spec"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.lifecycle-capabilities",
+      "name": "Lifecycle & Capability Negotiation",
+      "description": "Walk the MCP connection lifecycle — the initialize handshake, protocol-version negotiation, capability exchange, and the initialized notification — and explain why MCP is a stateful protocol. Lets the learner predict which features a given client-server pair can actually use after connecting.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.mcp-tooling.data-transport-layers"
+      ],
+      "readings": [
+        "mcp-architecture",
+        "mcp-spec"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.server-primitives",
+      "name": "Server Primitives: Tools, Resources & Prompts",
+      "description": "Distinguish the three server primitives and their control models — tools are model-controlled executable actions, resources are application-controlled context data, and prompts are user-controlled templates — and choose the right one for a given capability. The central design decision when exposing anything through MCP.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.mcp-tooling.lifecycle-capabilities"
+      ],
+      "readings": [
+        "mcp-server-concepts",
+        "mcp-dlai-course"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.client-primitives",
+      "name": "Client Primitives: Sampling, Elicitation, Roots & Logging",
+      "description": "Use the primitives a client exposes back to servers — sampling to request a model completion without bundling an LLM SDK, elicitation to ask the user for input or confirmation, roots to scope filesystem access, and logging for diagnostics. Enables richer, model-independent server behavior and interactive workflows.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.mcp-tooling.server-primitives"
+      ],
+      "readings": [
+        "mcp-client-concepts",
+        "mcp-spec"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.build-server",
+      "name": "Building an MCP Server",
+      "description": "Implement an MCP server with an official SDK: define tools with typed input schemas, expose resources and prompts, and handle discovery (list) and execution (call) methods. The core build skill — packaging proprietary data and actions so any MCP host can consume them.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.mcp-tooling.server-primitives",
+        "aai.mcp-tooling.client-primitives"
+      ],
+      "readings": [
+        "mcp-build-server",
+        "mcp-servers-repo",
+        "hf-mcp-course"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.transports-deployment",
+      "name": "Transports & Server Deployment",
+      "description": "Choose and configure MCP transports — stdio for local same-machine processes and Streamable HTTP (with optional SSE streaming) for remote multi-client servers — and deploy a remote server reachable over the network. Determines where a server runs and how many hosts it can serve.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.mcp-tooling.build-server"
+      ],
+      "readings": [
+        "mcp-transports",
+        "mcp-architecture",
+        "mcp-dlai-course"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.build-client-host",
+      "name": "Building an MCP Client & Host Integration",
+      "description": "Implement the client side: open a session, negotiate capabilities, discover primitives, surface server tools to a model's tool-use loop, and route tool calls back to the right server. Lets the learner wire MCP servers into an agent or chatbot rather than only consume them through an existing host.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.mcp-tooling.transports-deployment",
+        "aai.agentic-systems"
+      ],
+      "readings": [
+        "mcp-build-client",
+        "mcp-client-concepts"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.inspector-debugging",
+      "name": "Testing & Debugging with the MCP Inspector",
+      "description": "Use the MCP Inspector and host integrations (such as Claude Desktop) to list and invoke a server's tools, resources, and prompts, inspect raw JSON-RPC traffic, and reproduce failures. The practical debugging loop that makes server development tractable.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.mcp-tooling.build-server"
+      ],
+      "readings": [
+        "mcp-inspector",
+        "mcp-dlai-course"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.auth-security",
+      "name": "Authorization & MCP Security",
+      "description": "Secure remote MCP servers as OAuth 2.1 resource servers — validate the token audience claim, refuse token passthrough, and require per-client consent — and defend against MCP-specific threats like tool poisoning, rug pulls, and the confused-deputy problem. Essential before exposing any tool that touches real data or systems.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.mcp-tooling.transports-deployment"
+      ],
+      "readings": [
+        "mcp-authorization",
+        "mcp-security-best-practices",
+        "mcp-spec"
+      ]
+    },
+    {
+      "id": "aai.mcp-tooling.code-execution-scaling",
+      "name": "Code Execution & Scaling Tool Exposure",
+      "description": "Apply the code-execution pattern — presenting MCP servers as a code API the model writes against, with progressive disclosure and on-demand tool loading — to slash context cost and keep intermediate results out of the model when an agent faces hundreds of tools. The advanced efficiency play, traded against the need for a sandboxed execution environment.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.mcp-tooling.build-client-host",
+        "aai.mcp-tooling.auth-security"
+      ],
+      "readings": [
+        "mcp-code-exec",
+        "mcp-docs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "id": "comm.scientific-research-writing",
+  "name": "Scientific & Research Writing",
+  "description": "Communicating research: structuring journal papers and grant proposals, literature reviews, citation and abstracts, and the narrative craft of getting work cited and funded. Covers the conventions of scholarly and peer-reviewed writing.",
+  "sources": [
+    {
+      "slug": "schimel-writing-science",
+      "title": "Writing Science: How to Write Papers That Get Cited and Proposals That Get Funded",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/writing-science-9780199760244",
+      "authors": "Joshua Schimel"
+    },
+    {
+      "slug": "day-scientific-paper",
+      "title": "How to Write and Publish a Scientific Paper (8th ed.)",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/how-to-write-and-publish-a-scientific-paper/",
+      "authors": "Robert A. Day, Barbara Gastel"
+    },
+    {
+      "slug": "gopen-reader-expectations",
+      "title": "The Science of Scientific Writing",
+      "type": "paper",
+      "url": "https://www.americanscientist.org/article/the-science-of-scientific-writing",
+      "authors": "George D. Gopen, Judith A. Swan"
+    },
+    {
+      "slug": "pinker-sense-of-style",
+      "title": "The Sense of Style: The Thinking Person's Guide to Writing in the 21st Century",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/220299/the-sense-of-style-by-steven-pinker/",
+      "authors": "Steven Pinker"
+    },
+    {
+      "slug": "icmje-recommendations",
+      "title": "Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals",
+      "type": "docs",
+      "url": "https://www.icmje.org/recommendations/",
+      "authors": "International Committee of Medical Journal Editors (ICMJE)"
+    },
+    {
+      "slug": "swales-feak-academic-writing",
+      "title": "Academic Writing for Graduate Students: Essential Tasks and Skills (3rd ed.)",
+      "type": "book",
+      "url": "https://press.umich.edu/Books/A/Academic-Writing-for-Graduate-Students2",
+      "authors": "John M. Swales, Christine B. Feak"
+    },
+    {
+      "slug": "booth-craft-of-research",
+      "title": "The Craft of Research (4th ed.)",
+      "type": "book",
+      "url": "https://press.uchicago.edu/ucp/books/book/chicago/C/bo23521678.html",
+      "authors": "Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup, William T. FitzGerald"
+    },
+    {
+      "slug": "nih-specific-aims",
+      "title": "Writing Your Application: Specific Aims and Research Strategy (NIH Grants & Funding)",
+      "type": "docs",
+      "url": "https://grants.nih.gov/grants/how-to-apply-application-guide/format-and-write/write-your-application.htm",
+      "authors": "U.S. National Institutes of Health"
+    },
+    {
+      "slug": "nsf-proposal-prep",
+      "title": "Proposal Preparation and Submission (Proposal & Award Policies & Procedures Guide)",
+      "type": "docs",
+      "url": "https://www.nsf.gov/funding/preparing-proposal",
+      "authors": "U.S. National Science Foundation"
+    },
+    {
+      "slug": "equator-reporting-guidelines",
+      "title": "Reporting Guidelines for Health Research (CONSORT, PRISMA, STROBE, ARRIVE) — EQUATOR Network",
+      "type": "docs",
+      "url": "https://www.equator-network.org/",
+      "authors": "EQUATOR Network"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.scientific-research-writing.research-question-argument",
+      "name": "Framing a Research Question & Argument",
+      "description": "Move from a topic to a focused, significant research question and a defensible claim, articulating what is known, the gap, and why the answer matters, so that every later document has a clear point to make.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": [
+        "booth-craft-of-research",
+        "schimel-writing-science"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.scientific-prose-style",
+      "name": "Scientific Prose Style & Reader Expectations",
+      "description": "Apply the reader-expectation approach to scientific sentences and paragraphs — placing topic in the subject position and emphasis in the stress position, managing cohesion and flow, and cutting hedging and nominalization — to make dense technical content readable.",
+      "level": "foundational",
+      "prerequisites": [
+        "comm.writing-fundamentals"
+      ],
+      "readings": [
+        "gopen-reader-expectations",
+        "pinker-sense-of-style",
+        "schimel-writing-science"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.narrative-story-structure",
+      "name": "Narrative & Story Structure in Science",
+      "description": "Treat a paper as a story: identify the characters, opening, challenge, action, and resolution, and choose an arc (OCAR, ABDCE, or lead-driven) that makes the work memorable, 'sticky,' and citeable rather than a flat recitation of results.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.scientific-research-writing.research-question-argument",
+        "comm.scientific-research-writing.scientific-prose-style"
+      ],
+      "readings": [
+        "schimel-writing-science"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.literature-review-synthesis",
+      "name": "Literature Review & Synthesis",
+      "description": "Search, screen, and critically read a body of prior work, then synthesize it thematically — using tools such as a synthesis matrix — into a coherent narrative that positions a new contribution rather than merely summarizing one source after another.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.scientific-research-writing.research-question-argument"
+      ],
+      "readings": [
+        "booth-craft-of-research",
+        "swales-feak-academic-writing",
+        "day-scientific-paper"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.imrad-paper-structure",
+      "name": "Structuring the Journal Paper (IMRaD)",
+      "description": "Draft each section of a research article in the IMRaD format — Introduction, Methods, Results, and Discussion — knowing the rhetorical job of each section and how they connect into a single argument from motivation to interpretation.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.scientific-research-writing.narrative-story-structure",
+        "comm.scientific-research-writing.literature-review-synthesis"
+      ],
+      "readings": [
+        "day-scientific-paper",
+        "swales-feak-academic-writing",
+        "schimel-writing-science"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.title-abstract",
+      "name": "Titles, Abstracts & Keywords",
+      "description": "Write a precise, findable title and a self-contained, structured abstract that conveys the question, approach, key results, and significance in 150-300 words, plus keywords that maximize the paper's discoverability and chance of being read.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.scientific-research-writing.imrad-paper-structure"
+      ],
+      "readings": [
+        "day-scientific-paper",
+        "schimel-writing-science"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.figures-tables-data",
+      "name": "Figures, Tables & Data Presentation",
+      "description": "Design figures and tables that carry the core findings on their own, write informative captions, choose graphics over prose where appropriate, and present quantitative results so reviewers can grasp the evidence at a glance.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.scientific-research-writing.imrad-paper-structure"
+      ],
+      "readings": [
+        "day-scientific-paper",
+        "gopen-reader-expectations"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.citation-references-integrity",
+      "name": "Citation, References & Reporting Integrity",
+      "description": "Cite sources accurately in a discipline's style and manage references with citation software; attribute ideas to avoid plagiarism and self-plagiarism and apply authorship and conflict-of-interest norms; and report transparently and reproducibly by following discipline reporting guidelines (CONSORT, PRISMA, STROBE, ARRIVE), preregistration, and open-science and data-integrity practices.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.scientific-research-writing.literature-review-synthesis"
+      ],
+      "readings": [
+        "icmje-recommendations",
+        "equator-reporting-guidelines",
+        "day-scientific-paper",
+        "booth-craft-of-research"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.grant-proposal-writing",
+      "name": "Grant & Proposal Writing",
+      "description": "Structure a competitive research proposal — a compelling specific-aims or project-description page, significance, approach, and (for NSF) broader impacts — that persuades reviewers a problem matters and the proposed plan will solve it.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.scientific-research-writing.narrative-story-structure",
+        "comm.scientific-research-writing.literature-review-synthesis"
+      ],
+      "readings": [
+        "schimel-writing-science",
+        "nih-specific-aims",
+        "nsf-proposal-prep"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.revising-condensing",
+      "name": "Revising, Condensing & Editing Research Prose",
+      "description": "Edit a full draft in disciplined passes — strengthening structure and flow, energizing the prose, condensing to length limits, and fixing word-level problems — to turn a rough manuscript or proposal into a polished, submission-ready document.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.scientific-research-writing.imrad-paper-structure",
+        "comm.scientific-research-writing.scientific-prose-style"
+      ],
+      "readings": [
+        "schimel-writing-science",
+        "pinker-sense-of-style",
+        "day-scientific-paper"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.peer-review-publishing",
+      "name": "Navigating Peer Review & Publishing",
+      "description": "Select an appropriate journal, prepare a submission and cover letter, interpret reviewer and editor decisions, and write a clear, courteous point-by-point response that addresses critiques and improves the manuscript through revision.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.scientific-research-writing.imrad-paper-structure",
+        "comm.scientific-research-writing.citation-references-integrity"
+      ],
+      "readings": [
+        "day-scientific-paper",
+        "icmje-recommendations",
+        "schimel-writing-science"
+      ]
+    },
+    {
+      "id": "comm.scientific-research-writing.serving-as-peer-reviewer",
+      "name": "Serving as a Peer Reviewer",
+      "description": "Evaluate a manuscript or proposal as a referee: assess validity, novelty, and clarity; structure constructive, specific, and ethical review comments; and make a defensible recommendation, while upholding confidentiality and review integrity.",
+      "level": "expert",
+      "prerequisites": [
+        "comm.scientific-research-writing.peer-review-publishing",
+        "comm.scientific-research-writing.grant-proposal-writing"
+      ],
+      "readings": [
+        "icmje-recommendations",
+        "day-scientific-paper"
+      ]
+    }
+  ]
+}

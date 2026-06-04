@@ -1,0 +1,227 @@
+{
+  "id": "aai.prompting",
+  "name": "Prompt & Context Engineering",
+  "description": "Designing prompts, system instructions, and the surrounding context window to steer model behavior reliably: in-context learning, structured output, defensive prompting against injection, and context management for long-running tasks.",
+  "sources": [
+    {
+      "slug": "anthropic-prompting",
+      "title": "Prompt Engineering Overview & Best Practices",
+      "authors": "Anthropic",
+      "type": "docs",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    },
+    {
+      "slug": "anthropic-best-practices",
+      "title": "Claude Prompting Best Practices",
+      "authors": "Anthropic",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/docs/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+      "slug": "openai-prompting",
+      "title": "Prompt Engineering Guide",
+      "authors": "OpenAI",
+      "type": "docs",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    },
+    {
+      "slug": "huyen-prompting",
+      "title": "AI Engineering, Ch. 5: Prompt Engineering",
+      "authors": "Chip Huyen",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"
+    },
+    {
+      "slug": "anthropic-context-engineering",
+      "title": "Effective Context Engineering for AI Agents",
+      "authors": "Anthropic",
+      "type": "docs",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    },
+    {
+      "slug": "openai-structured-outputs",
+      "title": "Structured Outputs Guide",
+      "authors": "OpenAI",
+      "type": "docs",
+      "url": "https://platform.openai.com/docs/guides/structured-outputs"
+    },
+    {
+      "slug": "anthropic-tutorial",
+      "title": "Prompt Engineering Interactive Tutorial",
+      "authors": "Anthropic",
+      "type": "course",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.prompting.in-context-learning",
+      "name": "In-Context Learning Fundamentals",
+      "description": "Explain how a frozen foundation model adapts its behavior from instructions and examples in the prompt rather than from weight updates, and distinguish zero-shot, one-shot, and few-shot prompting. Learner can reason about why and when in-context learning works and its temporary, per-request nature.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.foundations"
+      ],
+      "readings": [
+        "huyen-prompting",
+        "anthropic-prompting"
+      ]
+    },
+    {
+      "id": "aai.prompting.clear-instructions",
+      "name": "Writing Clear & Direct Instructions",
+      "description": "Compose unambiguous, explicit task instructions that specify the goal, the audience, constraints, and the desired output so the model behaves as a literal new hire would. Learner can diagnose vague prompts and rewrite them with sufficient context and precise directives.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.prompting.in-context-learning"
+      ],
+      "readings": [
+        "anthropic-best-practices",
+        "openai-prompting",
+        "huyen-prompting"
+      ]
+    },
+    {
+      "id": "aai.prompting.system-role-prompts",
+      "name": "System Prompts & Role Assignment",
+      "description": "Use the system prompt to set persona, tone, standing rules, and global context, separating durable instructions from per-turn user input, and apply role prompting to shift model expertise. Learner can structure the system/user split and place instructions where they have the most reliable effect.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.prompting.clear-instructions"
+      ],
+      "readings": [
+        "anthropic-best-practices",
+        "openai-prompting",
+        "huyen-prompting"
+      ]
+    },
+    {
+      "id": "aai.prompting.few-shot-examples",
+      "name": "Few-Shot & Multishot Example Design",
+      "description": "Curate, order, and format in-prompt examples that demonstrate edge cases and the exact input-to-output mapping, and recognize when examples beat instructions. Learner can build representative multishot prompts and avoid biasing the model with skewed or low-quality demonstrations.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.prompting.in-context-learning",
+        "aai.prompting.clear-instructions"
+      ],
+      "readings": [
+        "anthropic-best-practices",
+        "huyen-prompting",
+        "anthropic-tutorial"
+      ]
+    },
+    {
+      "id": "aai.prompting.delimiters-xml",
+      "name": "Structuring Prompts with Delimiters & XML Tags",
+      "description": "Organize complex prompts using XML tags, markdown sections, and other delimiters to separate instructions, context, examples, and data so the model parses each role unambiguously. Learner can template multi-part prompts and reference tagged sections to reduce confusion and leakage between parts.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.prompting.system-role-prompts"
+      ],
+      "readings": [
+        "anthropic-best-practices",
+        "openai-prompting"
+      ]
+    },
+    {
+      "id": "aai.prompting.eliciting-reasoning",
+      "name": "Eliciting Reasoning: Chain of Thought & Extended Thinking",
+      "description": "Prompt the model to reason step by step before answering, choosing between unstructured chain-of-thought, guided/structured reasoning steps, and native extended-thinking budgets. Learner can decide when added reasoning improves accuracy versus wasting tokens, and capture or hide the reasoning trace appropriately.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.prompting.delimiters-xml",
+        "aai.prompting.few-shot-examples"
+      ],
+      "readings": [
+        "anthropic-best-practices",
+        "openai-prompting",
+        "huyen-prompting"
+      ]
+    },
+    {
+      "id": "aai.prompting.structured-output",
+      "name": "Controlling & Structuring Output",
+      "description": "Steer the model to emit a precise format — JSON, enumerations, tables, or a fixed schema — using output specifications, prefilled assistant turns, stop sequences, and constrained/structured-output features. Learner can produce machine-parseable responses reliably and validate them downstream.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.prompting.delimiters-xml"
+      ],
+      "readings": [
+        "openai-structured-outputs",
+        "anthropic-best-practices",
+        "huyen-prompting"
+      ]
+    },
+    {
+      "id": "aai.prompting.prompt-chaining",
+      "name": "Task Decomposition & Prompt Chaining",
+      "description": "Break a complex task into a sequence of simpler prompts whose outputs feed the next stage, improving reliability and debuggability over one monolithic prompt. Learner can design chains, route between subtasks, and decide where decomposition beats a single longer prompt.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.prompting.eliciting-reasoning",
+        "aai.prompting.structured-output"
+      ],
+      "readings": [
+        "anthropic-best-practices",
+        "huyen-prompting"
+      ]
+    },
+    {
+      "id": "aai.prompting.context-window-engineering",
+      "name": "Context Window Engineering & Efficiency",
+      "description": "Treat the context window as a finite, attention-limited resource: place long documents and data near the top, position queries effectively, manage context-length limits, and trim low-signal tokens to combat distraction and lost-in-the-middle effects. Learner can budget tokens and curate the minimal high-signal context for a task.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.prompting.system-role-prompts",
+        "aai.prompting.few-shot-examples"
+      ],
+      "readings": [
+        "anthropic-context-engineering",
+        "anthropic-best-practices",
+        "huyen-prompting"
+      ]
+    },
+    {
+      "id": "aai.prompting.context-management-long-running",
+      "name": "Context Management for Long-Running Tasks",
+      "description": "Sustain coherent model behavior across sessions that exceed the context window using compaction/summarization, structured note-taking (agentic memory), and just-in-time context loading. Learner can design context lifecycles for hours-long agentic work without degrading goal-directedness.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.prompting.context-window-engineering",
+        "aai.prompting.prompt-chaining"
+      ],
+      "readings": [
+        "anthropic-context-engineering"
+      ]
+    },
+    {
+      "id": "aai.prompting.defensive-prompting",
+      "name": "Defensive Prompting Against Injection & Jailbreaks",
+      "description": "Recognize prompt-injection, jailbreaking, and reverse-prompt-engineering (system-prompt extraction) attacks, and apply prompt-side defenses: trust boundaries between instructions and untrusted data, input/output guarding, delimiting, and instruction reinforcement. Learner can harden a prompt and reason about residual risk that requires system-level controls.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.prompting.delimiters-xml",
+        "aai.prompting.system-role-prompts"
+      ],
+      "readings": [
+        "huyen-prompting",
+        "anthropic-best-practices"
+      ]
+    },
+    {
+      "id": "aai.prompting.iteration-versioning",
+      "name": "Systematic Prompt Iteration & Versioning",
+      "description": "Improve prompts as an empirical, eval-driven loop — using prompt generators, improvers, templates, and variables — and organize, version, and document prompts as durable engineering artifacts. Learner can run disciplined prompt iteration tied to success criteria rather than ad hoc tweaking.",
+      "level": "expert",
+      "prerequisites": [
+        "aai.prompting.prompt-chaining",
+        "aai.prompting.structured-output"
+      ],
+      "readings": [
+        "huyen-prompting",
+        "anthropic-prompting",
+        "openai-prompting"
+      ]
+    }
+  ]
+}

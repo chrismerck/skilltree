@@ -1,0 +1,161 @@
+{
+  "id": "swe.software-architecture",
+  "name": "Software Architecture",
+  "description": "Structuring whole systems: architectural styles and views, quality-attribute-driven design (performance, modifiability, availability), domain-driven design, and documenting and evaluating architectures. Operating systems, networking, and distributed-systems mechanics live in the Systems & Infrastructure domain.",
+  "sources": [
+    {
+      "slug": "saip",
+      "title": "Software Architecture in Practice, 4th Edition",
+      "authors": "Len Bass, Paul Clements & Rick Kazman",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/Bass-Software-Architecture-in-Practice-4th-Edition/P200000000111/9780137468218"
+    },
+    {
+      "slug": "fundamentals-of-software-architecture",
+      "title": "Fundamentals of Software Architecture: An Engineering Approach",
+      "authors": "Mark Richards & Neal Ford",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/"
+    },
+    {
+      "slug": "ddd",
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/domain-driven-design-tackling/0321125215/"
+    },
+    {
+      "slug": "documenting-software-architectures",
+      "title": "Documenting Software Architectures: Views and Beyond, 2nd Edition",
+      "authors": "Paul Clements, Felix Bachmann, Len Bass, David Garlan, James Ivers, Reed Little, Paulo Merson, Robert Nord & Judith Stafford",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/documenting-software-architectures/9780132488617/"
+    },
+    {
+      "slug": "posa1",
+      "title": "Pattern-Oriented Software Architecture, Volume 1: A System of Patterns",
+      "authors": "Frank Buschmann, Regine Meunier, Hans Rohnert, Peter Sommerlad & Michael Stal",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Pattern+Oriented+Software+Architecture%2C+Volume+1%2C+A+System+of+Patterns-p-9780471958697"
+    },
+    {
+      "slug": "atam-tr",
+      "title": "ATAM: Method for Architecture Evaluation (CMU/SEI-2000-TR-004)",
+      "authors": "Rick Kazman, Mark Klein & Paul Clements",
+      "type": "docs",
+      "url": "https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/"
+    },
+    {
+      "slug": "cmu-17635-syllabus",
+      "title": "17-635 Software Architectures (CMU MSE) Course Syllabus",
+      "authors": "Paulo Merson, Carnegie Mellon University",
+      "type": "course",
+      "url": "https://mse.s3d.cmu.edu/0_documents/syllabi/sp2024/17635-d3-sp2024-software-architecture.pdf"
+    },
+    {
+      "slug": "ddd-distilled",
+      "title": "Domain-Driven Design Distilled",
+      "authors": "Vaughn Vernon",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/domain-driven-design-distilled/9780134434957/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.software-architecture.what-is-architecture",
+      "name": "What Software Architecture Is",
+      "description": "Define software architecture as the set of structures and the significant design decisions about them, distinguish architecture from detailed design and implementation, and explain why architecture matters to a system's quality attributes, cost, and evolvability. Establishes the vocabulary and mindset for everything that follows.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["saip", "fundamentals-of-software-architecture", "cmu-17635-syllabus"]
+    },
+    {
+      "id": "swe.software-architecture.quality-attribute-scenarios",
+      "name": "Quality Attributes & Quality-Attribute Scenarios",
+      "description": "Treat quality attributes (performance, availability, modifiability, security, usability, deployability, and others) as first-class, measurable drivers of architecture, and capture concrete requirements as six-part quality-attribute scenarios (source, stimulus, artifact, environment, response, response measure). The bridge from fuzzy '-ilities' to testable architectural requirements.",
+      "level": "foundational",
+      "prerequisites": ["swe.software-architecture.what-is-architecture"],
+      "readings": ["saip", "cmu-17635-syllabus"]
+    },
+    {
+      "id": "swe.software-architecture.architecturally-significant-requirements",
+      "name": "Architecturally Significant Requirements & Drivers",
+      "description": "Elicit and prioritize the requirements that actually shape architecture — quality-attribute scenarios, key functional requirements, constraints, and business goals — and assemble them into the architectural drivers that justify design decisions. Separates the decisions an architect must own from those that can be deferred.",
+      "level": "intermediate",
+      "prerequisites": ["swe.software-architecture.quality-attribute-scenarios", "bus.product-management"],
+      "readings": ["saip", "cmu-17635-syllabus"]
+    },
+    {
+      "id": "swe.software-architecture.styles-and-patterns",
+      "name": "Architectural Styles & Patterns",
+      "description": "Recognize and apply the canonical architectural styles and patterns — layered, pipe-and-filter, client-server, publish-subscribe, peer-to-peer, broker, MVC, microkernel, hexagonal/ports-and-adapters, service-based, microservices, and event-driven — and reason about the quality-attribute trade-offs each one embodies. The reusable solution vocabulary every architect designs from.",
+      "level": "intermediate",
+      "prerequisites": ["swe.software-architecture.quality-attribute-scenarios", "swe.ood-design-patterns"],
+      "readings": ["fundamentals-of-software-architecture", "posa1", "saip"]
+    },
+    {
+      "id": "swe.software-architecture.views-and-structures",
+      "name": "Architectural Views & Structures",
+      "description": "Model a system through complementary structures — module/decomposition views, component-and-connector (runtime) views, and allocation/deployment views — and choose the right views for the questions stakeholders are asking. Internalizes that no single diagram is 'the architecture'; the architecture is the set of structures.",
+      "level": "intermediate",
+      "prerequisites": ["swe.software-architecture.styles-and-patterns"],
+      "readings": ["documenting-software-architectures", "saip", "cmu-17635-syllabus"]
+    },
+    {
+      "id": "swe.software-architecture.qa-tactics",
+      "name": "Quality-Attribute-Driven Design with Tactics",
+      "description": "Design to achieve specific quality-attribute responses by selecting and combining architectural tactics — e.g. redundancy and failover for availability, caching and concurrency for performance, encapsulation and intermediaries for modifiability, authentication/authorization for security. Connects each design move to the scenario it satisfies and the trade-offs it incurs.",
+      "level": "advanced",
+      "prerequisites": ["swe.software-architecture.views-and-structures", "swe.software-architecture.architecturally-significant-requirements"],
+      "readings": ["saip", "cmu-17635-syllabus"]
+    },
+    {
+      "id": "swe.software-architecture.domain-driven-design",
+      "name": "Domain-Driven Design & Domain Modeling",
+      "description": "Model complex business domains with a ubiquitous language, structure the model with entities, value objects, aggregates, repositories, and domain services, and align software boundaries with business meaning. The tactical patterns that keep large domain logic coherent and maintainable.",
+      "level": "advanced",
+      "prerequisites": ["swe.software-architecture.styles-and-patterns"],
+      "readings": ["ddd", "ddd-distilled"]
+    },
+    {
+      "id": "swe.software-architecture.bounded-contexts-strategic-ddd",
+      "name": "Bounded Contexts & Strategic Design",
+      "description": "Decompose a large system into bounded contexts, map their relationships with a context map (shared kernel, customer-supplier, conformist, anticorruption layer), and use the core domain to focus effort where it creates the most value. The strategic, system-level half of DDD that governs how teams and services are partitioned.",
+      "level": "advanced",
+      "prerequisites": ["swe.software-architecture.domain-driven-design", "swe.software-architecture.qa-tactics"],
+      "readings": ["ddd", "ddd-distilled", "fundamentals-of-software-architecture"]
+    },
+    {
+      "id": "swe.software-architecture.documenting-architecture",
+      "name": "Documenting Architecture & Decision Records",
+      "description": "Produce architecture documentation that serves real stakeholders: choose and document views with consistent notation (informal and UML), specify element interfaces and behavior, write view templates, and record rationale with Architecture Decision Records (ADRs). Makes the architecture a communicable, durable asset rather than tribal knowledge.",
+      "level": "advanced",
+      "prerequisites": ["swe.software-architecture.views-and-structures"],
+      "readings": ["documenting-software-architectures", "saip", "cmu-17635-syllabus"]
+    },
+    {
+      "id": "swe.software-architecture.designing-an-architecture",
+      "name": "Designing an Architecture (ADD)",
+      "description": "Drive an architecture design from drivers to structures using a disciplined method such as Attribute-Driven Design (ADD): decompose by quality-attribute priorities, instantiate styles, patterns, and tactics, allocate responsibilities, and iterate. Turns the analysis skills into a repeatable process for producing a candidate architecture.",
+      "level": "advanced",
+      "prerequisites": ["swe.software-architecture.qa-tactics", "swe.software-architecture.documenting-architecture"],
+      "readings": ["saip", "fundamentals-of-software-architecture"]
+    },
+    {
+      "id": "swe.software-architecture.evaluating-architecture-atam",
+      "name": "Evaluating Architectures (ATAM)",
+      "description": "Assess whether an architecture will meet its quality-attribute goals before it is built, using the Architecture Tradeoff Analysis Method (ATAM): build a utility tree, analyze approaches against scenarios, and surface sensitivity points, tradeoffs, risks, and non-risks. The disciplined review that catches architectural mistakes while they are still cheap to fix.",
+      "level": "expert",
+      "prerequisites": ["swe.software-architecture.designing-an-architecture"],
+      "readings": ["atam-tr", "saip", "cmu-17635-syllabus"]
+    },
+    {
+      "id": "swe.software-architecture.architecture-debt-evolution",
+      "name": "Managing Architecture Debt & Evolution",
+      "description": "Detect, measure, and pay down architectural technical debt — dependency cycles, eroding boundaries, hotspots — and govern the architecture's evolution as requirements, scale, and teams change. Situates the architect's role in its business and organizational context: how architecture both shapes and is shaped by team structure (Conway's Law) and how the architect operates in agile and DevOps settings. Keeps an architecture healthy across its full lifecycle rather than at a single point in time.",
+      "level": "expert",
+      "prerequisites": ["swe.software-architecture.evaluating-architecture-atam", "swe.refactoring-maintenance"],
+      "readings": ["saip", "fundamentals-of-software-architecture"]
+    }
+  ]
+}

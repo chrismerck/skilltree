@@ -1,0 +1,175 @@
+{
+  "id": "swe.process-collaboration",
+  "name": "Software Process & Team Collaboration",
+  "description": "How teams build software: requirements and user stories, agile/Scrum/Kanban and lean methods, estimation and planning, code review culture, and engineering practices at scale. The people-management and product-strategy aspects live in the Business & Product domain.",
+  "sources": [
+    {
+      "slug": "swe-at-google",
+      "title": "Software Engineering at Google",
+      "authors": "Titus Winters, Tom Manshreck, Hyrum Wright (eds.)",
+      "type": "book",
+      "url": "https://abseil.io/resources/swe-book"
+    },
+    {
+      "slug": "cmu-15313",
+      "title": "CMU 15-313 / 17-313: Foundations of Software Engineering",
+      "authors": "Carnegie Mellon University",
+      "type": "course",
+      "url": "https://csd.cmu.edu/15313-foundations-of-software-engineering"
+    },
+    {
+      "slug": "agile-manifesto",
+      "title": "Manifesto for Agile Software Development",
+      "authors": "Beck, Cunningham, Fowler, et al.",
+      "type": "docs",
+      "url": "https://agilemanifesto.org/"
+    },
+    {
+      "slug": "mythical-man-month",
+      "title": "The Mythical Man-Month",
+      "authors": "Frederick P. Brooks Jr.",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/mythical-man-month-the/0201835959/"
+    },
+    {
+      "slug": "scrum-guide",
+      "title": "The Scrum Guide (2020)",
+      "authors": "Ken Schwaber, Jeff Sutherland",
+      "type": "docs",
+      "url": "https://scrumguides.org/scrum-guide.html"
+    },
+    {
+      "slug": "user-story-mapping",
+      "title": "User Story Mapping: Discover the Whole Story, Build the Right Product",
+      "authors": "Jeff Patton",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/user-story-mapping/9781491904893/"
+    },
+    {
+      "slug": "agile-estimating-planning",
+      "title": "Agile Estimating and Planning",
+      "authors": "Mike Cohn",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/agile-estimating-and/9780132703109/"
+    },
+    {
+      "slug": "kanban-anderson",
+      "title": "Kanban: Successful Evolutionary Change for Your Technology Business",
+      "authors": "David J. Anderson",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/kanban/9780984521401/"
+    },
+    {
+      "slug": "accelerate",
+      "title": "Accelerate: The Science of Lean Software and DevOps",
+      "authors": "Nicole Forsgren, Jez Humble, Gene Kim",
+      "type": "book",
+      "url": "https://itrevolution.com/product/accelerate/"
+    },
+    {
+      "slug": "peopleware",
+      "title": "Peopleware: Productive Projects and Teams (3rd ed.)",
+      "authors": "Tom DeMarco, Timothy Lister",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/peopleware-productive-projects/9780133440706/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.process-collaboration.process-models-lifecycles",
+      "name": "Software Process Models & Lifecycles",
+      "description": "Explain the major software development lifecycles—plan-driven/waterfall, spiral, iterative and incremental, and agile—and articulate the trade-offs that make one a better fit than another for a given project's risk, scale, and requirements stability.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["cmu-15313", "mythical-man-month", "agile-manifesto"]
+    },
+    {
+      "id": "swe.process-collaboration.agile-values-principles",
+      "name": "Agile Values & Principles",
+      "description": "Interpret the four values and twelve principles of the Agile Manifesto and use them to evaluate whether a team's practices are genuinely agile, distinguishing the underlying mindset from the ceremonies of any particular framework.",
+      "level": "foundational",
+      "prerequisites": ["swe.process-collaboration.process-models-lifecycles"],
+      "readings": ["agile-manifesto", "cmu-15313"]
+    },
+    {
+      "id": "swe.process-collaboration.requirements-elicitation",
+      "name": "Requirements Elicitation & Documentation",
+      "description": "Gather, document, and validate what stakeholders actually need through interviews and observation, and capture functional and non-functional requirements with appropriate techniques such as use cases, distinguishing real needs from stated solutions.",
+      "level": "intermediate",
+      "prerequisites": ["swe.process-collaboration.process-models-lifecycles"],
+      "readings": ["cmu-15313", "user-story-mapping"]
+    },
+    {
+      "id": "swe.process-collaboration.user-stories-backlog",
+      "name": "User Stories & Backlog Management",
+      "description": "Write and split user stories with clear acceptance criteria (INVEST), build and refine a prioritized product backlog, and use story mapping to keep a coherent picture of the whole product while slicing it into deliverable increments.",
+      "level": "intermediate",
+      "prerequisites": ["swe.process-collaboration.requirements-elicitation", "swe.process-collaboration.agile-values-principles"],
+      "readings": ["user-story-mapping", "agile-estimating-planning", "scrum-guide"]
+    },
+    {
+      "id": "swe.process-collaboration.scrum-framework",
+      "name": "Scrum Framework",
+      "description": "Operate within Scrum: run the sprint cycle and its events (planning, daily scrum, review, retrospective), uphold the artifacts (product/sprint backlog, increment) and Definition of Done, and understand the accountabilities of the Product Owner, Scrum Master, and developers.",
+      "level": "intermediate",
+      "prerequisites": ["swe.process-collaboration.agile-values-principles", "swe.process-collaboration.user-stories-backlog"],
+      "readings": ["scrum-guide", "agile-estimating-planning"]
+    },
+    {
+      "id": "swe.process-collaboration.kanban-lean-flow",
+      "name": "Kanban & Lean Flow",
+      "description": "Visualize work on a Kanban board, limit work-in-progress to expose bottlenecks, and manage flow using lead/cycle time and cumulative flow, applying lean principles to reduce waste and improve delivery predictability.",
+      "level": "intermediate",
+      "prerequisites": ["swe.process-collaboration.agile-values-principles"],
+      "readings": ["kanban-anderson", "accelerate"]
+    },
+    {
+      "id": "swe.process-collaboration.estimation-planning",
+      "name": "Estimation & Iteration Planning",
+      "description": "Estimate work using relative sizing (story points, planning poker), forecast delivery with velocity and release planning, and recognize the cognitive biases and irreducible uncertainty that make software estimates unreliable.",
+      "level": "intermediate",
+      "prerequisites": ["swe.process-collaboration.user-stories-backlog", "swe.process-collaboration.scrum-framework"],
+      "readings": ["agile-estimating-planning", "mythical-man-month", "scrum-guide"]
+    },
+    {
+      "id": "swe.process-collaboration.code-review-culture",
+      "name": "Code Review Culture & Practice",
+      "description": "Conduct and receive code reviews effectively: write small, reviewable changes, give clear and respectful feedback, and use review for correctness, comprehension, consistency, and knowledge sharing rather than gatekeeping—drawing on Google's review workflow.",
+      "level": "intermediate",
+      "prerequisites": ["swe.process-collaboration.agile-values-principles", "swe.dev-tooling-vcs"],
+      "readings": ["swe-at-google", "cmu-15313"]
+    },
+    {
+      "id": "swe.process-collaboration.teamwork-collaboration",
+      "name": "Teamwork & Collaborative Culture",
+      "description": "Work productively on an engineering team built on humility, respect, and trust: foster psychological safety, run blameless post-mortems, share knowledge through mentorship and documentation, and recognize the bus-factor risks of hoarding context.",
+      "level": "intermediate",
+      "prerequisites": ["swe.process-collaboration.agile-values-principles"],
+      "readings": ["swe-at-google", "peopleware"]
+    },
+    {
+      "id": "swe.process-collaboration.project-coordination-risk",
+      "name": "Project Coordination & Risk Management",
+      "description": "Coordinate a multi-person project: track progress and dependencies, identify and mitigate risks early, manage scope, and account for the communication and integration costs that make adding people to a late project counterproductive.",
+      "level": "advanced",
+      "prerequisites": ["swe.process-collaboration.estimation-planning", "swe.process-collaboration.teamwork-collaboration"],
+      "readings": ["mythical-man-month", "cmu-15313", "peopleware"]
+    },
+    {
+      "id": "swe.process-collaboration.measuring-productivity",
+      "name": "Measuring Engineering Productivity & Health",
+      "description": "Select and interpret meaningful signals of engineering effectiveness and team health—including DORA delivery metrics and the goal/signal/metric approach—while avoiding vanity metrics and the perverse incentives created by measuring individual output.",
+      "level": "advanced",
+      "prerequisites": ["swe.process-collaboration.kanban-lean-flow", "swe.process-collaboration.code-review-culture"],
+      "readings": ["accelerate", "swe-at-google"]
+    },
+    {
+      "id": "swe.process-collaboration.engineering-at-scale",
+      "name": "Engineering Practices at Scale",
+      "description": "Reason about how software practices change over time and across a large organization: managing dependencies and large-scale changes, evolving policy and style rules, balancing autonomy with consistency, and sustaining a healthy codebase as headcount grows.",
+      "level": "expert",
+      "prerequisites": ["swe.process-collaboration.project-coordination-risk", "swe.process-collaboration.measuring-productivity"],
+      "readings": ["swe-at-google", "mythical-man-month"]
+    }
+  ]
+}

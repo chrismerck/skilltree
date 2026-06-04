@@ -1,0 +1,140 @@
+{
+  "id": "bus.corporate-finance",
+  "name": "Corporate Finance & Valuation",
+  "description": "The time value of money, discounted cash flow, risk and return, the cost of capital, capital budgeting, capital structure, and company/asset valuation. How firms raise capital and decide which investments create value.",
+  "sources": [
+    {
+      "slug": "brealey-myers-allen",
+      "title": "Principles of Corporate Finance",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/principles-of-corporate-finance-brealey.html",
+      "authors": "Richard Brealey, Stewart Myers, Franklin Allen, Alex Edmans"
+    },
+    {
+      "slug": "berk-demarzo",
+      "title": "Corporate Finance",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/corporate-finance/P200000005831",
+      "authors": "Jonathan Berk, Peter DeMarzo"
+    },
+    {
+      "slug": "damodaran-valuation",
+      "title": "Investment Valuation: Tools and Techniques for Determining the Value of Any Asset",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Investment+Valuation%3A+Tools+and+Techniques+for+Determining+the+Value+of+Any+Asset%2C+3rd+Edition-p-9781118130735",
+      "authors": "Aswath Damodaran"
+    },
+    {
+      "slug": "damodaran-applied-corporate-finance",
+      "title": "Applied Corporate Finance",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Applied+Corporate+Finance%2C+4th+Edition-p-9781118808931",
+      "authors": "Aswath Damodaran"
+    },
+    {
+      "slug": "koller-valuation-mckinsey",
+      "title": "Valuation: Measuring and Managing the Value of Companies",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Valuation%3A+Measuring+and+Managing+the+Value+of+Companies%2C+7th+Edition-p-9781119610885",
+      "authors": "Tim Koller, Marc Goedhart, David Wessels (McKinsey & Company)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.corporate-finance.time-value-of-money",
+      "name": "Time Value of Money & Discounting",
+      "description": "Move cash flows across time using present and future value, discount factors, and compounding, and value level streams with annuity and perpetuity formulas (including growing perpetuities). The single most fundamental quantitative tool of all of finance.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["brealey-myers-allen", "berk-demarzo"]
+    },
+    {
+      "id": "bus.corporate-finance.net-present-value",
+      "name": "Net Present Value & the Value of a Project",
+      "description": "Compute the net present value of a stream of cash flows and apply the NPV rule — accept positive-NPV projects — as the value-maximizing decision criterion, grounded in the law of one price and arbitrage-free pricing. The decision rule the rest of the subdomain serves.",
+      "level": "foundational",
+      "prerequisites": ["bus.corporate-finance.time-value-of-money"],
+      "readings": ["brealey-myers-allen", "berk-demarzo"]
+    },
+    {
+      "id": "bus.corporate-finance.bond-stock-valuation",
+      "name": "Valuing Bonds & Stocks",
+      "description": "Price bonds from coupons, par, and yield-to-maturity and understand the term structure of interest rates; value equity with the dividend-discount model and Gordon growth, linking price to expected return and growth. Applies discounting to the two basic financial securities.",
+      "level": "foundational",
+      "prerequisites": ["bus.corporate-finance.net-present-value"],
+      "readings": ["brealey-myers-allen", "berk-demarzo"]
+    },
+    {
+      "id": "bus.corporate-finance.investment-criteria",
+      "name": "Investment Criteria: IRR, Payback & Profitability Index",
+      "description": "Apply and critique the alternative project-selection rules — internal rate of return, payback period, and profitability index — and recognize their pitfalls (multiple IRRs, mutually exclusive projects, scale and timing) relative to NPV. Prepares the learner to read real-world capital-budgeting analyses that rarely use NPV alone.",
+      "level": "intermediate",
+      "prerequisites": ["bus.corporate-finance.net-present-value"],
+      "readings": ["brealey-myers-allen", "berk-demarzo"]
+    },
+    {
+      "id": "bus.corporate-finance.risk-return-capm",
+      "name": "Risk, Return & the CAPM",
+      "description": "Measure risk and return, use diversification and portfolio theory to separate systematic from idiosyncratic risk, and estimate an asset's required return from its beta via the Capital Asset Pricing Model and the security market line. Provides the discount rate that NPV and valuation depend on.",
+      "level": "intermediate",
+      "prerequisites": ["bus.corporate-finance.bond-stock-valuation"],
+      "readings": ["brealey-myers-allen", "berk-demarzo"]
+    },
+    {
+      "id": "bus.corporate-finance.cost-of-capital-wacc",
+      "name": "Cost of Capital & WACC",
+      "description": "Estimate the cost of equity (from the CAPM), the after-tax cost of debt, and combine them into a weighted-average cost of capital, including levering and unlevering beta to find a project- or industry-appropriate discount rate. Converts the risk-return framework into the rate firms actually use to discount cash flows.",
+      "level": "intermediate",
+      "prerequisites": ["bus.corporate-finance.risk-return-capm"],
+      "readings": ["brealey-myers-allen", "berk-demarzo", "damodaran-applied-corporate-finance"]
+    },
+    {
+      "id": "bus.corporate-finance.capital-budgeting-cash-flows",
+      "name": "Capital Budgeting & Project Cash Flows",
+      "description": "Build a project's incremental free cash flows — handling sunk costs, opportunity costs, depreciation tax shields, working-capital changes, and salvage — and evaluate the decision with NPV at the appropriate cost of capital, including sensitivity, scenario, and break-even analysis. The practical workflow of deciding which investments a firm makes.",
+      "level": "intermediate",
+      "prerequisites": ["bus.corporate-finance.investment-criteria", "bus.corporate-finance.cost-of-capital-wacc"],
+      "readings": ["brealey-myers-allen", "berk-demarzo"]
+    },
+    {
+      "id": "bus.corporate-finance.capital-structure",
+      "name": "Capital Structure: Leverage, Taxes & Distress",
+      "description": "Analyze how the debt-equity mix affects firm value: the Modigliani-Miller irrelevance propositions in perfect markets, the value of the interest tax shield, and the trade-off against financial-distress and agency costs that yields an optimal capital structure. How firms decide how much to borrow.",
+      "level": "advanced",
+      "prerequisites": ["bus.corporate-finance.cost-of-capital-wacc"],
+      "readings": ["brealey-myers-allen", "berk-demarzo"]
+    },
+    {
+      "id": "bus.corporate-finance.payout-policy",
+      "name": "Payout Policy: Dividends & Buybacks",
+      "description": "Evaluate how a firm returns cash to shareholders through dividends versus share repurchases, the conditions under which payout policy is irrelevant, and the tax, signaling, and agency considerations that make it matter in practice. Completes the financing-decisions side of corporate finance.",
+      "level": "advanced",
+      "prerequisites": ["bus.corporate-finance.capital-structure"],
+      "readings": ["brealey-myers-allen", "berk-demarzo"]
+    },
+    {
+      "id": "bus.corporate-finance.dcf-firm-valuation",
+      "name": "DCF Company Valuation: FCFF, Terminal Value & Enterprise Value",
+      "description": "Value a whole company by forecasting free cash flow to the firm, discounting at the WACC, estimating terminal value (perpetuity-growth and exit-multiple methods), and bridging enterprise value to equity value per share. The core valuation skill, where terminal value typically drives the majority of the estimate.",
+      "level": "advanced",
+      "prerequisites": ["bus.corporate-finance.capital-budgeting-cash-flows", "bus.corporate-finance.bond-stock-valuation"],
+      "readings": ["damodaran-valuation", "koller-valuation-mckinsey", "berk-demarzo"]
+    },
+    {
+      "id": "bus.corporate-finance.relative-valuation-multiples",
+      "name": "Relative Valuation & Multiples",
+      "description": "Value a company against comparable firms and precedent transactions using multiples (EV/EBITDA, EV/Sales, P/E, P/B), select an appropriate peer set, and reconcile a multiples-based estimate with an intrinsic DCF value. The market-based valuation method used alongside DCF in nearly every real deal.",
+      "level": "advanced",
+      "prerequisites": ["bus.corporate-finance.dcf-firm-valuation"],
+      "readings": ["damodaran-valuation", "koller-valuation-mckinsey"]
+    },
+    {
+      "id": "bus.corporate-finance.advanced-valuation-real-options-special",
+      "name": "Advanced Valuation: APV, Real Options & Special Cases",
+      "description": "Apply advanced valuation methods — adjusted present value when capital structure changes, real-options analysis for managerial flexibility, and adjustments for high-growth, distressed, private, and cyclical firms — to situations where standard DCF breaks down. The expert toolkit for valuing assets that resist a single discount rate.",
+      "level": "expert",
+      "prerequisites": ["bus.corporate-finance.dcf-firm-valuation", "bus.corporate-finance.capital-structure"],
+      "readings": ["damodaran-valuation", "brealey-myers-allen", "berk-demarzo"]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "ai.classical-symbolic-ai",
+  "name": "Classical & Symbolic AI",
+  "description": "The pre-deep-learning core of AI: uninformed and heuristic search, adversarial search, constraint satisfaction, logical agents and first-order inference, knowledge representation, and automated planning.",
+  "sources": [
+    {
+      "slug": "aima",
+      "title": "Artificial Intelligence: A Modern Approach (AIMA), 4th ed. — Parts II & III (search, CSP, logical agents, knowledge representation, planning)",
+      "authors": "Russell & Norvig",
+      "type": "book",
+      "url": "https://aima.cs.berkeley.edu/"
+    },
+    {
+      "slug": "cs188",
+      "title": "CS 188: Introduction to Artificial Intelligence (lectures & notes)",
+      "authors": "UC Berkeley EECS",
+      "type": "course",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/sp25/"
+    },
+    {
+      "slug": "hart-astar",
+      "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths (A* search)",
+      "authors": "Hart, Nilsson & Raphael",
+      "type": "paper",
+      "url": "https://ieeexplore.ieee.org/document/4082128"
+    },
+    {
+      "slug": "fikes-strips",
+      "title": "STRIPS: A New Approach to the Application of Theorem Proving to Problem Solving",
+      "authors": "Fikes & Nilsson",
+      "type": "paper",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/0004370271900105"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.classical-symbolic-ai.problem-formulation-uninformed-search",
+      "name": "Problem Formulation & Uninformed Search",
+      "description": "Formulate a task as a state-space search problem (states, actions, transition model, goal test, path cost) and apply uninformed strategies — BFS, uniform-cost (Dijkstra), DFS, depth-limited, and iterative deepening — reasoning about their completeness, optimality, and time/space complexity.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["aima", "cs188"]
+    },
+    {
+      "id": "ai.classical-symbolic-ai.heuristic-search-astar",
+      "name": "Heuristic Search & A*",
+      "description": "Design admissible and consistent heuristics and run informed search — greedy best-first, A*, and memory-bounded variants like IDA* — to find minimum-cost paths efficiently, and prove A*'s optimality from heuristic properties.",
+      "level": "foundational",
+      "prerequisites": ["ai.classical-symbolic-ai.problem-formulation-uninformed-search"],
+      "readings": ["aima", "cs188", "hart-astar"]
+    },
+    {
+      "id": "ai.classical-symbolic-ai.local-search-optimization",
+      "name": "Local Search & Optimization",
+      "description": "Solve large or continuous optimization problems where the path is irrelevant using hill climbing, simulated annealing, local beam search, and genetic algorithms, and recognize and escape local optima, plateaus, and ridges.",
+      "level": "intermediate",
+      "prerequisites": ["ai.classical-symbolic-ai.heuristic-search-astar"],
+      "readings": ["aima", "cs188"]
+    },
+    {
+      "id": "ai.classical-symbolic-ai.adversarial-search-game-trees",
+      "name": "Adversarial Search & Game Trees",
+      "description": "Compute optimal moves in deterministic two-player zero-sum games with minimax, prune with alpha-beta, and handle resource limits via depth-limited search with evaluation functions, plus expectimax for stochastic games.",
+      "level": "intermediate",
+      "prerequisites": ["ai.classical-symbolic-ai.heuristic-search-astar"],
+      "readings": ["aima", "cs188"]
+    },
+    {
+      "id": "ai.classical-symbolic-ai.monte-carlo-tree-search",
+      "name": "Monte Carlo Tree Search",
+      "description": "Apply MCTS with UCT-based selection, expansion, simulation/rollout, and backpropagation to search large game trees without a hand-built evaluation function, the algorithmic backbone of modern game-playing systems like AlphaGo.",
+      "level": "advanced",
+      "prerequisites": ["ai.classical-symbolic-ai.adversarial-search-game-trees"],
+      "readings": ["aima", "cs188"]
+    },
+    {
+      "id": "ai.classical-symbolic-ai.constraint-satisfaction-problems",
+      "name": "Constraint Satisfaction Problems",
+      "description": "Model problems as variables, domains, and constraints, then solve them with backtracking search augmented by constraint propagation (arc consistency / AC-3), variable and value ordering heuristics (MRV, degree, LCV), and structure exploitation.",
+      "level": "intermediate",
+      "prerequisites": ["ai.classical-symbolic-ai.problem-formulation-uninformed-search"],
+      "readings": ["aima", "cs188"]
+    },
+    {
+      "id": "ai.classical-symbolic-ai.propositional-logic-agents",
+      "name": "Propositional Logic & Logical Agents",
+      "description": "Represent knowledge in propositional logic, reason about entailment and satisfiability, and build knowledge-based agents using model checking, the DPLL/WalkSAT SAT-solving paradigm, and resolution for theorem proving.",
+      "level": "intermediate",
+      "prerequisites": ["ai.classical-symbolic-ai.problem-formulation-uninformed-search"],
+      "readings": ["aima"]
+    },
+    {
+      "id": "ai.classical-symbolic-ai.first-order-logic",
+      "name": "First-Order Logic & Knowledge Engineering",
+      "description": "Express objects, relations, quantifiers, and functions in first-order logic, formalize a domain through knowledge engineering, and reason about the syntax and semantics that give FOL its expressive power over propositional logic.",
+      "level": "advanced",
+      "prerequisites": ["ai.classical-symbolic-ai.propositional-logic-agents"],
+      "readings": ["aima"]
+    },
+    {
+      "id": "ai.classical-symbolic-ai.first-order-inference",
+      "name": "Inference in First-Order Logic",
+      "description": "Perform automated inference over first-order knowledge bases using unification, forward and backward chaining for definite clauses, and full resolution refutation, and understand the soundness, completeness, and decidability trade-offs.",
+      "level": "advanced",
+      "prerequisites": ["ai.classical-symbolic-ai.first-order-logic"],
+      "readings": ["aima"]
+    },
+    {
+      "id": "ai.classical-symbolic-ai.knowledge-representation-ontologies",
+      "name": "Knowledge Representation & Ontologies",
+      "description": "Engineer ontologies with categories, objects, events, and taxonomic hierarchies, reason over them with semantic networks and description logics, and handle default and non-monotonic reasoning over incomplete information.",
+      "level": "advanced",
+      "prerequisites": ["ai.classical-symbolic-ai.first-order-inference"],
+      "readings": ["aima"]
+    },
+    {
+      "id": "ai.classical-symbolic-ai.automated-planning",
+      "name": "Automated Planning",
+      "description": "Specify classical planning problems in STRIPS/PDDL with states, actions, preconditions, and effects, and solve them via forward state-space search with domain-independent heuristics, partial-order planning, and SAT/graph-based methods.",
+      "level": "advanced",
+      "prerequisites": ["ai.classical-symbolic-ai.first-order-logic", "ai.classical-symbolic-ai.heuristic-search-astar"],
+      "readings": ["aima", "fikes-strips"]
+    }
+  ]
+}

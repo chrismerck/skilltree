@@ -1,0 +1,239 @@
+{
+  "id": "phil.history-of-philosophy",
+  "name": "History of Philosophy",
+  "description": "The historical development of philosophical thought — ancient (Plato, Aristotle), modern (the rationalists and empiricists, Kant), and the major movements since — read as the canonical context for contemporary debate. Satisfies the universal History-of-Philosophy distribution requirement at MIT, Berkeley, and Cambridge.",
+  "sources": [
+    {
+      "slug": "history-western-philosophy-russell",
+      "title": "A History of Western Philosophy",
+      "type": "book",
+      "url": "https://www.simonandschuster.com/books/A-History-of-Western-Philosophy/Bertrand-Russell/9780671201586",
+      "authors": "Bertrand Russell"
+    },
+    {
+      "slug": "republic-plato",
+      "title": "Republic",
+      "type": "book",
+      "url": "https://www.hackettpublishing.com/republic-2nd-edition",
+      "authors": "Plato (trans. G. M. A. Grube, rev. C. D. C. Reeve)"
+    },
+    {
+      "slug": "critique-pure-reason",
+      "title": "Critique of Pure Reason",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/critique-of-pure-reason/2C5C4A8AE5C0F7B0C8FA8D9F7E3F6E2A",
+      "authors": "Immanuel Kant (trans. Paul Guyer & Allen W. Wood)"
+    },
+    {
+      "slug": "cambridge-companion-early-modern",
+      "title": "Cambridge History of Seventeenth-Century Philosophy",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/cambridge-history-of-seventeenthcentury-philosophy/0C4E6F8B",
+      "authors": "Daniel Garber & Michael Ayers (eds.)"
+    },
+    {
+      "slug": "mit-classics-western-philosophy",
+      "title": "24.01 Classics of Western Philosophy (MIT OpenCourseWare)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/",
+      "authors": "MIT Linguistics & Philosophy / Sally Haslanger"
+    },
+    {
+      "slug": "presocratics-reader",
+      "title": "A Presocratics Reader: Selected Fragments and Testimonia",
+      "type": "book",
+      "url": "https://www.hackettpublishing.com/a-presocratics-reader-second-edition",
+      "authors": "Patricia Curd (ed.), trans. Richard D. McKirahan"
+    },
+    {
+      "slug": "plato-five-dialogues",
+      "title": "Five Dialogues: Euthyphro, Apology, Crito, Meno, Phaedo",
+      "type": "book",
+      "url": "https://www.hackettpublishing.com/five-dialogues-2nd-edition",
+      "authors": "Plato (trans. G. M. A. Grube, rev. John M. Cooper)"
+    },
+    {
+      "slug": "aristotle-nicomachean-ethics",
+      "title": "Nicomachean Ethics",
+      "type": "book",
+      "url": "https://www.hackettpublishing.com/nicomachean-ethics-2nd-edition",
+      "authors": "Aristotle (trans. Terence Irwin)"
+    },
+    {
+      "slug": "hellenistic-philosophy-inwood-gerson",
+      "title": "Hellenistic Philosophy: Introductory Readings",
+      "type": "book",
+      "url": "https://www.hackettpublishing.com/hellenistic-philosophy-2nd-edition",
+      "authors": "Brad Inwood & L. P. Gerson (eds.)"
+    },
+    {
+      "slug": "copleston-history-philosophy",
+      "title": "A History of Philosophy (9 vols.)",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/series/HOP/a-history-of-philosophy/",
+      "authors": "Frederick Copleston"
+    },
+    {
+      "slug": "kenny-new-history-western-philosophy",
+      "title": "A New History of Western Philosophy",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/a-new-history-of-western-philosophy-9780199656493",
+      "authors": "Anthony Kenny"
+    },
+    {
+      "slug": "descartes-meditations",
+      "title": "Meditations on First Philosophy, with Selections from the Objections and Replies",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/descartes-meditations-on-first-philosophy/8B4C2D",
+      "authors": "René Descartes (trans. John Cottingham)"
+    },
+    {
+      "slug": "hume-enquiry-human-understanding",
+      "title": "An Enquiry Concerning Human Understanding",
+      "type": "book",
+      "url": "https://www.hackettpublishing.com/an-enquiry-concerning-human-understanding",
+      "authors": "David Hume (ed. Eric Steinberg)"
+    },
+    {
+      "slug": "cambridge-companion-medieval-philosophy",
+      "title": "The Cambridge Companion to Medieval Philosophy",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/cambridge-companion-to-medieval-philosophy/9F0E6C",
+      "authors": "A. S. McGrade (ed.)"
+    },
+    {
+      "slug": "hegel-phenomenology-spirit",
+      "title": "The Phenomenology of Spirit",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/hegel-the-phenomenology-of-spirit/2E1B7D",
+      "authors": "G. W. F. Hegel (trans. Terry Pinkard)"
+    },
+    {
+      "slug": "nietzsche-genealogy-morals",
+      "title": "On the Genealogy of Morals",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/nietzsche-on-the-genealogy-of-morality/5A2C9E",
+      "authors": "Friedrich Nietzsche (ed. Keith Ansell-Pearson)"
+    },
+    {
+      "slug": "tarnas-passion-western-mind",
+      "title": "The Passion of the Western Mind: Understanding the Ideas That Have Shaped Our World View",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/56615/the-passion-of-the-western-mind-by-richard-tarnas/",
+      "authors": "Richard Tarnas"
+    },
+    {
+      "slug": "sep-ancient-philosophy",
+      "title": "Stanford Encyclopedia of Philosophy (history-of-philosophy entries)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/",
+      "authors": "Stanford Encyclopedia of Philosophy"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.history-of-philosophy.reading-historical-texts",
+      "name": "Reading & Interpreting Historical Philosophical Texts",
+      "description": "Read a primary philosophical text in translation with attention to its historical context, terminology, and argumentative aim, and reconstruct an author's argument charitably while distinguishing exegesis from criticism. The methodological skill underlying every other unit in the history of philosophy.",
+      "level": "foundational",
+      "prerequisites": ["phil.critical-reasoning"],
+      "readings": ["history-western-philosophy-russell", "mit-classics-western-philosophy", "tarnas-passion-western-mind"]
+    },
+    {
+      "id": "phil.history-of-philosophy.presocratics",
+      "name": "The Presocratics & the Birth of Philosophy",
+      "description": "Explain how the Milesian, Eleatic, Pythagorean, and atomist thinkers shifted from myth to rational inquiry (the arche, being and change, Heraclitus vs. Parmenides), reading the surviving fragments as the first attempts at naturalistic explanation. Sets the agenda that Plato and Aristotle inherit.",
+      "level": "foundational",
+      "prerequisites": ["phil.history-of-philosophy.reading-historical-texts"],
+      "readings": ["presocratics-reader", "history-western-philosophy-russell", "sep-ancient-philosophy"]
+    },
+    {
+      "id": "phil.history-of-philosophy.socrates-plato",
+      "name": "Socrates & Plato",
+      "description": "Trace the Socratic method and the trial-and-death dialogues into Plato's mature doctrines — the Theory of Forms, the tripartite soul, recollection, and the ideal state of the Republic — and reconstruct Plato's central arguments about knowledge, justice, and reality. The foundational text of the Western tradition.",
+      "level": "foundational",
+      "prerequisites": ["phil.history-of-philosophy.presocratics"],
+      "readings": ["plato-five-dialogues", "republic-plato", "mit-classics-western-philosophy"]
+    },
+    {
+      "id": "phil.history-of-philosophy.aristotle",
+      "name": "Aristotle",
+      "description": "Lay out Aristotle's systematic break from Plato — substance and the four causes, hylomorphism, the function argument and virtue ethics, eudaimonia, and the syllogistic — and explain why his framework dominated philosophy and science for nearly two millennia. The other pillar of ancient thought.",
+      "level": "intermediate",
+      "prerequisites": ["phil.history-of-philosophy.socrates-plato"],
+      "readings": ["aristotle-nicomachean-ethics", "history-western-philosophy-russell", "sep-ancient-philosophy"]
+    },
+    {
+      "id": "phil.history-of-philosophy.hellenistic-roman",
+      "name": "Hellenistic & Roman Philosophy",
+      "description": "Compare the major post-Aristotelian schools — Stoicism, Epicureanism, Academic and Pyrrhonian skepticism — on physics, ethics as the art of living, and the criterion of truth, drawing on Epicurus, Epictetus, and Sextus Empiricus. The bridge from classical Greece to late antiquity and a key source for modern ethics of resilience.",
+      "level": "intermediate",
+      "prerequisites": ["phil.history-of-philosophy.aristotle"],
+      "readings": ["hellenistic-philosophy-inwood-gerson", "history-western-philosophy-russell", "sep-ancient-philosophy"]
+    },
+    {
+      "id": "phil.history-of-philosophy.medieval-scholastic",
+      "name": "Medieval & Scholastic Philosophy",
+      "description": "Explain how Augustine, Anselm, Aquinas, and the Islamic and Jewish commentators (Avicenna, Averroes, Maimonides) fused Greek philosophy with monotheistic theology — the problem of universals, faith and reason, the ontological and Five-Ways arguments, and natural law. Carries the ancient inheritance into the modern era.",
+      "level": "intermediate",
+      "prerequisites": ["phil.history-of-philosophy.aristotle"],
+      "readings": ["cambridge-companion-medieval-philosophy", "copleston-history-philosophy", "history-western-philosophy-russell"]
+    },
+    {
+      "id": "phil.history-of-philosophy.rationalists",
+      "name": "The Continental Rationalists: Descartes, Spinoza & Leibniz",
+      "description": "Reconstruct the rationalist program launched by Descartes' method of doubt and cogito and developed through Spinoza's substance monism and Leibniz's monadology and pre-established harmony — the appeal to innate ideas and reason as the road to certain knowledge against the new mechanical science.",
+      "level": "intermediate",
+      "prerequisites": ["phil.history-of-philosophy.medieval-scholastic"],
+      "readings": ["descartes-meditations", "cambridge-companion-early-modern", "kenny-new-history-western-philosophy"]
+    },
+    {
+      "id": "phil.history-of-philosophy.empiricists",
+      "name": "The British Empiricists: Locke, Berkeley & Hume",
+      "description": "Trace the empiricist alternative from Locke's rejection of innate ideas and the tabula rasa, through Berkeley's idealism, to Hume's skepticism about causation, induction, and the self — the claim that all knowledge derives from experience. Sets up the problems Kant sought to resolve.",
+      "level": "intermediate",
+      "prerequisites": ["phil.history-of-philosophy.rationalists"],
+      "readings": ["hume-enquiry-human-understanding", "cambridge-companion-early-modern", "mit-classics-western-philosophy"]
+    },
+    {
+      "id": "phil.history-of-philosophy.kant",
+      "name": "Kant & the Critical Turn",
+      "description": "Explain Kant's synthesis of rationalism and empiricism in the Critique of Pure Reason — the Copernican revolution, synthetic a priori knowledge, the forms of intuition and categories of understanding, the phenomena/noumena distinction, and transcendental idealism. The hinge on which all subsequent Western philosophy turns.",
+      "level": "advanced",
+      "prerequisites": ["phil.history-of-philosophy.empiricists"],
+      "readings": ["critique-pure-reason", "kenny-new-history-western-philosophy", "mit-classics-western-philosophy"]
+    },
+    {
+      "id": "phil.history-of-philosophy.nineteenth-century",
+      "name": "Nineteenth-Century Philosophy: Hegel, Marx, Mill & Nietzsche",
+      "description": "Map the reactions to Kant and the Enlightenment — Hegel's dialectic and absolute idealism, Marx's historical materialism, Mill's utilitarianism and liberalism, and Nietzsche's critique of morality and the death of God. Establishes the political, dialectical, and genealogical methods that shape the modern world.",
+      "level": "advanced",
+      "prerequisites": ["phil.history-of-philosophy.kant"],
+      "readings": ["hegel-phenomenology-spirit", "nietzsche-genealogy-morals", "history-western-philosophy-russell"]
+    },
+    {
+      "id": "phil.history-of-philosophy.continental-phenomenology-existentialism",
+      "name": "Phenomenology & Existentialism",
+      "description": "Follow the twentieth-century continental tradition from Husserl's phenomenological method through Heidegger's being-in-the-world to the existentialism of Sartre, de Beauvoir, and Camus — freedom, authenticity, situated embodiment, and the analysis of lived experience. One of the two great branches of contemporary philosophy.",
+      "level": "advanced",
+      "prerequisites": ["phil.history-of-philosophy.nineteenth-century"],
+      "readings": ["copleston-history-philosophy", "tarnas-passion-western-mind", "sep-ancient-philosophy"]
+    },
+    {
+      "id": "phil.history-of-philosophy.analytic-pragmatism",
+      "name": "The Analytic Tradition & Pragmatism",
+      "description": "Explain the linguistic and logical turn that founded analytic philosophy — Frege and Russell on logic and reference, the early and later Wittgenstein, logical positivism and its collapse, Quine's holism — alongside the American pragmatism of Peirce, James, and Dewey. The dominant frame for contemporary philosophy of mind, language, and science.",
+      "level": "advanced",
+      "prerequisites": ["phil.history-of-philosophy.kant"],
+      "readings": ["kenny-new-history-western-philosophy", "history-western-philosophy-russell", "sep-ancient-philosophy"]
+    },
+    {
+      "id": "phil.history-of-philosophy.tracing-a-problem-across-history",
+      "name": "Tracing a Philosophical Problem Across History",
+      "description": "Synthesize the full arc by following one perennial problem — the nature of knowledge, the mind-body relation, free will, or the good life — from its ancient formulation through its medieval, modern, and contemporary transformations, showing how each era reframes the question. The capstone that turns survey knowledge into usable intellectual history.",
+      "level": "expert",
+      "prerequisites": ["phil.history-of-philosophy.nineteenth-century", "phil.history-of-philosophy.continental-phenomenology-existentialism", "phil.history-of-philosophy.analytic-pragmatism"],
+      "readings": ["copleston-history-philosophy", "kenny-new-history-western-philosophy", "tarnas-passion-western-mind"]
+    }
+  ]
+}

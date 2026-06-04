@@ -1,0 +1,146 @@
+{
+  "id": "phys.thermo-stat-mech",
+  "name": "Thermodynamics & Statistical Mechanics",
+  "description": "The laws of thermodynamics, entropy and free energy, kinetic theory, and the statistical-mechanical foundation connecting microscopic states to macroscopic behavior via ensembles and partition functions.",
+  "sources": [
+    {
+      "slug": "schroeder-thermal",
+      "title": "An Introduction to Thermal Physics",
+      "type": "book",
+      "url": "https://www.oup.com/academic/product/an-introduction-to-thermal-physics-9780192895547",
+      "authors": "Daniel V. Schroeder"
+    },
+    {
+      "slug": "reif-statmech",
+      "title": "Fundamentals of Statistical and Thermal Physics",
+      "type": "book",
+      "url": "https://www.waveland.com/browse.php?t=384",
+      "authors": "Frederick Reif"
+    },
+    {
+      "slug": "pathria-statmech",
+      "title": "Statistical Mechanics (4th ed.)",
+      "type": "book",
+      "url": "https://www.elsevier.com/books/statistical-mechanics/pathria/978-0-08-102692-2",
+      "authors": "R. K. Pathria, Paul D. Beale"
+    },
+    {
+      "slug": "kardar-statmech",
+      "title": "8.333 Statistical Mechanics I (OCW)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/",
+      "authors": "Mehran Kardar / MIT OpenCourseWare"
+    },
+    {
+      "slug": "mit-844-statphys1",
+      "title": "8.044 Statistical Physics I (OCW)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/",
+      "authors": "MIT OpenCourseWare"
+    },
+    {
+      "slug": "callen-thermo",
+      "title": "Thermodynamics and an Introduction to Thermostatistics (2nd ed.)",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Thermodynamics+and+an+Introduction+to+Thermostatistics%2C+2nd+Edition-p-9780471862567",
+      "authors": "Herbert B. Callen"
+    },
+    {
+      "slug": "kardar-fields",
+      "title": "8.334 Statistical Mechanics II: Statistical Mechanics of Fields (OCW)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-mechanics-of-fields-spring-2014/",
+      "authors": "Mehran Kardar / MIT OpenCourseWare"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.thermo-stat-mech.laws-of-thermodynamics",
+      "name": "The Laws of Thermodynamics & Temperature",
+      "description": "State and apply the zeroth, first, second, and third laws; define temperature, internal energy, heat, and work; and analyze quasi-static and reversible processes for ideal gases and simple systems. Learner can track energy bookkeeping (dU = Q + W) and identify state functions versus path-dependent quantities.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["schroeder-thermal", "callen-thermo", "mit-844-statphys1"]
+    },
+    {
+      "id": "phys.thermo-stat-mech.equipartition-kinetic-ideal-gas",
+      "name": "Kinetic Theory & the Ideal Gas",
+      "description": "Derive the ideal-gas law and equipartition of energy from molecular motion, and obtain the Maxwell-Boltzmann speed distribution, mean free path, and transport coefficients (viscosity, diffusion, thermal conductivity). Learner can connect microscopic collisions to macroscopic pressure, temperature, and heat capacity.",
+      "level": "foundational",
+      "prerequisites": ["phys.thermo-stat-mech.laws-of-thermodynamics"],
+      "readings": ["schroeder-thermal", "reif-statmech", "mit-844-statphys1"]
+    },
+    {
+      "id": "phys.thermo-stat-mech.entropy-second-law",
+      "name": "Entropy & the Second Law",
+      "description": "Define entropy via the multiplicity of microstates (S = k ln Ω), derive temperature and pressure as derivatives of entropy, and apply the second law to determine the direction of spontaneous processes and the approach to equilibrium. Learner can compute entropy changes and explain irreversibility statistically.",
+      "level": "foundational",
+      "prerequisites": ["phys.thermo-stat-mech.laws-of-thermodynamics"],
+      "readings": ["schroeder-thermal", "reif-statmech", "callen-thermo"]
+    },
+    {
+      "id": "phys.thermo-stat-mech.thermodynamic-potentials-maxwell-relations",
+      "name": "Thermodynamic Potentials & Maxwell Relations",
+      "description": "Construct the Helmholtz, Gibbs, and grand potentials and enthalpy via Legendre transforms, derive the Maxwell relations, and use them to relate measurable quantities (heat capacities, compressibilities, expansion coefficients). Learner can select the appropriate potential for given control variables and compute response functions.",
+      "level": "intermediate",
+      "prerequisites": ["phys.thermo-stat-mech.entropy-second-law"],
+      "readings": ["callen-thermo", "schroeder-thermal", "reif-statmech"]
+    },
+    {
+      "id": "phys.thermo-stat-mech.engines-refrigerators",
+      "name": "Heat Engines, Refrigerators & Carnot Efficiency",
+      "description": "Analyze thermodynamic cycles (Carnot, Otto, Rankine, refrigeration), compute efficiencies and coefficients of performance, and bound them with the Carnot limit derived from the second law. Learner can evaluate real-world engine and cooling systems against ideal reversible benchmarks.",
+      "level": "intermediate",
+      "prerequisites": ["phys.thermo-stat-mech.entropy-second-law"],
+      "readings": ["schroeder-thermal", "callen-thermo"]
+    },
+    {
+      "id": "phys.thermo-stat-mech.phase-transitions-chemical-thermo",
+      "name": "Phase Transitions & Chemical Thermodynamics",
+      "description": "Use the chemical potential and Gibbs free energy to analyze phase coexistence, the Clausius-Clapeyron relation, the van der Waals gas, and chemical and dilute-solution equilibria. Learner can construct phase diagrams and determine equilibrium conditions for multicomponent and reacting systems.",
+      "level": "intermediate",
+      "prerequisites": ["phys.thermo-stat-mech.thermodynamic-potentials-maxwell-relations"],
+      "readings": ["schroeder-thermal", "callen-thermo", "pathria-statmech"]
+    },
+    {
+      "id": "phys.thermo-stat-mech.probability-statistical-foundations",
+      "name": "Probability & Statistical Foundations",
+      "description": "Apply random variables, probability densities, moments and cumulants, correlations, and the central limit theorem as the mathematical basis of statistical mechanics. Learner can characterize fluctuations and justify the sharpness of thermodynamic quantities in the large-N limit.",
+      "level": "intermediate",
+      "prerequisites": ["phys.thermo-stat-mech.entropy-second-law"],
+      "readings": ["kardar-statmech", "reif-statmech", "mit-844-statphys1"]
+    },
+    {
+      "id": "phys.thermo-stat-mech.statistical-ensembles",
+      "name": "Statistical Ensembles",
+      "description": "Formulate the microcanonical, canonical, and grand canonical ensembles from the postulate of equal a priori probabilities, relate each to its thermodynamic potential, and choose the appropriate ensemble for fixed-energy, fixed-temperature, or open systems. Learner can establish ensemble equivalence in the thermodynamic limit.",
+      "level": "advanced",
+      "prerequisites": ["phys.thermo-stat-mech.probability-statistical-foundations", "phys.thermo-stat-mech.thermodynamic-potentials-maxwell-relations"],
+      "readings": ["kardar-statmech", "pathria-statmech", "reif-statmech"]
+    },
+    {
+      "id": "phys.thermo-stat-mech.partition-function-boltzmann",
+      "name": "Partition Functions & Boltzmann Statistics",
+      "description": "Compute the canonical partition function for translational, rotational, vibrational, and magnetic degrees of freedom, and derive all thermodynamic quantities (free energy, entropy, heat capacity, magnetization) from it. Learner can model paramagnets, polyatomic gases, and two-state systems from first principles.",
+      "level": "advanced",
+      "prerequisites": ["phys.thermo-stat-mech.statistical-ensembles"],
+      "readings": ["schroeder-thermal", "pathria-statmech", "reif-statmech"]
+    },
+    {
+      "id": "phys.thermo-stat-mech.quantum-statistics-ideal-gases",
+      "name": "Quantum Statistics & Ideal Quantum Gases",
+      "description": "Derive Fermi-Dirac and Bose-Einstein distributions, and apply them to the degenerate Fermi gas (electrons in metals, white dwarfs), blackbody radiation, the Debye model of solids, and Bose-Einstein condensation. Learner can predict heat capacities and equations of state where quantum statistics dominate.",
+      "level": "advanced",
+      "prerequisites": ["phys.thermo-stat-mech.partition-function-boltzmann", "phys.quantum-mechanics"],
+      "readings": ["schroeder-thermal", "pathria-statmech", "kardar-statmech"]
+    },
+    {
+      "id": "phys.thermo-stat-mech.interacting-systems-critical-phenomena",
+      "name": "Interacting Systems & Critical Phenomena",
+      "description": "Treat non-ideal systems via virial and cluster expansions, mean-field theory of the Ising model and liquid-vapor condensation, and the scaling, universality, and critical exponents of continuous phase transitions. Learner can analyze cooperative behavior and the breakdown of mean-field theory near criticality.",
+      "level": "expert",
+      "prerequisites": ["phys.thermo-stat-mech.partition-function-boltzmann", "phys.thermo-stat-mech.phase-transitions-chemical-thermo"],
+      "readings": ["kardar-statmech", "pathria-statmech", "kardar-fields"]
+    }
+  ]
+}

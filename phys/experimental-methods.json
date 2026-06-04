@@ -1,0 +1,169 @@
+{
+  "id": "phys.experimental-methods",
+  "name": "Experimental Methods & Measurement",
+  "description": "The craft of experimental physics: measurement and instrumentation, signal acquisition, error analysis and uncertainty propagation, and statistical inference from experimental data.",
+  "sources": [
+    {
+      "slug": "taylor-error",
+      "title": "An Introduction to Error Analysis (2nd ed.)",
+      "type": "book",
+      "url": "https://uscibooks.aip.org/books/an-introduction-to-error-analysis-2nd-edition/",
+      "authors": "John R. Taylor"
+    },
+    {
+      "slug": "bevington-data",
+      "title": "Data Reduction and Error Analysis for the Physical Sciences (3rd ed.)",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/data-reduction-error-analysis-physical-sciences-bevington-robinson.html",
+      "authors": "Philip R. Bevington, D. Keith Robinson"
+    },
+    {
+      "slug": "mit-junior-lab",
+      "title": "8.13-8.14 Experimental Physics (Junior Lab, OCW)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/",
+      "authors": "MIT OpenCourseWare"
+    },
+    {
+      "slug": "hughes-hase-measurements",
+      "title": "Measurements and their Uncertainties: A Practical Guide to Modern Error Analysis",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/measurements-and-their-uncertainties-9780199566334",
+      "authors": "Ifan G. Hughes, Thomas P. A. Hase"
+    },
+    {
+      "slug": "gum-uncertainty",
+      "title": "Evaluation of Measurement Data — Guide to the Expression of Uncertainty in Measurement (JCGM 100, GUM)",
+      "type": "docs",
+      "url": "https://www.bipm.org/en/committees/jc/jcgm/publication/guide-evaluation-measurement-data-guide-expression-uncertainty-measurement",
+      "authors": "Joint Committee for Guides in Metrology (BIPM/JCGM)"
+    },
+    {
+      "slug": "horowitz-hill-aoe",
+      "title": "The Art of Electronics (3rd ed.)",
+      "type": "book",
+      "url": "https://artofelectronics.net/",
+      "authors": "Paul Horowitz, Winfield Hill"
+    },
+    {
+      "slug": "cowan-statistics",
+      "title": "Statistical Data Analysis",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/statistical-data-analysis-9780198501565",
+      "authors": "Glen Cowan"
+    },
+    {
+      "slug": "pdg-statistics-review",
+      "title": "Review of Particle Physics — Statistics & Probability Reviews",
+      "type": "docs",
+      "url": "https://pdg.lbl.gov/2024/reviews/contents_sports.html",
+      "authors": "Particle Data Group"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.experimental-methods.measurement-significant-figures",
+      "name": "Measurement, Significant Figures & Reporting Uncertainty",
+      "description": "Read instruments correctly, distinguish precision from accuracy, and report a measured value with its uncertainty and units using appropriate significant figures and rounding conventions. Learner can state a result as best estimate ± uncertainty and interpret what that interval means.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["taylor-error", "hughes-hase-measurements"]
+    },
+    {
+      "id": "phys.experimental-methods.error-sources-systematic-random",
+      "name": "Sources of Error: Random vs. Systematic",
+      "description": "Classify experimental errors as random or systematic, identify common systematic effects (calibration offsets, zero errors, parallax, drift, loading) and devise strategies (repetition, randomization, control measurements, calibration against standards) to reduce or quantify them. Learner can audit a measurement chain for hidden biases.",
+      "level": "foundational",
+      "prerequisites": ["phys.experimental-methods.measurement-significant-figures"],
+      "readings": ["taylor-error", "mit-junior-lab", "hughes-hase-measurements"]
+    },
+    {
+      "id": "phys.experimental-methods.propagation-of-uncertainty",
+      "name": "Propagation of Uncertainty",
+      "description": "Propagate independent and correlated uncertainties through arbitrary functions using the partial-derivative (linearized) formula, the covariance matrix, and simple sum/product rules. Learner can compute the uncertainty of a derived quantity and identify which input dominates the error budget.",
+      "level": "foundational",
+      "prerequisites": ["phys.experimental-methods.error-sources-systematic-random"],
+      "readings": ["taylor-error", "bevington-data", "hughes-hase-measurements"]
+    },
+    {
+      "id": "phys.experimental-methods.probability-distributions",
+      "name": "Probability Distributions for Experiments",
+      "description": "Apply the probability distributions central to measurement — Gaussian (normal), binomial, and Poisson — including their means, variances, and the role of the central limit theorem in justifying the Gaussian. Learner can choose the correct distribution for counting, proportion, and continuous-measurement data.",
+      "level": "intermediate",
+      "prerequisites": ["phys.experimental-methods.propagation-of-uncertainty"],
+      "readings": ["bevington-data", "taylor-error", "cowan-statistics"]
+    },
+    {
+      "id": "phys.experimental-methods.statistical-analysis-mean-variance",
+      "name": "Statistical Analysis of Repeated Measurements",
+      "description": "Estimate the mean, standard deviation, and standard error of the mean from repeated measurements; justify the sample mean as the best estimate; and apply weighted means to combine measurements of differing precision. Learner can quantify random uncertainty from a data set and decide how many repetitions are worthwhile.",
+      "level": "intermediate",
+      "prerequisites": ["phys.experimental-methods.probability-distributions"],
+      "readings": ["taylor-error", "bevington-data", "mit-junior-lab"]
+    },
+    {
+      "id": "phys.experimental-methods.confidence-hypothesis-testing",
+      "name": "Confidence Intervals & Hypothesis Testing",
+      "description": "Construct confidence intervals, perform significance tests (t-test, chi-square goodness-of-fit, p-values), and reason about consistency between a measurement and a prediction or between independent results. Learner can decide whether a discrepancy is statistically significant and report a result with a stated confidence level.",
+      "level": "intermediate",
+      "prerequisites": ["phys.experimental-methods.statistical-analysis-mean-variance"],
+      "readings": ["taylor-error", "cowan-statistics", "pdg-statistics-review"]
+    },
+    {
+      "id": "phys.experimental-methods.least-squares-fitting",
+      "name": "Least-Squares Fitting & Regression",
+      "description": "Fit straight lines, polynomials, and arbitrary nonlinear models to data by minimizing chi-square, extract parameter estimates with their uncertainties and covariances, and assess fit quality via residuals and reduced chi-square. Learner can perform weighted and unweighted fits and judge whether a model is adequate.",
+      "level": "advanced",
+      "prerequisites": ["phys.experimental-methods.confidence-hypothesis-testing"],
+      "readings": ["bevington-data", "taylor-error", "hughes-hase-measurements"]
+    },
+    {
+      "id": "phys.experimental-methods.maximum-likelihood",
+      "name": "Maximum-Likelihood Estimation",
+      "description": "Formulate the likelihood function for a measurement model, obtain maximum-likelihood parameter estimates and their uncertainties, and understand the connection between least squares and maximum likelihood under Gaussian errors. Learner can apply ML methods to non-Gaussian (e.g. Poisson-distributed counting) data where least squares fails.",
+      "level": "advanced",
+      "prerequisites": ["phys.experimental-methods.least-squares-fitting"],
+      "readings": ["bevington-data", "cowan-statistics", "pdg-statistics-review"]
+    },
+    {
+      "id": "phys.experimental-methods.monte-carlo-error-estimation",
+      "name": "Monte Carlo & Resampling for Uncertainty",
+      "description": "Use Monte Carlo simulation, the bootstrap, and pseudo-experiments to propagate uncertainties through nonlinear analyses, estimate confidence intervals, and validate fit procedures where analytic error formulas break down. Learner can build a toy-data study to characterize the bias and variance of an estimator.",
+      "level": "advanced",
+      "prerequisites": ["phys.experimental-methods.maximum-likelihood", "phys.computational-physics"],
+      "readings": ["bevington-data", "cowan-statistics"]
+    },
+    {
+      "id": "phys.experimental-methods.instrumentation-signal-acquisition",
+      "name": "Instrumentation & Signal Acquisition",
+      "description": "Select and operate laboratory instruments (oscilloscopes, multimeters, function generators, ADCs/DAQ), manage transducers and sensor calibration, and understand sampling, quantization, aliasing, grounding, and signal conditioning. Learner can design a measurement chain from physical quantity to recorded digital data with known transfer characteristics.",
+      "level": "advanced",
+      "prerequisites": ["phys.experimental-methods.error-sources-systematic-random", "phys.electromagnetism"],
+      "readings": ["horowitz-hill-aoe", "mit-junior-lab"]
+    },
+    {
+      "id": "phys.experimental-methods.noise-signal-extraction",
+      "name": "Noise & Signal Extraction",
+      "description": "Characterize fundamental noise sources (Johnson-Nyquist, shot, 1/f), compute signal-to-noise ratio, and apply techniques such as averaging, filtering, lock-in detection, and boxcar integration to recover small signals from noise. Learner can estimate the noise floor of a measurement and choose a technique to improve SNR.",
+      "level": "expert",
+      "prerequisites": ["phys.experimental-methods.instrumentation-signal-acquisition", "phys.experimental-methods.probability-distributions", "phys.thermo-stat-mech"],
+      "readings": ["horowitz-hill-aoe", "mit-junior-lab"]
+    },
+    {
+      "id": "phys.experimental-methods.metrology-calibration-traceability",
+      "name": "Metrology, Calibration & Traceability",
+      "description": "Apply the GUM framework to build a complete uncertainty budget combining Type A (statistical) and Type B (systematic/judgment) components, propagate to a combined and expanded uncertainty with coverage factor, and tie measurements to SI standards through calibration and traceability. Learner can produce a defensible, standards-compliant uncertainty statement for a reported measurement.",
+      "level": "expert",
+      "prerequisites": ["phys.experimental-methods.propagation-of-uncertainty", "phys.experimental-methods.confidence-hypothesis-testing"],
+      "readings": ["gum-uncertainty", "hughes-hase-measurements", "taylor-error"]
+    },
+    {
+      "id": "phys.experimental-methods.experimental-design-reporting",
+      "name": "Experimental Design, Notebooks & Scientific Reporting",
+      "description": "Plan an experiment to isolate the quantity of interest and control confounds, keep a rigorous lab notebook, and communicate methods, data, uncertainties, and conclusions in written reports and oral presentations to professional standards. Learner can design a reproducible experiment and defend its results and error analysis to a critical audience.",
+      "level": "expert",
+      "prerequisites": ["phys.experimental-methods.least-squares-fitting", "phys.experimental-methods.metrology-calibration-traceability"],
+      "readings": ["mit-junior-lab", "hughes-hase-measurements"]
+    }
+  ]
+}

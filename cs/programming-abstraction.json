@@ -1,0 +1,155 @@
+{
+  "id": "cs.programming-abstraction",
+  "name": "Programming Foundations & Abstraction",
+  "description": "Computational thinking and the principles of program structure — recursion, abstraction, higher-order procedures, data abstraction, and functional vs. imperative styles — taught as concepts rather than as a specific industrial toolchain (CMU 15-150, MIT/SICP, Cambridge Foundations of CS).",
+  "sources": [
+    {
+      "slug": "sicp",
+      "title": "Structure and Interpretation of Computer Programs (2nd ed.)",
+      "authors": "Harold Abelson, Gerald Jay Sussman, Julie Sussman",
+      "type": "book",
+      "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html"
+    },
+    {
+      "slug": "felleisen-htdp",
+      "title": "How to Design Programs (2nd ed.)",
+      "authors": "Matthias Felleisen, Robert Bruce Findler, Matthew Flatt, Shriram Krishnamurthi",
+      "type": "book",
+      "url": "https://htdp.org/"
+    },
+    {
+      "slug": "paulson-mlworking",
+      "title": "ML for the Working Programmer (2nd ed.)",
+      "authors": "Lawrence C. Paulson",
+      "type": "book",
+      "url": "https://www.cl.cam.ac.uk/~lp15/MLbook/"
+    },
+    {
+      "slug": "cmu-15150",
+      "title": "CMU 15-150: Principles of Functional Programming",
+      "authors": "Robert Harper, Michael Erdmann, Stephen Brookes et al.",
+      "type": "course",
+      "url": "https://www.cs.cmu.edu/~15150/"
+    },
+    {
+      "slug": "cambridge-foundscs",
+      "title": "Cambridge Foundations of Computer Science (Tripos Part IA)",
+      "authors": "Lawrence C. Paulson, Anil Madhavapeddy",
+      "type": "lectures",
+      "url": "https://www.cl.cam.ac.uk/teaching/2223/FoundsCS/"
+    },
+    {
+      "slug": "mit-6001-ocw",
+      "title": "MIT 6.001: Structure and Interpretation of Computer Programs (OpenCourseWare)",
+      "authors": "Harold Abelson, Gerald Jay Sussman et al.",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.programming-abstraction.expressions-evaluation-models",
+      "name": "Expressions, Naming & Evaluation Models",
+      "description": "Read and write programs as compositions of expressions, bind names in environments, and trace how a program runs using an explicit evaluation model — the substitution model for pure code and environment frames once state appears. Predict the value and order of evaluation of an expression rather than guessing at runtime behavior.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["sicp", "felleisen-htdp", "mit-6001-ocw"]
+    },
+    {
+      "id": "cs.programming-abstraction.procedural-abstraction-design",
+      "name": "Procedural Abstraction & the Design Recipe",
+      "description": "Decompose a problem into named procedures that hide their implementation behind a clear contract, and design each procedure systematically — analyzing the data, writing a signature and purpose statement, drafting examples and tests, and only then filling in the body. Treat procedures as black-box abstractions that can be reused and reasoned about independently.",
+      "level": "foundational",
+      "prerequisites": ["cs.programming-abstraction.expressions-evaluation-models"],
+      "readings": ["felleisen-htdp", "sicp", "cambridge-foundscs"]
+    },
+    {
+      "id": "cs.programming-abstraction.recursion-iteration-processes",
+      "name": "Recursion, Iteration & the Processes They Generate",
+      "description": "Express computations recursively over naturals and over recursively-defined data, distinguish the linear-recursive, linear-iterative (tail-recursive), and tree-recursive processes a procedure generates, and convert between recursion and iteration using accumulators. Anticipate the time and space a recursive process consumes from the shape of its recursion.",
+      "level": "foundational",
+      "prerequisites": ["cs.programming-abstraction.procedural-abstraction-design", "cs.discrete-foundations.induction-recursion"],
+      "readings": ["sicp", "cambridge-foundscs", "felleisen-htdp"]
+    },
+    {
+      "id": "cs.programming-abstraction.higher-order-procedures",
+      "name": "Higher-Order Procedures & Functions as Values",
+      "description": "Treat procedures as first-class values — passing them as arguments, returning them as results, and building them with lambda and closures — to capture common patterns as combinators such as map, filter, fold/reduce, and function composition. Replace repeated code structure with parameterized general methods.",
+      "level": "intermediate",
+      "prerequisites": ["cs.programming-abstraction.recursion-iteration-processes"],
+      "readings": ["sicp", "paulson-mlworking", "cmu-15150"]
+    },
+    {
+      "id": "cs.programming-abstraction.data-abstraction-barriers",
+      "name": "Data Abstraction & Abstraction Barriers",
+      "description": "Define compound data through constructors and selectors and program against that interface so that representation choices stay behind an abstraction barrier, using the closure property to build hierarchical structures like lists and trees. Separate the meaning of data from how it is stored, so representations can change without breaking clients.",
+      "level": "intermediate",
+      "prerequisites": ["cs.programming-abstraction.higher-order-procedures"],
+      "readings": ["sicp", "felleisen-htdp", "mit-6001-ocw"]
+    },
+    {
+      "id": "cs.programming-abstraction.algebraic-types-pattern-matching",
+      "name": "Algebraic Data Types & Pattern Matching",
+      "description": "Model data with sum-and-product (algebraic) datatypes — enumerations, records, options, and recursive variants such as lists and trees — and consume them with exhaustive pattern matching and case analysis. Let the data definition drive the structure of the code that processes it, including traversal of trees and other recursive structures.",
+      "level": "intermediate",
+      "prerequisites": ["cs.programming-abstraction.data-abstraction-barriers"],
+      "readings": ["paulson-mlworking", "cmu-15150", "cambridge-foundscs"]
+    },
+    {
+      "id": "cs.programming-abstraction.types-polymorphism-inference",
+      "name": "Static Types, Polymorphism & Type Inference",
+      "description": "Use a statically typed functional language to write parametrically polymorphic functions whose types are checked (and often inferred) before execution, reading inferred types as machine-verified specifications. Exploit the type system to rule out whole classes of faults and to guide the shape of a program.",
+      "level": "intermediate",
+      "prerequisites": ["cs.programming-abstraction.algebraic-types-pattern-matching"],
+      "readings": ["paulson-mlworking", "cmu-15150"]
+    },
+    {
+      "id": "cs.programming-abstraction.cost-analysis-work-span",
+      "name": "Cost Analysis: Work, Span & Recurrences",
+      "description": "Derive cost recurrences from recursive functional programs and solve them to bound asymptotic running time, distinguishing sequential cost (work) from the critical-path cost (span) that limits parallel speedup. Reason about the efficiency of a program directly from its recursive structure rather than from empirical timing.",
+      "level": "intermediate",
+      "prerequisites": ["cs.programming-abstraction.recursion-iteration-processes", "cs.discrete-foundations.asymptotics-recurrences"],
+      "readings": ["cmu-15150", "cambridge-foundscs", "sicp"]
+    },
+    {
+      "id": "cs.programming-abstraction.specification-correctness-reasoning",
+      "name": "Specification & Correctness Reasoning",
+      "description": "Write precise specifications for functions and prove that implementations meet them using equational reasoning and structural/mathematical induction over the relevant datatype. Establish program correctness by proof rather than by testing alone, exploiting referential transparency in the pure functional setting.",
+      "level": "advanced",
+      "prerequisites": ["cs.programming-abstraction.algebraic-types-pattern-matching", "cs.programming-abstraction.cost-analysis-work-span"],
+      "readings": ["cmu-15150", "paulson-mlworking"]
+    },
+    {
+      "id": "cs.programming-abstraction.state-mutation-environment-model",
+      "name": "State, Mutation & the Environment Model",
+      "description": "Introduce assignment, mutable data, and local state, and reason about the resulting programs with the environment model of evaluation, weighing the modeling power of objects against the loss of referential transparency and the bugs that aliasing and ordering introduce. Understand precisely what changes when a language stops being purely functional.",
+      "level": "advanced",
+      "prerequisites": ["cs.programming-abstraction.data-abstraction-barriers", "cs.programming-abstraction.specification-correctness-reasoning"],
+      "readings": ["sicp", "paulson-mlworking", "cambridge-foundscs"]
+    },
+    {
+      "id": "cs.programming-abstraction.lazy-evaluation-streams",
+      "name": "Lazy Evaluation & Streams",
+      "description": "Use delayed evaluation to build streams and other infinite or on-demand data structures, distinguishing normal-order/call-by-need from applicative-order evaluation and exploiting laziness to decouple the producer of data from its consumer. Express signal-processing-style pipelines and unbounded sequences without explicit state.",
+      "level": "advanced",
+      "prerequisites": ["cs.programming-abstraction.higher-order-procedures", "cs.programming-abstraction.state-mutation-environment-model"],
+      "readings": ["sicp", "cambridge-foundscs", "paulson-mlworking"]
+    },
+    {
+      "id": "cs.programming-abstraction.modularity-modules-signatures",
+      "name": "Modular Programming: Modules, Signatures & Functors",
+      "description": "Structure large programs as modules with explicit interfaces (signatures), hiding implementation behind abstract types and parameterizing modules over other modules with functors to compose reusable, independently-checkable components. Design clear boundaries that let parts of a system evolve and be reasoned about separately.",
+      "level": "advanced",
+      "prerequisites": ["cs.programming-abstraction.types-polymorphism-inference", "cs.programming-abstraction.data-abstraction-barriers"],
+      "readings": ["paulson-mlworking", "cmu-15150", "sicp"]
+    },
+    {
+      "id": "cs.programming-abstraction.metalinguistic-abstraction-interpreters",
+      "name": "Metalinguistic Abstraction & Interpreters",
+      "description": "Build an interpreter — a metacircular evaluator — that reads, represents, and evaluates programs of a small language, and use it to explore design choices such as lazy vs. eager evaluation and nondeterministic or logic-style search. Treat programming languages themselves as objects of design, the highest form of abstraction in this subdomain.",
+      "level": "expert",
+      "prerequisites": ["cs.programming-abstraction.state-mutation-environment-model", "cs.programming-abstraction.lazy-evaluation-streams"],
+      "readings": ["sicp", "mit-6001-ocw"]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "id": "swe.concurrent-programming",
+  "name": "Concurrent & Parallel Programming",
+  "description": "Writing correct concurrent code as an application developer in mainstream languages: thread-safe class design, executors and futures, message passing and actors, async/await, language-enforced data-race freedom, and testing nondeterministic code. The hardware and theory of concurrency — lock implementations (Peterson, test-and-set), semaphores as a primitive, classic synchronization problems, memory consistency models, lock-free and concurrent data structures, parallel-decomposition scaling theory (Amdahl/Gustafson), and consensus — live in the Systems subdomain sys.concurrency-parallelism, which this subdomain treats as a prerequisite and a reference rather than re-teaching.",
+  "sources": [
+    {
+      "slug": "java-concurrency-in-practice",
+      "title": "Java Concurrency in Practice",
+      "authors": "Brian Goetz, Tim Peierls, Joshua Bloch, Joseph Bowbeer, David Holmes, Doug Lea",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/java-concurrency-in/0321349601/"
+    },
+    {
+      "slug": "art-of-multiprocessor-programming",
+      "title": "The Art of Multiprocessor Programming (2nd ed.)",
+      "authors": "Maurice Herlihy, Nir Shavit, Victor Luchangco, Michael Spear",
+      "type": "book",
+      "url": "https://www.elsevier.com/books/the-art-of-multiprocessor-programming/herlihy/978-0-12-415950-1"
+    },
+    {
+      "slug": "cmu-17214-concurrency",
+      "title": "CMU 17-214: Concurrency lectures",
+      "authors": "Carnegie Mellon University",
+      "type": "lectures",
+      "url": "https://cmu-17-214.github.io/"
+    },
+    {
+      "slug": "mit-6031-concurrency",
+      "title": "MIT 6.031 Software Construction: Concurrency, Thread Safety & Message-Passing readings",
+      "authors": "MIT EECS (Rob Miller, Max Goldman)",
+      "type": "course",
+      "url": "https://web.mit.edu/6.031/www/fa20/classes/19-concurrency/"
+    },
+    {
+      "slug": "rust-book-concurrency",
+      "title": "The Rust Programming Language, Ch. 16: Fearless Concurrency",
+      "authors": "Steve Klabnik, Carol Nichols",
+      "type": "book",
+      "url": "https://doc.rust-lang.org/book/ch16-00-concurrency.html"
+    },
+    {
+      "slug": "rust-async-book",
+      "title": "Asynchronous Programming in Rust",
+      "authors": "The Rust Project Developers",
+      "type": "docs",
+      "url": "https://rust-lang.github.io/async-book/"
+    },
+    {
+      "slug": "rayon-data-parallelism",
+      "title": "Rayon: Data Parallelism in Rust (project documentation)",
+      "authors": "Niko Matsakis, Josh Stone, and Rayon contributors",
+      "type": "docs",
+      "url": "https://github.com/rayon-rs/rayon"
+    },
+    {
+      "slug": "go-race-detector",
+      "title": "Data Race Detector (Go) and ThreadSanitizer manual",
+      "authors": "The Go Authors; google/sanitizers",
+      "type": "docs",
+      "url": "https://go.dev/doc/articles/race_detector"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.concurrent-programming.threads-and-models",
+      "name": "Concurrency Models for Application Developers",
+      "description": "Explain why applications run concurrently (responsiveness, throughput, I/O overlap, multicore use) and distinguish the models a developer chooses between: shared-memory threads versus message passing, processes versus threads, and true parallelism versus interleaved concurrency. Create, start, and join threads using a mainstream language's standard library.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": [
+        "java-concurrency-in-practice",
+        "mit-6031-concurrency",
+        "cmu-17214-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.shared-state-hazards",
+      "name": "Shared Mutable State & Race Conditions",
+      "description": "Identify the root cause of concurrency bugs in application code: interleaved access to shared mutable state. Recognize data races, check-then-act / read-modify-write races, and atomicity violations, and reason about why even a single counter increment is not atomic. (The lower-level lock and primitive internals that fix these are owned by sys.concurrency-parallelism; here the focus is spotting the hazard in real code.)",
+      "level": "foundational",
+      "prerequisites": [
+        "swe.concurrent-programming.threads-and-models"
+      ],
+      "readings": [
+        "java-concurrency-in-practice",
+        "mit-6031-concurrency",
+        "cmu-17214-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.thread-safe-classes",
+      "name": "Designing Thread-Safe Classes",
+      "description": "Make a class correct under concurrent access by guarding its representation: identify the invariants and the state they cover, protect compound actions with a consistent lock (intrinsic/synchronized or an explicit lock as a tool), and reason about lock granularity and a documented thread-safety policy. Builds on the mechanics of mutual exclusion taught in sys.concurrency-parallelism rather than re-deriving lock internals.",
+      "level": "intermediate",
+      "prerequisites": [
+        "swe.concurrent-programming.shared-state-hazards",
+        "sys.concurrency-parallelism"
+      ],
+      "readings": [
+        "java-concurrency-in-practice",
+        "mit-6031-concurrency",
+        "cmu-17214-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.sharing-composing-objects",
+      "name": "Confinement, Immutability & Safe Publication",
+      "description": "Achieve thread safety by structuring state rather than only adding locks: thread and stack confinement, immutability and effectively-immutable objects, safe publication of shared references, and delegating thread safety to thread-safe building blocks (concurrent collections, synchronizers) when composing larger objects.",
+      "level": "intermediate",
+      "prerequisites": [
+        "swe.concurrent-programming.thread-safe-classes"
+      ],
+      "readings": [
+        "java-concurrency-in-practice",
+        "cmu-17214-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.task-execution-pools",
+      "name": "Task Execution: Thread Pools, Executors & Futures",
+      "description": "Structure concurrent applications around tasks instead of raw threads: submit work to executors and thread pools, retrieve and compose results with futures/promises, and handle cancellation, timeouts, and graceful shutdown. Reason about pool sizing and the cost of unbounded thread creation.",
+      "level": "intermediate",
+      "prerequisites": [
+        "swe.concurrent-programming.sharing-composing-objects"
+      ],
+      "readings": [
+        "java-concurrency-in-practice",
+        "cmu-17214-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.guarded-waiting-coordination",
+      "name": "Guarded Waiting & Producer-Consumer Coordination",
+      "description": "Coordinate application threads that must wait for state changes, not just exclusive access: use blocking queues and high-level synchronizers (latches, barriers, semaphores from the standard library) and the guarded-wait idiom to build producer-consumer pipelines, avoiding lost and spurious wakeups. The primitive-level theory of condition variables and semaphores is owned by sys.concurrency-parallelism; here they are applied as ready-made building blocks.",
+      "level": "intermediate",
+      "prerequisites": [
+        "swe.concurrent-programming.task-execution-pools"
+      ],
+      "readings": [
+        "java-concurrency-in-practice",
+        "mit-6031-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.deadlock-liveness",
+      "name": "Avoiding Deadlock & Liveness Hazards in Applications",
+      "description": "Diagnose and prevent liveness failures in application code: deadlock from inconsistent lock ordering, plus livelock, starvation, and priority inversion. Apply a global lock-ordering discipline, lock timeouts, and open-call patterns to avoid deadlock, and recognize a dining-philosophers structure in real services. The formal Coffman-condition treatment is shared with sys.concurrency-parallelism.",
+      "level": "advanced",
+      "prerequisites": [
+        "swe.concurrent-programming.guarded-waiting-coordination"
+      ],
+      "readings": [
+        "java-concurrency-in-practice",
+        "cmu-17214-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.parallel-decomposition-libraries",
+      "name": "Application-Level Parallelism for Speedup",
+      "description": "Structure CPU-bound work for parallel speedup using library-provided parallelism: data and task decomposition via parallel streams, Rayon parallel iterators, fork-join / work-stealing pools, and structured parallelism, plus sizing compute pools to available cores. Apply Amdahl's/Gustafson's-law reasoning to judge expected speedup — the underlying scaling theory and decomposition taxonomy are owned by sys.concurrency-parallelism.parallel-decomposition-scaling.",
+      "level": "advanced",
+      "prerequisites": [
+        "swe.concurrent-programming.task-execution-pools",
+        "sys.concurrency-parallelism"
+      ],
+      "readings": [
+        "java-concurrency-in-practice",
+        "rayon-data-parallelism",
+        "cmu-17214-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.message-passing-actors",
+      "name": "Message Passing, Channels & the Actor Model",
+      "description": "Avoid shared-mutable-state bugs by communicating instead of sharing memory: design around channels/queues, CSP-style message passing, and actors that own private state and exchange asynchronous messages. Reason about message-passing deadlock from full or unconsumed buffers and apply ownership-transfer patterns.",
+      "level": "advanced",
+      "prerequisites": [
+        "swe.concurrent-programming.task-execution-pools"
+      ],
+      "readings": [
+        "mit-6031-concurrency",
+        "rust-book-concurrency",
+        "cmu-17214-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.async-await",
+      "name": "Asynchronous Programming & Async/Await",
+      "description": "Write non-blocking, I/O-bound concurrent code using futures, event loops, and async/await: compose asynchronous operations, understand cooperative scheduling versus OS-thread parallelism, and avoid blocking-the-event-loop and function-coloring pitfalls.",
+      "level": "advanced",
+      "prerequisites": [
+        "swe.concurrent-programming.task-execution-pools"
+      ],
+      "readings": [
+        "rust-async-book",
+        "cmu-17214-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.language-safe-concurrency",
+      "name": "Language-Enforced Safe Concurrency",
+      "description": "Leverage a language's type and ownership system to turn concurrency errors into compile-time errors: Rust's ownership, borrowing, and Send/Sync traits for data-race freedom, and analogous discipline (e.g., effectively-immutable shared data) in other languages. Choose shared-state versus message-passing models idiomatically per language.",
+      "level": "advanced",
+      "prerequisites": [
+        "swe.concurrent-programming.message-passing-actors"
+      ],
+      "readings": [
+        "rust-book-concurrency"
+      ]
+    },
+    {
+      "id": "swe.concurrent-programming.testing-concurrent-code",
+      "name": "Testing & Debugging Concurrent Programs",
+      "description": "Find and reproduce nondeterministic concurrency bugs: stress testing to widen interleaving coverage, running code under dynamic race detectors (Go's -race / ThreadSanitizer), and reasoning about why ordinary unit tests miss heisenbugs. Make concurrent code more testable and turn intermittent failures into reproducible ones.",
+      "level": "advanced",
+      "prerequisites": [
+        "swe.concurrent-programming.deadlock-liveness",
+        "swe.testing-quality"
+      ],
+      "readings": [
+        "java-concurrency-in-practice",
+        "go-race-detector"
+      ]
+    }
+  ]
+}

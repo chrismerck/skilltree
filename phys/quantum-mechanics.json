@@ -1,0 +1,155 @@
+{
+  "id": "phys.quantum-mechanics",
+  "name": "Quantum Mechanics",
+  "description": "The Schrödinger equation, Hilbert-space formalism and operators, spin and angular momentum, perturbation theory, and identical particles — from one-dimensional systems to multi-particle quantum theory.",
+  "sources": [
+    {
+      "slug": "griffiths-qm",
+      "title": "Introduction to Quantum Mechanics (3rd ed.)",
+      "authors": "David J. Griffiths, Darrell F. Schroeter",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/introduction-to-quantum-mechanics/"
+    },
+    {
+      "slug": "sakurai",
+      "title": "Modern Quantum Mechanics (3rd ed.)",
+      "authors": "J. J. Sakurai, Jim Napolitano",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/modern-quantum-mechanics/"
+    },
+    {
+      "slug": "shankar-qm",
+      "title": "Principles of Quantum Mechanics (2nd ed.)",
+      "authors": "R. Shankar",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-0576-8"
+    },
+    {
+      "slug": "feynman-vol3",
+      "title": "The Feynman Lectures on Physics, Vol. III",
+      "authors": "Richard P. Feynman, Robert B. Leighton, Matthew Sands",
+      "type": "lectures",
+      "url": "https://www.feynmanlectures.caltech.edu/III_toc.html"
+    },
+    {
+      "slug": "mit-8-04",
+      "title": "MIT 8.04 Quantum Physics I (OpenCourseWare)",
+      "authors": "Barton Zwiebach",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/"
+    },
+    {
+      "slug": "zwiebach-mqm",
+      "title": "Mastering Quantum Mechanics: Essentials, Theory, and Applications",
+      "authors": "Barton Zwiebach",
+      "type": "book",
+      "url": "https://mitpress.mit.edu/9780262046138/mastering-quantum-mechanics/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.quantum-mechanics.wavefunction-schrodinger-equation",
+      "name": "Wave Function & the Schrödinger Equation",
+      "description": "Interpret the wave function as a probability amplitude — normalization, expectation values, and the position-momentum relationship — and set up the time-dependent Schrödinger equation as the governing equation of motion. The learner can compute probabilities and average values for a given state and explain the statistical interpretation.",
+      "level": "foundational",
+      "prerequisites": ["phys.oscillations-waves-optics", "math"],
+      "readings": ["griffiths-qm", "mit-8-04", "feynman-vol3"]
+    },
+    {
+      "id": "phys.quantum-mechanics.time-independent-1d-systems",
+      "name": "Time-Independent Schrödinger Equation & 1D Systems",
+      "description": "Separate variables to obtain stationary states and solve the time-independent Schrödinger equation for canonical one-dimensional potentials: infinite and finite square wells, the harmonic oscillator (analytic and ladder-operator methods), the free particle and wave packets, and delta-function potentials. The learner can find energy spectra, eigenfunctions, and time evolution of superpositions.",
+      "level": "foundational",
+      "prerequisites": ["phys.quantum-mechanics.wavefunction-schrodinger-equation"],
+      "readings": ["griffiths-qm", "shankar-qm", "mit-8-04"]
+    },
+    {
+      "id": "phys.quantum-mechanics.tunneling-scattering-1d",
+      "name": "Barriers, Tunneling & 1D Scattering",
+      "description": "Analyze reflection and transmission at potential steps and barriers, compute transmission coefficients, and explain quantum tunneling and its applications (alpha decay, tunneling microscopy, tunnel diodes). The learner can solve piecewise-constant scattering problems and apply boundary/continuity conditions.",
+      "level": "intermediate",
+      "prerequisites": ["phys.quantum-mechanics.time-independent-1d-systems"],
+      "readings": ["griffiths-qm", "mit-8-04", "shankar-qm"]
+    },
+    {
+      "id": "phys.quantum-mechanics.hilbert-space-formalism",
+      "name": "Hilbert-Space Formalism & Operators",
+      "description": "Recast quantum mechanics in the abstract Hilbert-space / Dirac bra-ket language: state vectors, Hermitian operators and observables, eigenvalue problems, commutators, the generalized statistical interpretation, and the operator form of the uncertainty principle. The learner can manipulate states and operators in basis-independent notation and derive measurement probabilities.",
+      "level": "intermediate",
+      "prerequisites": ["phys.quantum-mechanics.time-independent-1d-systems", "math"],
+      "readings": ["sakurai", "shankar-qm", "griffiths-qm"]
+    },
+    {
+      "id": "phys.quantum-mechanics.measurement-density-matrices-entanglement",
+      "name": "Measurement, Density Matrices & Entanglement",
+      "description": "Apply the measurement postulate and collapse, distinguish pure from mixed states using the density operator (and its decoherence), and build composite systems via tensor products. The learner can quantify entanglement, analyze the EPR paradox and Bell-inequality violations, and trace out subsystems to obtain reduced density matrices.",
+      "level": "advanced",
+      "prerequisites": ["phys.quantum-mechanics.hilbert-space-formalism"],
+      "readings": ["sakurai", "griffiths-qm", "zwiebach-mqm", "shankar-qm"]
+    },
+    {
+      "id": "phys.quantum-mechanics.qm-three-dimensions-hydrogen",
+      "name": "Quantum Mechanics in 3D & the Hydrogen Atom",
+      "description": "Solve the Schrödinger equation for central potentials by separating radial and angular parts, obtain spherical harmonics, and derive the full hydrogen-atom spectrum and wave functions. The learner can classify states by quantum numbers (n, l, m) and compute energies and degeneracies for hydrogenic systems.",
+      "level": "intermediate",
+      "prerequisites": ["phys.quantum-mechanics.hilbert-space-formalism", "phys.quantum-mechanics.tunneling-scattering-1d"],
+      "readings": ["griffiths-qm", "shankar-qm", "mit-8-04"]
+    },
+    {
+      "id": "phys.quantum-mechanics.angular-momentum-spin",
+      "name": "Angular Momentum & Spin",
+      "description": "Develop the algebra of orbital and intrinsic angular momentum from commutation relations, build ladder operators and eigenvalue spectra, treat spin-1/2 systems and Pauli matrices, and add angular momenta using Clebsch-Gordan coefficients. The learner can compute spin dynamics, couple two angular momenta, and analyze Stern-Gerlach-type measurements.",
+      "level": "advanced",
+      "prerequisites": ["phys.quantum-mechanics.qm-three-dimensions-hydrogen"],
+      "readings": ["sakurai", "griffiths-qm", "feynman-vol3"]
+    },
+    {
+      "id": "phys.quantum-mechanics.identical-particles",
+      "name": "Identical Particles & Quantum Statistics",
+      "description": "Apply the symmetrization postulate to systems of indistinguishable particles, construct symmetric (bosonic) and antisymmetric (fermionic) many-body states including Slater determinants, and derive the Pauli exclusion principle and exchange forces. The learner can build multi-electron atomic configurations and explain the statistical basis of solids and degeneracy pressure.",
+      "level": "advanced",
+      "prerequisites": ["phys.quantum-mechanics.angular-momentum-spin"],
+      "readings": ["griffiths-qm", "sakurai", "shankar-qm"]
+    },
+    {
+      "id": "phys.quantum-mechanics.symmetries-conservation-laws",
+      "name": "Symmetries & Conservation Laws",
+      "description": "Connect continuous and discrete symmetries to conservation laws via generators: translations and momentum, time translation and energy, rotations and angular momentum, plus parity and degeneracy. The learner can use symmetry operators to classify states, derive selection rules, and exploit symmetry to simplify problems.",
+      "level": "advanced",
+      "prerequisites": ["phys.quantum-mechanics.angular-momentum-spin"],
+      "readings": ["sakurai", "griffiths-qm", "shankar-qm"]
+    },
+    {
+      "id": "phys.quantum-mechanics.time-independent-perturbation-theory",
+      "name": "Time-Independent Perturbation Theory",
+      "description": "Compute first- and second-order energy and state corrections for small static perturbations, and handle degenerate cases by diagonalizing within degenerate subspaces. The learner can apply the method to real systems such as the fine structure, Zeeman, and Stark effects in atoms.",
+      "level": "advanced",
+      "prerequisites": ["phys.quantum-mechanics.qm-three-dimensions-hydrogen", "phys.quantum-mechanics.angular-momentum-spin"],
+      "readings": ["griffiths-qm", "sakurai", "shankar-qm"]
+    },
+    {
+      "id": "phys.quantum-mechanics.variational-wkb-methods",
+      "name": "Variational & WKB Approximation Methods",
+      "description": "Estimate ground-state energies with the variational principle by optimizing trial wave functions, and approximate eigenvalues and tunneling rates in slowly varying potentials with the WKB (semiclassical) method including connection formulas. The learner can choose and apply the appropriate approximation when exact solutions are unavailable.",
+      "level": "advanced",
+      "prerequisites": ["phys.quantum-mechanics.time-independent-perturbation-theory"],
+      "readings": ["griffiths-qm", "sakurai", "shankar-qm"]
+    },
+    {
+      "id": "phys.quantum-mechanics.time-dependent-perturbation-radiation",
+      "name": "Time-Dependent Perturbation Theory & Radiation",
+      "description": "Treat time-dependent perturbations to compute transition probabilities, derive Fermi's golden rule, and apply it to the interaction of atoms with electromagnetic radiation — absorption, stimulated and spontaneous emission, and selection rules. The learner can predict transition rates and lifetimes for driven quantum systems.",
+      "level": "expert",
+      "prerequisites": ["phys.quantum-mechanics.time-independent-perturbation-theory", "phys.quantum-mechanics.symmetries-conservation-laws"],
+      "readings": ["griffiths-qm", "sakurai", "shankar-qm"]
+    },
+    {
+      "id": "phys.quantum-mechanics.scattering-theory-3d",
+      "name": "Three-Dimensional Scattering Theory",
+      "description": "Formulate quantum scattering in three dimensions: cross sections, partial-wave analysis and phase shifts, the Born approximation, and the Lippmann-Schwinger / Green's-function approach. The learner can compute differential and total cross sections for central potentials and interpret scattering experiments.",
+      "level": "expert",
+      "prerequisites": ["phys.quantum-mechanics.qm-three-dimensions-hydrogen", "phys.quantum-mechanics.time-dependent-perturbation-radiation"],
+      "readings": ["sakurai", "griffiths-qm", "shankar-qm"]
+    }
+  ]
+}

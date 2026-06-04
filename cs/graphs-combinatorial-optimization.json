@@ -1,0 +1,160 @@
+{
+  "id": "cs.graphs-combinatorial-optimization",
+  "name": "Graph Theory & Combinatorial Optimization",
+  "description": "The structures and algorithms underlying networks and discrete optimization — graph theory, network flows, matching, linear and integer programming, and approximation algorithms for NP-hard problems (CMU 15-859; MIT 6.046 advanced topics).",
+  "sources": [
+    {
+      "slug": "cormen-graphs",
+      "title": "Introduction to Algorithms (4th ed.), Graph Algorithms & Flow Parts",
+      "type": "book",
+      "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+      "authors": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein"
+    },
+    {
+      "slug": "williamson-shmoys",
+      "title": "The Design of Approximation Algorithms",
+      "type": "book",
+      "url": "https://www.designofapproxalgs.com/",
+      "authors": "David P. Williamson, David B. Shmoys"
+    },
+    {
+      "slug": "schrijver-combinatorial",
+      "title": "Combinatorial Optimization: Polyhedra and Efficiency",
+      "type": "book",
+      "url": "https://link.springer.com/book/9783540443896",
+      "authors": "Alexander Schrijver"
+    },
+    {
+      "slug": "ahuja-flows",
+      "title": "Network Flows: Theory, Algorithms, and Applications",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/network-flows-theory-algorithms-and-applications/P200000003307",
+      "authors": "Ravindra K. Ahuja, Thomas L. Magnanti, James B. Orlin"
+    },
+    {
+      "slug": "korte-vygen",
+      "title": "Combinatorial Optimization: Theory and Algorithms (6th ed.)",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-3-662-56039-6",
+      "authors": "Bernhard Korte, Jens Vygen"
+    },
+    {
+      "slug": "west-graph-theory",
+      "title": "Introduction to Graph Theory (2nd ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/introduction-to-graph-theory/P200000006322",
+      "authors": "Douglas B. West"
+    },
+    {
+      "slug": "vazirani-approx",
+      "title": "Approximation Algorithms",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-3-662-04565-7",
+      "authors": "Vijay V. Vazirani"
+    },
+    {
+      "slug": "mit-6854-lectures",
+      "title": "MIT 6.854/18.415J Advanced Algorithms (lecture notes)",
+      "type": "lectures",
+      "url": "https://courses.csail.mit.edu/6.854/20/",
+      "authors": "David Karger, MIT CSAIL"
+    },
+    {
+      "slug": "cmu-15859-lectures",
+      "title": "CMU 15-859 / 15-850 Advanced Algorithms",
+      "type": "lectures",
+      "url": "https://www.cs.cmu.edu/~15850/",
+      "authors": "Anupam Gupta, Carnegie Mellon University"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.graphs-combinatorial-optimization.graph-theory-foundations",
+      "name": "Graph Theory Foundations",
+      "description": "Reason rigorously about graphs and their structure — degree sequences, paths, cycles, trees, connectivity, bipartiteness, planarity, coloring, and Eulerian/Hamiltonian properties — and prove theorems about them using the standard combinatorial arguments.",
+      "level": "foundational",
+      "prerequisites": ["cs.discrete-foundations"],
+      "readings": ["west-graph-theory", "cormen-graphs"]
+    },
+    {
+      "id": "cs.graphs-combinatorial-optimization.maximum-flow",
+      "name": "Advanced Maximum Flow & Global Cuts",
+      "description": "Going beyond the basic augmenting-path treatment in cs.algorithms.network-flow, solve max-flow at scale with blocking-flow (Dinic), push–relabel, and capacity-scaling algorithms and analyze their complexity, and compute global minimum cuts with the Stoer–Wagner and Karger randomized contraction algorithms.",
+      "level": "intermediate",
+      "prerequisites": ["cs.graphs-combinatorial-optimization.graph-theory-foundations", "cs.algorithms.network-flow"],
+      "readings": ["ahuja-flows", "cormen-graphs", "schrijver-combinatorial"]
+    },
+    {
+      "id": "cs.graphs-combinatorial-optimization.min-cost-flow",
+      "name": "Minimum-Cost Flow, Circulations & Arborescences",
+      "description": "Formulate and solve minimum-cost flow and circulation problems via negative-cycle canceling, successive shortest paths, and cost-scaling, reduce transportation, assignment, and transshipment problems to min-cost flow, and compute minimum-weight spanning arborescences with Edmonds' branching algorithm.",
+      "level": "advanced",
+      "prerequisites": ["cs.graphs-combinatorial-optimization.maximum-flow"],
+      "readings": ["ahuja-flows", "korte-vygen", "schrijver-combinatorial"]
+    },
+    {
+      "id": "cs.graphs-combinatorial-optimization.matching-theory",
+      "name": "Matching Theory & Algorithms",
+      "description": "Compute maximum and minimum-weight matchings in bipartite graphs (Hungarian algorithm) and in general graphs (Edmonds' blossom algorithm), and apply the structural theorems — König's, Hall's, Tutte–Berge — that characterize when matchings exist.",
+      "level": "advanced",
+      "prerequisites": ["cs.graphs-combinatorial-optimization.maximum-flow"],
+      "readings": ["korte-vygen", "schrijver-combinatorial", "cmu-15859-lectures"]
+    },
+    {
+      "id": "cs.graphs-combinatorial-optimization.linear-programming-duality",
+      "name": "LP Relaxations & Duality in Combinatorial Optimization",
+      "description": "Use linear programming as a tool for combinatorial optimization — formulate LP relaxations, exploit LP duality and complementary slackness to certify combinatorial optimality and derive min-max theorems (e.g. max-flow/min-cut, König's theorem). Builds on the simplex, ellipsoid, and interior-point machinery owned by math.optimization rather than re-deriving it.",
+      "level": "intermediate",
+      "prerequisites": ["cs.graphs-combinatorial-optimization.graph-theory-foundations", "math.linear-algebra", "math.optimization"],
+      "readings": ["korte-vygen", "williamson-shmoys", "mit-6854-lectures"]
+    },
+    {
+      "id": "cs.graphs-combinatorial-optimization.polyhedral-combinatorics",
+      "name": "Polyhedral Combinatorics & Total Unimodularity",
+      "description": "Analyze combinatorial problems through their polytopes — describing the convex hull of feasible solutions, proving integrality via total unimodularity and totally dual integral systems, and recognizing when an LP relaxation solves a combinatorial problem exactly.",
+      "level": "expert",
+      "prerequisites": ["cs.graphs-combinatorial-optimization.linear-programming-duality", "cs.graphs-combinatorial-optimization.matching-theory"],
+      "readings": ["schrijver-combinatorial", "korte-vygen", "cmu-15859-lectures"]
+    },
+    {
+      "id": "cs.graphs-combinatorial-optimization.matroids",
+      "name": "Matroids & Greedy Optimization",
+      "description": "Recognize matroid structure (graphic, linear, transversal matroids), prove that the greedy algorithm is optimal exactly on matroids, and solve matroid-intersection and weighted-matroid problems that generalize spanning trees and bipartite matching.",
+      "level": "expert",
+      "prerequisites": ["cs.graphs-combinatorial-optimization.matching-theory", "cs.algorithms.greedy-algorithms"],
+      "readings": ["korte-vygen", "schrijver-combinatorial", "cmu-15859-lectures"]
+    },
+    {
+      "id": "cs.graphs-combinatorial-optimization.integer-programming",
+      "name": "Integer Programming",
+      "description": "Model discrete decisions as integer and mixed-integer programs, and solve them with branch-and-bound, cutting-plane (Gomory) methods, and branch-and-cut, while reasoning about LP relaxations and integrality gaps.",
+      "level": "advanced",
+      "prerequisites": ["cs.graphs-combinatorial-optimization.linear-programming-duality", "math.optimization"],
+      "readings": ["korte-vygen", "schrijver-combinatorial"]
+    },
+    {
+      "id": "cs.graphs-combinatorial-optimization.approximation-greedy-local-search",
+      "name": "Approximation Techniques: Greedy, Local Search & Rounding",
+      "description": "Treating the introductory exposure in cs.algorithms.intractability-approximation as background, design approximation algorithms with provable ratios as a discipline — greedy and dual-fitting analyses, local search, dynamic-programming/scaling for PTAS/FPTAS, and deterministic LP-rounding — and prove guarantees for set cover, knapsack, k-center, scheduling, and metric TSP (Christofides).",
+      "level": "advanced",
+      "prerequisites": ["cs.graphs-combinatorial-optimization.linear-programming-duality", "cs.algorithms.intractability-approximation"],
+      "readings": ["williamson-shmoys", "vazirani-approx", "cormen-graphs"]
+    },
+    {
+      "id": "cs.graphs-combinatorial-optimization.approximation-lp-primal-dual",
+      "name": "Approximation: Primal–Dual & Randomized Rounding",
+      "description": "Build approximation algorithms from LP duality — the primal–dual schema and dual fitting — and from randomized LP rounding (including derandomization), and apply semidefinite programming (Goemans–Williamson MAX-CUT) for stronger guarantees.",
+      "level": "expert",
+      "prerequisites": ["cs.graphs-combinatorial-optimization.approximation-greedy-local-search", "cs.algorithms.randomized-algorithms"],
+      "readings": ["williamson-shmoys", "vazirani-approx", "mit-6854-lectures"]
+    },
+    {
+      "id": "cs.graphs-combinatorial-optimization.hardness-of-approximation",
+      "name": "Hardness of Approximation",
+      "description": "Prove lower bounds on approximability using gap-preserving reductions, the PCP theorem, and integrality-gap arguments, establishing inapproximability thresholds (e.g., for set cover, MAX-3SAT, and clique) that match known algorithms.",
+      "level": "expert",
+      "prerequisites": ["cs.graphs-combinatorial-optimization.approximation-lp-primal-dual", "cs.complexity"],
+      "readings": ["williamson-shmoys", "vazirani-approx"]
+    }
+  ]
+}

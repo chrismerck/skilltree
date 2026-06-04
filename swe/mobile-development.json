@@ -1,0 +1,190 @@
+{
+  "id": "swe.mobile-development",
+  "name": "Mobile Development",
+  "description": "Building native and cross-platform mobile apps: iOS (Swift/SwiftUI) and Android (Kotlin/Jetpack) platform models, mobile UI lifecycles, on-device storage and networking, and cross-platform frameworks.",
+  "sources": [
+    {
+      "slug": "stanford-cs193p",
+      "title": "Stanford CS193p: Developing Apps for iOS (SwiftUI)",
+      "type": "course",
+      "url": "https://cs193p.sites.stanford.edu/",
+      "authors": "Stanford University (Paul Hegarty)"
+    },
+    {
+      "slug": "android-developers",
+      "title": "Android Developers Guides (Kotlin, Jetpack Compose)",
+      "type": "docs",
+      "url": "https://developer.android.com/courses",
+      "authors": "Google"
+    },
+    {
+      "slug": "apple-swiftui-tutorials",
+      "title": "Apple Developer: SwiftUI Tutorials",
+      "type": "docs",
+      "url": "https://developer.apple.com/tutorials/swiftui",
+      "authors": "Apple"
+    },
+    {
+      "slug": "android-basics-compose",
+      "title": "Android Basics with Compose Course",
+      "type": "course",
+      "url": "https://developer.android.com/courses/android-basics-compose/course",
+      "authors": "Google"
+    },
+    {
+      "slug": "apple-hig",
+      "title": "Apple Human Interface Guidelines",
+      "type": "docs",
+      "url": "https://developer.apple.com/design/human-interface-guidelines",
+      "authors": "Apple"
+    },
+    {
+      "slug": "material-design-3",
+      "title": "Material Design 3 Guidelines",
+      "type": "docs",
+      "url": "https://m3.material.io/",
+      "authors": "Google"
+    },
+    {
+      "slug": "android-app-architecture",
+      "title": "Guide to App Architecture",
+      "type": "docs",
+      "url": "https://developer.android.com/topic/architecture",
+      "authors": "Google"
+    },
+    {
+      "slug": "apple-distribution-docs",
+      "title": "Apple Developer: Distributing Your App for Beta Testing and Releases",
+      "type": "docs",
+      "url": "https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases",
+      "authors": "Apple"
+    },
+    {
+      "slug": "android-publish-docs",
+      "title": "Android Developers: Publish Your App",
+      "type": "docs",
+      "url": "https://developer.android.com/studio/publish",
+      "authors": "Google"
+    },
+    {
+      "slug": "react-native-docs",
+      "title": "React Native Documentation",
+      "type": "docs",
+      "url": "https://reactnative.dev/docs/getting-started",
+      "authors": "Meta"
+    },
+    {
+      "slug": "flutter-docs",
+      "title": "Flutter Documentation",
+      "type": "docs",
+      "url": "https://docs.flutter.dev/",
+      "authors": "Google"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.mobile-development.platforms-ecosystems",
+      "name": "Mobile Platforms & Ecosystems",
+      "description": "Compare the iOS and Android platform models, their languages, UI toolkits, app sandboxes, and store ecosystems, and choose an appropriate native or cross-platform strategy for a given product and team.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["stanford-cs193p", "android-developers"]
+    },
+    {
+      "id": "swe.mobile-development.tooling-app-lifecycle",
+      "name": "Mobile Tooling & the App Lifecycle",
+      "description": "Set up and drive Xcode or Android Studio with the simulator/emulator, scaffold a project, and reason about the application and screen lifecycle (launch, foreground/background transitions, activity/scene state) within the OS sandbox.",
+      "level": "foundational",
+      "prerequisites": ["swe.mobile-development.platforms-ecosystems", "swe.programming-practice"],
+      "readings": ["stanford-cs193p", "android-basics-compose"]
+    },
+    {
+      "id": "swe.mobile-development.declarative-ui",
+      "name": "Declarative UI with SwiftUI / Compose",
+      "description": "Build screens from composable, declarative views, arranging layout with stacks, modifiers, and constraints, and render text, images, and controls that update automatically as data changes.",
+      "level": "foundational",
+      "prerequisites": ["swe.mobile-development.tooling-app-lifecycle"],
+      "readings": ["apple-swiftui-tutorials", "android-basics-compose"]
+    },
+    {
+      "id": "swe.mobile-development.state-management-mvvm",
+      "name": "State Management & MVVM / Unidirectional Data Flow",
+      "description": "Manage UI state with property wrappers and observable models (@State, @Binding, @StateObject / ViewModel, StateFlow), and structure apps with MVVM and unidirectional data flow so the UI reacts to a single source of truth.",
+      "level": "intermediate",
+      "prerequisites": ["swe.mobile-development.declarative-ui", "swe.ood-design-patterns"],
+      "readings": ["stanford-cs193p", "android-app-architecture"]
+    },
+    {
+      "id": "swe.mobile-development.lists-navigation",
+      "name": "Lists, Navigation & Multi-Screen Flows",
+      "description": "Render efficient scrollable lists and grids from collections of data, and build multi-screen apps with a navigation stack, passing data and back-stack state between screens.",
+      "level": "intermediate",
+      "prerequisites": ["swe.mobile-development.state-management-mvvm"],
+      "readings": ["apple-swiftui-tutorials", "android-basics-compose"]
+    },
+    {
+      "id": "swe.mobile-development.design-systems-adaptive-ui",
+      "name": "Platform Design Systems & Adaptive Layouts",
+      "description": "Apply Human Interface Guidelines and Material Design with theming, typography, and animation, and build adaptive, accessible layouts that respond to multiple screen sizes, orientations, and form factors.",
+      "level": "intermediate",
+      "prerequisites": ["swe.mobile-development.lists-navigation", "swe.hci-ux"],
+      "readings": ["apple-hig", "material-design-3"]
+    },
+    {
+      "id": "swe.mobile-development.on-device-persistence",
+      "name": "On-Device Persistence",
+      "description": "Persist app data locally using key-value stores (UserDefaults / DataStore), the file system and Codable archiving, and embedded SQLite databases via Core Data or Room with reactive queries.",
+      "level": "intermediate",
+      "prerequisites": ["swe.mobile-development.state-management-mvvm"],
+      "readings": ["stanford-cs193p", "android-basics-compose"]
+    },
+    {
+      "id": "swe.mobile-development.networking-async",
+      "name": "Networking & Asynchronous Concurrency",
+      "description": "Fetch and post data to REST APIs with URLSession or Retrofit, decode JSON, and run network and disk work off the main thread using async/await and Kotlin coroutines while keeping the UI responsive.",
+      "level": "advanced",
+      "prerequisites": ["swe.mobile-development.on-device-persistence", "swe.concurrent-programming", "swe.api-design-integration"],
+      "readings": ["stanford-cs193p", "android-basics-compose"]
+    },
+    {
+      "id": "swe.mobile-development.background-work-notifications",
+      "name": "Background Work & Notifications",
+      "description": "Schedule deferrable background tasks under OS constraints (WorkManager / BGTaskScheduler) and deliver local and remote push notifications, respecting platform limits on background execution and battery.",
+      "level": "advanced",
+      "prerequisites": ["swe.mobile-development.networking-async"],
+      "readings": ["android-basics-compose", "android-developers"]
+    },
+    {
+      "id": "swe.mobile-development.device-capabilities-permissions",
+      "name": "Device Capabilities & Permissions",
+      "description": "Access platform services and hardware such as location, camera, sensors, and secure storage, and request runtime permissions correctly while respecting user privacy and platform policy.",
+      "level": "advanced",
+      "prerequisites": ["swe.mobile-development.networking-async"],
+      "readings": ["apple-hig", "android-developers"]
+    },
+    {
+      "id": "swe.mobile-development.mobile-testing-performance",
+      "name": "Mobile Testing & Performance",
+      "description": "Write unit and UI tests for view models and flows, instrument and profile apps for CPU, memory, and rendering hot spots, and diagnose jank, leaks, and excessive battery or network use.",
+      "level": "advanced",
+      "prerequisites": ["swe.mobile-development.background-work-notifications", "swe.testing-quality"],
+      "readings": ["android-basics-compose", "android-developers"]
+    },
+    {
+      "id": "swe.mobile-development.distribution-release",
+      "name": "App Distribution & Release Management",
+      "description": "Configure code signing, certificates, and provisioning, distribute beta builds via TestFlight or Play tracks, and publish and manage staged releases through App Store Connect and the Play Console.",
+      "level": "expert",
+      "prerequisites": ["swe.mobile-development.mobile-testing-performance", "swe.dev-tooling-vcs"],
+      "readings": ["apple-distribution-docs", "android-publish-docs"]
+    },
+    {
+      "id": "swe.mobile-development.cross-platform-frameworks",
+      "name": "Cross-Platform Frameworks",
+      "description": "Build a shared-codebase app with React Native or Flutter, bridging to native modules where needed, and evaluate the trade-offs of cross-platform versus native delivery for performance, fidelity, and maintenance.",
+      "level": "expert",
+      "prerequisites": ["swe.mobile-development.distribution-release"],
+      "readings": ["react-native-docs", "flutter-docs"]
+    }
+  ]
+}

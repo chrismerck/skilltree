@@ -1,0 +1,266 @@
+{
+  "id": "sec.web-security",
+  "name": "Web & Application Security",
+  "description": "The web threat model and its vulnerability classes: XSS, CSRF, SQL injection, SSRF, the same-origin policy, session management, and the OWASP Top Ten. Covers securing modern web and API applications across client and server.",
+  "sources": [
+    {
+      "slug": "stuttard-wahh",
+      "title": "The Web Application Hacker's Handbook (2nd ed.)",
+      "authors": "Dafydd Stuttard, Marcus Pinto",
+      "type": "book",
+      "url": "https://portswigger.net/web-security/web-application-hackers-handbook"
+    },
+    {
+      "slug": "owasp-top10",
+      "title": "OWASP Top 10 Web Application Security Risks",
+      "authors": "OWASP Foundation",
+      "type": "docs",
+      "url": "https://owasp.org/www-project-top-ten/"
+    },
+    {
+      "slug": "portswigger-academy",
+      "title": "Web Security Academy",
+      "authors": "PortSwigger",
+      "type": "course",
+      "url": "https://portswigger.net/web-security"
+    },
+    {
+      "slug": "stanford-cs253",
+      "title": "CS253: Web Security",
+      "authors": "Feross Aboukhadijeh (Stanford University)",
+      "type": "course",
+      "url": "https://web.stanford.edu/class/cs253/"
+    },
+    {
+      "slug": "owasp-cheatsheets",
+      "title": "OWASP Cheat Sheet Series",
+      "authors": "OWASP Foundation",
+      "type": "docs",
+      "url": "https://cheatsheetseries.owasp.org/"
+    },
+    {
+      "slug": "owasp-asvs",
+      "title": "OWASP Application Security Verification Standard (ASVS)",
+      "authors": "OWASP Foundation",
+      "type": "docs",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/"
+    },
+    {
+      "slug": "owasp-api-top10",
+      "title": "OWASP API Security Top 10",
+      "authors": "OWASP Foundation",
+      "type": "docs",
+      "url": "https://owasp.org/www-project-api-security/"
+    },
+    {
+      "slug": "owasp-wstg",
+      "title": "OWASP Web Security Testing Guide (WSTG)",
+      "authors": "OWASP Foundation",
+      "type": "docs",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/"
+    },
+    {
+      "slug": "kettle-request-smuggling",
+      "title": "HTTP Desync Attacks: Request Smuggling Reborn",
+      "authors": "James Kettle (PortSwigger Research)",
+      "type": "paper",
+      "url": "https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.web-security.web-threat-model",
+      "name": "Web Threat Model & Application Architecture",
+      "description": "Reason about the web attacker, network attacker, and malicious-site threat models, and map a target application's components, technologies, entry points, and trust boundaries across client, server, and data tier. The learner can characterize an application's attack surface and the adversaries that can reach it.",
+      "level": "foundational",
+      "prerequisites": [
+        "sec.foundations"
+      ],
+      "readings": [
+        "stuttard-wahh",
+        "stanford-cs253",
+        "portswigger-academy"
+      ]
+    },
+    {
+      "id": "sec.web-security.http-protocol-mechanics",
+      "name": "HTTP, Cookies & Web Application Technologies",
+      "description": "Read and manipulate the HTTP/1.1 and HTTP/2 protocols — methods, status codes, headers, the Set-Cookie/Cookie mechanism, encodings, and how requests flow through proxies, caches, and back-end servers — using an intercepting proxy. The learner can dissect and rewrite raw web traffic as the basis for finding and exploiting flaws.",
+      "level": "foundational",
+      "prerequisites": [
+        "sec.web-security.web-threat-model"
+      ],
+      "readings": [
+        "stuttard-wahh",
+        "stanford-cs253",
+        "portswigger-academy"
+      ]
+    },
+    {
+      "id": "sec.web-security.same-origin-policy",
+      "name": "Same-Origin Policy & Browser Security Model",
+      "description": "Explain the origin concept, the same-origin policy, and how the browser isolates documents, scripts, storage, and frames, including the documented exceptions to SOP. The learner can state precisely what SOP does and does not protect against and reason about cross-origin interactions.",
+      "level": "foundational",
+      "prerequisites": [
+        "sec.web-security.http-protocol-mechanics"
+      ],
+      "readings": [
+        "stanford-cs253",
+        "portswigger-academy",
+        "owasp-cheatsheets"
+      ]
+    },
+    {
+      "id": "sec.web-security.session-cookies",
+      "name": "Cookie Mechanics & Web Session Attack Surface",
+      "description": "Reason about the web-specific cookie and session attack surface that builds on the canonical session layer owned by sec.authn-identity: cookie scoping and domain/path semantics, the cookie-vs-same-origin-policy mismatch, __Host-/__Secure- prefixes and cookie tossing, and how session tokens are stolen over the web channel (via XSS exfiltration, network sniffing, or fixation). Also frames the web-form authentication attack surface — login, registration, and password-reset endpoints, username enumeration, and credential brute-forcing — that drives a web pen test. The learner can attack and harden how sessions are carried and exposed in the browser.",
+      "level": "intermediate",
+      "prerequisites": [
+        "sec.web-security.same-origin-policy"
+      ],
+      "readings": [
+        "stuttard-wahh",
+        "stanford-cs253",
+        "owasp-cheatsheets"
+      ]
+    },
+    {
+      "id": "sec.web-security.injection-sqli",
+      "name": "SQL, Command & Code Injection",
+      "description": "Find and exploit injection into data stores and back-end interpreters — SQL, NoSQL, OS command, ORM, and server-side template injection (SSTI) — including blind and out-of-band techniques, and prevent them with parameterized queries, safe APIs, allowlisting, and least privilege. The learner can detect and remediate the full injection class on server-side components.",
+      "level": "intermediate",
+      "prerequisites": [
+        "sec.web-security.http-protocol-mechanics"
+      ],
+      "readings": [
+        "stuttard-wahh",
+        "portswigger-academy",
+        "owasp-cheatsheets"
+      ]
+    },
+    {
+      "id": "sec.web-security.xss",
+      "name": "Cross-Site Scripting (XSS)",
+      "description": "Identify and exploit reflected, stored, and DOM-based XSS, understand the JavaScript execution and output contexts an attacker can reach, and prevent script injection through correct context-aware output encoding and sanitization. The learner can both weaponize and eliminate XSS across server- and client-rendered pages.",
+      "level": "intermediate",
+      "prerequisites": [
+        "sec.web-security.same-origin-policy"
+      ],
+      "readings": [
+        "stuttard-wahh",
+        "portswigger-academy",
+        "owasp-cheatsheets"
+      ]
+    },
+    {
+      "id": "sec.web-security.csrf",
+      "name": "Cross-Site Request Forgery (CSRF)",
+      "description": "Exploit state-changing requests that ride on a victim's ambient authority, and defend with anti-CSRF tokens, SameSite cookies, and origin/referer validation. The learner can demonstrate and remediate CSRF and explain why each defense holds or fails.",
+      "level": "intermediate",
+      "prerequisites": [
+        "sec.web-security.session-cookies"
+      ],
+      "readings": [
+        "stanford-cs253",
+        "portswigger-academy",
+        "owasp-cheatsheets"
+      ]
+    },
+    {
+      "id": "sec.web-security.access-control-logic",
+      "name": "Broken Access Control & Business Logic Flaws",
+      "description": "Test for horizontal and vertical privilege escalation, insecure direct object references (IDOR), and forced browsing, and uncover logic flaws where a valid sequence of requests violates an application's intended rules. The learner can systematically probe authorization enforcement and abuse multi-step workflows.",
+      "level": "intermediate",
+      "prerequisites": [
+        "sec.web-security.session-cookies"
+      ],
+      "readings": [
+        "stuttard-wahh",
+        "owasp-top10",
+        "portswigger-academy"
+      ]
+    },
+    {
+      "id": "sec.web-security.ssrf-server-side",
+      "name": "SSRF & Server-Side Request-Handling Attacks",
+      "description": "Exploit the server-side request-handling and parsing-discrepancy class: SSRF and cloud-metadata access, XXE, path traversal and file-upload flaws, HTTP Host-header attacks, and HTTP request smuggling/desync with its downstream web cache poisoning and deception. Mitigate with URL allowlisting, network segmentation, safe parsers, and consistent front-end/back-end request parsing. The learner can reach internal services and poison shared infrastructure, then harden the request pipeline against it.",
+      "level": "advanced",
+      "prerequisites": [
+        "sec.web-security.injection-sqli",
+        "sec.web-security.access-control-logic"
+      ],
+      "readings": [
+        "portswigger-academy",
+        "owasp-top10",
+        "kettle-request-smuggling",
+        "owasp-cheatsheets"
+      ]
+    },
+    {
+      "id": "sec.web-security.client-side-attacks",
+      "name": "CORS, Clickjacking & Other Client-Side Attacks",
+      "description": "Assess cross-origin resource sharing misconfigurations, clickjacking, cross-origin information leaks, and WebSocket/postMessage abuse, and harden them with correct CORS policies and framing controls. The learner can evaluate and fix the cross-origin trust decisions a modern front end makes.",
+      "level": "advanced",
+      "prerequisites": [
+        "sec.web-security.same-origin-policy",
+        "sec.web-security.csrf"
+      ],
+      "readings": [
+        "stanford-cs253",
+        "portswigger-academy",
+        "owasp-cheatsheets"
+      ]
+    },
+    {
+      "id": "sec.web-security.csp-client-defenses",
+      "name": "Content Security Policy & Client-Side Hardening",
+      "description": "Deploy Content Security Policy, Trusted Types, Subresource Integrity, and security headers (HSTS, frame-ancestors) to provide defense-in-depth against XSS and injection on modern browsers. The learner can author and validate a CSP and the surrounding header policy for a real application.",
+      "level": "advanced",
+      "prerequisites": [
+        "sec.web-security.xss"
+      ],
+      "readings": [
+        "stanford-cs253",
+        "owasp-cheatsheets",
+        "portswigger-academy"
+      ]
+    },
+    {
+      "id": "sec.web-security.api-modern-app-security",
+      "name": "API & Modern Application Security",
+      "description": "Secure REST, GraphQL, and microservice APIs and SPA architectures: test for the API-specific risk classes (BOLA, broken function-level authorization, mass assignment, excessive data exposure) and apply CORS, rate-limiting, and schema-validation controls, delegating token issuance and validation to sec.authn-identity. The learner can threat-model and test an API surface distinct from server-rendered web apps.",
+      "level": "advanced",
+      "prerequisites": [
+        "sec.web-security.access-control-logic",
+        "sec.web-security.client-side-attacks",
+        "sec.authn-identity"
+      ],
+      "readings": [
+        "owasp-api-top10",
+        "portswigger-academy",
+        "owasp-cheatsheets"
+      ]
+    },
+    {
+      "id": "sec.web-security.secure-web-development",
+      "name": "Secure Web Development & OWASP Top 10 Synthesis",
+      "description": "Integrate the vulnerability classes into a defensive practice: apply the OWASP Top 10 and ASVS, build input validation and output encoding into a secure SDLC, and review and verify web applications against the structured WSTG methodology. The learner can lead secure design review and verification of a web application end to end.",
+      "level": "advanced",
+      "prerequisites": [
+        "sec.web-security.xss",
+        "sec.web-security.csrf",
+        "sec.web-security.injection-sqli",
+        "sec.web-security.access-control-logic",
+        "sec.web-security.ssrf-server-side",
+        "sec.web-security.api-modern-app-security"
+      ],
+      "readings": [
+        "owasp-top10",
+        "owasp-asvs",
+        "owasp-wstg",
+        "stuttard-wahh",
+        "stanford-cs253"
+      ]
+    }
+  ]
+}

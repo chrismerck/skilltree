@@ -1,0 +1,231 @@
+{
+  "id": "phil.technology-ethics",
+  "name": "Technology, AI & Data Ethics",
+  "description": "Applied ethics of computing and engineering — algorithmic fairness and bias, privacy and surveillance, automation and labor, AI value alignment, and professional/engineering responsibility. Reflects MIT's Ethics of Technology (24.131) and embedded-ethics computing curricula.",
+  "sources": [
+    {
+      "slug": "ethics-of-ai-and-robotics-sep",
+      "title": "Ethics of Artificial Intelligence and Robotics (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/ethics-ai/",
+      "authors": "Vincent C. Müller"
+    },
+    {
+      "slug": "weapons-of-math-destruction",
+      "title": "Weapons of Math Destruction",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/241363/weapons-of-math-destruction-by-cathy-oneil/",
+      "authors": "Cathy O'Neil"
+    },
+    {
+      "slug": "fairness-and-ml",
+      "title": "Fairness and Machine Learning: Limitations and Opportunities",
+      "type": "book",
+      "url": "https://fairmlbook.org/",
+      "authors": "Solon Barocas, Moritz Hardt, Arvind Narayanan"
+    },
+    {
+      "slug": "acm-code-of-ethics",
+      "title": "ACM Code of Ethics and Professional Conduct",
+      "type": "docs",
+      "url": "https://www.acm.org/code-of-ethics",
+      "authors": "Association for Computing Machinery"
+    },
+    {
+      "slug": "mit-ethics-of-technology-ocw",
+      "title": "24.131 Ethics of Technology (MIT OpenCourseWare, Spring 2023)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/24-131-ethics-of-technology-spring-2023/",
+      "authors": "Brad Skow & Caspar Hare (MIT)"
+    },
+    {
+      "slug": "moral-philosophy-very-short-introduction",
+      "title": "Ethics: A Very Short Introduction",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/ethics-a-very-short-introduction-9780199663835",
+      "authors": "Simon Blackburn"
+    },
+    {
+      "slug": "winner-do-artifacts-have-politics",
+      "title": "Do Artifacts Have Politics?",
+      "type": "paper",
+      "url": "https://www.jstor.org/stable/20024652",
+      "authors": "Langdon Winner"
+    },
+    {
+      "slug": "privacy-and-information-technology-sep",
+      "title": "Privacy and Information Technology (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/it-privacy/",
+      "authors": "Jeroen van den Hoven et al."
+    },
+    {
+      "slug": "solove-privacy-self-management",
+      "title": "Introduction: Privacy Self-Management and the Consent Dilemma",
+      "type": "paper",
+      "url": "https://harvardlawreview.org/print/vol-126/introduction-privacy-self-management-and-the-consent-dilemma/",
+      "authors": "Daniel J. Solove"
+    },
+    {
+      "slug": "barocas-selbst-disparate-impact",
+      "title": "Big Data's Disparate Impact",
+      "type": "paper",
+      "url": "https://www.californialawreview.org/print/big-datas-disparate-impact",
+      "authors": "Solon Barocas & Andrew D. Selbst"
+    },
+    {
+      "slug": "concrete-problems-in-ai-safety",
+      "title": "Concrete Problems in AI Safety",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1606.06565",
+      "authors": "Dario Amodei, Chris Olah, et al."
+    },
+    {
+      "slug": "superintelligence-bostrom",
+      "title": "Superintelligence: Paths, Dangers, Strategies",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/superintelligence-9780198739838",
+      "authors": "Nick Bostrom"
+    },
+    {
+      "slug": "floridi-cowls-five-principles",
+      "title": "A Unified Framework of Five Principles for AI in Society",
+      "type": "paper",
+      "url": "https://hdsr.mitpress.mit.edu/pub/l0jsh9d1",
+      "authors": "Luciano Floridi & Josh Cowls"
+    },
+    {
+      "slug": "nist-ai-risk-management-framework",
+      "title": "AI Risk Management Framework (AI RMF 1.0)",
+      "type": "docs",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "authors": "National Institute of Standards and Technology"
+    },
+    {
+      "slug": "moral-machines-wallach-allen",
+      "title": "Moral Machines: Teaching Robots Right from Wrong",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/moral-machines-9780199737970",
+      "authors": "Wendell Wallach & Colin Allen"
+    },
+    {
+      "slug": "future-of-employment-frey-osborne",
+      "title": "The Future of Employment: How Susceptible Are Jobs to Computerisation?",
+      "type": "paper",
+      "url": "https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment/",
+      "authors": "Carl Benedikt Frey & Michael A. Osborne"
+    },
+    {
+      "slug": "nudge-thaler-sunstein",
+      "title": "Nudge: Improving Decisions About Health, Wealth, and Happiness",
+      "type": "book",
+      "url": "https://yalebooks.yale.edu/book/9780300262285/nudge/",
+      "authors": "Richard H. Thaler & Cass R. Sunstein"
+    },
+    {
+      "slug": "online-manipulation-susser-roessler-nissenbaum",
+      "title": "Online Manipulation: Hidden Influences in a Digital World",
+      "type": "paper",
+      "url": "https://georgetownlawtechreview.org/online-manipulation-hidden-influences-in-a-digital-world/GLTR-04-2019/",
+      "authors": "Daniel Susser, Beate Roessler & Helen Nissenbaum"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.technology-ethics.moral-toolkit-for-technologists",
+      "name": "Moral Reasoning Toolkit for Technologists",
+      "description": "Recap and apply the core normative frameworks owned by phil.normative-ethics — consequentialism, deontology, and virtue ethics — to concrete technology cases, and tell apart factual, conceptual, and value disagreements so engineering debates can be reasoned about rather than merely asserted. The applied entry point that makes the rest of the subdomain usable by non-philosophers; it operationalizes rather than introduces the theories.",
+      "level": "foundational",
+      "prerequisites": ["phil.normative-ethics"],
+      "readings": ["moral-philosophy-very-short-introduction", "mit-ethics-of-technology-ocw"]
+    },
+    {
+      "id": "phil.technology-ethics.values-in-design",
+      "name": "Values in Design & the Politics of Artifacts",
+      "description": "Argue, with Winner, that technical artifacts and systems embody political and moral choices, and use value-sensitive-design thinking to surface the values, affordances, and excluded stakeholders baked into a product before it ships. Frames ethics as a design-time concern, not an afterthought.",
+      "level": "foundational",
+      "prerequisites": ["phil.technology-ethics.moral-toolkit-for-technologists"],
+      "readings": ["winner-do-artifacts-have-politics", "ethics-of-ai-and-robotics-sep"]
+    },
+    {
+      "id": "phil.technology-ethics.professional-responsibility-and-codes",
+      "name": "Professional Responsibility & Engineering Codes of Ethics",
+      "description": "Use the ACM/IEEE codes of ethics to reason about a practitioner's duties — to the public, clients, and the profession — and resolve concrete workplace dilemmas around whistleblowing, dual-use work, and conflicts of interest. The professional baseline every engineer is accountable to.",
+      "level": "foundational",
+      "prerequisites": ["phil.technology-ethics.moral-toolkit-for-technologists"],
+      "readings": ["acm-code-of-ethics"]
+    },
+    {
+      "id": "phil.technology-ethics.privacy-and-data-protection",
+      "name": "Privacy, Data Protection & Informed Consent",
+      "description": "Distinguish the major theories of privacy (control, restricted-access, contextual integrity) and analyze why notice-and-consent regimes fail at scale (Solove's consent dilemma), grounding product decisions about data collection, retention, and minimization. The conceptual backbone of data ethics.",
+      "level": "intermediate",
+      "prerequisites": ["phil.technology-ethics.values-in-design"],
+      "readings": ["privacy-and-information-technology-sep", "solove-privacy-self-management", "mit-ethics-of-technology-ocw"]
+    },
+    {
+      "id": "phil.technology-ethics.surveillance-and-power",
+      "name": "Surveillance, Power & the Public Sphere",
+      "description": "Assess the societal harms of mass surveillance and surveillance capitalism — chilling effects, asymmetries of power, and threats to autonomy and democracy — beyond the harm to any individual. Moves privacy analysis from the personal to the structural and political.",
+      "level": "intermediate",
+      "prerequisites": ["phil.technology-ethics.privacy-and-data-protection"],
+      "readings": ["privacy-and-information-technology-sep", "weapons-of-math-destruction"]
+    },
+    {
+      "id": "phil.technology-ethics.manipulation-attention-and-platform-ethics",
+      "name": "Manipulation, Attention & Platform Ethics",
+      "description": "Draw the line between legitimate persuasion, nudging, and illegitimate manipulation (dark patterns, hypernudging, addictive engagement loops), and analyze the platform-scale harms of recommender systems, echo chambers, and misinformation to user autonomy and the public sphere. The standard MIT 24.131 unit on online manipulation, applied to product and growth decisions.",
+      "level": "intermediate",
+      "prerequisites": ["phil.technology-ethics.surveillance-and-power"],
+      "readings": ["online-manipulation-susser-roessler-nissenbaum", "nudge-thaler-sunstein", "mit-ethics-of-technology-ocw"]
+    },
+    {
+      "id": "phil.technology-ethics.algorithmic-fairness-and-bias",
+      "name": "Algorithmic Fairness, Bias & Disparate Impact",
+      "description": "Diagnose how data, labels, and modeling choices encode discrimination, formalize competing statistical fairness criteria (demographic parity, equalized odds, calibration) and their impossibility results, and connect them to anti-discrimination law's disparate-treatment/disparate-impact framework. The central technical-ethical competency of modern ML practice.",
+      "level": "intermediate",
+      "prerequisites": ["phil.technology-ethics.values-in-design", "ai.classical-machine-learning"],
+      "readings": ["fairness-and-ml", "barocas-selbst-disparate-impact", "weapons-of-math-destruction"]
+    },
+    {
+      "id": "phil.technology-ethics.transparency-explainability-accountability",
+      "name": "Transparency, Explainability & Accountability",
+      "description": "Evaluate when and why algorithmic opacity is a moral problem, what kinds of explanation different stakeholders are owed, and how to allocate responsibility through audits, contestability, and documentation when automated decisions cause harm. Turns abstract 'black box' worries into concrete governance requirements.",
+      "level": "advanced",
+      "prerequisites": ["phil.technology-ethics.algorithmic-fairness-and-bias"],
+      "readings": ["ethics-of-ai-and-robotics-sep", "weapons-of-math-destruction", "nist-ai-risk-management-framework"]
+    },
+    {
+      "id": "phil.technology-ethics.automation-labor-and-justice",
+      "name": "Automation, Labor & Distributive Justice",
+      "description": "Reason about the distribution of benefits and burdens from automation and AI — job displacement, deskilling, gig-platform power, and proposals like reskilling, redistribution, and universal basic income — using theories of justice. Connects technology choices to their economic and social consequences.",
+      "level": "advanced",
+      "prerequisites": ["phil.technology-ethics.surveillance-and-power", "phil.political-social"],
+      "readings": ["future-of-employment-frey-osborne", "ethics-of-ai-and-robotics-sep"]
+    },
+    {
+      "id": "phil.technology-ethics.autonomous-systems-and-moral-agency",
+      "name": "Autonomous Systems, Responsibility Gaps & Machine Ethics",
+      "description": "Analyze the moral status and accountability of autonomous systems — self-driving cars (trolley-style dilemmas), lethal autonomous weapons, and the 'responsibility gap' when no human is clearly at fault — and weigh top-down versus bottom-up approaches to building ethical behavior into machines. Where philosophy of mind meets safety-critical engineering.",
+      "level": "advanced",
+      "prerequisites": ["phil.technology-ethics.transparency-explainability-accountability"],
+      "readings": ["moral-machines-wallach-allen", "ethics-of-ai-and-robotics-sep"]
+    },
+    {
+      "id": "phil.technology-ethics.ai-value-alignment-and-safety",
+      "name": "AI Value Alignment & Safety",
+      "description": "Frame the alignment problem — specifying which values to align to (intentions, preferences, interests, moral rightness) and the technical failure modes (reward hacking, specification gaming, distributional shift, scalable oversight) — and reason about moral disagreement and legitimacy in choosing alignment targets. The ethics-side complement to the ai.ai-safety-alignment subdomain, connecting applied AI to long-horizon ethics.",
+      "level": "expert",
+      "prerequisites": ["phil.technology-ethics.autonomous-systems-and-moral-agency", "ai.classical-machine-learning"],
+      "readings": ["concrete-problems-in-ai-safety", "superintelligence-bostrom", "ethics-of-ai-and-robotics-sep"]
+    },
+    {
+      "id": "phil.technology-ethics.ai-governance-and-policy",
+      "name": "AI Governance, Risk Management & Policy",
+      "description": "Translate ethical principles into operational governance — applying principle frameworks and standards (Floridi & Cowls' five principles, NIST AI RMF, EU AI Act-style risk tiers, model and data documentation) to define organizational guardrails, impact assessments, and accountability structures for deploying AI responsibly. Synthesizes the subdomain into something an engineering organization can actually run on.",
+      "level": "expert",
+      "prerequisites": ["phil.technology-ethics.transparency-explainability-accountability", "phil.technology-ethics.ai-value-alignment-and-safety"],
+      "readings": ["nist-ai-risk-management-framework", "floridi-cowls-five-principles", "ethics-of-ai-and-robotics-sep"]
+    }
+  ]
+}

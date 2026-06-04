@@ -1,0 +1,176 @@
+{
+  "id": "bus.people-talent-management",
+  "name": "People & Talent Management",
+  "description": "Building and running an organization's workforce: hiring and recruiting, training and human-capital investment, performance management, compensation and incentives, retention and careers, employment law and DEI, and the offer/compensation negotiation that managers do when closing and retaining talent. The human-capital craft of management, grounded in personnel economics and HRM practice.",
+  "sources": [
+    {
+      "slug": "lazear-gibbs-personnel-economics",
+      "title": "Personnel Economics in Practice, 3rd Edition",
+      "authors": "Edward P. Lazear, Michael Gibbs",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Personnel+Economics+in+Practice,+3rd+Edition-p-9781118206720"
+    },
+    {
+      "slug": "lepak-gowan-hrm",
+      "title": "Human Resource Management: Managing Employees for Competitive Advantage, 3rd Edition",
+      "authors": "David Lepak, Mary Gowan",
+      "type": "book",
+      "url": "https://www.chicagobusinesspress.com/book/lepak3e"
+    },
+    {
+      "slug": "smart-topgrading",
+      "title": "Topgrading: The Proven Hiring and Promoting Method That Turbocharges Company Performance",
+      "authors": "Bradford D. Smart",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/318342/topgrading-by-bradford-d-smart-phd/"
+    },
+    {
+      "slug": "doerr-measure-what-matters",
+      "title": "Measure What Matters: How Google, Bono, and the Gates Foundation Rock the World with OKRs",
+      "authors": "John Doerr",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/562884/measure-what-matters-by-john-doerr/"
+    },
+    {
+      "slug": "scott-radical-candor",
+      "title": "Radical Candor: Be a Kick-Ass Boss Without Losing Your Humanity",
+      "authors": "Kim Scott",
+      "type": "book",
+      "url": "https://www.macmillan.com/books/9781250258403/radicalcandor"
+    },
+    {
+      "slug": "horowitz-hard-thing",
+      "title": "The Hard Thing About Hard Things: Building a Business When There Are No Easy Answers",
+      "authors": "Ben Horowitz",
+      "type": "book",
+      "url": "https://www.harpercollins.com/products/the-hard-thing-about-hard-things-ben-horowitz"
+    },
+    {
+      "slug": "holloway-equity-compensation",
+      "title": "The Holloway Guide to Equity Compensation",
+      "authors": "Joshua Levy, Joe Wallin",
+      "type": "docs",
+      "url": "https://www.holloway.com/g/equity-compensation"
+    },
+    {
+      "slug": "malhotra-bazerman-negotiation-genius",
+      "title": "Negotiation Genius: How to Overcome Obstacles and Achieve Brilliant Results at the Bargaining Table and Beyond",
+      "authors": "Deepak Malhotra, Max Bazerman",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/293476/negotiation-genius-by-deepak-malhotra-and-max-h-bazerman/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.people-talent-management.hrm-strategy-and-the-employment-lifecycle",
+      "name": "HRM Strategy & the Employment Lifecycle",
+      "description": "Frame people management as a strategic system that aligns the full employment lifecycle — attract, select, develop, reward, retain, separate — with business goals and the firm's labor market. The learner can articulate how human-capital practices create competitive advantage and which HR decisions are make-or-buy, fixed or variable.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["lepak-gowan-hrm", "lazear-gibbs-personnel-economics"]
+    },
+    {
+      "id": "bus.people-talent-management.workforce-planning-and-hiring-standards",
+      "name": "Workforce Planning & Hiring Standards",
+      "description": "Forecast headcount needs against strategy and budget, write role definitions, and set hiring standards by trading off the cost of a bad hire against the cost of a missed good hire. The learner can decide how selective to be for a given role using the economics of screening.",
+      "level": "intermediate",
+      "prerequisites": ["bus.people-talent-management.hrm-strategy-and-the-employment-lifecycle"],
+      "readings": ["lazear-gibbs-personnel-economics", "lepak-gowan-hrm"]
+    },
+    {
+      "id": "bus.people-talent-management.recruiting-sourcing-and-selection",
+      "name": "Recruiting, Sourcing & Selection",
+      "description": "Build a sourcing pipeline and a structured, evidence-based selection process — structured interviews, work samples, reference and scorecard methods such as Topgrading — that maximizes predictive validity while controlling for bias. The learner can design and run a hiring loop that reliably picks A-players.",
+      "level": "intermediate",
+      "prerequisites": ["bus.people-talent-management.workforce-planning-and-hiring-standards"],
+      "readings": ["smart-topgrading", "lepak-gowan-hrm", "lazear-gibbs-personnel-economics"]
+    },
+    {
+      "id": "bus.people-talent-management.onboarding-training-and-human-capital-investment",
+      "name": "Onboarding, Training & Human-Capital Investment",
+      "description": "Integrate new hires and decide how much to invest in employee development, distinguishing firm-specific from general human capital and reasoning about who should bear training costs and how investment affects retention. The learner can design onboarding and development programs that pay back.",
+      "level": "intermediate",
+      "prerequisites": ["bus.people-talent-management.recruiting-sourcing-and-selection"],
+      "readings": ["lazear-gibbs-personnel-economics", "lepak-gowan-hrm"]
+    },
+    {
+      "id": "bus.people-talent-management.job-design-roles-and-decision-rights",
+      "name": "Job Design, Roles & Decision Rights",
+      "description": "Apply the personnel-economics view of job design: allocate tasks, place decision rights with the people who hold the relevant information, and exploit complementarities so that bundled tasks reinforce one another and motivate effort. The learner can shape individual roles to fit the firm's strategy and information flows.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.people-talent-management.hrm-strategy-and-the-employment-lifecycle",
+        "bus.leadership-organizational-behavior"
+      ],
+      "readings": ["lazear-gibbs-personnel-economics", "lepak-gowan-hrm"]
+    },
+    {
+      "id": "bus.people-talent-management.performance-management-and-evaluation",
+      "name": "Performance Management & Evaluation",
+      "description": "Set goals (e.g. OKRs), measure performance with metrics that resist distortion and gaming, calibrate ratings across managers, and run review cycles fairly. The learner can build a performance-management system that drives results and informs pay and promotion decisions.",
+      "level": "advanced",
+      "prerequisites": ["bus.people-talent-management.job-design-roles-and-decision-rights"],
+      "readings": ["doerr-measure-what-matters", "lazear-gibbs-personnel-economics", "lepak-gowan-hrm"]
+    },
+    {
+      "id": "bus.people-talent-management.compensation-and-pay-for-performance",
+      "name": "Compensation & Pay-for-Performance",
+      "description": "Design base-pay structures, variable pay, and incentive contracts — piece rates, bonuses, commissions, tournaments — managing the incentive-versus-risk tradeoff and the multitasking and ratchet problems. The learner can build pay systems that motivate effort without rewarding the wrong behavior.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.people-talent-management.performance-management-and-evaluation",
+        "bus.managerial-economics"
+      ],
+      "readings": ["lazear-gibbs-personnel-economics", "lepak-gowan-hrm"]
+    },
+    {
+      "id": "bus.people-talent-management.equity-compensation-and-executive-pay",
+      "name": "Equity Compensation & Executive Pay",
+      "description": "Structure equity grants (options, RSUs), vesting schedules, option pools, and dilution, and reason about executive and long-horizon incentives, including the tax and ownership tradeoffs in startup and public-company contexts. The learner can build an equity-comp plan and explain a grant to a candidate.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.people-talent-management.compensation-and-pay-for-performance",
+        "bus.corporate-finance"
+      ],
+      "readings": ["holloway-equity-compensation", "lazear-gibbs-personnel-economics"]
+    },
+    {
+      "id": "bus.people-talent-management.retention-promotion-and-career-incentives",
+      "name": "Retention, Promotion & Career Incentives",
+      "description": "Manage turnover deliberately, design promotion ladders and internal labor markets, and use career-based incentives — promotion tournaments, deferred pay, up-or-out — to sort and motivate talent over the long run. The learner can diagnose attrition and build retention and advancement systems.",
+      "level": "advanced",
+      "prerequisites": ["bus.people-talent-management.compensation-and-pay-for-performance"],
+      "readings": ["lazear-gibbs-personnel-economics", "horowitz-hard-thing"]
+    },
+    {
+      "id": "bus.people-talent-management.employment-law-compliance-and-dei",
+      "name": "Employment Law, Compliance & DEI",
+      "description": "Navigate the legal and ethical environment of employment: equal-opportunity and anti-discrimination law, classification, wage-and-hour and safety obligations, labor relations, and diversity, equity, and inclusion practice. The learner can keep people decisions lawful and build a fair, inclusive workplace.",
+      "level": "intermediate",
+      "prerequisites": ["bus.people-talent-management.hrm-strategy-and-the-employment-lifecycle"],
+      "readings": ["lepak-gowan-hrm"]
+    },
+    {
+      "id": "bus.people-talent-management.difficult-conversations-coaching-and-separation",
+      "name": "Difficult Conversations, Coaching & Separation",
+      "description": "Give direct, caring feedback (radical candor), coach for growth, manage underperformers through improvement plans, and handle demotions, layoffs, and terminations humanely and lawfully. The learner can run the hard people conversations that managers cannot delegate.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.people-talent-management.performance-management-and-evaluation",
+        "bus.people-talent-management.employment-law-compliance-and-dei"
+      ],
+      "readings": ["scott-radical-candor", "horowitz-hard-thing", "lepak-gowan-hrm"]
+    },
+    {
+      "id": "bus.people-talent-management.offer-and-compensation-negotiation",
+      "name": "Offer & Compensation Negotiation",
+      "description": "Apply negotiation craft to the people-specific deals managers own: recruiting offers and counteroffers, retention and equity packages, and promotion/comp conversations — anchoring, multi-issue tradeoffs across cash, equity and benefits, and closing without poisoning the relationship. The learner can structure and negotiate offers that satisfy candidate and firm.",
+      "level": "expert",
+      "prerequisites": [
+        "bus.people-talent-management.equity-compensation-and-executive-pay",
+        "comm.negotiation-persuasion"
+      ],
+      "readings": ["malhotra-bazerman-negotiation-genius", "horowitz-hard-thing", "holloway-equity-compensation"]
+    }
+  ]
+}

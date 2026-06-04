@@ -1,0 +1,155 @@
+{
+  "id": "math.foundations-proof",
+  "name": "Foundations, Logic & Proof",
+  "description": "Mathematical reasoning and the logical bedrock of mathematics: sets, relations, functions, proof techniques, mathematical logic, and axiomatic set theory. The entry point that teaches students to read and write rigorous proofs.",
+  "sources": [
+    {
+      "slug": "velleman-how-to-prove",
+      "title": "How to Prove It: A Structured Approach",
+      "type": "book",
+      "authors": "Daniel J. Velleman",
+      "url": "https://www.cambridge.org/core/books/how-to-prove-it/6D2965D625C6836CD4A785A2C843B3DA"
+    },
+    {
+      "slug": "halmos-naive-set-theory",
+      "title": "Naive Set Theory",
+      "type": "book",
+      "authors": "Paul R. Halmos",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-1645-0"
+    },
+    {
+      "slug": "enderton-logic",
+      "title": "A Mathematical Introduction to Logic",
+      "type": "book",
+      "authors": "Herbert B. Enderton",
+      "url": "https://www.elsevier.com/books/a-mathematical-introduction-to-logic/enderton/978-0-12-238452-3"
+    },
+    {
+      "slug": "mit-18510",
+      "title": "MIT 18.510 Introduction to Mathematical Logic and Set Theory",
+      "type": "course",
+      "authors": "MIT Mathematics",
+      "url": "https://catalog.mit.edu/subjects/18/"
+    },
+    {
+      "slug": "hammack-book-of-proof",
+      "title": "Book of Proof",
+      "type": "book",
+      "authors": "Richard Hammack",
+      "url": "https://www.people.vcu.edu/~rhammack/BookOfProof/"
+    },
+    {
+      "slug": "enderton-set-theory",
+      "title": "Elements of Set Theory",
+      "type": "book",
+      "authors": "Herbert B. Enderton",
+      "url": "https://shop.elsevier.com/books/elements-of-set-theory/enderton/978-0-12-238440-0"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.foundations-proof.sentential-logic",
+      "name": "Sentential Logic & Truth Tables",
+      "description": "Translate informal statements into propositional formulas using connectives, and use truth tables to evaluate validity, tautology, and logical equivalence (including De Morgan's laws and contrapositive). The learner can manipulate compound statements and recognize when two are logically equivalent.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["velleman-how-to-prove", "hammack-book-of-proof"]
+    },
+    {
+      "id": "math.foundations-proof.quantificational-logic",
+      "name": "Quantifiers & Predicate Logic",
+      "description": "Read and write statements with universal and existential quantifiers, correctly negate quantified and nested-quantifier statements, and reason about the scope and order of quantifiers. The learner can formalize 'for all' / 'there exists' claims and their denials.",
+      "level": "foundational",
+      "prerequisites": ["math.foundations-proof.sentential-logic"],
+      "readings": ["velleman-how-to-prove", "hammack-book-of-proof"]
+    },
+    {
+      "id": "math.foundations-proof.naive-sets-operations",
+      "name": "Sets & Set Operations",
+      "description": "Work with sets, subsets, the empty set, and power sets, and compute unions, intersections, complements, and Cartesian products (including indexed families). The learner can prove set identities and set inclusions from definitions.",
+      "level": "foundational",
+      "prerequisites": ["math.foundations-proof.quantificational-logic"],
+      "readings": ["velleman-how-to-prove", "halmos-naive-set-theory", "hammack-book-of-proof"]
+    },
+    {
+      "id": "math.foundations-proof.proof-strategies",
+      "name": "Direct Proof, Contrapositive & Contradiction",
+      "description": "Construct rigorous proofs using direct argument, proof by contrapositive, and proof by contradiction, and structure proofs of conditional, conjunction, disjunction, and biconditional statements. The learner can choose an appropriate strategy and write a clear, gap-free argument.",
+      "level": "foundational",
+      "prerequisites": ["math.foundations-proof.quantificational-logic", "math.foundations-proof.naive-sets-operations"],
+      "readings": ["velleman-how-to-prove", "hammack-book-of-proof"]
+    },
+    {
+      "id": "math.foundations-proof.quantified-existence-uniqueness-proofs",
+      "name": "Quantifier, Existence & Uniqueness Proofs",
+      "description": "Prove universally quantified statements by generalization, existential statements by construction, and uniqueness claims, and disprove statements via counterexample. The learner can handle proofs with multiple and alternating quantifiers.",
+      "level": "intermediate",
+      "prerequisites": ["math.foundations-proof.proof-strategies"],
+      "readings": ["velleman-how-to-prove", "hammack-book-of-proof"]
+    },
+    {
+      "id": "math.foundations-proof.relations-orders-equivalence",
+      "name": "Relations, Orderings & Equivalence Relations",
+      "description": "Define relations as sets of ordered pairs, classify their properties (reflexive, symmetric, transitive, antisymmetric), and work with partial/total orders and equivalence relations and their partitions into equivalence classes. The learner can prove a relation is an equivalence relation and describe the resulting quotient.",
+      "level": "intermediate",
+      "prerequisites": ["math.foundations-proof.proof-strategies"],
+      "readings": ["velleman-how-to-prove", "halmos-naive-set-theory", "hammack-book-of-proof"]
+    },
+    {
+      "id": "math.foundations-proof.functions",
+      "name": "Functions: Injectivity, Surjectivity & Inverses",
+      "description": "Treat functions rigorously as relations, prove maps are injective, surjective, or bijective, compose functions, construct inverses, and reason about images and preimages of sets. The learner can verify function properties from definitions and use them in proofs.",
+      "level": "intermediate",
+      "prerequisites": ["math.foundations-proof.relations-orders-equivalence"],
+      "readings": ["velleman-how-to-prove", "halmos-naive-set-theory", "hammack-book-of-proof"]
+    },
+    {
+      "id": "math.foundations-proof.induction-recursion",
+      "name": "Mathematical Induction & Recursion",
+      "description": "Prove statements over the natural numbers using weak and strong induction and the well-ordering principle, and define and reason about recursively (inductively) defined objects. The learner can set up an induction correctly and justify recursive definitions.",
+      "level": "intermediate",
+      "prerequisites": ["math.foundations-proof.quantified-existence-uniqueness-proofs"],
+      "readings": ["velleman-how-to-prove", "hammack-book-of-proof"]
+    },
+    {
+      "id": "math.foundations-proof.cardinality-infinite-sets",
+      "name": "Cardinality & Infinite Sets",
+      "description": "Compare set sizes via bijections, distinguish countable from uncountable sets, apply Cantor's diagonal argument and the Cantor-Schröder-Bernstein theorem, and reason about the cardinality of power sets. The learner can prove whether a given set is countable.",
+      "level": "advanced",
+      "prerequisites": ["math.foundations-proof.functions", "math.foundations-proof.induction-recursion"],
+      "readings": ["velleman-how-to-prove", "halmos-naive-set-theory", "enderton-set-theory"]
+    },
+    {
+      "id": "math.foundations-proof.axiomatic-set-theory-zfc",
+      "name": "Axiomatic Set Theory (ZFC)",
+      "description": "Motivate the move from naive to axiomatic set theory via Russell's paradox, state and apply the Zermelo-Fraenkel axioms, and use the Axiom of Choice and its equivalents (Zorn's lemma, well-ordering theorem). The learner can reason about which set constructions the axioms justify.",
+      "level": "advanced",
+      "prerequisites": ["math.foundations-proof.cardinality-infinite-sets"],
+      "readings": ["halmos-naive-set-theory", "enderton-set-theory", "mit-18510"]
+    },
+    {
+      "id": "math.foundations-proof.ordinals-cardinals-transfinite",
+      "name": "Ordinals, Cardinals & Transfinite Induction",
+      "description": "Construct and manipulate ordinal and cardinal numbers, perform transfinite induction and recursion, and carry out ordinal/cardinal arithmetic. The learner can use well-ordered sets and transfinite methods to extend induction beyond the naturals.",
+      "level": "advanced",
+      "prerequisites": ["math.foundations-proof.axiomatic-set-theory-zfc"],
+      "readings": ["halmos-naive-set-theory", "enderton-set-theory", "mit-18510"]
+    },
+    {
+      "id": "math.foundations-proof.first-order-logic-completeness",
+      "name": "First-Order Logic, Soundness & Completeness",
+      "description": "Define first-order languages, structures, and satisfaction, use a formal deductive calculus, and state and apply the soundness and completeness theorems (via Henkin's method) together with the compactness and Löwenheim-Skolem theorems. The learner can distinguish syntactic provability from semantic truth and apply model-theoretic results.",
+      "level": "expert",
+      "prerequisites": ["math.foundations-proof.quantificational-logic", "math.foundations-proof.induction-recursion"],
+      "readings": ["enderton-logic", "mit-18510"]
+    },
+    {
+      "id": "math.foundations-proof.godel-incompleteness",
+      "name": "Decidability & Gödel's Incompleteness Theorems",
+      "description": "Understand the arithmetization of syntax, representability and recursive functions, and prove/interpret Gödel's first and second incompleteness theorems and the undecidability of first-order logic. The learner can explain the limits of formal axiomatic systems and what the incompleteness results do and do not assert.",
+      "level": "expert",
+      "prerequisites": ["math.foundations-proof.first-order-logic-completeness", "math.foundations-proof.axiomatic-set-theory-zfc"],
+      "readings": ["enderton-logic", "mit-18510"]
+    }
+  ]
+}

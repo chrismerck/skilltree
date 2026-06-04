@@ -1,0 +1,197 @@
+{
+  "id": "ai.frontier-research-tracking",
+  "name": "Frontier Research Tracking",
+  "description": "The discipline of staying current as the field moves week to week: reading and reviewing seminal and new papers, and following foundational research and model releases from Anthropic, OpenAI, Google DeepMind, and other major labs.",
+  "sources": [
+    {
+      "slug": "anthropic-research",
+      "title": "Anthropic Research (papers and index)",
+      "type": "docs",
+      "url": "https://www.anthropic.com/research",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "openai-research",
+      "title": "OpenAI Research (publications index)",
+      "type": "docs",
+      "url": "https://openai.com/research/index/",
+      "authors": "OpenAI"
+    },
+    {
+      "slug": "deepmind-research",
+      "title": "Google DeepMind Research (publications)",
+      "type": "docs",
+      "url": "https://deepmind.google/research/publications/",
+      "authors": "Google DeepMind"
+    },
+    {
+      "slug": "transformer-circuits",
+      "title": "Transformer Circuits Thread",
+      "type": "docs",
+      "url": "https://transformer-circuits.pub/",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "keshav-how-to-read-a-paper",
+      "title": "How to Read a Paper (the three-pass approach)",
+      "type": "paper",
+      "url": "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf",
+      "authors": "S. Keshav"
+    },
+    {
+      "slug": "harvard-cs197",
+      "title": "CS197: AI Research Experiences",
+      "type": "course",
+      "url": "https://www.cs197.seas.harvard.edu/",
+      "authors": "Pranav Rajpurkar (Harvard)"
+    },
+    {
+      "slug": "neurips-reviewer-guidelines",
+      "title": "NeurIPS Reviewer Guidelines",
+      "type": "docs",
+      "url": "https://neurips.cc/Conferences/2024/ReviewerGuidelines",
+      "authors": "NeurIPS"
+    },
+    {
+      "slug": "stanford-cs25",
+      "title": "CS25: Transformers United (guest lectures from frontier labs)",
+      "type": "course",
+      "url": "https://web.stanford.edu/class/cs25/",
+      "authors": "Stanford University"
+    },
+    {
+      "slug": "arxiv-cs-lg",
+      "title": "arXiv cs.LG / cs.CL / cs.AI listings",
+      "type": "docs",
+      "url": "https://arxiv.org/list/cs.LG/recent",
+      "authors": "Cornell University / arXiv"
+    },
+    {
+      "slug": "semantic-scholar",
+      "title": "Semantic Scholar (academic graph and discovery)",
+      "type": "docs",
+      "url": "https://www.semanticscholar.org/",
+      "authors": "Allen Institute for AI"
+    },
+    {
+      "slug": "ml-reproducibility-checklist",
+      "title": "The Machine Learning Reproducibility Checklist",
+      "type": "docs",
+      "url": "https://www.cs.mcgill.ca/~jpineau/ReproducibilityChecklist.pdf",
+      "authors": "Joelle Pineau et al."
+    },
+    {
+      "slug": "nyu-scaling-laws-seminar",
+      "title": "PhD Seminar: Scaling Laws, the Bitter Lesson, and AI Research after GPT-3 (DS-GA 3001)",
+      "type": "course",
+      "url": "https://cims.nyu.edu/~sbowman/",
+      "authors": "Samuel R. Bowman (NYU)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.frontier-research-tracking.paper-anatomy",
+      "name": "Anatomy of an AI Research Paper",
+      "description": "Identify and explain the standard sections of a machine-learning paper (abstract, related work, method, experiments, ablations, limitations, appendix) and articulate what claim each section is responsible for supporting.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["keshav-how-to-read-a-paper", "harvard-cs197"]
+    },
+    {
+      "id": "ai.frontier-research-tracking.three-pass-reading",
+      "name": "Three-Pass Reading Method",
+      "description": "Apply Keshav's three-pass approach to triage and read papers at the right depth, estimating reading effort and using the first pass to decide whether a paper is worth a second or third.",
+      "level": "foundational",
+      "prerequisites": ["ai.frontier-research-tracking.paper-anatomy"],
+      "readings": ["keshav-how-to-read-a-paper"]
+    },
+    {
+      "id": "ai.frontier-research-tracking.literature-search",
+      "name": "Literature Search and Citation Graphs",
+      "description": "Conduct a systematic literature search for a topic using arXiv, Semantic Scholar, and citation-graph tools, tracing a result backward to its foundations and forward to follow-on work.",
+      "level": "foundational",
+      "prerequisites": ["ai.frontier-research-tracking.three-pass-reading"],
+      "readings": ["harvard-cs197", "semantic-scholar", "arxiv-cs-lg"]
+    },
+    {
+      "id": "ai.frontier-research-tracking.discovery-tooling",
+      "name": "Discovery and Alerting Tooling",
+      "description": "Build a personal feed that surfaces relevant new work week to week using arXiv listings/feeds, recommendation tools, author and topic alerts, and lab publication pages, tuned to high signal and low noise.",
+      "level": "intermediate",
+      "prerequisites": ["ai.frontier-research-tracking.literature-search"],
+      "readings": ["arxiv-cs-lg", "semantic-scholar"]
+    },
+    {
+      "id": "ai.frontier-research-tracking.deep-reading-replication",
+      "name": "Deep Reading and Reproducibility Assessment",
+      "description": "Read a paper at full depth, reconstructing its derivations and reimplementing or sanity-checking its core result, and assess reproducibility against a standard checklist (data, code, compute, hyperparameters, statistical reporting).",
+      "level": "intermediate",
+      "prerequisites": [
+        "ai.frontier-research-tracking.three-pass-reading",
+        "ai.deep-learning-foundations"
+      ],
+      "readings": ["keshav-how-to-read-a-paper", "ml-reproducibility-checklist"]
+    },
+    {
+      "id": "ai.frontier-research-tracking.critical-review",
+      "name": "Critical Review and Peer-Review Craft",
+      "description": "Write a substantiated review of a paper using the five C's (category, context, correctness, contributions, clarity) and conference reviewer standards, separating genuine contribution from presentation and identifying unsupported claims.",
+      "level": "intermediate",
+      "prerequisites": ["ai.frontier-research-tracking.deep-reading-replication"],
+      "readings": ["neurips-reviewer-guidelines", "keshav-how-to-read-a-paper"]
+    },
+    {
+      "id": "ai.frontier-research-tracking.tracking-major-labs",
+      "name": "Tracking the Major Labs",
+      "description": "Follow the research output and model releases of Anthropic, OpenAI, and Google DeepMind, mapping each lab's research agenda and reading their papers, model cards, and system cards as primary sources.",
+      "level": "intermediate",
+      "prerequisites": ["ai.frontier-research-tracking.discovery-tooling"],
+      "readings": ["anthropic-research", "openai-research", "deepmind-research"]
+    },
+    {
+      "id": "ai.frontier-research-tracking.specialized-research-threads",
+      "name": "Following Specialized Research Threads",
+      "description": "Track a focused, fast-moving research thread end to end (e.g., mechanistic interpretability via the Transformer Circuits Thread), following its open problems and incremental results across a sequence of papers.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.frontier-research-tracking.tracking-major-labs",
+        "ai.frontier-research-tracking.critical-review"
+      ],
+      "readings": ["transformer-circuits", "anthropic-research"]
+    },
+    {
+      "id": "ai.frontier-research-tracking.signal-vs-hype",
+      "name": "Distinguishing Signal from Hype",
+      "description": "Evaluate a new result or release for genuine significance versus marketing, checking for cherry-picked benchmarks, missing baselines, contamination, and unreproducible claims, and calibrating attention accordingly.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.frontier-research-tracking.critical-review",
+        "ai.data-and-evaluation"
+      ],
+      "readings": ["neurips-reviewer-guidelines", "ml-reproducibility-checklist"]
+    },
+    {
+      "id": "ai.frontier-research-tracking.synthesis-survey",
+      "name": "Synthesis and Survey Writing",
+      "description": "Synthesize a body of related papers into a coherent narrative of what is known, contested, and open, and write a concise survey or internal briefing that situates new work against the prior state of the art.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.frontier-research-tracking.literature-search",
+        "ai.frontier-research-tracking.critical-review"
+      ],
+      "readings": ["nyu-scaling-laws-seminar", "harvard-cs197"]
+    },
+    {
+      "id": "ai.frontier-research-tracking.sustainable-tracking-system",
+      "name": "A Sustainable Personal Tracking System",
+      "description": "Design and maintain a durable, low-overhead system for staying current—reading cadence, note-taking, a personal knowledge base, and a small high-signal network—and disseminate findings to a team through reading groups and briefings.",
+      "level": "expert",
+      "prerequisites": [
+        "ai.frontier-research-tracking.tracking-major-labs",
+        "ai.frontier-research-tracking.synthesis-survey",
+        "ai.frontier-research-tracking.signal-vs-hype"
+      ],
+      "readings": ["stanford-cs25", "nyu-scaling-laws-seminar"]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "bus.leadership-organizational-behavior",
+  "name": "Leadership & Organizational Behavior",
+  "description": "How individuals, teams, and organizations behave: motivation, group dynamics, organizational design and culture, decision-making, and leading change. The behavioral foundation of management practice.",
+  "sources": [
+    {
+      "slug": "robbins-judge-ob",
+      "title": "Organizational Behavior",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/organizational-behavior/P200000005923",
+      "authors": "Stephen P. Robbins, Timothy A. Judge"
+    },
+    {
+      "slug": "grove-high-output-management",
+      "title": "High Output Management",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/170887/high-output-management-by-andrew-s-grove/",
+      "authors": "Andrew S. Grove"
+    },
+    {
+      "slug": "kotter-leading-change",
+      "title": "Leading Change",
+      "type": "book",
+      "url": "https://www.harvardbusiness.org/leading-change/",
+      "authors": "John P. Kotter"
+    },
+    {
+      "slug": "katzenbach-smith-wisdom-of-teams",
+      "title": "The Wisdom of Teams: Creating the High-Performance Organization",
+      "type": "book",
+      "url": "https://www.harvardbusiness.org/the-wisdom-of-teams/",
+      "authors": "Jon R. Katzenbach, Douglas K. Smith"
+    },
+    {
+      "slug": "schein-organizational-culture-leadership",
+      "title": "Organizational Culture and Leadership",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Organizational+Culture+and+Leadership%2C+5th+Edition-p-9781119212041",
+      "authors": "Edgar H. Schein, Peter A. Schein"
+    },
+    {
+      "slug": "kahneman-thinking-fast-slow",
+      "title": "Thinking, Fast and Slow",
+      "type": "book",
+      "url": "https://us.macmillan.com/books/9780374533557/thinkingfastandslow",
+      "authors": "Daniel Kahneman"
+    },
+    {
+      "slug": "goleman-emotional-intelligence-hbr",
+      "title": "HBR's 10 Must Reads on Emotional Intelligence",
+      "type": "book",
+      "url": "https://store.hbr.org/product/hbr-s-10-must-reads-on-emotional-intelligence/10112",
+      "authors": "Daniel Goleman et al."
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.leadership-organizational-behavior.foundations-of-ob",
+      "name": "Foundations of Organizational Behavior",
+      "description": "Explain what organizational behavior studies — the individual, group, and organizational-system levels of analysis — and use the evidence-based-management mindset to reason about workplace behavior instead of relying on intuition or folk wisdom.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["robbins-judge-ob"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.individual-differences",
+      "name": "Individual Differences: Personality, Values & Perception",
+      "description": "Characterize how personality (e.g. the Big Five), values, attitudes, and perceptual biases shape individual behavior at work, and apply this to selection, role fit, and anticipating how different people will react to the same situation.",
+      "level": "foundational",
+      "prerequisites": ["bus.leadership-organizational-behavior.foundations-of-ob"],
+      "readings": ["robbins-judge-ob"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.motivation",
+      "name": "Motivation & Job Design",
+      "description": "Apply classic and contemporary motivation theories (needs, equity, expectancy, goal-setting, self-determination) and job-design models to diagnose why individuals are or aren't engaged and to structure roles, goals, and rewards that drive performance.",
+      "level": "intermediate",
+      "prerequisites": ["bus.leadership-organizational-behavior.individual-differences"],
+      "readings": ["robbins-judge-ob"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.emotional-intelligence-self-awareness",
+      "name": "Emotional Intelligence & Self-Awareness",
+      "description": "Recognize and regulate emotions and moods in oneself and others, and use empathy and social skill to manage relationships — the interpersonal foundation that distinguishes effective managers from merely technically competent ones.",
+      "level": "intermediate",
+      "prerequisites": ["bus.leadership-organizational-behavior.individual-differences"],
+      "readings": ["goleman-emotional-intelligence-hbr", "robbins-judge-ob"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.managerial-decision-making",
+      "name": "Managerial Decision-Making & Cognitive Biases",
+      "description": "Diagnose how heuristics and systematic biases (anchoring, availability, overconfidence, sunk-cost, framing) distort individual and managerial judgment, and apply debiasing techniques and structured decision processes to make better decisions under uncertainty.",
+      "level": "intermediate",
+      "prerequisites": ["bus.leadership-organizational-behavior.foundations-of-ob", "bus.leadership-organizational-behavior.individual-differences"],
+      "readings": ["kahneman-thinking-fast-slow", "robbins-judge-ob"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.group-dynamics-teams",
+      "name": "Group Dynamics & High-Performing Teams",
+      "description": "Distinguish working groups from real teams, explain group processes (norms, roles, cohesion, social loafing, groupthink), and build and lead high-performing teams with clear purpose, complementary skills, and mutual accountability.",
+      "level": "intermediate",
+      "prerequisites": ["bus.leadership-organizational-behavior.motivation"],
+      "readings": ["katzenbach-smith-wisdom-of-teams", "robbins-judge-ob"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.conflict-management",
+      "name": "Conflict Management",
+      "description": "Distinguish functional from dysfunctional conflict, diagnose the source and process of a dispute, and apply the five conflict-handling styles (competing, collaborating, compromising, avoiding, accommodating) plus mediation to keep task conflict productive and defuse relationship conflict within and across teams. (The bargaining and integrative-negotiation craft for reaching agreements lives in bus.people-talent-management.)",
+      "level": "intermediate",
+      "prerequisites": ["bus.leadership-organizational-behavior.group-dynamics-teams"],
+      "readings": ["robbins-judge-ob"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.leadership-theories",
+      "name": "Leadership: Trait, Behavioral, Contingency & Transformational",
+      "description": "Compare the major leadership paradigms — trait, behavioral, contingency/situational, and transformational/charismatic — and select and adapt a leadership approach appropriate to followers and context rather than relying on a single fixed style.",
+      "level": "intermediate",
+      "prerequisites": ["bus.leadership-organizational-behavior.motivation", "bus.leadership-organizational-behavior.emotional-intelligence-self-awareness"],
+      "readings": ["robbins-judge-ob"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.power-politics-influence",
+      "name": "Power, Politics & Influence",
+      "description": "Map the sources of power and the influence tactics operating in organizations, and navigate organizational politics ethically to build coalitions and get things done without formal authority.",
+      "level": "advanced",
+      "prerequisites": ["bus.leadership-organizational-behavior.leadership-theories"],
+      "readings": ["robbins-judge-ob", "grove-high-output-management"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.managerial-leverage-execution",
+      "name": "Managerial Leverage & Output Management",
+      "description": "Run a manager's core operating practices — one-on-ones, staff meetings, performance appraisal, delegation calibrated to task-relevant maturity, and goal-setting — choosing high-leverage activities so that the output of the team, not the manager's personal busyness, is maximized.",
+      "level": "advanced",
+      "prerequisites": ["bus.leadership-organizational-behavior.leadership-theories", "bus.leadership-organizational-behavior.group-dynamics-teams"],
+      "readings": ["grove-high-output-management"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.organizational-structure-design",
+      "name": "Organizational Structure & Design",
+      "description": "Analyze the trade-offs among organizational forms (functional, divisional, matrix, networked) and design structure, reporting lines, and modes of control that fit a firm's strategy, scale, and environment.",
+      "level": "advanced",
+      "prerequisites": ["bus.leadership-organizational-behavior.power-politics-influence"],
+      "readings": ["robbins-judge-ob", "grove-high-output-management"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.organizational-culture",
+      "name": "Organizational Culture",
+      "description": "Decode the levels of organizational culture (artifacts, espoused values, underlying assumptions), assess how culture shapes behavior and performance, and deliberately shape and sustain a healthy culture as a leader.",
+      "level": "advanced",
+      "prerequisites": ["bus.leadership-organizational-behavior.organizational-structure-design"],
+      "readings": ["schein-organizational-culture-leadership", "robbins-judge-ob"]
+    },
+    {
+      "id": "bus.leadership-organizational-behavior.leading-change",
+      "name": "Leading Organizational Change",
+      "description": "Diagnose sources of resistance to change and lead a major organizational transformation using a structured approach — establishing urgency, building a guiding coalition, communicating a vision, generating short-term wins, and anchoring new behaviors in the culture.",
+      "level": "expert",
+      "prerequisites": ["bus.leadership-organizational-behavior.organizational-culture", "bus.leadership-organizational-behavior.managerial-leverage-execution"],
+      "readings": ["kotter-leading-change", "robbins-judge-ob"]
+    }
+  ]
+}

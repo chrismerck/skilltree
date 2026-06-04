@@ -1,0 +1,154 @@
+{
+  "id": "comm.presentation-public-speaking",
+  "name": "Presentation & Public Speaking",
+  "description": "Oral communication: organizing and delivering talks, audience analysis, slide design, managing nervousness, and persuasive and informative speaking. Covers everything from impromptu remarks to formal conference presentations.",
+  "sources": [
+    {
+      "slug": "stanford-oral-comm",
+      "title": "Oral Communication Program Courses (Stanford University)",
+      "type": "course",
+      "url": "https://undergrad.stanford.edu/programs/oral-communication-program/oral-communication-courses",
+      "authors": "Stanford University"
+    },
+    {
+      "slug": "reynolds-presentation-zen",
+      "title": "Presentation Zen: Simple Ideas on Presentation Design and Delivery (3rd ed.)",
+      "type": "book",
+      "url": "https://www.presentationzen.com/",
+      "authors": "Garr Reynolds"
+    },
+    {
+      "slug": "heath-made-to-stick",
+      "title": "Made to Stick: Why Some Ideas Survive and Others Die",
+      "type": "book",
+      "url": "https://heathbrothers.com/books/made-to-stick/",
+      "authors": "Chip Heath, Dan Heath"
+    },
+    {
+      "slug": "anderson-ted-talks",
+      "title": "TED Talks: The Official TED Guide to Public Speaking",
+      "type": "book",
+      "url": "https://www.ted.com/read/ted-talks-the-official-ted-guide-to-public-speaking",
+      "authors": "Chris Anderson"
+    },
+    {
+      "slug": "lucas-art-of-public-speaking",
+      "title": "The Art of Public Speaking (13th ed.)",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/art-public-speaking-lucas/M9781259924606.html",
+      "authors": "Stephen E. Lucas"
+    },
+    {
+      "slug": "lumen-principles-public-speaking",
+      "title": "Principles of Public Speaking (OER)",
+      "type": "course",
+      "url": "https://courses.lumenlearning.com/publicspeakingprinciples/table-of-contents/",
+      "authors": "Lumen Learning"
+    },
+    {
+      "slug": "duarte-resonate",
+      "title": "Resonate: Present Visual Stories that Transform Audiences",
+      "type": "book",
+      "url": "https://www.duarte.com/resonate/",
+      "authors": "Nancy Duarte"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.presentation-public-speaking.speaking-foundations",
+      "name": "Speaking Foundations & the Communication Process",
+      "description": "Explain the basic model of oral communication (speaker, message, channel, audience, feedback, noise, context), identify the major speech types and occasions, and articulate the ethical responsibilities of a speaker. Establishes the vocabulary and mindset for everything that follows.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["lumen-principles-public-speaking", "lucas-art-of-public-speaking", "stanford-oral-comm"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.managing-speaking-anxiety",
+      "name": "Managing Speaking Anxiety & Building Confidence",
+      "description": "Recognize the sources of communication apprehension and apply techniques — preparation, cognitive restructuring, controlled breathing, visualization, and rehearsal — to control nerves and present with composure. The confidence base that lets every other delivery skill function.",
+      "level": "foundational",
+      "prerequisites": ["comm.presentation-public-speaking.speaking-foundations"],
+      "readings": ["lumen-principles-public-speaking", "anderson-ted-talks", "lucas-art-of-public-speaking"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.audience-analysis-context",
+      "name": "Audience Analysis & Speaking Context",
+      "description": "Profile an audience through demographic, psychographic, and situational analysis, and adapt purpose, content, and tone to their knowledge, attitudes, and needs. The single most important determinant of whether a talk lands.",
+      "level": "foundational",
+      "prerequisites": ["comm.presentation-public-speaking.speaking-foundations"],
+      "readings": ["lucas-art-of-public-speaking", "lumen-principles-public-speaking", "heath-made-to-stick"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.message-structure-throughline",
+      "name": "Message Structure & the Throughline",
+      "description": "Distill a talk to a single core idea (throughline / central thesis), select an organizational pattern, build main points with transitions, and craft openings and closings that grab attention and resonate. Turns raw material into a coherent, memorable arc.",
+      "level": "intermediate",
+      "prerequisites": ["comm.presentation-public-speaking.audience-analysis-context"],
+      "readings": ["anderson-ted-talks", "lumen-principles-public-speaking", "heath-made-to-stick"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.supporting-material-research",
+      "name": "Supporting Material & Research",
+      "description": "Locate, evaluate, and integrate evidence — examples, statistics, testimony, and analogies — to support a talk's claims, and cite sources orally with credibility while avoiding plagiarism. Gives a presentation substance and authority.",
+      "level": "intermediate",
+      "prerequisites": ["comm.presentation-public-speaking.message-structure-throughline", "comm.scientific-research-writing"],
+      "readings": ["lucas-art-of-public-speaking", "lumen-principles-public-speaking"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.language-and-storytelling",
+      "name": "Spoken Language & Storytelling",
+      "description": "Write for the ear rather than the page — using concrete, vivid, rhythmic language and rhetorical devices — and deploy narrative and the SUCCESs principles (simple, unexpected, concrete, credible, emotional, story) to make ideas stick. The craft layer that makes a clear talk compelling.",
+      "level": "intermediate",
+      "prerequisites": ["comm.presentation-public-speaking.message-structure-throughline", "comm.writing-fundamentals"],
+      "readings": ["heath-made-to-stick", "anderson-ted-talks", "lucas-art-of-public-speaking"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.slide-and-visual-design",
+      "name": "Slide & Visual Design for Talks",
+      "description": "Design clean, low-clutter presentation visuals that reinforce rather than duplicate the spoken message — applying simplicity, signal-to-noise, picture superiority, and the slide-as-support principle — and integrate them smoothly into delivery. Defeats the 'death by PowerPoint' default.",
+      "level": "intermediate",
+      "prerequisites": ["comm.presentation-public-speaking.message-structure-throughline", "comm.visual-communication"],
+      "readings": ["reynolds-presentation-zen", "duarte-resonate", "anderson-ted-talks"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.vocal-and-physical-delivery",
+      "name": "Vocal & Physical Delivery",
+      "description": "Deliver extemporaneously with effective vocal variety (pace, pitch, volume, pauses) and nonverbal presence (eye contact, gesture, posture, movement, use of the space), and rehearse to internalize the talk without memorizing it word-for-word. Where preparation becomes performance.",
+      "level": "intermediate",
+      "prerequisites": ["comm.presentation-public-speaking.managing-speaking-anxiety", "comm.presentation-public-speaking.message-structure-throughline"],
+      "readings": ["anderson-ted-talks", "lumen-principles-public-speaking", "lucas-art-of-public-speaking", "stanford-oral-comm"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.informative-speaking",
+      "name": "Informative Speaking & Technical Talks",
+      "description": "Plan and deliver a talk that explains a concept, process, object, or set of findings clearly to a mixed-expertise audience — sequencing information, managing the curse of knowledge, and using demonstrations and analogies. The workhorse format for tech briefings, demos, and conference talks.",
+      "level": "advanced",
+      "prerequisites": ["comm.presentation-public-speaking.supporting-material-research", "comm.presentation-public-speaking.vocal-and-physical-delivery", "comm.presentation-public-speaking.slide-and-visual-design"],
+      "readings": ["lucas-art-of-public-speaking", "lumen-principles-public-speaking", "heath-made-to-stick"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.persuasive-speaking",
+      "name": "Persuasive Speaking",
+      "description": "Construct and deliver a persuasive talk: framing a clear claim, building well-reasoned arguments with ethos/pathos/logos, organizing with patterns such as Monroe's Motivated Sequence, and adapting to audience attitudes to move them toward agreement or action.",
+      "level": "advanced",
+      "prerequisites": ["comm.presentation-public-speaking.supporting-material-research", "comm.presentation-public-speaking.language-and-storytelling", "comm.presentation-public-speaking.vocal-and-physical-delivery", "comm.negotiation-persuasion"],
+      "readings": ["lucas-art-of-public-speaking", "lumen-principles-public-speaking", "anderson-ted-talks"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.impromptu-and-qa",
+      "name": "Impromptu, Special-Occasion Speaking & Q&A",
+      "description": "Think on your feet: structure impromptu remarks quickly (e.g., point-reason-example-point), deliver brief special-occasion remarks (introductions, toasts, award acceptances, tributes), and field hostile, vague, or off-topic questions gracefully — bridging back to key messages while staying honest about what you don't know. Essential for meetings, panels, ceremonies, and the Q&A that follows any talk.",
+      "level": "advanced",
+      "prerequisites": ["comm.presentation-public-speaking.vocal-and-physical-delivery", "comm.presentation-public-speaking.audience-analysis-context"],
+      "readings": ["stanford-oral-comm", "lucas-art-of-public-speaking", "anderson-ted-talks"]
+    },
+    {
+      "id": "comm.presentation-public-speaking.high-stakes-and-virtual-presenting",
+      "name": "High-Stakes, Conference & Virtual Presenting",
+      "description": "Plan and deliver demanding talks — keynote and conference presentations, executive briefings, and product launches — and adapt delivery for remote and hybrid settings (camera eye contact, screen-share, engagement, and technical setup). The capstone of presenting in a modern distributed tech organization.",
+      "level": "expert",
+      "prerequisites": ["comm.presentation-public-speaking.informative-speaking", "comm.presentation-public-speaking.persuasive-speaking", "comm.presentation-public-speaking.impromptu-and-qa"],
+      "readings": ["anderson-ted-talks", "duarte-resonate", "reynolds-presentation-zen", "stanford-oral-comm"]
+    }
+  ]
+}

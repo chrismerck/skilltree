@@ -1,0 +1,155 @@
+{
+  "id": "math.statistics",
+  "name": "Statistics & Statistical Inference",
+  "description": "Drawing conclusions from data: point and interval estimation, hypothesis testing, regression, the likelihood and Bayesian frameworks, asymptotics, and resampling (bootstrap, cross-validation). Distinct from probability theory, which it builds upon.",
+  "sources": [
+    {
+      "slug": "casella-berger",
+      "title": "Statistical Inference",
+      "authors": "George Casella, Roger L. Berger",
+      "type": "book",
+      "url": "https://www.routledge.com/Statistical-Inference/Casella-Berger/p/book/9781032593036"
+    },
+    {
+      "slug": "wasserman-aos",
+      "title": "All of Statistics: A Concise Course in Statistical Inference",
+      "authors": "Larry Wasserman",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-0-387-21736-9"
+    },
+    {
+      "slug": "wasserman-aons",
+      "title": "All of Nonparametric Statistics",
+      "authors": "Larry Wasserman",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/0-387-30623-4"
+    },
+    {
+      "slug": "gelman-bda",
+      "title": "Bayesian Data Analysis",
+      "authors": "Gelman, Carlin, Stern, Dunson, Vehtari, Rubin",
+      "type": "book",
+      "url": "http://www.stat.columbia.edu/~gelman/book/"
+    },
+    {
+      "slug": "efron-tibshirani-bootstrap",
+      "title": "An Introduction to the Bootstrap",
+      "authors": "Bradley Efron, Robert J. Tibshirani",
+      "type": "book",
+      "url": "https://www.routledge.com/An-Introduction-to-the-Bootstrap/Efron-Tibshirani/p/book/9780412042317"
+    },
+    {
+      "slug": "mit-18650",
+      "title": "MIT 18.650 Statistics for Applications (OpenCourseWare)",
+      "authors": "Philippe Rigollet",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.statistics.statistical-models-sampling-distributions",
+      "name": "Statistical Models & Sampling Distributions",
+      "description": "Frame an inference problem as a statistical model (parametric, nonparametric, IID samples), summarize a sample through statistics, the empirical distribution function, and quantiles, and derive the sampling distributions of statistics such as the sample mean and variance, including the t, chi-squared, and F distributions arising from normal samples. Distinguishes the data-generating process from the random samples drawn from it.",
+      "level": "foundational",
+      "prerequisites": ["math.probability"],
+      "readings": ["casella-berger", "wasserman-aos", "mit-18650"]
+    },
+    {
+      "id": "math.statistics.point-estimation",
+      "name": "Point Estimation",
+      "description": "Construct point estimators via the method of moments and other plug-in principles, and evaluate them using bias, variance, mean squared error, consistency, and the Cramer-Rao lower bound. The learner can argue when one estimator dominates another.",
+      "level": "intermediate",
+      "prerequisites": ["math.statistics.statistical-models-sampling-distributions"],
+      "readings": ["casella-berger", "wasserman-aos", "mit-18650"]
+    },
+    {
+      "id": "math.statistics.maximum-likelihood",
+      "name": "Maximum Likelihood Estimation",
+      "description": "Write down likelihood and log-likelihood functions, derive maximum likelihood estimators analytically or numerically, exploit sufficiency and exponential-family structure, and use their asymptotic properties (consistency, asymptotic normality, efficiency, equivariance) and the Fisher information. The workhorse estimation framework of modern statistics.",
+      "level": "intermediate",
+      "prerequisites": ["math.statistics.point-estimation"],
+      "readings": ["casella-berger", "wasserman-aos", "mit-18650"]
+    },
+    {
+      "id": "math.statistics.interval-estimation",
+      "name": "Confidence Intervals & Interval Estimation",
+      "description": "Construct and interpret confidence intervals and sets using pivotal quantities, inversion of tests, and large-sample (Wald and likelihood-ratio) methods, and correctly state the frequentist coverage guarantee they provide.",
+      "level": "intermediate",
+      "prerequisites": ["math.statistics.maximum-likelihood"],
+      "readings": ["casella-berger", "wasserman-aos"]
+    },
+    {
+      "id": "math.statistics.hypothesis-testing",
+      "name": "Hypothesis Testing",
+      "description": "Formulate null and alternative hypotheses, build tests controlling type I error, and compute p-values and power; apply the Neyman-Pearson lemma, likelihood-ratio, Wald, and score tests, and understand the duality between tests and confidence sets.",
+      "level": "intermediate",
+      "prerequisites": ["math.statistics.maximum-likelihood"],
+      "readings": ["casella-berger", "wasserman-aos", "mit-18650"]
+    },
+    {
+      "id": "math.statistics.goodness-of-fit-categorical",
+      "name": "Goodness-of-Fit & Categorical Data Tests",
+      "description": "Test distributional and independence assumptions using chi-squared goodness-of-fit, Pearson's test for multinomial and contingency-table data, and Kolmogorov-Smirnov tests, and apply permutation tests for distribution-free comparisons.",
+      "level": "intermediate",
+      "prerequisites": ["math.statistics.hypothesis-testing"],
+      "readings": ["wasserman-aos", "casella-berger", "mit-18650"]
+    },
+    {
+      "id": "math.statistics.asymptotics-delta-method",
+      "name": "Asymptotic Theory & the Delta Method",
+      "description": "Use the law of large numbers, central limit theorem, Slutsky's theorem, and the delta method to derive the large-sample distributions of estimators and test statistics, justifying the approximations behind Wald intervals and likelihood-based inference. Provides the asymptotic machinery underpinning most practical procedures.",
+      "level": "advanced",
+      "prerequisites": ["math.statistics.maximum-likelihood", "math.statistics.interval-estimation", "math.real-complex-analysis"],
+      "readings": ["casella-berger", "wasserman-aos"]
+    },
+    {
+      "id": "math.statistics.bootstrap-resampling",
+      "name": "Bootstrap & Resampling",
+      "description": "Estimate standard errors, bias, and confidence intervals by resampling from the data using the nonparametric and parametric bootstrap, jackknife, and cross-validation, and reason about when these methods are valid. Replaces analytic asymptotics with computation when closed forms are intractable.",
+      "level": "advanced",
+      "prerequisites": ["math.statistics.asymptotics-delta-method"],
+      "readings": ["efron-tibshirani-bootstrap", "wasserman-aos"]
+    },
+    {
+      "id": "math.statistics.linear-regression",
+      "name": "Linear Regression & ANOVA",
+      "description": "Fit, interpret, and diagnose linear models by least squares, conduct inference on coefficients, build confidence and prediction intervals, partition variance via analysis of variance, and check assumptions through residual analysis. The foundational supervised-modeling tool of applied statistics.",
+      "level": "advanced",
+      "prerequisites": ["math.statistics.hypothesis-testing", "math.linear-algebra"],
+      "readings": ["casella-berger", "wasserman-aos", "mit-18650"]
+    },
+    {
+      "id": "math.statistics.generalized-linear-models",
+      "name": "Generalized Linear Models",
+      "description": "Extend regression to non-Gaussian responses (logistic, Poisson, and other exponential-family models) via link functions, fit them by maximum likelihood, and perform inference and model checking on the resulting coefficients.",
+      "level": "advanced",
+      "prerequisites": ["math.statistics.linear-regression", "math.statistics.maximum-likelihood"],
+      "readings": ["wasserman-aos", "mit-18650"]
+    },
+    {
+      "id": "math.statistics.bayesian-inference",
+      "name": "Bayesian Inference",
+      "description": "Specify prior distributions, derive posteriors via Bayes' theorem, summarize them with credible intervals and posterior predictive checks, use conjugate and hierarchical models, and contrast the Bayesian and frequentist paradigms; introduces computational posterior approximation (MCMC).",
+      "level": "advanced",
+      "prerequisites": ["math.statistics.maximum-likelihood", "math.statistics.interval-estimation"],
+      "readings": ["gelman-bda", "wasserman-aos", "mit-18650"]
+    },
+    {
+      "id": "math.statistics.nonparametric-inference",
+      "name": "Nonparametric & Functional Inference",
+      "description": "Estimate distributions and curves without strong parametric assumptions using empirical distribution functions, statistical functionals, density estimation (histograms, kernels), and nonparametric regression, and quantify the bias-variance tradeoff through bandwidth and smoothing selection.",
+      "level": "expert",
+      "prerequisites": ["math.statistics.bootstrap-resampling", "math.statistics.linear-regression"],
+      "readings": ["wasserman-aons", "wasserman-aos"]
+    },
+    {
+      "id": "math.statistics.decision-theory",
+      "name": "Statistical Decision Theory",
+      "description": "Cast estimation and testing as decisions under loss, compare procedures via risk, and characterize admissibility, minimax, and Bayes rules, unifying the frequentist and Bayesian frameworks under a single optimality theory.",
+      "level": "expert",
+      "prerequisites": ["math.statistics.hypothesis-testing", "math.statistics.bayesian-inference"],
+      "readings": ["wasserman-aos", "casella-berger"]
+    }
+  ]
+}

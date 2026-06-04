@@ -1,0 +1,148 @@
+{
+  "id": "ee.circuit-analysis",
+  "name": "Circuit Analysis & Theory",
+  "description": "The foundational language of EE: Kirchhoff's laws, network theorems, RLC transients, AC steady-state and phasors, two-port networks, and Laplace-domain analysis of linear circuits.",
+  "sources": [
+    {
+      "slug": "irwin-basic-circuit",
+      "title": "Basic Engineering Circuit Analysis",
+      "authors": "J. David Irwin & R. Mark Nelms",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Basic+Engineering+Circuit+Analysis%2C+11th+Edition-p-9781118539293"
+    },
+    {
+      "slug": "agarwal-lang-foundations",
+      "title": "Foundations of Analog and Digital Electronic Circuits",
+      "authors": "Anant Agarwal & Jeffrey Lang",
+      "type": "book",
+      "url": "https://www.elsevier.com/books/foundations-of-analog-and-digital-electronic-circuits/agarwal/978-1-55860-735-4"
+    },
+    {
+      "slug": "mit-6002-circuits",
+      "title": "6.002 Circuits and Electronics (OpenCourseWare)",
+      "authors": "MIT EECS",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/"
+    },
+    {
+      "slug": "decarlo-lin-linear",
+      "title": "Linear Circuit Analysis: Time Domain, Phasor, and Laplace Transform Approaches",
+      "authors": "Raymond A. DeCarlo & Pen-Min Lin",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/linear-circuit-analysis-9780195136661"
+    },
+    {
+      "slug": "nilsson-riedel-circuits",
+      "title": "Electric Circuits",
+      "authors": "James W. Nilsson & Susan A. Riedel",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/electric-circuits/P200000003563"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.circuit-analysis.elements-laws",
+      "name": "Circuit Elements, Ohm's & Kirchhoff's Laws, and Series-Parallel Reduction",
+      "description": "Model charge, current, voltage, power, and the ideal two-terminal elements (resistors, independent and dependent sources), and apply Ohm's law plus Kirchhoff's current and voltage laws to write a circuit's constraint equations. Combine resistors in series and parallel, apply voltage/current dividers, and use wye-delta (T-Pi) transformations to reduce non-trivial resistive networks to an equivalent element.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["irwin-basic-circuit", "agarwal-lang-foundations", "mit-6002-circuits", "nilsson-riedel-circuits"]
+    },
+    {
+      "id": "ee.circuit-analysis.nodal-mesh-analysis",
+      "name": "Nodal & Mesh Analysis",
+      "description": "Systematically solve any linear resistive circuit by writing node-voltage or mesh-current equations, including the supernode and supermesh techniques required when sources couple nodes or meshes, and reduce them to a solvable linear system.",
+      "level": "foundational",
+      "prerequisites": ["ee.circuit-analysis.elements-laws"],
+      "readings": ["irwin-basic-circuit", "agarwal-lang-foundations", "decarlo-lin-linear"]
+    },
+    {
+      "id": "ee.circuit-analysis.network-theorems",
+      "name": "Network Theorems: Superposition, Thevenin, Norton & Max Power",
+      "description": "Apply linearity and superposition, perform source transformations, and reduce any linear one-port to its Thevenin or Norton equivalent. Use the maximum-power-transfer theorem to choose loads and reason about equivalent circuits.",
+      "level": "intermediate",
+      "prerequisites": ["ee.circuit-analysis.nodal-mesh-analysis"],
+      "readings": ["irwin-basic-circuit", "nilsson-riedel-circuits", "agarwal-lang-foundations"]
+    },
+    {
+      "id": "ee.circuit-analysis.op-amp-circuits",
+      "name": "Ideal Op-Amp Circuit Analysis",
+      "description": "Analyze and design circuits built from the ideal operational amplifier model using the virtual-short and infinite-input-impedance assumptions: inverting, non-inverting, summing, difference, and integrator/differentiator configurations as building blocks (device-level op-amp design lives in ee.electronics).",
+      "level": "intermediate",
+      "prerequisites": ["ee.circuit-analysis.network-theorems"],
+      "readings": ["irwin-basic-circuit", "nilsson-riedel-circuits"]
+    },
+    {
+      "id": "ee.circuit-analysis.capacitors-inductors",
+      "name": "Capacitance & Inductance: Energy-Storage Elements",
+      "description": "Model capacitors and inductors via their i-v differential relations, compute stored energy, apply continuity of capacitor voltage and inductor current, and combine energy-storage elements in series and parallel.",
+      "level": "intermediate",
+      "prerequisites": ["ee.circuit-analysis.elements-laws"],
+      "readings": ["irwin-basic-circuit", "agarwal-lang-foundations", "mit-6002-circuits"]
+    },
+    {
+      "id": "ee.circuit-analysis.first-order-transients",
+      "name": "First-Order Transients (RC & RL)",
+      "description": "Solve source-free and step-driven RC and RL circuits in the time domain, computing time constants and the natural plus forced (complete) response using initial and final conditions and the general first-order solution.",
+      "level": "intermediate",
+      "prerequisites": ["ee.circuit-analysis.capacitors-inductors", "ee.circuit-analysis.nodal-mesh-analysis"],
+      "readings": ["irwin-basic-circuit", "agarwal-lang-foundations", "mit-6002-circuits"]
+    },
+    {
+      "id": "ee.circuit-analysis.second-order-transients",
+      "name": "Second-Order Transients (RLC)",
+      "description": "Analyze series and parallel RLC circuits via the characteristic equation, classifying overdamped, critically damped, and underdamped responses and computing damping ratio, natural frequency, and the complete transient response.",
+      "level": "advanced",
+      "prerequisites": ["ee.circuit-analysis.first-order-transients"],
+      "readings": ["irwin-basic-circuit", "agarwal-lang-foundations", "decarlo-lin-linear"]
+    },
+    {
+      "id": "ee.circuit-analysis.ac-phasor-analysis",
+      "name": "AC Steady-State Analysis with Phasors",
+      "description": "Represent sinusoidal signals as phasors, define impedance and admittance for R, L, and C, and apply all DC analysis techniques (nodal, mesh, Thevenin) in the complex frequency domain to solve AC steady-state circuits.",
+      "level": "advanced",
+      "prerequisites": ["ee.circuit-analysis.capacitors-inductors", "ee.circuit-analysis.network-theorems"],
+      "readings": ["irwin-basic-circuit", "decarlo-lin-linear", "nilsson-riedel-circuits"]
+    },
+    {
+      "id": "ee.circuit-analysis.ac-power",
+      "name": "AC Power & Polyphase Circuits",
+      "description": "Compute instantaneous, average, complex, and reactive power, apply RMS values and power factor correction, and analyze balanced three-phase (wye/delta) systems for power-delivery calculations.",
+      "level": "advanced",
+      "prerequisites": ["ee.circuit-analysis.ac-phasor-analysis"],
+      "readings": ["irwin-basic-circuit", "nilsson-riedel-circuits"]
+    },
+    {
+      "id": "ee.circuit-analysis.magnetic-coupling",
+      "name": "Magnetically Coupled Circuits & Transformers",
+      "description": "Model mutual inductance and the dot convention, analyze coupled inductors and the ideal/linear transformer, and apply impedance reflection to solve circuits containing transformers in the phasor domain.",
+      "level": "advanced",
+      "prerequisites": ["ee.circuit-analysis.ac-phasor-analysis"],
+      "readings": ["irwin-basic-circuit", "nilsson-riedel-circuits"]
+    },
+    {
+      "id": "ee.circuit-analysis.frequency-response-resonance",
+      "name": "Frequency Response, Resonance & Bode Plots",
+      "description": "Derive network transfer functions H(jw), characterize series and parallel resonance with quality factor and bandwidth, and sketch and interpret Bode magnitude/phase plots of passive RLC filters and variable-frequency networks. Scoped to passive networks and resonance — the general LTI frequency-domain/system-function theory lives in ee.signals-systems.",
+      "level": "advanced",
+      "prerequisites": ["ee.circuit-analysis.ac-phasor-analysis", "ee.circuit-analysis.second-order-transients"],
+      "readings": ["irwin-basic-circuit", "decarlo-lin-linear", "nilsson-riedel-circuits"]
+    },
+    {
+      "id": "ee.circuit-analysis.laplace-circuit-analysis",
+      "name": "Laplace-Domain Circuit Analysis",
+      "description": "Transform circuits into the s-domain using complex-frequency impedances and initial-condition source models, solve for responses with the Laplace transform and partial-fraction inversion, and extract the transfer function, poles, and zeros of a linear network.",
+      "level": "expert",
+      "prerequisites": ["ee.circuit-analysis.second-order-transients", "ee.circuit-analysis.frequency-response-resonance", "ee.signals-systems"],
+      "readings": ["irwin-basic-circuit", "decarlo-lin-linear", "nilsson-riedel-circuits"]
+    },
+    {
+      "id": "ee.circuit-analysis.two-port-networks",
+      "name": "Two-Port Network Parameters",
+      "description": "Characterize linear two-port networks with impedance (z), admittance (y), hybrid (h), and transmission (ABCD) parameters, convert between parameter sets, and interconnect two-ports in series, parallel, and cascade.",
+      "level": "expert",
+      "prerequisites": ["ee.circuit-analysis.laplace-circuit-analysis"],
+      "readings": ["irwin-basic-circuit", "decarlo-lin-linear"]
+    }
+  ]
+}

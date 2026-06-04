@@ -1,0 +1,175 @@
+{
+  "id": "phys.semiconductor-device-physics",
+  "name": "Semiconductor & Device Physics",
+  "description": "The physics of semiconductors — carrier statistics, doping, transport, and recombination — and the operation of p-n junctions, diodes, transistors, and optoelectronic devices that underpin all modern hardware.",
+  "sources": [
+    {
+      "slug": "sze-semiconductor",
+      "title": "Physics of Semiconductor Devices (3rd ed.)",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Physics+of+Semiconductor+Devices%2C+3rd+Edition-p-9780471143239",
+      "authors": "Simon M. Sze, Kwok K. Ng"
+    },
+    {
+      "slug": "pierret-semiconductor",
+      "title": "Semiconductor Device Fundamentals (2nd ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/semiconductor-device-fundamentals/P200000003413",
+      "authors": "Robert F. Pierret"
+    },
+    {
+      "slug": "neamen-semiconductor",
+      "title": "Semiconductor Physics and Devices (4th ed.)",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/semiconductor-physics-devices-neamen.html",
+      "authors": "Donald A. Neamen"
+    },
+    {
+      "slug": "purdue-ece305",
+      "title": "ECE 305: Semiconductor Devices (course materials, Lundstrom & Alam)",
+      "type": "course",
+      "url": "https://nanohub.org/groups/ece305s16/resource",
+      "authors": "Mark Lundstrom, Muhammad Alam (Purdue University)"
+    },
+    {
+      "slug": "streetman-banerjee",
+      "title": "Solid State Electronic Devices (7th ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/solid-state-electronic-devices/P200000003520",
+      "authors": "Ben G. Streetman, Sanjay Kumar Banerjee"
+    },
+    {
+      "slug": "campbell-fabrication",
+      "title": "Fabrication Engineering at the Micro- and Nanoscale (4th ed.)",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/fabrication-engineering-at-the-micro-and-nanoscale-9780199861224",
+      "authors": "Stephen A. Campbell"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.semiconductor-device-physics.equilibrium-carrier-statistics",
+      "name": "Equilibrium Carrier Statistics & Doping",
+      "description": "Compute equilibrium electron and hole concentrations, locate the Fermi level, and analyze how doping, compensation, dopant ionization, and temperature set carrier populations and the mass-action relation n·p = ni² in a device context. Takes the band structure, density of states, and Fermi-Dirac derivation as given from condensed-matter and quantum statistics, focusing here on the device-oriented carrier bookkeeping.",
+      "level": "foundational",
+      "prerequisites": [
+        "phys.condensed-matter",
+        "phys.thermo-stat-mech",
+        "phys.quantum-mechanics"
+      ],
+      "readings": ["pierret-semiconductor", "neamen-semiconductor", "purdue-ece305"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.energy-band-diagrams",
+      "name": "Reading & Drawing Energy-Band Diagrams",
+      "description": "Read and sketch energy-band diagrams under bias and across junctions — tracking conduction- and valence-band edges, the Fermi and quasi-Fermi levels, band bending, and built-in potentials — to predict device behavior. A device-oriented recap of band concepts whose formation (Bloch theorem, band gaps, effective mass) is derived in condensed-matter.",
+      "level": "foundational",
+      "prerequisites": [
+        "phys.condensed-matter",
+        "phys.semiconductor-device-physics.equilibrium-carrier-statistics"
+      ],
+      "readings": ["pierret-semiconductor", "neamen-semiconductor"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.carrier-transport",
+      "name": "Carrier Transport: Drift & Diffusion",
+      "description": "Model carrier motion under electric fields and concentration gradients using mobility, conductivity, the Einstein relation, and the drift-diffusion current equations, including scattering mechanisms, velocity saturation, and high-field effects. Learner can compute currents and resistivity and set up the semiconductor transport equations.",
+      "level": "intermediate",
+      "prerequisites": [
+        "phys.semiconductor-device-physics.equilibrium-carrier-statistics",
+        "phys.semiconductor-device-physics.energy-band-diagrams"
+      ],
+      "readings": ["pierret-semiconductor", "neamen-semiconductor", "purdue-ece305"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.generation-recombination",
+      "name": "Generation, Recombination & Continuity",
+      "description": "Analyze excess-carrier dynamics via Shockley-Read-Hall, radiative, and Auger recombination, minority-carrier lifetime and diffusion length, and assemble the continuity equations, ambipolar transport, and the minority-carrier diffusion equation. Learner can predict transient and steady-state excess-carrier profiles that govern non-equilibrium device behavior.",
+      "level": "intermediate",
+      "prerequisites": ["phys.semiconductor-device-physics.carrier-transport"],
+      "readings": ["pierret-semiconductor", "neamen-semiconductor", "purdue-ece305"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.process-step-physics",
+      "name": "Physics of Fabrication Process Steps",
+      "description": "Explain the physics governing the process steps that build device structures: thermal-oxidation kinetics (Deal-Grove), dopant diffusion, and the physics of ion implantation and implant-damage annealing, plus the basics of epitaxial crystal growth. Covers the physical models behind individual process steps rather than the engineering of a full CMOS process flow, which is owned by the hardware fabrication subdomain.",
+      "level": "intermediate",
+      "prerequisites": [
+        "phys.semiconductor-device-physics.equilibrium-carrier-statistics",
+        "phys.semiconductor-device-physics.carrier-transport"
+      ],
+      "readings": ["campbell-fabrication", "pierret-semiconductor", "sze-semiconductor"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.pn-junction-electrostatics",
+      "name": "PN Junction Electrostatics",
+      "description": "Derive the built-in potential, depletion-region width, and electric-field and band-bending profiles of a p-n junction under bias using the depletion approximation and Poisson's equation. Learner can compute junction capacitance and field for step and linearly graded junctions.",
+      "level": "intermediate",
+      "prerequisites": [
+        "phys.semiconductor-device-physics.energy-band-diagrams",
+        "phys.semiconductor-device-physics.generation-recombination"
+      ],
+      "readings": ["pierret-semiconductor", "neamen-semiconductor", "sze-semiconductor"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.pn-diode-iv-dynamics",
+      "name": "PN Diode I-V & Dynamic Response",
+      "description": "Derive the ideal-diode (Shockley) equation from minority-carrier injection and analyze departures from it — recombination-generation current, high-injection, series resistance, and reverse breakdown by avalanche and Zener tunneling — plus the diffusion/junction capacitances and reverse-recovery transient that govern switching speed. Learner can model the static and transient terminal behavior of a real diode.",
+      "level": "advanced",
+      "prerequisites": ["phys.semiconductor-device-physics.pn-junction-electrostatics"],
+      "readings": ["pierret-semiconductor", "neamen-semiconductor", "sze-semiconductor"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.metal-semiconductor-heterojunctions",
+      "name": "Metal-Semiconductor Contacts & Heterojunctions",
+      "description": "Analyze Schottky-barrier and ohmic contacts via band alignment, image-force lowering, and thermionic emission, and construct band diagrams for heterojunctions and band-gap engineering. Learner can distinguish rectifying from ohmic contacts and reason about MESFET, HEMT, and heterojunction-bipolar interfaces.",
+      "level": "advanced",
+      "prerequisites": [
+        "phys.semiconductor-device-physics.pn-junction-electrostatics",
+        "phys.semiconductor-device-physics.pn-diode-iv-dynamics"
+      ],
+      "readings": ["sze-semiconductor", "neamen-semiconductor", "pierret-semiconductor"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.bipolar-junction-transistor",
+      "name": "Bipolar Junction Transistor Physics",
+      "description": "Explain BJT operation through coupled p-n junctions: minority-carrier transport across the base, emitter efficiency and base transport factor, current gain (alpha, beta), the Ebers-Moll and Gummel-Poon models, and non-ideal effects such as base-width modulation (Early effect) and high-level injection. Learner can derive terminal currents and small-signal parameters from device physics.",
+      "level": "advanced",
+      "prerequisites": ["phys.semiconductor-device-physics.pn-diode-iv-dynamics"],
+      "readings": ["pierret-semiconductor", "neamen-semiconductor", "sze-semiconductor"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.mos-capacitor-electrostatics",
+      "name": "MOS Capacitor Electrostatics",
+      "description": "Analyze the metal-oxide-semiconductor system through accumulation, depletion, and inversion, deriving threshold voltage, surface potential, and the high- and low-frequency C-V characteristics, including the effects of oxide charge, work-function difference, and interface traps. Learner can read a C-V curve and extract oxide and interface parameters.",
+      "level": "advanced",
+      "prerequisites": [
+        "phys.semiconductor-device-physics.pn-junction-electrostatics",
+        "phys.semiconductor-device-physics.energy-band-diagrams"
+      ],
+      "readings": ["pierret-semiconductor", "neamen-semiconductor", "sze-semiconductor"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.mosfet-operation",
+      "name": "MOSFET Operation & Scaling",
+      "description": "Derive MOSFET I-V characteristics in linear and saturation regions from the gradual-channel approximation, analyze subthreshold conduction and transconductance, and account for short-channel and scaling effects (DIBL, channel-length modulation, velocity saturation, mobility degradation). Learner can model the dominant device of modern integrated circuits, connect Dennard scaling to FinFET/gate-all-around evolution, and reason about its scaling limits.",
+      "level": "advanced",
+      "prerequisites": [
+        "phys.semiconductor-device-physics.mos-capacitor-electrostatics",
+        "phys.semiconductor-device-physics.carrier-transport"
+      ],
+      "readings": ["sze-semiconductor", "pierret-semiconductor", "neamen-semiconductor"]
+    },
+    {
+      "id": "phys.semiconductor-device-physics.optoelectronic-devices",
+      "name": "Optoelectronic & Photonic Devices",
+      "description": "Apply absorption, radiative recombination, and carrier-photon interaction physics to light-emitting and light-absorbing devices — LEDs, laser diodes (gain and threshold), photodiodes, and solar cells (responsivity, quantum efficiency, fill factor) — relating direct- versus indirect-gap band structure and heterostructure design to efficiency. Learner can analyze the operating principles and efficiency limits of optoelectronic devices.",
+      "level": "advanced",
+      "prerequisites": [
+        "phys.semiconductor-device-physics.pn-diode-iv-dynamics",
+        "phys.semiconductor-device-physics.metal-semiconductor-heterojunctions"
+      ],
+      "readings": ["sze-semiconductor", "neamen-semiconductor", "streetman-banerjee"]
+    }
+  ]
+}

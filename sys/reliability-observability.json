@@ -1,0 +1,140 @@
+{
+  "id": "sys.reliability-observability",
+  "name": "Site Reliability & Observability",
+  "description": "Running production systems at scale: service level objectives, monitoring and alerting, the three pillars of observability (metrics, logs, traces), incident response, and toil reduction.",
+  "sources": [
+    {
+      "slug": "google-sre",
+      "title": "Site Reliability Engineering: How Google Runs Production Systems",
+      "type": "book",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "authors": "Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy (eds.)"
+    },
+    {
+      "slug": "sre-workbook",
+      "title": "The Site Reliability Workbook",
+      "type": "book",
+      "url": "https://sre.google/workbook/table-of-contents/",
+      "authors": "Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, Stephen Thorne (eds.)"
+    },
+    {
+      "slug": "observability-engineering",
+      "title": "Observability Engineering",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/observability-engineering/9781492076438/",
+      "authors": "Charity Majors, Liz Fong-Jones, George Miranda"
+    },
+    {
+      "slug": "opentelemetry-docs",
+      "title": "OpenTelemetry Documentation",
+      "type": "docs",
+      "url": "https://opentelemetry.io/docs/",
+      "authors": "OpenTelemetry Authors (CNCF)"
+    },
+    {
+      "slug": "prometheus-docs",
+      "title": "Prometheus Documentation",
+      "type": "docs",
+      "url": "https://prometheus.io/docs/introduction/overview/",
+      "authors": "Prometheus Authors (CNCF)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.reliability-observability.sre-foundations-and-error-budgets",
+      "name": "SRE Foundations & Error Budgets",
+      "description": "Articulate the SRE discipline, the tension between reliability and velocity, and how an error budget reframes downtime as a shared resource that gates feature launches against operational risk.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["google-sre", "sre-workbook"]
+    },
+    {
+      "id": "sys.reliability-observability.slis-slos-and-availability",
+      "name": "SLIs, SLOs & Availability Targets",
+      "description": "Define service level indicators from real user journeys, set service level objectives and the nines of availability, and distinguish SLOs from contractual SLAs to quantify what 'reliable enough' means.",
+      "level": "foundational",
+      "prerequisites": ["sys.reliability-observability.sre-foundations-and-error-budgets"],
+      "readings": ["google-sre", "sre-workbook"]
+    },
+    {
+      "id": "sys.reliability-observability.monitoring-the-four-golden-signals",
+      "name": "Monitoring & the Four Golden Signals",
+      "description": "Instrument and monitor a distributed service using the four golden signals (latency, traffic, errors, saturation), choosing between black-box and white-box monitoring and avoiding common time-series antipatterns.",
+      "level": "foundational",
+      "prerequisites": ["sys.reliability-observability.slis-slos-and-availability"],
+      "readings": ["google-sre", "prometheus-docs"]
+    },
+    {
+      "id": "sys.reliability-observability.metrics-and-time-series",
+      "name": "Metrics & Time-Series Systems",
+      "description": "Design metric instrumentation using counters, gauges, and histograms, and query a time-series database (e.g. Prometheus/PromQL) to compute rates, percentiles, and aggregations across high-cardinality dimensions.",
+      "level": "intermediate",
+      "prerequisites": ["sys.reliability-observability.monitoring-the-four-golden-signals"],
+      "readings": ["prometheus-docs", "observability-engineering"]
+    },
+    {
+      "id": "sys.reliability-observability.logs-traces-and-structured-events",
+      "name": "Logs, Traces & Structured Events",
+      "description": "Produce structured, correlatable logs and distributed traces, and understand wide structured events as the building blocks that let you ask arbitrary questions about a system's behavior after the fact.",
+      "level": "intermediate",
+      "prerequisites": ["sys.reliability-observability.metrics-and-time-series"],
+      "readings": ["observability-engineering"]
+    },
+    {
+      "id": "sys.reliability-observability.observability-and-instrumentation",
+      "name": "Observability & Instrumentation with OpenTelemetry",
+      "description": "Distinguish observability from traditional monitoring, instrument applications with OpenTelemetry to emit unified metrics, logs, and traces, and debug novel ('unknown-unknown') failures from high-cardinality telemetry.",
+      "level": "intermediate",
+      "prerequisites": ["sys.reliability-observability.logs-traces-and-structured-events"],
+      "readings": ["observability-engineering", "opentelemetry-docs"]
+    },
+    {
+      "id": "sys.reliability-observability.alerting-on-slos",
+      "name": "Alerting on SLOs",
+      "description": "Build symptom-based, actionable alerts driven by error-budget burn rates, tuning multiwindow multi-burn-rate alerts to balance precision and recall while minimizing alert fatigue and pages on non-actionable conditions.",
+      "level": "intermediate",
+      "prerequisites": ["sys.reliability-observability.monitoring-the-four-golden-signals", "sys.reliability-observability.slis-slos-and-availability"],
+      "readings": ["sre-workbook", "google-sre"]
+    },
+    {
+      "id": "sys.reliability-observability.on-call-and-effective-troubleshooting",
+      "name": "On-Call & Effective Troubleshooting",
+      "description": "Operate sustainably on an on-call rotation and apply a systematic troubleshooting method—hypothesize, examine, diagnose, mitigate—to isolate faults in a production distributed system under pressure.",
+      "level": "intermediate",
+      "prerequisites": ["sys.reliability-observability.alerting-on-slos", "sys.reliability-observability.observability-and-instrumentation"],
+      "readings": ["google-sre", "sre-workbook"]
+    },
+    {
+      "id": "sys.reliability-observability.incident-response-and-management",
+      "name": "Incident Response & Management",
+      "description": "Run a major incident using a structured command framework with clear roles (incident commander, comms, ops), coordinated mitigation, and effective communication to drive an outage to resolution.",
+      "level": "advanced",
+      "prerequisites": ["sys.reliability-observability.on-call-and-effective-troubleshooting"],
+      "readings": ["google-sre", "sre-workbook"]
+    },
+    {
+      "id": "sys.reliability-observability.blameless-postmortems",
+      "name": "Blameless Postmortems",
+      "description": "Conduct blameless postmortems that surface systemic and contributing causes rather than human error, and drive tracked, prioritized remediation that builds an organizational culture of learning from failure.",
+      "level": "advanced",
+      "prerequisites": ["sys.reliability-observability.incident-response-and-management"],
+      "readings": ["google-sre", "sre-workbook"]
+    },
+    {
+      "id": "sys.reliability-observability.toil-reduction-and-automation",
+      "name": "Toil Reduction & Automation",
+      "description": "Identify and measure toil—manual, repetitive, automatable operational work—and systematically eliminate it through automation and tooling to cap operational load and reclaim engineering time for durable improvements.",
+      "level": "advanced",
+      "prerequisites": ["sys.reliability-observability.on-call-and-effective-troubleshooting"],
+      "readings": ["google-sre", "sre-workbook"]
+    },
+    {
+      "id": "sys.reliability-observability.managing-load-and-capacity-overload",
+      "name": "Managing Load & Graceful Degradation",
+      "description": "Protect services from overload using load shedding, rate limiting, graceful degradation, retries with backoff and jitter, and circuit breakers, and recover a system from cascading failure.",
+      "level": "expert",
+      "prerequisites": ["sys.reliability-observability.incident-response-and-management"],
+      "readings": ["sre-workbook", "google-sre"]
+    }
+  ]
+}

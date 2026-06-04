@@ -1,0 +1,140 @@
+{
+  "id": "hw.computer-architecture",
+  "name": "Computer Architecture & Organization",
+  "description": "Instruction-set architecture, datapath and control, pipelining, caches and the memory hierarchy, and performance — how a processor is built from logic and how the hardware/software interface works. The capstone of the digital-systems sequence (MIT 6.004, CMU 18-447, Berkeley CS 152).",
+  "sources": [
+    {
+      "slug": "patterson-cod",
+      "title": "Computer Organization and Design RISC-V Edition: The Hardware/Software Interface",
+      "type": "book",
+      "authors": "David A. Patterson & John L. Hennessy",
+      "url": "https://shop.elsevier.com/books/computer-organization-and-design-risc-v-edition/patterson/978-0-12-820331-6"
+    },
+    {
+      "slug": "hennessy-caqa",
+      "title": "Computer Architecture: A Quantitative Approach",
+      "type": "book",
+      "authors": "John L. Hennessy & David A. Patterson",
+      "url": "https://shop.elsevier.com/books/computer-architecture/hennessy/978-0-12-811905-1"
+    },
+    {
+      "slug": "cmu-18447",
+      "title": "CMU 18-447: Introduction to Computer Architecture",
+      "type": "course",
+      "authors": "Carnegie Mellon ECE (James C. Hoe / Onur Mutlu)",
+      "url": "https://course.ece.cmu.edu/~ece447/"
+    },
+    {
+      "slug": "berkeley-cs152",
+      "title": "UC Berkeley CS 152/252A: Computer Architecture and Engineering",
+      "type": "course",
+      "authors": "UC Berkeley EECS",
+      "url": "https://inst.eecs.berkeley.edu/~cs152/"
+    },
+    {
+      "slug": "riscv-spec",
+      "title": "The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA",
+      "type": "docs",
+      "authors": "RISC-V International",
+      "url": "https://riscv.org/technical/specifications/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.computer-architecture.performance-evaluation",
+      "name": "Performance Evaluation & the Iron Law",
+      "description": "Quantify processor performance using the iron law of performance (instructions x cycles-per-instruction x cycle-time), Amdahl's law, CPI, MIPS/FLOPS, and benchmarking, and reason about how design choices trade off against speed, power, and cost.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["patterson-cod", "hennessy-caqa", "cmu-18447"]
+    },
+    {
+      "id": "hw.computer-architecture.instruction-set-architecture",
+      "name": "Instruction-Set Architecture & Assembly",
+      "description": "Read and write assembly for a load-store RISC ISA (RISC-V/MIPS): registers, instruction formats and encodings, addressing modes, the procedure-call convention and stack, and the machine representation of programs. Articulate ISA design tradeoffs (RISC vs CISC, operand count, fixed vs variable length).",
+      "level": "foundational",
+      "prerequisites": ["hw.digital-logic"],
+      "readings": ["patterson-cod", "riscv-spec", "cmu-18447"]
+    },
+    {
+      "id": "hw.computer-architecture.computer-arithmetic",
+      "name": "Computer Arithmetic",
+      "description": "Design and reason about hardware arithmetic: two's-complement integer add/subtract with carry-lookahead, multiplication and division algorithms, and IEEE-754 floating-point representation, rounding, and arithmetic units.",
+      "level": "intermediate",
+      "prerequisites": ["hw.computer-architecture.instruction-set-architecture", "hw.digital-logic"],
+      "readings": ["patterson-cod", "cmu-18447"]
+    },
+    {
+      "id": "hw.computer-architecture.single-cycle-datapath-control",
+      "name": "Single-Cycle Datapath & Control",
+      "description": "Build a working single-cycle processor from logic: construct the datapath (register file, ALU, memories, muxes) that executes each ISA instruction and design the combinational control unit that drives it. Map each instruction class to its datapath path.",
+      "level": "intermediate",
+      "prerequisites": ["hw.computer-architecture.instruction-set-architecture", "hw.computer-architecture.computer-arithmetic", "hw.digital-logic"],
+      "readings": ["patterson-cod", "cmu-18447"]
+    },
+    {
+      "id": "hw.computer-architecture.multicycle-microprogrammed-control",
+      "name": "Multi-Cycle & Microprogrammed Control",
+      "description": "Restructure a processor into multi-cycle execution to share datapath resources across cycles, and implement control as a finite-state machine or as microcode in a control store. Compare hardwired versus microprogrammed control.",
+      "level": "intermediate",
+      "prerequisites": ["hw.computer-architecture.single-cycle-datapath-control"],
+      "readings": ["patterson-cod", "cmu-18447", "berkeley-cs152"]
+    },
+    {
+      "id": "hw.computer-architecture.pipelining-hazards",
+      "name": "Pipelining & Hazards",
+      "description": "Design a classic 5-stage pipeline and resolve structural, data, and control hazards using forwarding/bypassing, stalling/interlocks, and branch handling. Analyze pipeline CPI and the cost of hazards on throughput.",
+      "level": "advanced",
+      "prerequisites": ["hw.computer-architecture.single-cycle-datapath-control", "hw.computer-architecture.performance-evaluation"],
+      "readings": ["patterson-cod", "hennessy-caqa", "cmu-18447", "berkeley-cs152"]
+    },
+    {
+      "id": "hw.computer-architecture.branch-prediction",
+      "name": "Branch Prediction & Speculation",
+      "description": "Reduce control-hazard penalties with static and dynamic branch prediction (BHT, two-level/correlating predictors, BTB, return-address stack) and speculative execution, and evaluate predictor accuracy and its impact on deep pipelines.",
+      "level": "advanced",
+      "prerequisites": ["hw.computer-architecture.pipelining-hazards"],
+      "readings": ["hennessy-caqa", "cmu-18447", "berkeley-cs152"]
+    },
+    {
+      "id": "hw.computer-architecture.memory-hierarchy-caches",
+      "name": "Memory Hierarchy & Caches",
+      "description": "Design caches exploiting locality: direct-mapped/set-associative/fully-associative organization, block size, write-back vs write-through, replacement policies, and multi-level hierarchies. Use the average-memory-access-time model and the three-Cs miss taxonomy to optimize performance.",
+      "level": "advanced",
+      "prerequisites": ["hw.computer-architecture.performance-evaluation", "hw.computer-architecture.pipelining-hazards"],
+      "readings": ["patterson-cod", "hennessy-caqa", "cmu-18447", "berkeley-cs152"]
+    },
+    {
+      "id": "hw.computer-architecture.virtual-memory-exceptions",
+      "name": "Virtual Memory, Exceptions & Interrupts",
+      "description": "Implement virtual memory with page tables and TLBs, address translation, and protection, and handle precise exceptions and interrupts in a pipelined machine — the hardware mechanisms underlying the OS/hardware interface.",
+      "level": "advanced",
+      "prerequisites": ["hw.computer-architecture.memory-hierarchy-caches"],
+      "readings": ["patterson-cod", "hennessy-caqa", "berkeley-cs152"]
+    },
+    {
+      "id": "hw.computer-architecture.superscalar-out-of-order",
+      "name": "Superscalar & Out-of-Order Execution",
+      "description": "Exploit instruction-level parallelism with multiple-issue, dynamic scheduling (Tomasulo's algorithm, register renaming, reservation stations), reorder buffers, and precise speculative recovery. Reason about ILP limits and the hardware cost of wide out-of-order cores.",
+      "level": "expert",
+      "prerequisites": ["hw.computer-architecture.branch-prediction", "hw.computer-architecture.pipelining-hazards"],
+      "readings": ["hennessy-caqa", "cmu-18447", "berkeley-cs152"]
+    },
+    {
+      "id": "hw.computer-architecture.data-parallel-vector-gpu",
+      "name": "Data-Level Parallelism: SIMD, Vector & GPU",
+      "description": "Exploit data-level parallelism through SIMD extensions, vector and array processors, and GPU/SIMT execution models, and reason about when data-parallel architectures outperform scalar out-of-order cores.",
+      "level": "expert",
+      "prerequisites": ["hw.computer-architecture.superscalar-out-of-order"],
+      "readings": ["hennessy-caqa", "cmu-18447", "berkeley-cs152"]
+    },
+    {
+      "id": "hw.computer-architecture.multiprocessors-coherence",
+      "name": "Multiprocessors, Cache Coherence & Memory Consistency",
+      "description": "Architect shared-memory multiprocessors: multithreading, cache-coherence protocols (snooping and directory-based), memory-consistency models, and hardware synchronization primitives. Reason about scalability and the correctness of parallel hardware.",
+      "level": "expert",
+      "prerequisites": ["hw.computer-architecture.memory-hierarchy-caches", "hw.computer-architecture.superscalar-out-of-order"],
+      "readings": ["hennessy-caqa", "berkeley-cs152", "cmu-18447"]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "comm.documentation",
+  "name": "Software & Product Documentation",
+  "description": "Writing and maintaining documentation for software and products: API references, tutorials, how-to guides, runbooks, and docs-as-code workflows. The applied discipline of making technical systems usable through text.",
+  "sources": [
+    {
+      "slug": "writethedocs-guide",
+      "title": "Write the Docs: Software Documentation Guide",
+      "type": "docs",
+      "url": "https://www.writethedocs.org/guide/index.html",
+      "authors": "Write the Docs Community"
+    },
+    {
+      "slug": "google-tech-writing",
+      "title": "Google Technical Writing Courses (Tech Writing One & Two)",
+      "type": "course",
+      "url": "https://developers.google.com/tech-writing",
+      "authors": "Google"
+    },
+    {
+      "slug": "diataxis",
+      "title": "Diataxis: A Systematic Framework for Technical Documentation",
+      "type": "docs",
+      "url": "https://diataxis.fr/",
+      "authors": "Daniele Procida"
+    },
+    {
+      "slug": "docs-for-developers",
+      "title": "Docs for Developers: An Engineer's Field Guide to Technical Writing",
+      "type": "book",
+      "url": "https://docsfordevelopers.com/",
+      "authors": "Jared Bhatti, Zachary Sarah Corleissen, Jen Lambourne, David Nunez, Heidi Waterhouse"
+    },
+    {
+      "slug": "idratherbewriting-apidoc",
+      "title": "Documenting APIs: A Guide for Technical Writers and Engineers",
+      "type": "course",
+      "url": "https://idratherbewriting.com/learnapidoc/",
+      "authors": "Tom Johnson"
+    },
+    {
+      "slug": "openapi-spec",
+      "title": "OpenAPI Specification",
+      "type": "docs",
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "authors": "OpenAPI Initiative"
+    },
+    {
+      "slug": "google-dev-style-guide",
+      "title": "Google Developer Documentation Style Guide",
+      "type": "docs",
+      "url": "https://developers.google.com/style",
+      "authors": "Google"
+    },
+    {
+      "slug": "google-sre-book",
+      "title": "Site Reliability Engineering, Chapter 11 (Being On-Call) and 14 (Managing Incidents)",
+      "type": "book",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "authors": "Beyer, Jones, Petoff, Murphy (eds.)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.documentation.documentation-mindset-audience",
+      "name": "Documentation Mindset & Audience Analysis",
+      "description": "Identify the readers of a piece of documentation, their goals and prior knowledge, and overcome the curse of knowledge to write content that serves a real user need rather than mirroring the system's internals.",
+      "level": "foundational",
+      "prerequisites": ["comm.technical-writing"],
+      "readings": ["docs-for-developers", "google-tech-writing", "writethedocs-guide"]
+    },
+    {
+      "id": "comm.documentation.diataxis-content-types",
+      "name": "The Diataxis Framework & Documentation Types",
+      "description": "Distinguish the four canonical documentation modes - tutorials, how-to guides, reference, and explanation - by the user need each serves, and place every piece of content in its correct quadrant instead of blending learning, task, and reference material.",
+      "level": "foundational",
+      "prerequisites": ["comm.documentation.documentation-mindset-audience"],
+      "readings": ["diataxis"]
+    },
+    {
+      "id": "comm.documentation.tutorials-getting-started",
+      "name": "Writing Tutorials & Getting-Started Guides",
+      "description": "Author learning-oriented tutorials that take a beginner from zero to a meaningful first success, with reproducible steps, sensible defaults, and a controlled scope that builds confidence rather than completeness.",
+      "level": "intermediate",
+      "prerequisites": ["comm.documentation.diataxis-content-types"],
+      "readings": ["diataxis", "docs-for-developers", "idratherbewriting-apidoc"]
+    },
+    {
+      "id": "comm.documentation.how-to-guides",
+      "name": "Writing How-To Guides & Procedures",
+      "description": "Write task-oriented how-to guides and step-by-step procedures that help a competent user accomplish a specific real-world goal, using numbered steps, clear prerequisites, and verifiable outcomes.",
+      "level": "intermediate",
+      "prerequisites": ["comm.documentation.diataxis-content-types"],
+      "readings": ["diataxis", "google-tech-writing", "docs-for-developers"]
+    },
+    {
+      "id": "comm.documentation.reference-conceptual-docs",
+      "name": "Reference & Conceptual (Explanation) Documentation",
+      "description": "Produce comprehensive, consistent reference material and the conceptual/explanation topics that surround it, describing how a system works and why, so users can both look up precise facts and build accurate mental models.",
+      "level": "intermediate",
+      "prerequisites": ["comm.documentation.diataxis-content-types"],
+      "readings": ["diataxis", "docs-for-developers", "idratherbewriting-apidoc"]
+    },
+    {
+      "id": "comm.documentation.api-reference",
+      "name": "API Reference Documentation",
+      "description": "Document REST and library APIs completely: resources and endpoints, request methods, parameters and request bodies, response schemas, status and error codes, authentication, and runnable examples that a developer can copy and execute.",
+      "level": "intermediate",
+      "prerequisites": ["comm.documentation.reference-conceptual-docs"],
+      "readings": ["idratherbewriting-apidoc", "docs-for-developers", "google-dev-style-guide"]
+    },
+    {
+      "id": "comm.documentation.openapi-generated-docs",
+      "name": "OpenAPI & Generated Reference Docs",
+      "description": "Author and maintain an OpenAPI (Swagger) specification in YAML and render it into interactive reference documentation, integrating spec-driven and auto-generated docs into the development workflow so reference stays in sync with the API.",
+      "level": "advanced",
+      "prerequisites": ["comm.documentation.api-reference"],
+      "readings": ["openapi-spec", "idratherbewriting-apidoc"]
+    },
+    {
+      "id": "comm.documentation.style-guides-linting",
+      "name": "Style Guides, Terminology & Doc Linting",
+      "description": "Apply and enforce a developer documentation style guide - voice, terminology, formatting, accessibility, and inclusive language - and automate consistency with vocabulary lists and documentation linters in the build.",
+      "level": "advanced",
+      "prerequisites": ["comm.documentation.how-to-guides", "comm.writing-fundamentals"],
+      "readings": ["google-dev-style-guide", "writethedocs-guide", "google-tech-writing"]
+    },
+    {
+      "id": "comm.documentation.docs-as-code",
+      "name": "Docs-as-Code Workflows & Publishing Pipelines",
+      "description": "Manage documentation in version control alongside source code, build it with a static site generator, and ship it through CI/CD with reviews, link checks, and automated publishing - the DocOps toolchain of a modern docs team.",
+      "level": "advanced",
+      "prerequisites": ["comm.documentation.style-guides-linting"],
+      "readings": ["writethedocs-guide", "idratherbewriting-apidoc", "docs-for-developers"]
+    },
+    {
+      "id": "comm.documentation.information-architecture-versioning",
+      "name": "Information Architecture & Versioning",
+      "description": "Structure a documentation set so users can navigate and search it: site hierarchy, navigation, cross-linking, and search optimization, plus strategies for versioning docs and managing content across product releases.",
+      "level": "advanced",
+      "prerequisites": ["comm.documentation.docs-as-code"],
+      "readings": ["writethedocs-guide", "docs-for-developers", "idratherbewriting-apidoc"]
+    },
+    {
+      "id": "comm.documentation.runbooks-operational-docs",
+      "name": "Runbooks & Operational Documentation",
+      "description": "Write the operational documentation that keeps production systems running - runbooks, on-call playbooks, incident-response procedures, and postmortems - so an engineer under pressure can diagnose and remediate reliably.",
+      "level": "advanced",
+      "prerequisites": ["comm.documentation.how-to-guides"],
+      "readings": ["google-sre-book", "docs-for-developers"]
+    },
+    {
+      "id": "comm.documentation.maintenance-measuring-quality",
+      "name": "Maintenance & Measuring Documentation Quality",
+      "description": "Keep documentation accurate over time and prove its value: run review and freshness processes, gather user and analytics feedback, define quality metrics and checklists, and prioritize a maintenance backlog against drift and decay.",
+      "level": "expert",
+      "prerequisites": ["comm.documentation.information-architecture-versioning", "comm.documentation.runbooks-operational-docs"],
+      "readings": ["docs-for-developers", "idratherbewriting-apidoc", "writethedocs-guide"]
+    }
+  ]
+}

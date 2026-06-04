@@ -1,0 +1,147 @@
+{
+  "id": "swe.ood-design-patterns",
+  "name": "Object-Oriented Design & Design Patterns",
+  "description": "Designing classes, interfaces, and module boundaries; SOLID principles, encapsulation and information hiding, and the classic object-oriented design patterns used to structure flexible, reusable software.",
+  "sources": [
+    {
+      "slug": "gof",
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/design-patterns-elements/0201633612/"
+    },
+    {
+      "slug": "head-first-design-patterns",
+      "title": "Head First Design Patterns (2nd ed.)",
+      "authors": "Eric Freeman, Elisabeth Robson",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/head-first-design/9781492077992/"
+    },
+    {
+      "slug": "cmu-17214",
+      "title": "CMU 17-214: Principles of Software Construction — Objects, Design, and Concurrency",
+      "authors": "Carnegie Mellon University",
+      "type": "course",
+      "url": "https://cmu-17-214.github.io/"
+    },
+    {
+      "slug": "larman-uml-patterns",
+      "title": "Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development (3rd ed.)",
+      "authors": "Craig Larman",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/applying-uml-and/0131489062/"
+    },
+    {
+      "slug": "bloch-effective-java",
+      "title": "Effective Java (3rd ed.)",
+      "authors": "Joshua Bloch",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/effective-java-3rd/9780134686097/"
+    },
+    {
+      "slug": "martin-agile-ppp",
+      "title": "Agile Software Development, Principles, Patterns, and Practices",
+      "authors": "Robert C. Martin",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/agile-software-development-principles-patterns-and-practices/P200000009127"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.ood-design-patterns.objects-classes-interfaces",
+      "name": "Objects, Classes & Interfaces",
+      "description": "Model a problem domain as collaborating objects with well-defined classes and interfaces, distinguishing an object's type (interface) from its implementation (class). Establishes the basic vocabulary of object-oriented design used throughout the subdomain.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["gof", "cmu-17214", "larman-uml-patterns"]
+    },
+    {
+      "id": "swe.ood-design-patterns.encapsulation-information-hiding",
+      "name": "Encapsulation & Information Hiding",
+      "description": "Hide representation behind a stable public interface so that internal decisions can change without breaking clients, choosing access levels deliberately and minimizing the accessibility of classes and members. The core discipline that makes objects substitutable and modules independent.",
+      "level": "foundational",
+      "prerequisites": ["swe.ood-design-patterns.objects-classes-interfaces"],
+      "readings": ["bloch-effective-java", "cmu-17214", "gof"]
+    },
+    {
+      "id": "swe.ood-design-patterns.coupling-cohesion",
+      "name": "Coupling & Cohesion",
+      "description": "Evaluate and improve a design by minimizing coupling between modules and maximizing the cohesion within each, recognizing the symptoms of tightly coupled, low-cohesion code. The quality measures that underlie nearly every design heuristic and pattern.",
+      "level": "foundational",
+      "prerequisites": ["swe.ood-design-patterns.encapsulation-information-hiding"],
+      "readings": ["larman-uml-patterns", "cmu-17214", "martin-agile-ppp"]
+    },
+    {
+      "id": "swe.ood-design-patterns.inheritance-polymorphism-subtyping",
+      "name": "Inheritance, Subtyping & Polymorphism",
+      "description": "Use interface and implementation inheritance correctly, distinguish subtyping from subclassing, and exploit dynamic dispatch and polymorphism to write code that works against abstractions. The mechanism that enables open, extensible designs and most behavioral patterns.",
+      "level": "intermediate",
+      "prerequisites": ["swe.ood-design-patterns.encapsulation-information-hiding"],
+      "readings": ["gof", "cmu-17214", "head-first-design-patterns"]
+    },
+    {
+      "id": "swe.ood-design-patterns.composition-over-inheritance",
+      "name": "Composition Over Inheritance",
+      "description": "Choose object composition and delegation over class inheritance to assemble behavior, recognizing the fragility, broken encapsulation, and rigid hierarchies that inheritance can introduce. A foundational principle that shapes how the GoF patterns are structured.",
+      "level": "intermediate",
+      "prerequisites": ["swe.ood-design-patterns.inheritance-polymorphism-subtyping", "swe.ood-design-patterns.coupling-cohesion"],
+      "readings": ["gof", "bloch-effective-java", "head-first-design-patterns"]
+    },
+    {
+      "id": "swe.ood-design-patterns.responsibility-assignment-grasp",
+      "name": "Responsibility Assignment (GRASP)",
+      "description": "Decide which class should own each responsibility using the GRASP patterns — Information Expert, Creator, Controller, Low Coupling, High Cohesion, Polymorphism, Pure Fabrication, Indirection, and Protected Variations. The systematic bridge from domain analysis to a well-distributed object design.",
+      "level": "intermediate",
+      "prerequisites": ["swe.ood-design-patterns.coupling-cohesion", "swe.ood-design-patterns.inheritance-polymorphism-subtyping"],
+      "readings": ["larman-uml-patterns", "cmu-17214"]
+    },
+    {
+      "id": "swe.ood-design-patterns.solid-principles",
+      "name": "SOLID Design Principles",
+      "description": "Apply the five SOLID principles — Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion — to keep class and module designs flexible, substitutable, and resistant to change. The principled criteria for judging an object-oriented design.",
+      "level": "intermediate",
+      "prerequisites": ["swe.ood-design-patterns.composition-over-inheritance", "swe.ood-design-patterns.responsibility-assignment-grasp"],
+      "readings": ["martin-agile-ppp", "cmu-17214", "head-first-design-patterns"]
+    },
+    {
+      "id": "swe.ood-design-patterns.design-for-change-reuse",
+      "name": "Designing for Change & Reuse",
+      "description": "Anticipate likely axes of change and program to interfaces rather than implementations, encapsulating what varies so a system can be extended without rewrites. The motivating mindset — 'find what varies and separate it' — that every design pattern serves.",
+      "level": "intermediate",
+      "prerequisites": ["swe.ood-design-patterns.solid-principles"],
+      "readings": ["gof", "head-first-design-patterns", "cmu-17214"]
+    },
+    {
+      "id": "swe.ood-design-patterns.creational-patterns",
+      "name": "Creational Patterns",
+      "description": "Decouple a system from how its objects are created using Factory Method, Abstract Factory, Builder, Prototype, and Singleton, and recognize when each is warranted. Lets a design vary the products it instantiates without binding clients to concrete classes.",
+      "level": "advanced",
+      "prerequisites": ["swe.ood-design-patterns.design-for-change-reuse"],
+      "readings": ["gof", "head-first-design-patterns", "bloch-effective-java"]
+    },
+    {
+      "id": "swe.ood-design-patterns.structural-patterns",
+      "name": "Structural Patterns",
+      "description": "Compose objects and classes into larger structures using Adapter, Bridge, Composite, Decorator, Facade, Flyweight, and Proxy, adding or adapting behavior without subclassing. The toolkit for fitting parts together and wrapping or simplifying interfaces.",
+      "level": "advanced",
+      "prerequisites": ["swe.ood-design-patterns.design-for-change-reuse"],
+      "readings": ["gof", "head-first-design-patterns"]
+    },
+    {
+      "id": "swe.ood-design-patterns.behavioral-patterns",
+      "name": "Behavioral Patterns",
+      "description": "Assign responsibilities and structure communication between objects using Strategy, Observer, Command, Template Method, State, Iterator, Chain of Responsibility, Mediator, Visitor, Memento, and Interpreter. The largest pattern family, governing how objects collaborate and vary their algorithms at runtime.",
+      "level": "advanced",
+      "prerequisites": ["swe.ood-design-patterns.design-for-change-reuse"],
+      "readings": ["gof", "head-first-design-patterns", "cmu-17214"]
+    },
+    {
+      "id": "swe.ood-design-patterns.applying-combining-patterns",
+      "name": "Applying & Combining Patterns",
+      "description": "Select appropriate patterns for a real design problem, combine them into a coherent architecture, weigh their trade-offs, and avoid over-engineering and pattern misuse. The expert judgment that separates knowing patterns from designing well with them.",
+      "level": "expert",
+      "prerequisites": ["swe.ood-design-patterns.creational-patterns", "swe.ood-design-patterns.structural-patterns", "swe.ood-design-patterns.behavioral-patterns"],
+      "readings": ["gof", "head-first-design-patterns", "cmu-17214", "larman-uml-patterns"]
+    }
+  ]
+}

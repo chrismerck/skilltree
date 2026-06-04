@@ -1,0 +1,175 @@
+{
+  "id": "bus.entrepreneurship-venture",
+  "name": "Entrepreneurship & Venture",
+  "description": "Founding and scaling new ventures: customer development and the lean-startup method, business-model design, product-market fit, fundraising, and venture finance. The Stanford/Lean-Launchpad playbook for building a company from zero.",
+  "sources": [
+    {
+      "slug": "ries-lean-startup",
+      "title": "The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses",
+      "type": "book",
+      "url": "https://theleanstartup.com/book",
+      "authors": "Eric Ries"
+    },
+    {
+      "slug": "blank-dorf-startup-owners-manual",
+      "title": "The Startup Owner's Manual: The Step-By-Step Guide for Building a Great Company",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/The+Startup+Owner%27s+Manual%3A+The+Step-By-Step+Guide+for+Building+a+Great+Company-p-9781119690689",
+      "authors": "Steve Blank, Bob Dorf"
+    },
+    {
+      "slug": "osterwalder-business-model-generation",
+      "title": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+      "type": "book",
+      "url": "https://www.strategyzer.com/library/business-model-generation-book",
+      "authors": "Alexander Osterwalder, Yves Pigneur"
+    },
+    {
+      "slug": "stanford-lean-launchpad",
+      "title": "ENGR 245: The Lean LaunchPad",
+      "type": "course",
+      "url": "https://leanlaunchpad.stanford.edu/course-info",
+      "authors": "Steve Blank (Stanford)"
+    },
+    {
+      "slug": "osterwalder-value-proposition-design",
+      "title": "Value Proposition Design: How to Create Products and Services Customers Want",
+      "type": "book",
+      "url": "https://www.strategyzer.com/library/value-proposition-design",
+      "authors": "Alexander Osterwalder, Yves Pigneur, Greg Bernarda, Alan Smith"
+    },
+    {
+      "slug": "fitzpatrick-the-mom-test",
+      "title": "The Mom Test: How to Talk to Customers and Learn If Your Business Is a Good Idea When Everyone Is Lying to You",
+      "type": "book",
+      "url": "https://www.momtestbook.com/",
+      "authors": "Rob Fitzpatrick"
+    },
+    {
+      "slug": "feld-mendelson-venture-deals",
+      "title": "Venture Deals: Be Smarter Than Your Lawyer and Venture Capitalist",
+      "type": "book",
+      "url": "https://venturedeals.com/the-book/",
+      "authors": "Brad Feld, Jason Mendelson"
+    },
+    {
+      "slug": "moore-crossing-the-chasm",
+      "title": "Crossing the Chasm: Marketing and Selling Disruptive Products to Mainstream Customers",
+      "type": "book",
+      "url": "https://www.harpercollins.com/products/crossing-the-chasm-3rd-edition-geoffrey-a-moore",
+      "authors": "Geoffrey A. Moore"
+    },
+    {
+      "slug": "calacanis-angel",
+      "title": "Angel: How to Invest in Technology Startups — Timeless Advice from an Angel Investor Who Turned $100,000 into $100,000,000",
+      "type": "book",
+      "url": "https://harpercollins.com/products/angel-jason-calacanis",
+      "authors": "Jason Calacanis"
+    },
+    {
+      "slug": "crv-startup-equity-structure",
+      "title": "Startup Equity Structure: Founder Guide (Splits, Vesting, Option Pools, Dilution)",
+      "type": "docs",
+      "url": "https://www.crv.com/content/startup-equity-structure",
+      "authors": "CRV (Charles River Ventures)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.entrepreneurship-venture.opportunity-and-entrepreneurial-mindset",
+      "name": "Opportunity Recognition & the Entrepreneurial Mindset",
+      "description": "Distinguish a startup (a temporary organization searching for a repeatable, scalable business model) from an established firm executing a known one, and identify and frame a venture opportunity in terms of an unmet customer need rather than a clever solution. Establishes why startups demand search-based methods instead of the planning-and-execution playbook of a mature company.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["blank-dorf-startup-owners-manual", "ries-lean-startup", "stanford-lean-launchpad"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.business-model-canvas",
+      "name": "Business-Model Design with the Canvas",
+      "description": "Map a venture's nine business-model building blocks — customer segments, value propositions, channels, customer relationships, revenue streams, key resources, key activities, key partnerships, and cost structure — onto the Business Model Canvas, treating every block as a falsifiable hypothesis to be tested. The shared design language and weekly scaffold of the Lean LaunchPad.",
+      "level": "foundational",
+      "prerequisites": ["bus.entrepreneurship-venture.opportunity-and-entrepreneurial-mindset"],
+      "readings": ["osterwalder-business-model-generation", "stanford-lean-launchpad", "blank-dorf-startup-owners-manual"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.customer-discovery-interviews",
+      "name": "Customer Discovery & the Interview Craft",
+      "description": "\"Get out of the building\" and master the mechanics of the customer interview: recruit the right prospects, run Mom-Test-style conversations that ask about their lives and past behavior instead of pitching, and avoid the compliments and false positives that mislead founders. This subdomain owns the interview craft itself; product management's continuous-discovery skill builds on it for ongoing cadence and synthesis inside an existing product team.",
+      "level": "foundational",
+      "prerequisites": ["bus.entrepreneurship-venture.business-model-canvas"],
+      "readings": ["fitzpatrick-the-mom-test", "blank-dorf-startup-owners-manual", "stanford-lean-launchpad"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.founder-team-formation-equity",
+      "name": "Founding Team, Company Formation & Founder Equity",
+      "description": "Assemble a founding team, incorporate the company (entity choice such as a Delaware C-corp vs. LLC), and put the legal foundations in place: founder agreements, splitting founder equity, founder vesting with a cliff and an 83(b) election, and assigning intellectual property to the company. The formation work a venture must get right long before a priced round.",
+      "level": "intermediate",
+      "prerequisites": ["bus.entrepreneurship-venture.business-model-canvas"],
+      "readings": ["crv-startup-equity-structure", "feld-mendelson-venture-deals", "blank-dorf-startup-owners-manual"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.value-proposition-fit",
+      "name": "Value-Proposition Design & Problem-Solution Fit",
+      "description": "Use the Osterwalder value-proposition canvas to connect customer jobs, pains, and gains to pain relievers and gain creators, articulating why a target segment would switch, and validate problem-solution fit before building. This subdomain owns the value-proposition canvas and the pivot/persevere decision; product management owns the complementary Jobs-to-Be-Done and problem/solution-space discipline.",
+      "level": "intermediate",
+      "prerequisites": ["bus.entrepreneurship-venture.customer-discovery-interviews"],
+      "readings": ["osterwalder-value-proposition-design", "blank-dorf-startup-owners-manual"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.mvp-build-measure-learn",
+      "name": "MVP & the Build-Measure-Learn Loop",
+      "description": "Design a minimum viable product (concierge, Wizard-of-Oz, landing-page, or feature-limited) that tests the riskiest assumption with the least effort, define actionable metrics, and run validated-learning experiments through the build-measure-learn cycle while avoiding vanity metrics. The core experimental engine of lean startup practice.",
+      "level": "intermediate",
+      "prerequisites": ["bus.entrepreneurship-venture.value-proposition-fit"],
+      "readings": ["ries-lean-startup", "stanford-lean-launchpad"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.product-market-fit-pivot",
+      "name": "Product-Market Fit, Pivot-or-Persevere & Validation",
+      "description": "Recognize and measure product-market fit through cohort retention, engagement, and survey signals (e.g. the 40%-very-disappointed test), and make disciplined pivot-or-persevere decisions when evidence contradicts the business model. This subdomain owns the pivot/persevere validation gate; product management's PMF skill frames the same milestone via the Product-Market Fit Pyramid and problem/solution space.",
+      "level": "intermediate",
+      "prerequisites": ["bus.entrepreneurship-venture.mvp-build-measure-learn"],
+      "readings": ["ries-lean-startup", "blank-dorf-startup-owners-manual"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.channels-growth-go-to-market",
+      "name": "Growth Engines & the First Repeatable Sales Motion",
+      "description": "Choose and test a startup's growth engine (viral, sticky, or paid) and build the search organization's first repeatable, scalable sales and distribution motion once product-market fit is in hand. This skill is scoped to the venture-specific concern of finding a working growth engine; for the technology-adoption-lifecycle and crossing-the-chasm beachhead theory, cross-reference marketing and sales rather than restating it here.",
+      "level": "advanced",
+      "prerequisites": ["bus.entrepreneurship-venture.product-market-fit-pivot", "bus.marketing-sales"],
+      "readings": ["ries-lean-startup", "blank-dorf-startup-owners-manual", "moore-crossing-the-chasm"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.startup-unit-economics",
+      "name": "Startup Unit Economics & the Revenue Model",
+      "description": "Model a venture's revenue streams and cost structure into per-customer unit economics — customer acquisition cost, lifetime value, contribution margin, payback period, burn rate, and runway — to judge whether the business model can become profitable and capital-efficient. The financial reality check on the canvas's economic blocks. For the underlying time-value and cash-flow tools, see corporate finance.",
+      "level": "advanced",
+      "prerequisites": ["bus.entrepreneurship-venture.channels-growth-go-to-market", "bus.corporate-finance"],
+      "readings": ["blank-dorf-startup-owners-manual", "feld-mendelson-venture-deals"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.fundraising-strategy",
+      "name": "Fundraising Strategy & the Venture-Capital Process",
+      "description": "Navigate the financing lifecycle from bootstrapping and angels through seed and Series A/B, understanding how the VC fund model and its return expectations shape investor incentives, what milestones unlock each round, and how to run a fundraise (pitch, due diligence, sizing the raise). The strategic context every founder needs before negotiating terms.",
+      "level": "advanced",
+      "prerequisites": ["bus.entrepreneurship-venture.startup-unit-economics", "bus.entrepreneurship-venture.founder-team-formation-equity"],
+      "readings": ["feld-mendelson-venture-deals", "calacanis-angel"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.term-sheets-cap-tables",
+      "name": "Term Sheets, Cap Tables & Venture-Finance Mechanics",
+      "description": "Read and negotiate a venture term sheet — pre/post-money valuation, the option pool, liquidation preferences, anti-dilution, vesting, board and protective provisions — and model a cap table through SAFEs, convertible notes, and priced rounds to understand dilution and the exit waterfall. The deal-mechanics literacy that protects founder ownership and control. Builds on corporate-finance valuation and the negotiation craft covered under people and talent management.",
+      "level": "expert",
+      "prerequisites": ["bus.entrepreneurship-venture.fundraising-strategy", "bus.corporate-finance", "bus.people-talent-management"],
+      "readings": ["feld-mendelson-venture-deals", "crv-startup-equity-structure"]
+    },
+    {
+      "id": "bus.entrepreneurship-venture.scaling-company-building",
+      "name": "Scaling, Company Building & Exits",
+      "description": "Transition from a search organization to an execution organization: build functional teams and culture, install processes and metrics that survive growth, and understand the exit paths — acquisition and IPO — that return capital to founders and investors. The final \"company building\" stage of the customer-development model. For the organizational-design and people foundations, see leadership and people management.",
+      "level": "expert",
+      "prerequisites": ["bus.entrepreneurship-venture.term-sheets-cap-tables", "bus.leadership-organizational-behavior"],
+      "readings": ["blank-dorf-startup-owners-manual", "ries-lean-startup"]
+    }
+  ]
+}

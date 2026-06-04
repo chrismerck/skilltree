@@ -1,0 +1,139 @@
+{
+  "id": "comm.writing-fundamentals",
+  "name": "Writing Fundamentals & Style",
+  "description": "The craft of clear prose: grammar, usage, sentence and paragraph construction, and principles of style that make any written text readable. The shared foundation for every other kind of writing.",
+  "sources": [
+    {
+      "slug": "strunk-white-elements",
+      "title": "The Elements of Style (4th ed.)",
+      "type": "book",
+      "url": "https://www.amazon.com/Elements-Style-Fourth-William-Strunk/dp/020530902X",
+      "authors": "William Strunk Jr., E. B. White"
+    },
+    {
+      "slug": "williams-style",
+      "title": "Style: Lessons in Clarity and Grace (12th ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/style-lessons-in-clarity-and-grace/P200000008731/9780134080413",
+      "authors": "Joseph M. Williams, Joseph Bizup"
+    },
+    {
+      "slug": "zinsser-on-writing-well",
+      "title": "On Writing Well: The Classic Guide to Writing Nonfiction",
+      "type": "book",
+      "url": "https://www.harpercollins.com/products/on-writing-well-william-zinsser",
+      "authors": "William Zinsser"
+    },
+    {
+      "slug": "chicago-manual",
+      "title": "The Chicago Manual of Style (17th ed.)",
+      "type": "book",
+      "url": "https://www.chicagomanualofstyle.org/",
+      "authors": "University of Chicago Press"
+    },
+    {
+      "slug": "garner-modern-english-usage",
+      "title": "Garner's Modern English Usage (4th ed.)",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/garners-modern-english-usage-9780190491482",
+      "authors": "Bryan A. Garner"
+    },
+    {
+      "slug": "hacker-pocket-style-manual",
+      "title": "A Pocket Style Manual (8th ed.)",
+      "type": "book",
+      "url": "https://www.macmillanlearning.com/college/us/product/A-Pocket-Style-Manual/p/131910059X",
+      "authors": "Diana Hacker, Nancy Sommers"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.writing-fundamentals.grammar-usage-foundations",
+      "name": "Grammar & Usage Foundations",
+      "description": "Apply the core rules of standard English grammar and usage — subject-verb agreement, pronoun case and reference, verb tense and mood, modifier placement, and parallel structure — to produce sentences that are correct and unambiguous.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["strunk-white-elements", "hacker-pocket-style-manual", "garner-modern-english-usage"]
+    },
+    {
+      "id": "comm.writing-fundamentals.punctuation-mechanics",
+      "name": "Punctuation & Mechanics",
+      "description": "Use commas, semicolons, colons, dashes, apostrophes, hyphens, and quotation marks correctly, and apply the conventions of capitalization, italics, and number style so that mechanics support meaning rather than obscure it.",
+      "level": "foundational",
+      "prerequisites": ["comm.writing-fundamentals.grammar-usage-foundations"],
+      "readings": ["strunk-white-elements", "chicago-manual", "hacker-pocket-style-manual"]
+    },
+    {
+      "id": "comm.writing-fundamentals.word-choice-diction",
+      "name": "Word Choice & Diction",
+      "description": "Choose precise, concrete, and appropriately registered words; prefer the specific to the abstract and the short word to the long; and recognize and correct commonly misused words, jargon, and clichés.",
+      "level": "foundational",
+      "prerequisites": ["comm.writing-fundamentals.grammar-usage-foundations"],
+      "readings": ["strunk-white-elements", "zinsser-on-writing-well", "garner-modern-english-usage"]
+    },
+    {
+      "id": "comm.writing-fundamentals.sentence-construction",
+      "name": "Sentence Construction",
+      "description": "Build well-formed sentences across simple, compound, complex, and periodic patterns; coordinate and subordinate ideas to reflect their logical relationships; and vary sentence type and length for readability.",
+      "level": "intermediate",
+      "prerequisites": ["comm.writing-fundamentals.grammar-usage-foundations", "comm.writing-fundamentals.punctuation-mechanics"],
+      "readings": ["williams-style", "strunk-white-elements"]
+    },
+    {
+      "id": "comm.writing-fundamentals.clarity-subjects-verbs",
+      "name": "Clarity: Subjects, Verbs & Actions",
+      "description": "Diagnose and rewrite unclear prose by matching the main characters of a sentence to its subjects and the key actions to its verbs, eliminating nominalizations, excessive passives, and abstract subjects.",
+      "level": "intermediate",
+      "prerequisites": ["comm.writing-fundamentals.sentence-construction"],
+      "readings": ["williams-style"]
+    },
+    {
+      "id": "comm.writing-fundamentals.concision",
+      "name": "Concision: Omitting Needless Words",
+      "description": "Cut clutter — redundant pairs, empty intensifiers, meaningless modifiers, and roundabout phrasing — to make every word carry weight without losing meaning or nuance.",
+      "level": "intermediate",
+      "prerequisites": ["comm.writing-fundamentals.clarity-subjects-verbs", "comm.writing-fundamentals.word-choice-diction"],
+      "readings": ["williams-style", "strunk-white-elements", "zinsser-on-writing-well"]
+    },
+    {
+      "id": "comm.writing-fundamentals.cohesion-emphasis-flow",
+      "name": "Cohesion, Emphasis & Flow",
+      "description": "Order information within and across sentences so old, familiar material opens each sentence and new, important material lands at the stress position, producing prose that flows and emphasizes the right ideas.",
+      "level": "advanced",
+      "prerequisites": ["comm.writing-fundamentals.clarity-subjects-verbs"],
+      "readings": ["williams-style"]
+    },
+    {
+      "id": "comm.writing-fundamentals.paragraph-construction",
+      "name": "Paragraph Construction & Unity",
+      "description": "Compose unified, coherent paragraphs built on a clear topic sentence, with logical ordering and transitions that connect sentences, and arrange paragraphs into a well-structured whole.",
+      "level": "intermediate",
+      "prerequisites": ["comm.writing-fundamentals.sentence-construction"],
+      "readings": ["strunk-white-elements", "zinsser-on-writing-well", "hacker-pocket-style-manual"]
+    },
+    {
+      "id": "comm.writing-fundamentals.tone-voice-register",
+      "name": "Tone, Voice & Register",
+      "description": "Adapt diction, sentence rhythm, and level of formality to suit audience and purpose, developing a consistent, authentic voice and matching register to context.",
+      "level": "advanced",
+      "prerequisites": ["comm.writing-fundamentals.word-choice-diction", "comm.writing-fundamentals.paragraph-construction"],
+      "readings": ["zinsser-on-writing-well", "williams-style"]
+    },
+    {
+      "id": "comm.writing-fundamentals.revising-editing",
+      "name": "Revising & Self-Editing",
+      "description": "Treat the first draft as raw material: revise for structure and argument, edit sentences for clarity and concision, and proofread for grammar and mechanics, applying a systematic pass-based process to one's own work.",
+      "level": "advanced",
+      "prerequisites": ["comm.writing-fundamentals.concision", "comm.writing-fundamentals.cohesion-emphasis-flow", "comm.writing-fundamentals.paragraph-construction"],
+      "readings": ["zinsser-on-writing-well", "williams-style", "strunk-white-elements"]
+    },
+    {
+      "id": "comm.writing-fundamentals.style-guides-house-style",
+      "name": "Style Guides & House Style",
+      "description": "Apply a comprehensive style manual consistently — choosing and following conventions for usage, punctuation, capitalization, numbers, and treatment of terms — and adapt to or define an organization's house style.",
+      "level": "advanced",
+      "prerequisites": ["comm.writing-fundamentals.punctuation-mechanics", "comm.writing-fundamentals.revising-editing"],
+      "readings": ["chicago-manual", "garner-modern-english-usage"]
+    }
+  ]
+}

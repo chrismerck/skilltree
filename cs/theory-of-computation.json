@@ -1,0 +1,143 @@
+{
+  "id": "cs.theory-of-computation",
+  "name": "Theory of Computation",
+  "description": "Formal models of computation and their power — finite automata and regular languages, context-free grammars and pushdown automata, Turing machines, the Church–Turing thesis, decidability, and undecidability (Sipser; Stanford CS154; Cambridge Computation Theory).",
+  "sources": [
+    {
+      "slug": "sipser",
+      "title": "Introduction to the Theory of Computation (3rd ed.)",
+      "type": "book",
+      "url": "https://math.mit.edu/~sipser/book.html",
+      "authors": "Michael Sipser"
+    },
+    {
+      "slug": "hopcroft-motwani-ullman",
+      "title": "Introduction to Automata Theory, Languages, and Computation (3rd ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/introduction-to-automata-theory-languages-and-computation/P200000003517",
+      "authors": "John E. Hopcroft, Rajeev Motwani, Jeffrey D. Ullman"
+    },
+    {
+      "slug": "kozen-computation",
+      "title": "Automata and Computability",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-1-4612-1844-9",
+      "authors": "Dexter C. Kozen"
+    },
+    {
+      "slug": "pitts-comptheory",
+      "title": "Computation Theory — Lecture Notes (Cambridge Computer Science Tripos, Part IB)",
+      "type": "lectures",
+      "url": "https://www.cl.cam.ac.uk/teaching/2526/CompTheory/",
+      "authors": "Andrew M. Pitts"
+    },
+    {
+      "slug": "stanford-cs154",
+      "title": "CS154: Introduction to Automata and Complexity Theory",
+      "type": "course",
+      "url": "https://cs154.stanford.edu/",
+      "authors": "Stanford University"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.theory-of-computation.formal-languages-and-models",
+      "name": "Formal Languages, Strings, and Models of Computation",
+      "description": "Define alphabets, strings, and languages as sets of strings, and frame the central question of the subject — which languages can which abstract machines recognize, and what computation fundamentally is. Situate finite automata, pushdown automata, and Turing machines within a hierarchy of increasing computational power.",
+      "level": "foundational",
+      "prerequisites": ["cs.discrete-foundations"],
+      "readings": ["sipser", "hopcroft-motwani-ullman"]
+    },
+    {
+      "id": "cs.theory-of-computation.finite-automata",
+      "name": "Finite Automata (DFA and NFA)",
+      "description": "Construct deterministic and nondeterministic finite automata to recognize languages, trace their computations, and prove DFAs and NFAs equivalent via the subset (powerset) construction. Reason about finite-state machines as the model underlying lexers, protocol logic, and string matching.",
+      "level": "foundational",
+      "prerequisites": ["cs.theory-of-computation.formal-languages-and-models"],
+      "readings": ["sipser", "hopcroft-motwani-ullman", "kozen-computation"]
+    },
+    {
+      "id": "cs.theory-of-computation.regular-expressions-and-languages",
+      "name": "Regular Expressions and the Regular Languages",
+      "description": "Write regular expressions and prove the equivalence of regular expressions, DFAs, and NFAs (Kleene's theorem), converting freely among the three representations. Establish the closure properties of the regular languages under union, concatenation, star, intersection, and complement.",
+      "level": "foundational",
+      "prerequisites": ["cs.theory-of-computation.finite-automata"],
+      "readings": ["sipser", "hopcroft-motwani-ullman"]
+    },
+    {
+      "id": "cs.theory-of-computation.nonregularity-and-minimization",
+      "name": "Limits of Finite Automata: Pumping Lemma, Myhill–Nerode, and Minimization",
+      "description": "Prove that specific languages are not regular using the pumping lemma and the Myhill–Nerode theorem, and characterize regularity by the finite index of an equivalence relation. Minimize a DFA to its unique smallest equivalent automaton.",
+      "level": "intermediate",
+      "prerequisites": ["cs.theory-of-computation.regular-expressions-and-languages"],
+      "readings": ["sipser", "hopcroft-motwani-ullman", "kozen-computation"]
+    },
+    {
+      "id": "cs.theory-of-computation.context-free-grammars",
+      "name": "Context-Free Grammars and Languages",
+      "description": "Design context-free grammars to generate languages, build and analyze derivations and parse trees, and detect and remove ambiguity. Convert grammars to normal forms such as Chomsky Normal Form for systematic analysis.",
+      "level": "intermediate",
+      "prerequisites": ["cs.theory-of-computation.regular-expressions-and-languages"],
+      "readings": ["sipser", "hopcroft-motwani-ullman"]
+    },
+    {
+      "id": "cs.theory-of-computation.pushdown-automata",
+      "name": "Pushdown Automata and Context-Free Closure",
+      "description": "Construct pushdown automata and prove their equivalence to context-free grammars, and apply the context-free pumping lemma to show languages are not context-free. Use closure properties to place languages precisely within the regular / context-free / decidable hierarchy.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.theory-of-computation.context-free-grammars",
+        "cs.theory-of-computation.nonregularity-and-minimization"
+      ],
+      "readings": ["sipser", "hopcroft-motwani-ullman", "kozen-computation"]
+    },
+    {
+      "id": "cs.theory-of-computation.turing-machines",
+      "name": "Turing Machines",
+      "description": "Define Turing machines formally, design them to compute functions and decide languages, and trace their configurations. Establish robustness of the model by showing multi-tape, nondeterministic, and other variants are all equivalent in power to the basic single-tape machine.",
+      "level": "intermediate",
+      "prerequisites": ["cs.theory-of-computation.pushdown-automata"],
+      "readings": ["sipser", "hopcroft-motwani-ullman", "kozen-computation"]
+    },
+    {
+      "id": "cs.theory-of-computation.alternative-models-church-turing",
+      "name": "Alternative Models and the Church–Turing Thesis",
+      "description": "Show that register machines, recursive functions (primitive and partial recursive), and the lambda calculus all define the same class of computable functions as Turing machines, justifying the Church–Turing thesis. Use this equivalence to treat 'computable' as a model-independent notion.",
+      "level": "advanced",
+      "prerequisites": ["cs.theory-of-computation.turing-machines"],
+      "readings": ["pitts-comptheory", "sipser", "kozen-computation"]
+    },
+    {
+      "id": "cs.theory-of-computation.decidability-and-recognizability",
+      "name": "Decidability, Recognizability, and Universal Machines",
+      "description": "Distinguish decidable, Turing-recognizable (recursively enumerable), and co-recognizable languages, and prove decidability results for problems about automata and grammars. Build a universal Turing machine and use program-as-data encodings to reason about machines that take other machines as input.",
+      "level": "advanced",
+      "prerequisites": ["cs.theory-of-computation.alternative-models-church-turing"],
+      "readings": ["sipser", "hopcroft-motwani-ullman", "pitts-comptheory"]
+    },
+    {
+      "id": "cs.theory-of-computation.undecidability-and-the-halting-problem",
+      "name": "Undecidability and the Halting Problem",
+      "description": "Prove the halting problem and related problems undecidable using diagonalization, and establish that some languages are not even Turing-recognizable. Master the technique as a foundation for understanding the inherent limits of algorithmic problem solving.",
+      "level": "advanced",
+      "prerequisites": ["cs.theory-of-computation.decidability-and-recognizability"],
+      "readings": ["sipser", "pitts-comptheory", "kozen-computation"]
+    },
+    {
+      "id": "cs.theory-of-computation.reducibility-and-rice",
+      "name": "Mapping Reducibility and Rice's Theorem",
+      "description": "Use mapping (many-one) reductions to transfer undecidability and unrecognizability from one problem to another, proving new problems undecidable without rebuilding diagonalization arguments. Apply Rice's theorem to conclude that every nontrivial semantic property of programs is undecidable.",
+      "level": "advanced",
+      "prerequisites": ["cs.theory-of-computation.undecidability-and-the-halting-problem"],
+      "readings": ["sipser", "hopcroft-motwani-ullman", "stanford-cs154"]
+    },
+    {
+      "id": "cs.theory-of-computation.recursion-theorem-and-advanced-computability",
+      "name": "The Recursion Theorem and Advanced Computability",
+      "description": "Apply the recursion theorem to construct self-referential machines and give clean proofs of undecidability, and survey advanced computability topics such as the arithmetic hierarchy, Turing reducibility and degrees, and the link to Gödel's incompleteness. Connect uncomputability to the descriptional limits captured by Kolmogorov complexity.",
+      "level": "expert",
+      "prerequisites": ["cs.theory-of-computation.reducibility-and-rice"],
+      "readings": ["sipser", "stanford-cs154"]
+    }
+  ]
+}

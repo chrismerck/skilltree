@@ -1,0 +1,162 @@
+{
+  "id": "ai.math-of-intelligence",
+  "name": "Math of Intelligence",
+  "description": "The numerical foundations every AI system rests on: linear algebra, probability, information theory, numerical computation, and the calculus of backpropagation and automatic differentiation.",
+  "sources": [
+    {
+      "slug": "goodfellow-dl-part1",
+      "title": "Deep Learning, Part I: Applied Math and ML Basics (linear algebra, probability and information theory, numerical computation)",
+      "type": "book",
+      "url": "https://www.deeplearningbook.org/contents/TOC.html",
+      "authors": "Goodfellow, Bengio & Courville"
+    },
+    {
+      "slug": "deisenroth-mml",
+      "title": "Mathematics for Machine Learning",
+      "type": "book",
+      "url": "https://mml-book.github.io/",
+      "authors": "Deisenroth, Faisal & Ong"
+    },
+    {
+      "slug": "baydin-autodiff",
+      "title": "Automatic Differentiation in Machine Learning: A Survey",
+      "type": "paper",
+      "url": "https://jmlr.org/papers/v18/17-468.html",
+      "authors": "Baydin, Pearlmutter, Radul & Siskind"
+    },
+    {
+      "slug": "rumelhart-backprop",
+      "title": "Learning Representations by Back-Propagating Errors",
+      "type": "paper",
+      "url": "https://www.nature.com/articles/323533a0",
+      "authors": "Rumelhart, Hinton & Williams"
+    },
+    {
+      "slug": "strang-linalg",
+      "title": "Introduction to Linear Algebra (and MIT 18.06 lectures)",
+      "type": "book",
+      "url": "https://math.mit.edu/~gs/linearalgebra/",
+      "authors": "Gilbert Strang"
+    },
+    {
+      "slug": "mackay-itila",
+      "title": "Information Theory, Inference, and Learning Algorithms",
+      "type": "book",
+      "url": "https://www.inference.org.uk/mackay/itila/",
+      "authors": "David J. C. MacKay"
+    },
+    {
+      "slug": "boyd-convex",
+      "title": "Convex Optimization",
+      "type": "book",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "authors": "Boyd & Vandenberghe"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.math-of-intelligence.vectors-matrices-tensors",
+      "name": "Vectors, Matrices & Tensors",
+      "description": "Represent data and parameters as vectors, matrices, and tensors, and fluently compute matrix-vector and matrix-matrix products, transposes, and broadcasting. Reason about shapes and the linear maps that matrices encode.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["goodfellow-dl-part1", "deisenroth-mml", "strang-linalg"]
+    },
+    {
+      "id": "ai.math-of-intelligence.vector-spaces-rank-span",
+      "name": "Vector Spaces, Span, Rank & Linear Independence",
+      "description": "Reason about vector spaces, subspaces, basis, span, rank, and linear independence, and connect a matrix's column/null space and rank to the solvability of linear systems. Identify when a system is over- or under-determined.",
+      "level": "foundational",
+      "prerequisites": ["ai.math-of-intelligence.vectors-matrices-tensors"],
+      "readings": ["goodfellow-dl-part1", "deisenroth-mml", "strang-linalg"]
+    },
+    {
+      "id": "ai.math-of-intelligence.norms-inner-products-geometry",
+      "name": "Norms, Inner Products & Analytic Geometry",
+      "description": "Use inner products, norms (L1, L2, Lp, Frobenius), distances, angles, projections, and orthogonality to measure similarity and decompose vectors. Apply orthogonal projection to least-squares and regularization geometry.",
+      "level": "foundational",
+      "prerequisites": ["ai.math-of-intelligence.vector-spaces-rank-span"],
+      "readings": ["goodfellow-dl-part1", "deisenroth-mml", "strang-linalg"]
+    },
+    {
+      "id": "ai.math-of-intelligence.eigendecomposition-svd",
+      "name": "Eigendecomposition, SVD & the Pseudoinverse",
+      "description": "Compute and interpret eigenvalues/eigenvectors, the singular value decomposition, and the Moore-Penrose pseudoinverse, and use them for low-rank approximation, PCA, and solving least-squares problems. Connect spectra to the geometry of linear maps.",
+      "level": "intermediate",
+      "prerequisites": ["ai.math-of-intelligence.norms-inner-products-geometry"],
+      "readings": ["goodfellow-dl-part1", "deisenroth-mml", "strang-linalg"]
+    },
+    {
+      "id": "ai.math-of-intelligence.multivariable-calculus-gradients",
+      "name": "Multivariable Calculus, Gradients & Jacobians",
+      "description": "Compute partial derivatives, gradients, Jacobians, and Hessians of scalar- and vector-valued functions, and apply the multivariable chain rule. Read and reason about gradient fields as directions of steepest ascent of a loss.",
+      "level": "intermediate",
+      "prerequisites": ["ai.math-of-intelligence.vectors-matrices-tensors"],
+      "readings": ["goodfellow-dl-part1", "deisenroth-mml"]
+    },
+    {
+      "id": "ai.math-of-intelligence.matrix-calculus",
+      "name": "Matrix & Vector Calculus",
+      "description": "Differentiate expressions involving vectors and matrices to obtain gradients of loss functions with respect to weight matrices, using layout conventions and identities for traces, quadratic forms, and elementwise operations. Derive the local gradients of common neural-network layers by hand.",
+      "level": "intermediate",
+      "prerequisites": ["ai.math-of-intelligence.multivariable-calculus-gradients", "ai.math-of-intelligence.eigendecomposition-svd"],
+      "readings": ["goodfellow-dl-part1", "deisenroth-mml"]
+    },
+    {
+      "id": "ai.math-of-intelligence.probability-random-variables",
+      "name": "Probability, Random Variables & Distributions",
+      "description": "Work with discrete and continuous random variables, joint/marginal/conditional distributions, the chain rule of probability, independence, expectation, variance, and covariance. Manipulate the common distributions (Bernoulli, categorical, Gaussian, exponential) used throughout ML.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["goodfellow-dl-part1", "deisenroth-mml", "mackay-itila"]
+    },
+    {
+      "id": "ai.math-of-intelligence.bayes-mle-map",
+      "name": "Bayes' Rule, MLE & MAP Estimation",
+      "description": "Apply Bayes' rule to update beliefs from data and derive parameter estimates via maximum likelihood and maximum a posteriori estimation, recognizing how priors give rise to regularization. Connect negative log-likelihood to standard training losses.",
+      "level": "intermediate",
+      "prerequisites": ["ai.math-of-intelligence.probability-random-variables"],
+      "readings": ["goodfellow-dl-part1", "deisenroth-mml", "mackay-itila"]
+    },
+    {
+      "id": "ai.math-of-intelligence.information-theory",
+      "name": "Information Theory: Entropy, Cross-Entropy & KL Divergence",
+      "description": "Quantify uncertainty and information using entropy, cross-entropy, KL divergence, and mutual information, and explain why cross-entropy is the canonical classification loss. Use KL divergence to compare distributions in variational and contrastive objectives.",
+      "level": "intermediate",
+      "prerequisites": ["ai.math-of-intelligence.probability-random-variables"],
+      "readings": ["goodfellow-dl-part1", "mackay-itila"]
+    },
+    {
+      "id": "ai.math-of-intelligence.numerical-computation-stability",
+      "name": "Numerical Computation & Stability",
+      "description": "Diagnose and avoid overflow, underflow, and catastrophic cancellation in floating-point computation, and apply stabilization tricks (log-sum-exp, the log-space softmax, gradient clipping) and conditioning analysis. Reason about how ill-conditioning slows or breaks optimization.",
+      "level": "intermediate",
+      "prerequisites": ["ai.math-of-intelligence.eigendecomposition-svd", "ai.math-of-intelligence.information-theory"],
+      "readings": ["goodfellow-dl-part1"]
+    },
+    {
+      "id": "ai.math-of-intelligence.continuous-optimization-gradient-descent",
+      "name": "Continuous Optimization & Gradient Descent",
+      "description": "Formulate learning as minimization of a loss and apply gradient-based optimization (gradient descent, Newton/second-order intuition, and the role of convexity, Lagrange multipliers, and constraints). Understand convergence and conditioning at the level needed to reason about training, before delving into ML-specific optimizers.",
+      "level": "advanced",
+      "prerequisites": ["ai.math-of-intelligence.matrix-calculus", "ai.math-of-intelligence.numerical-computation-stability"],
+      "readings": ["goodfellow-dl-part1", "deisenroth-mml", "boyd-convex"]
+    },
+    {
+      "id": "ai.math-of-intelligence.computational-graphs-backpropagation",
+      "name": "Computational Graphs & Backpropagation",
+      "description": "Express a model as a computational graph and derive backpropagation as repeated application of the chain rule, deriving the delta updates for a multilayer network by hand. Explain why reverse accumulation makes the gradient of a scalar loss as cheap as the forward pass.",
+      "level": "advanced",
+      "prerequisites": ["ai.math-of-intelligence.continuous-optimization-gradient-descent"],
+      "readings": ["rumelhart-backprop", "goodfellow-dl-part1", "baydin-autodiff"]
+    },
+    {
+      "id": "ai.math-of-intelligence.automatic-differentiation",
+      "name": "Automatic Differentiation",
+      "description": "Distinguish automatic differentiation from numerical and symbolic differentiation, and explain forward mode (JVPs, dual numbers) versus reverse mode (VJPs) and when each is efficient. Reason about how modern autodiff frameworks build and traverse the graph that powers every deep-learning library.",
+      "level": "advanced",
+      "prerequisites": ["ai.math-of-intelligence.computational-graphs-backpropagation"],
+      "readings": ["baydin-autodiff", "goodfellow-dl-part1"]
+    }
+  ]
+}

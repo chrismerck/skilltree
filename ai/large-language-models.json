@@ -1,0 +1,241 @@
+{
+  "id": "ai.large-language-models",
+  "name": "Large Language Models",
+  "description": "Building and adapting foundation models: pretraining at scale, scaling laws, tokenization and data curation, supervised fine-tuning, RLHF/preference tuning, reasoning models, and emergent capabilities.",
+  "sources": [
+    {
+      "slug": "cs324",
+      "title": "CS324: Large Language Models (lecture notes)",
+      "type": "course",
+      "url": "https://stanford-cs324.github.io/winter2022/",
+      "authors": "Stanford University"
+    },
+    {
+      "slug": "cs336",
+      "title": "CS336: Language Modeling from Scratch",
+      "type": "course",
+      "url": "https://stanford-cs336.github.io/spring2025/",
+      "authors": "Stanford University"
+    },
+    {
+      "slug": "kaplan-scaling",
+      "title": "Scaling Laws for Neural Language Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2001.08361",
+      "authors": "Kaplan et al."
+    },
+    {
+      "slug": "chinchilla",
+      "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2203.15556",
+      "authors": "Hoffmann et al. (DeepMind)"
+    },
+    {
+      "slug": "gpt3",
+      "title": "Language Models are Few-Shot Learners (GPT-3)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "authors": "Brown et al. (OpenAI)"
+    },
+    {
+      "slug": "instructgpt",
+      "title": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "authors": "Ouyang et al. (OpenAI)"
+    },
+    {
+      "slug": "dpo",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "authors": "Rafailov et al."
+    },
+    {
+      "slug": "emergent-abilities",
+      "title": "Emergent Abilities of Large Language Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2206.07682",
+      "authors": "Wei et al."
+    },
+    {
+      "slug": "llama3",
+      "title": "The Llama 3 Herd of Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2407.21783",
+      "authors": "Meta AI"
+    },
+    {
+      "slug": "deepseek-r1",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "authors": "DeepSeek-AI"
+    },
+    {
+      "slug": "sentencepiece",
+      "title": "Neural Machine Translation of Rare Words with Subword Units (BPE)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1508.07909",
+      "authors": "Sennrich, Haddow & Birch"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.large-language-models.language-modeling-foundations",
+      "name": "Language Modeling Foundations",
+      "description": "Define a language model as a probability distribution over token sequences, factorize it autoregressively via the chain rule, and measure quality with cross-entropy, perplexity, and bits-per-byte. The learner can frame next-token prediction as the training objective and explain why it is the engine behind modern LLMs.",
+      "level": "foundational",
+      "prerequisites": [
+        "ai.sequence-models-transformers"
+      ],
+      "readings": [
+        "cs324",
+        "cs336"
+      ]
+    },
+    {
+      "id": "ai.large-language-models.tokenization",
+      "name": "Tokenization at Scale",
+      "description": "Building on introductory subword tokenization, train and analyze production tokenizers (byte-level BPE, SentencePiece/unigram-LM) at scale: choosing vocabulary size, trading off compression against sequence length and serving cost, and diagnosing failure modes on numbers, code, whitespace, and multilingual text. The learner can train a tokenizer for a target corpus and quantify its downstream impact.",
+      "level": "foundational",
+      "prerequisites": [
+        "ai.large-language-models.language-modeling-foundations",
+        "ai.sequence-models-transformers.subword-tokenization"
+      ],
+      "readings": [
+        "cs336",
+        "sentencepiece",
+        "llama3"
+      ]
+    },
+    {
+      "id": "ai.large-language-models.pretraining-data-curation",
+      "name": "Pretraining Corpus Assembly",
+      "description": "Assemble web-scale pretraining corpora end to end: source selection from Common Crawl and curated sets, quality and language-ID filtering, large-scale deduplication, decontamination against evaluation benchmarks, and tuning the domain mixture (web, code, books, multilingual). Leaning on the general dedup/filtering technique owned by the data sibling, the learner can specify a pretraining-corpus pipeline and articulate how composition shapes capabilities and risks.",
+      "level": "intermediate",
+      "prerequisites": [
+        "ai.large-language-models.tokenization",
+        "ai.data-and-evaluation"
+      ],
+      "readings": [
+        "cs336",
+        "llama3"
+      ]
+    },
+    {
+      "id": "ai.large-language-models.pretraining-at-scale",
+      "name": "Pretraining at Scale",
+      "description": "Run the full pretraining recipe: the autoregressive objective, learning-rate schedules and warmup, large-batch optimization, mixed precision, checkpointing, and the data/model/pipeline/tensor parallelism needed to train across thousands of accelerators. The learner can specify and reason about an end-to-end training run for a multi-billion-parameter model.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.large-language-models.pretraining-data-curation",
+        "ai.deep-learning-foundations"
+      ],
+      "readings": [
+        "cs336",
+        "llama3"
+      ]
+    },
+    {
+      "id": "ai.large-language-models.scaling-laws",
+      "name": "Scaling Laws & Compute-Optimal Training",
+      "description": "Apply empirical scaling laws relating loss to parameters, data, and compute, and use the Chinchilla compute-optimal frontier to allocate a fixed FLOPs budget between model size and training tokens. The learner can forecast model performance, size a training run, and explain why earlier models were undertrained.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.large-language-models.pretraining-at-scale"
+      ],
+      "readings": [
+        "kaplan-scaling",
+        "chinchilla",
+        "llama3"
+      ]
+    },
+    {
+      "id": "ai.large-language-models.in-context-learning-prompting",
+      "name": "In-Context Learning & Prompting",
+      "description": "Elicit behavior from a frozen base model through zero-shot, few-shot, and chain-of-thought prompting, and reason about how in-context learning works and when it breaks down. The learner can design prompts, structure demonstrations, and distinguish prompting from weight-updating adaptation.",
+      "level": "intermediate",
+      "prerequisites": [
+        "ai.large-language-models.language-modeling-foundations"
+      ],
+      "readings": [
+        "gpt3",
+        "cs324"
+      ]
+    },
+    {
+      "id": "ai.large-language-models.supervised-fine-tuning",
+      "name": "Supervised Fine-Tuning & Instruction Tuning",
+      "description": "Adapt a pretrained base model into a helpful assistant by fine-tuning on curated instruction-response data, including chat templates, multi-task instruction mixtures, and the tradeoffs of full fine-tuning versus parameter-efficient methods (LoRA/adapters). The learner can run an SFT stage and curate the data that defines model behavior.",
+      "level": "intermediate",
+      "prerequisites": [
+        "ai.large-language-models.in-context-learning-prompting",
+        "ai.large-language-models.pretraining-data-curation"
+      ],
+      "readings": [
+        "instructgpt",
+        "llama3",
+        "cs336"
+      ]
+    },
+    {
+      "id": "ai.large-language-models.rlhf-preference-tuning",
+      "name": "RLHF & Preference Tuning",
+      "description": "Run the alignment pipeline that turns an SFT model into an assistant aligned with human preferences: design and collect preference data, train a reward model, and chain the multi-stage post-training process. Treating the PPO/DPO algorithms themselves as owned by the RL sibling, the learner can operate a preference-tuning stage and reason about reward hacking, the KL budget, and the alignment tax.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.large-language-models.supervised-fine-tuning",
+        "ai.reinforcement-learning"
+      ],
+      "readings": [
+        "instructgpt",
+        "dpo",
+        "llama3"
+      ]
+    },
+    {
+      "id": "ai.large-language-models.reasoning-models",
+      "name": "Reasoning Models & Inference-Time Compute",
+      "description": "Build models that think before answering by eliciting long chain-of-thought via reinforcement learning on verifiable rewards, and trade inference-time compute for accuracy through extended reasoning traces and sampling. The learner can explain the RL-for-reasoning recipe (e.g., DeepSeek-R1) and when scaling test-time compute beats scaling parameters.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.large-language-models.rlhf-preference-tuning"
+      ],
+      "readings": [
+        "deepseek-r1"
+      ]
+    },
+    {
+      "id": "ai.large-language-models.emergent-capabilities-evaluation",
+      "name": "Emergent Capabilities & Scaling-Curve Critique",
+      "description": "Characterize the phenomenon of emergence, where capabilities appear sharply with scale, and interpret scaling curves critically, including the metric-choice and measurement artifacts that can make an 'emergent' jump an artifact of discontinuous metrics. Drawing on benchmark and contamination-aware methodology owned by the data sibling, the learner can read capability claims skeptically and reason about what scale does and does not predict.",
+      "level": "advanced",
+      "prerequisites": [
+        "ai.large-language-models.scaling-laws",
+        "ai.large-language-models.in-context-learning-prompting",
+        "ai.data-and-evaluation"
+      ],
+      "readings": [
+        "emergent-abilities",
+        "gpt3"
+      ]
+    },
+    {
+      "id": "ai.large-language-models.frontier-model-buildout",
+      "name": "End-to-End Frontier Model Buildout",
+      "description": "Integrate the full stack into a coherent program: architecture and scaling decisions, data and tokenizer, pretraining, multi-stage post-training (SFT then preference and reasoning RL), and safety mitigations, as documented in open frontier-model reports. The learner can read a full model report critically and reason about the engineering and judgment behind a flagship release.",
+      "level": "expert",
+      "prerequisites": [
+        "ai.large-language-models.reasoning-models",
+        "ai.large-language-models.emergent-capabilities-evaluation"
+      ],
+      "readings": [
+        "llama3",
+        "deepseek-r1",
+        "cs336"
+      ]
+    }
+  ]
+}

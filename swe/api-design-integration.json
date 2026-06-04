@@ -1,0 +1,182 @@
+{
+  "id": "swe.api-design-integration",
+  "name": "API Design & Integration",
+  "description": "Designing clean, evolvable programmatic interfaces and service contracts: library and module APIs, REST and GraphQL, RPC, data serialization, versioning, and backward/forward compatibility.",
+  "sources": [
+    {
+      "slug": "api-design-bloch",
+      "title": "How to Design a Good API and Why It Matters",
+      "authors": "Joshua Bloch",
+      "type": "lectures",
+      "url": "https://www.infoq.com/presentations/effective-api-design/"
+    },
+    {
+      "slug": "google-aip",
+      "title": "Google API Improvement Proposals (AIP)",
+      "authors": "Google",
+      "type": "docs",
+      "url": "https://google.aip.dev/"
+    },
+    {
+      "slug": "designing-web-apis",
+      "title": "Designing Web APIs: Building APIs That Developers Love",
+      "authors": "Brenda Jin, Saurabh Sahni, Amir Shevat",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/designing-web-apis/9781492026914/"
+    },
+    {
+      "slug": "restful-web-apis",
+      "title": "RESTful Web APIs: Services for a Changing World",
+      "authors": "Leonard Richardson, Mike Amundsen, Sam Ruby",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/restful-web-apis/9781449359713/"
+    },
+    {
+      "slug": "richardson-maturity",
+      "title": "Richardson Maturity Model",
+      "authors": "Martin Fowler",
+      "type": "docs",
+      "url": "https://martinfowler.com/articles/richardsonMaturityModel.html"
+    },
+    {
+      "slug": "openapi-spec",
+      "title": "OpenAPI Specification",
+      "authors": "OpenAPI Initiative",
+      "type": "docs",
+      "url": "https://spec.openapis.org/oas/latest.html"
+    },
+    {
+      "slug": "grpc-docs",
+      "title": "gRPC Documentation & Protocol Buffers Language Guide",
+      "authors": "gRPC Authors / Google",
+      "type": "docs",
+      "url": "https://grpc.io/docs/"
+    },
+    {
+      "slug": "protobuf-guide",
+      "title": "Protocol Buffers Documentation: Language Guide & Best Practices",
+      "authors": "Google",
+      "type": "docs",
+      "url": "https://protobuf.dev/programming-guides/proto3/"
+    },
+    {
+      "slug": "graphql-spec",
+      "title": "GraphQL Specification & Learning Guide",
+      "authors": "GraphQL Foundation",
+      "type": "docs",
+      "url": "https://graphql.org/learn/"
+    },
+    {
+      "slug": "oauth2-rfc",
+      "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "authors": "D. Hardt (IETF)",
+      "type": "docs",
+      "url": "https://datatracker.ietf.org/doc/html/rfc6749"
+    },
+    {
+      "slug": "http-semantics-rfc",
+      "title": "RFC 9110: HTTP Semantics",
+      "authors": "R. Fielding, M. Nottingham, J. Reschke (IETF)",
+      "type": "docs",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9110"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.api-design-integration.api-design-principles",
+      "name": "Principles of Good API Design",
+      "description": "Apply the foundational maxims of good API design across libraries, modules, and services: do one thing well, make it easy to use and hard to misuse, hide implementation details, minimize accessibility and conceptual weight, design to requirements with use cases, and name things consistently. Recognize that public APIs are forever, so early design decisions carry lasting cost.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["api-design-bloch", "designing-web-apis"]
+    },
+    {
+      "id": "swe.api-design-integration.http-resource-modeling",
+      "name": "HTTP & Resource Modeling Fundamentals",
+      "description": "Use HTTP correctly as the substrate for web APIs: model entities as resources with stable URIs, choose the right methods (GET/POST/PUT/PATCH/DELETE) and their safety and idempotency guarantees, return appropriate status codes, and use headers, content negotiation, and caching. The shared vocabulary underlying REST, RPC-over-HTTP, and GraphQL transports.",
+      "level": "foundational",
+      "prerequisites": ["swe.api-design-integration.api-design-principles"],
+      "readings": ["http-semantics-rfc", "designing-web-apis", "restful-web-apis"]
+    },
+    {
+      "id": "swe.api-design-integration.rest-richardson-maturity",
+      "name": "RESTful API Design & the Richardson Maturity Model",
+      "description": "Design resource-oriented REST APIs that progress through the Richardson Maturity Model: resource URIs, proper use of HTTP verbs, and hypermedia controls (HATEOAS) that make state transitions discoverable. Apply REST conventions for collections, nesting, filtering, and standard method semantics. Compare REST against RPC and GraphQL trade-offs.",
+      "level": "intermediate",
+      "prerequisites": ["swe.api-design-integration.http-resource-modeling"],
+      "readings": ["restful-web-apis", "richardson-maturity", "google-aip"]
+    },
+    {
+      "id": "swe.api-design-integration.data-serialization-formats",
+      "name": "Data Serialization & Wire Formats",
+      "description": "Choose and design payload formats for interchange: text formats (JSON, XML, YAML) versus compact binary formats (Protocol Buffers, Avro, MessagePack), and their trade-offs in size, speed, and self-description. Design schemas, handle types, nulls, and encodings, and understand how wire formats (e.g. protobuf field tags and varints) enable forward/backward compatibility.",
+      "level": "intermediate",
+      "prerequisites": ["swe.api-design-integration.http-resource-modeling"],
+      "readings": ["protobuf-guide", "designing-web-apis"]
+    },
+    {
+      "id": "swe.api-design-integration.openapi-contracts",
+      "name": "API Contracts & Specifications (OpenAPI)",
+      "description": "Describe an API formally with a machine-readable contract using the OpenAPI Specification: define paths, parameters, request/response schemas, and error models. Practice design-first (contract-first) development to generate documentation, server stubs, client SDKs, and mock servers, and to validate requests against the contract.",
+      "level": "intermediate",
+      "prerequisites": ["swe.api-design-integration.rest-richardson-maturity", "swe.api-design-integration.data-serialization-formats"],
+      "readings": ["openapi-spec", "designing-web-apis"]
+    },
+    {
+      "id": "swe.api-design-integration.rpc-grpc",
+      "name": "RPC & gRPC with Protocol Buffers",
+      "description": "Design procedure-call-style APIs: define service interfaces and method signatures, and implement them with gRPC and Protocol Buffers, including unary and streaming calls. Understand IDL-driven code generation, the performance and tooling advantages of binary RPC, and when RPC fits better than resource-oriented REST.",
+      "level": "intermediate",
+      "prerequisites": ["swe.api-design-integration.data-serialization-formats", "swe.api-design-integration.api-design-principles"],
+      "readings": ["grpc-docs", "protobuf-guide", "designing-web-apis"]
+    },
+    {
+      "id": "swe.api-design-integration.graphql-schema",
+      "name": "GraphQL Schema Design",
+      "description": "Design GraphQL APIs as a typed schema: define types, queries, mutations, and subscriptions; let clients request exactly the fields they need; and reason about resolvers, the N+1 problem, and schema evolution. Weigh GraphQL's flexibility against REST and RPC for caching, complexity, and over/under-fetching.",
+      "level": "intermediate",
+      "prerequisites": ["swe.api-design-integration.rest-richardson-maturity"],
+      "readings": ["graphql-spec", "designing-web-apis"]
+    },
+    {
+      "id": "swe.api-design-integration.event-driven-apis",
+      "name": "Event-Driven APIs: Webhooks, WebSockets & Streaming",
+      "description": "Design APIs that push data to clients rather than waiting to be polled: outbound webhooks with delivery, retry, and signature verification; bidirectional WebSocket connections; and HTTP streaming/server-sent events. Choose the right event-driven pattern and design reliable event payloads and subscription models.",
+      "level": "intermediate",
+      "prerequisites": ["swe.api-design-integration.http-resource-modeling"],
+      "readings": ["designing-web-apis"]
+    },
+    {
+      "id": "swe.api-design-integration.api-security-authn-authz",
+      "name": "API Authentication, Authorization & Security",
+      "description": "Secure programmatic interfaces: authenticate callers with API keys, tokens, and OAuth 2.0 flows; design scopes and authorization; manage token issuance, expiry, refresh, and revocation; and secure webhooks with request signing and mutual TLS. Cryptographic primitives and broader application security live in the Security & Cryptography domain.",
+      "level": "advanced",
+      "prerequisites": ["swe.api-design-integration.rest-richardson-maturity", "swe.api-design-integration.event-driven-apis"],
+      "readings": ["oauth2-rfc", "designing-web-apis"]
+    },
+    {
+      "id": "swe.api-design-integration.errors-pagination-rate-limiting",
+      "name": "Error Models, Pagination & Rate Limiting",
+      "description": "Design the operational surface of an API: consistent, actionable error responses with machine-readable codes; pagination for large collections (offset- versus cursor-based); rate limiting and quota policies; and bulk and filtering endpoints. Make APIs predictable, debuggable, and resilient under load.",
+      "level": "advanced",
+      "prerequisites": ["swe.api-design-integration.openapi-contracts", "swe.api-design-integration.rest-richardson-maturity"],
+      "readings": ["designing-web-apis", "google-aip"]
+    },
+    {
+      "id": "swe.api-design-integration.versioning-compatibility",
+      "name": "Versioning & Backward/Forward Compatibility",
+      "description": "Evolve an API without breaking existing clients: distinguish backward-compatible (additive) from breaking changes, apply versioning strategies (URI, header, media-type), and follow schema-evolution rules for serialization formats (e.g. reserving protobuf field numbers, preserving unknown fields). Plan and communicate additions, removals, and migrations.",
+      "level": "advanced",
+      "prerequisites": ["swe.api-design-integration.openapi-contracts", "swe.api-design-integration.data-serialization-formats"],
+      "readings": ["designing-web-apis", "protobuf-guide", "google-aip"]
+    },
+    {
+      "id": "swe.api-design-integration.api-governance-lifecycle",
+      "name": "API Governance, Standards & Lifecycle",
+      "description": "Steward an organization's API portfolio for long-term consistency and quality: adopt cross-team design standards and style guides (e.g. Google AIPs), run API design reviews, manage deprecation and sunset policies, and produce excellent developer-facing documentation and SDKs. Govern APIs as durable products across their full lifecycle.",
+      "level": "expert",
+      "prerequisites": ["swe.api-design-integration.versioning-compatibility", "swe.api-design-integration.errors-pagination-rate-limiting", "swe.api-design-integration.rpc-grpc", "swe.api-design-integration.graphql-schema"],
+      "readings": ["google-aip", "designing-web-apis"]
+    }
+  ]
+}

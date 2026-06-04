@@ -1,0 +1,153 @@
+{
+  "id": "hw.hdl-rtl-design",
+  "name": "HDL & RTL Design",
+  "description": "Describing hardware at register-transfer level in Verilog/SystemVerilog or VHDL, writing synthesizable RTL, testbenches, and simulation. The modern practice that replaces hand-drawn schematics for digital design.",
+  "sources": [
+    {
+      "slug": "harris-ddca-hdl",
+      "title": "Digital Design and Computer Architecture, RISC-V Edition (Ch. 4, Hardware Description Languages)",
+      "type": "book",
+      "url": "https://shop.elsevier.com/books/digital-design-and-computer-architecture-risc-v-edition/harris/978-0-12-820064-3",
+      "authors": "Sarah L. Harris & David Money Harris"
+    },
+    {
+      "slug": "systemverilog-ieee1800",
+      "title": "IEEE 1800 SystemVerilog Language Reference Manual",
+      "type": "docs",
+      "url": "https://standards.ieee.org/ieee/1800/7743/",
+      "authors": "IEEE"
+    },
+    {
+      "slug": "berkeley-eecs151",
+      "title": "Berkeley EECS 151 / 251A: Introduction to Digital Design and Integrated Circuits",
+      "type": "course",
+      "url": "https://www2.eecs.berkeley.edu/Courses/EECS151/",
+      "authors": "UC Berkeley EECS"
+    },
+    {
+      "slug": "eecs151-verilog-fsm",
+      "title": "EECS 151/150: Finite State Machines in Verilog (course handout)",
+      "type": "lectures",
+      "url": "https://inst.eecs.berkeley.edu/~eecs151/sp22/files/verilog/verilog_fsm.pdf",
+      "authors": "UC Berkeley EECS"
+    },
+    {
+      "slug": "cummings-nonblocking",
+      "title": "Nonblocking Assignments in Verilog Synthesis, Coding Styles That Kill! (SNUG)",
+      "type": "paper",
+      "url": "http://www.sunburst-design.com/papers/CummingsSNUG2000SJ_NBA.pdf",
+      "authors": "Clifford E. Cummings"
+    },
+    {
+      "slug": "cummings-fsm",
+      "title": "The Fundamentals of Efficient Synthesizable Finite State Machine Design using NC-Verilog and BuildGates (SNUG)",
+      "type": "paper",
+      "url": "http://www.sunburst-design.com/papers/CummingsICU2002_FSMFundamentals.pdf",
+      "authors": "Clifford E. Cummings"
+    },
+    {
+      "slug": "spear-sv-verification",
+      "title": "SystemVerilog for Verification: A Guide to Learning the Testbench Language Features",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-1-4614-0715-7",
+      "authors": "Chris Spear & Greg Tumbush"
+    },
+    {
+      "slug": "sutherland-sv-design",
+      "title": "RTL Modeling with SystemVerilog for Simulation and Synthesis",
+      "type": "book",
+      "url": "https://www.sutherland-hdl.com/books_and_guides.html",
+      "authors": "Stuart Sutherland"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.hdl-rtl-design.hdl-fundamentals",
+      "name": "HDL Fundamentals & the RTL Abstraction",
+      "description": "Explain why hardware is described in an HDL rather than drawn as schematics, and articulate the register-transfer-level model: combinational logic between clocked state registers. Set up a Verilog/SystemVerilog module, ports, and a basic simulation toolchain.",
+      "level": "foundational",
+      "prerequisites": ["hw.digital-logic"],
+      "readings": ["harris-ddca-hdl", "berkeley-eecs151"]
+    },
+    {
+      "id": "hw.hdl-rtl-design.combinational-modeling",
+      "name": "Combinational Logic Modeling",
+      "description": "Describe combinational functions with continuous assignments and combinational always blocks, using operators, bit-select/part-select, concatenation, conditional and case statements. Avoid unintended latches by ensuring complete assignment of all outputs.",
+      "level": "foundational",
+      "prerequisites": ["hw.hdl-rtl-design.hdl-fundamentals"],
+      "readings": ["harris-ddca-hdl", "sutherland-sv-design"]
+    },
+    {
+      "id": "hw.hdl-rtl-design.structural-hierarchy-parameters",
+      "name": "Structural Modeling, Hierarchy & Parameterization",
+      "description": "Compose larger designs by instantiating and wiring submodules, and build reusable, scalable blocks with parameters, generate loops, and parameterized bus widths. Distinguish structural, dataflow, and behavioral modeling styles.",
+      "level": "foundational",
+      "prerequisites": ["hw.hdl-rtl-design.combinational-modeling"],
+      "readings": ["harris-ddca-hdl", "berkeley-eecs151"]
+    },
+    {
+      "id": "hw.hdl-rtl-design.sequential-blocking-nonblocking",
+      "name": "Sequential Logic: Blocking vs. Nonblocking & Reset",
+      "description": "Infer flip-flops and registers with clocked always blocks, and apply the discipline of nonblocking assignments for sequential logic and blocking assignments for combinational logic to avoid simulation race conditions. Implement synchronous and asynchronous resets and clock enables correctly.",
+      "level": "intermediate",
+      "prerequisites": ["hw.hdl-rtl-design.combinational-modeling", "hw.digital-logic"],
+      "readings": ["harris-ddca-hdl", "cummings-nonblocking"]
+    },
+    {
+      "id": "hw.hdl-rtl-design.finite-state-machines",
+      "name": "Finite-State Machine Coding",
+      "description": "Translate state-transition diagrams into synthesizable Moore and Mealy FSMs using the standard one-, two-, and three-always-block coding styles. Choose state encodings (binary, one-hot, gray) and reason about their area, speed, and timing trade-offs.",
+      "level": "intermediate",
+      "prerequisites": ["hw.hdl-rtl-design.sequential-blocking-nonblocking"],
+      "readings": ["cummings-fsm", "eecs151-verilog-fsm", "harris-ddca-hdl"]
+    },
+    {
+      "id": "hw.hdl-rtl-design.datapath-control-rtl",
+      "name": "Datapath & Control RTL",
+      "description": "Architect a design as a datapath (registers, ALUs, muxes, counters, memories) sequenced by an FSM controller, and capture it as register-transfer-level operations. Build common RTL blocks such as register files, shift registers, FIFOs, and arithmetic units.",
+      "level": "intermediate",
+      "prerequisites": ["hw.hdl-rtl-design.finite-state-machines", "hw.hdl-rtl-design.structural-hierarchy-parameters"],
+      "readings": ["berkeley-eecs151", "harris-ddca-hdl"]
+    },
+    {
+      "id": "hw.hdl-rtl-design.testbenches-simulation",
+      "name": "Testbenches & Simulation",
+      "description": "Write testbenches that instantiate a design-under-test, generate clocks and stimulus, and check responses against expected results, including self-checking and file/task-based testbenches. Drive an event-driven simulator and interpret waveforms to debug behavior.",
+      "level": "intermediate",
+      "prerequisites": ["hw.hdl-rtl-design.datapath-control-rtl"],
+      "readings": ["harris-ddca-hdl", "spear-sv-verification"]
+    },
+    {
+      "id": "hw.hdl-rtl-design.synthesizable-coding-discipline",
+      "name": "Synthesizable Coding Discipline",
+      "description": "Write RTL that synthesizes to the intended gates and matches between simulation and the synthesized netlist, recognizing the synthesizable subset of the language and common pitfalls (inferred latches, incomplete sensitivity, multiple drivers, race-prone assignments). Apply lint rules and read synthesis warnings.",
+      "level": "advanced",
+      "prerequisites": ["hw.hdl-rtl-design.testbenches-simulation"],
+      "readings": ["sutherland-sv-design", "cummings-nonblocking"]
+    },
+    {
+      "id": "hw.hdl-rtl-design.systemverilog-types-interfaces",
+      "name": "SystemVerilog Data Types, Packages & Interfaces",
+      "description": "Use SystemVerilog design enhancements over classic Verilog: logic and enumerated types, structs, packed/unpacked arrays, packages, always_comb/always_ff/always_latch, and interfaces with modports to bundle and reuse connectivity.",
+      "level": "advanced",
+      "prerequisites": ["hw.hdl-rtl-design.synthesizable-coding-discipline"],
+      "readings": ["systemverilog-ieee1800", "sutherland-sv-design"]
+    },
+    {
+      "id": "hw.hdl-rtl-design.clock-domain-crossing-rtl",
+      "name": "Clock-Domain Crossing & Reset Architecture in RTL",
+      "description": "Recognize multi-clock designs and code safe clock-domain-crossing structures (two-flop synchronizers, handshake and gray-coded async FIFOs) to avoid metastability, and design clean reset distribution and synchronization. Understand why CDC bugs escape ordinary functional simulation.",
+      "level": "advanced",
+      "prerequisites": ["hw.hdl-rtl-design.synthesizable-coding-discipline"],
+      "readings": ["cummings-nonblocking", "systemverilog-ieee1800"]
+    },
+    {
+      "id": "hw.hdl-rtl-design.assertions-functional-verification",
+      "name": "Assertions & Constrained-Random Functional Verification",
+      "description": "Specify design intent with SystemVerilog Assertions (immediate and concurrent) and build coverage-driven, constrained-random testbenches using classes, randomization, and functional coverage to measure verification completeness. Understand where layered/UVM-style environments fit.",
+      "level": "expert",
+      "prerequisites": ["hw.hdl-rtl-design.testbenches-simulation", "hw.hdl-rtl-design.systemverilog-types-interfaces"],
+      "readings": ["spear-sv-verification", "systemverilog-ieee1800"]
+    }
+  ]
+}

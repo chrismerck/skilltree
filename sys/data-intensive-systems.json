@@ -1,0 +1,211 @@
+{
+  "id": "sys.data-intensive-systems",
+  "name": "Data-Intensive & Big-Data Systems",
+  "description": "Large-scale data processing and storage: batch and stream processing (MapReduce, Spark, Kafka), distributed file systems and NoSQL stores, data warehouses, and the architecture of analytics pipelines.",
+  "sources": [
+    {
+      "slug": "ddia-data",
+      "title": "Designing Data-Intensive Applications",
+      "type": "book",
+      "authors": "Martin Kleppmann",
+      "url": "https://dataintensive.net/"
+    },
+    {
+      "slug": "gfs-paper",
+      "title": "The Google File System",
+      "type": "paper",
+      "authors": "Sanjay Ghemawat, Howard Gobioff, Shun-Tak Leung",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf"
+    },
+    {
+      "slug": "mapreduce-paper",
+      "title": "MapReduce: Simplified Data Processing on Large Clusters",
+      "type": "paper",
+      "authors": "Jeffrey Dean, Sanjay Ghemawat",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf"
+    },
+    {
+      "slug": "streaming-systems",
+      "title": "Streaming Systems: The What, Where, When, and How of Large-Scale Data Processing",
+      "type": "book",
+      "authors": "Tyler Akidau, Slava Chernyak, Reuven Lax",
+      "url": "https://www.oreilly.com/library/view/streaming-systems/9781491983867/"
+    },
+    {
+      "slug": "spark-rdd-paper",
+      "title": "Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing",
+      "type": "paper",
+      "authors": "Matei Zaharia et al.",
+      "url": "https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf"
+    },
+    {
+      "slug": "dataflow-paper",
+      "title": "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing",
+      "type": "paper",
+      "authors": "Tyler Akidau et al.",
+      "url": "https://research.google/pubs/the-dataflow-model-a-practical-approach-to-balancing-correctness-latency-and-cost-in-massive-scale-unbounded-out-of-order-data-processing/"
+    },
+    {
+      "slug": "kafka-paper",
+      "title": "Kafka: A Distributed Messaging System for Log Processing",
+      "type": "paper",
+      "authors": "Jay Kreps, Neha Narkhede, Jun Rao",
+      "url": "https://notes.stephenholiday.com/Kafka.pdf"
+    },
+    {
+      "slug": "bigtable-paper",
+      "title": "Bigtable: A Distributed Storage System for Structured Data",
+      "type": "paper",
+      "authors": "Fay Chang et al.",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf"
+    },
+    {
+      "slug": "dynamo-paper",
+      "title": "Dynamo: Amazon's Highly Available Key-value Store",
+      "type": "paper",
+      "authors": "Giuseppe DeCandia et al.",
+      "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    },
+    {
+      "slug": "lakehouse-paper",
+      "title": "Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics",
+      "type": "paper",
+      "authors": "Michael Armbrust, Ali Ghodsi, Reynold Xin, Matei Zaharia",
+      "url": "https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf"
+    },
+    {
+      "slug": "kafka-defguide",
+      "title": "Kafka: The Definitive Guide (2nd ed.)",
+      "type": "book",
+      "authors": "Gwen Shapira, Todd Palino, Rajini Sivaram, Krit Petty",
+      "url": "https://www.oreilly.com/library/view/kafka-the-definitive/9781492043072/"
+    },
+    {
+      "slug": "spark-defguide",
+      "title": "Spark: The Definitive Guide",
+      "type": "book",
+      "authors": "Bill Chambers, Matei Zaharia",
+      "url": "https://www.oreilly.com/library/view/spark-the-definitive/9781491912201/"
+    },
+    {
+      "slug": "fundamentals-data-eng",
+      "title": "Fundamentals of Data Engineering",
+      "type": "book",
+      "authors": "Joe Reis, Matt Housley",
+      "url": "https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/"
+    },
+    {
+      "slug": "berkeley-cs186",
+      "title": "CS 186: Introduction to Database Systems (course site)",
+      "type": "course",
+      "authors": "UC Berkeley",
+      "url": "https://cs186berkeley.net/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.data-intensive-systems.foundations-and-tradeoffs",
+      "name": "Foundations & Architectural Tradeoffs of Data Systems",
+      "description": "Frame a data system around reliability, scalability, and maintainability; distinguish bounded vs. unbounded data, OLTP vs. OLAP workloads, and systems of record vs. derived data; and reason about the latency, throughput, and cost tradeoffs that drive architectural choices. The learner can articulate why a given data problem needs a particular class of system.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["ddia-data", "fundamentals-data-eng"]
+    },
+    {
+      "id": "sys.data-intensive-systems.data-models-and-encoding",
+      "name": "Data Models, Serialization & Schema Evolution",
+      "description": "Choose among relational, document, column-family, and graph data models for a workload, and serialize records with formats such as JSON, Protobuf, Thrift, Avro, and Parquet while managing forward/backward schema evolution. The learner can design data representations and on-the-wire/on-disk encodings that survive change over time.",
+      "level": "foundational",
+      "prerequisites": ["sys.data-intensive-systems.foundations-and-tradeoffs"],
+      "readings": ["ddia-data", "fundamentals-data-eng"]
+    },
+    {
+      "id": "sys.data-intensive-systems.object-and-file-storage",
+      "name": "Cloud Object & Big-Data File Storage",
+      "description": "Use cloud object stores (S3-style) and distributed file systems (HDFS) as the durable input/output substrate for big-data processing — bucket/key namespaces, large immutable objects, multipart upload, read-after-write vs. eventual consistency, and the chunked, high-throughput sequential-scan access pattern that pipelines depend on. The learner can lay out petabyte-scale data on object storage and reason about its consistency and I/O characteristics. (The internal GFS/replication architecture is treated in sys.distributed-systems.fault-tolerant-storage-systems; here the focus is the storage tier as a processing substrate.)",
+      "level": "intermediate",
+      "prerequisites": ["sys.data-intensive-systems.foundations-and-tradeoffs", "sys.distributed-systems.fault-tolerant-storage-systems"],
+      "readings": ["gfs-paper", "ddia-data", "fundamentals-data-eng"]
+    },
+    {
+      "id": "sys.data-intensive-systems.columnar-and-lsm-storage",
+      "name": "Columnar & Log-Structured Storage for Analytics",
+      "description": "Choose physical layouts for read- and write-heavy data at scale: columnar formats (Parquet/ORC) with encoding, compression, and predicate pushdown that make analytical scans efficient, and log-structured (LSM-tree/SSTable/compaction) engines tuned for high write throughput, reasoning about write/read/space amplification. The learner can match an analytical or high-ingest layout to a workload. (B-tree and OLTP page-store mechanics are owned by sys.databases.indexing and sys.databases.storage-buffer-management; here the lens is analytical/columnar layouts and LSM at scale.)",
+      "level": "intermediate",
+      "prerequisites": ["sys.data-intensive-systems.data-models-and-encoding"],
+      "readings": ["ddia-data", "bigtable-paper"]
+    },
+    {
+      "id": "sys.data-intensive-systems.data-partitioning-for-processing",
+      "name": "Data Partitioning for Parallel Processing",
+      "description": "Apply partitioning specifically to make parallel data processing fast and balanced: skewed-key and hot-spot mitigation (salting, key splitting), partition-aware shuffles and co-partitioned joins, partition pruning, and partitioned secondary indexes (local vs. global). The learner can lay out data and computation so a distributed job avoids stragglers and unnecessary data movement. (The replication, quorum, and CAP theory underneath is owned by sys.distributed-systems; this skill assumes it and focuses on processing-driven partitioning.)",
+      "level": "intermediate",
+      "prerequisites": ["sys.data-intensive-systems.object-and-file-storage", "sys.distributed-systems.replication-strategies"],
+      "readings": ["ddia-data", "dynamo-paper"]
+    },
+    {
+      "id": "sys.data-intensive-systems.batch-processing",
+      "name": "Batch Processing: MapReduce & DAG Engines",
+      "description": "Express large-scale batch computations as map/reduce and as dataflow DAGs, understanding partitioning of work, the shuffle, data locality, fault tolerance via re-execution, distributed joins (reduce-side, broadcast, partitioned), and where MapReduce gives way to richer engines. The learner can decompose an analytics job into a scalable, fault-tolerant batch pipeline.",
+      "level": "advanced",
+      "prerequisites": ["sys.data-intensive-systems.object-and-file-storage", "sys.data-intensive-systems.data-partitioning-for-processing"],
+      "readings": ["mapreduce-paper", "ddia-data"]
+    },
+    {
+      "id": "sys.data-intensive-systems.in-memory-engines-spark",
+      "name": "In-Memory Cluster Computing (Spark)",
+      "description": "Program and reason about in-memory cluster engines built on resilient distributed datasets and DataFrames — lineage-based fault tolerance, lazy transformations vs. actions, partitioning, caching, and the Catalyst-style query optimization that powers Spark SQL. The learner can write and tune iterative and SQL workloads on a modern unified analytics engine.",
+      "level": "advanced",
+      "prerequisites": ["sys.data-intensive-systems.batch-processing"],
+      "readings": ["spark-rdd-paper", "spark-defguide"]
+    },
+    {
+      "id": "sys.data-intensive-systems.nosql-serving-stores",
+      "name": "Wide-Column & NoSQL Serving Stores at Scale",
+      "description": "Operate wide-column and key-value stores (Bigtable/Cassandra/HBase, Dynamo-style) as the high-throughput, low-latency serving layer of a big-data system: bulk-loading the output of batch/stream pipelines, designing keys for analytics access patterns over an LSM/SSTable substrate, and serving derived datasets back to applications. The learner can integrate a scalable NoSQL store as the read/serving tier of a pipeline. (Data-model selection and single-store internals are owned by sys.databases.nosql-non-relational; here the focus is NoSQL as a big-data serving substrate.)",
+      "level": "advanced",
+      "prerequisites": ["sys.data-intensive-systems.columnar-and-lsm-storage", "sys.data-intensive-systems.in-memory-engines-spark", "sys.databases.data-model-selection"],
+      "readings": ["bigtable-paper", "dynamo-paper", "ddia-data"]
+    },
+    {
+      "id": "sys.data-intensive-systems.messaging-and-log",
+      "name": "Distributed Logs & Messaging (Kafka)",
+      "description": "Build event pipelines on a partitioned, replicated commit log: topics, partitions, offsets, producers and consumer groups, delivery guarantees, retention and compaction, and the log as the backbone of data integration and event-driven architecture. The learner can design durable, high-throughput streaming ingestion and decoupled service communication.",
+      "level": "advanced",
+      "prerequisites": ["sys.data-intensive-systems.data-partitioning-for-processing"],
+      "readings": ["kafka-paper", "kafka-defguide", "ddia-data"]
+    },
+    {
+      "id": "sys.data-intensive-systems.change-data-capture-derived-data",
+      "name": "Change Data Capture, Event Sourcing & Derived Data",
+      "description": "Keep heterogeneous data systems in sync by treating writes as an ordered event stream: change data capture from databases, event sourcing and the log-as-source-of-truth, the streams-and-tables (changelog/materialized-view) duality, and rebuilding derived stores (search indexes, caches, warehouses) from the log. The learner can architect derived datasets that stay consistent with a system of record. (This is the DDIA Ch.11-12 'unbundling the database' theme that ties storage, the log, and processing together.)",
+      "level": "advanced",
+      "prerequisites": ["sys.data-intensive-systems.messaging-and-log", "sys.data-intensive-systems.nosql-serving-stores"],
+      "readings": ["ddia-data", "kafka-defguide", "streaming-systems"]
+    },
+    {
+      "id": "sys.data-intensive-systems.stream-processing",
+      "name": "Stream Processing: Event Time, Windowing & Watermarks",
+      "description": "Process unbounded, out-of-order streams using the Dataflow/Beam model — event time vs. processing time, fixed/sliding/session windows, watermarks, triggers, and the streams-and-tables duality — and implement exactly-once stateful pipelines on engines like Flink, Spark Structured Streaming, or Beam. The learner can build correct low-latency analytics over continuous data.",
+      "level": "expert",
+      "prerequisites": ["sys.data-intensive-systems.change-data-capture-derived-data", "sys.data-intensive-systems.in-memory-engines-spark"],
+      "readings": ["streaming-systems", "dataflow-paper"]
+    },
+    {
+      "id": "sys.data-intensive-systems.warehouses-and-lakehouse",
+      "name": "Data Warehouses, Lakes & the Lakehouse",
+      "description": "Model analytical data with star/snowflake schemas, understand MPP columnar warehouses (Redshift/BigQuery/Snowflake-class) and the separation of storage and compute, and architect data lakes and lakehouses with open table formats (Delta/Iceberg) that add ACID transactions over object storage. The learner can choose and design the storage tier of an analytics platform.",
+      "level": "expert",
+      "prerequisites": ["sys.data-intensive-systems.columnar-and-lsm-storage", "sys.data-intensive-systems.batch-processing"],
+      "readings": ["lakehouse-paper", "fundamentals-data-eng", "ddia-data"]
+    },
+    {
+      "id": "sys.data-intensive-systems.pipeline-architecture",
+      "name": "Analytics Pipeline & Data Platform Architecture",
+      "description": "Compose ingestion, storage, batch and stream processing, and serving into end-to-end pipelines — ETL vs. ELT, the lambda and kappa architectures, orchestration and scheduling, data quality, lineage, and governance — to deliver reliable, maintainable derived datasets. The learner can architect a production data platform from raw events to consumable, trustworthy data products.",
+      "level": "expert",
+      "prerequisites": ["sys.data-intensive-systems.stream-processing", "sys.data-intensive-systems.warehouses-and-lakehouse"],
+      "readings": ["fundamentals-data-eng", "ddia-data", "streaming-systems"]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "phys.computational-physics",
+  "name": "Computational Physics",
+  "description": "Numerical methods for physical problems: ODE/PDE integration, Monte Carlo and molecular-dynamics simulation, finite-difference and finite-element techniques, and scientific computing workflows for modeling physical systems.",
+  "sources": [
+    {
+      "slug": "newman-computational",
+      "title": "Computational Physics",
+      "type": "book",
+      "authors": "Mark Newman",
+      "url": "http://www-personal.umich.edu/~mejn/computational-physics/"
+    },
+    {
+      "slug": "landau-paez-computational",
+      "title": "Computational Physics: Problem Solving with Python (3rd ed.)",
+      "type": "book",
+      "authors": "Rubin H. Landau, Manuel J. Páez, Cristian C. Bordeianu",
+      "url": "https://www.wiley.com/en-us/Computational+Physics%3A+Problem+Solving+with+Python%2C+3rd+Edition-p-9783527413157"
+    },
+    {
+      "slug": "press-numerical-recipes",
+      "title": "Numerical Recipes: The Art of Scientific Computing (3rd ed.)",
+      "type": "book",
+      "authors": "William H. Press, Saul A. Teukolsky, William T. Vetterling, Brian P. Flannery",
+      "url": "https://numerical.recipes/"
+    },
+    {
+      "slug": "frenkel-smit-molecular-simulation",
+      "title": "Understanding Molecular Simulation: From Algorithms to Applications (2nd ed.)",
+      "type": "book",
+      "authors": "Daan Frenkel, Berend Smit",
+      "url": "https://shop.elsevier.com/books/understanding-molecular-simulation/frenkel/978-0-12-267351-1"
+    },
+    {
+      "slug": "leveque-finite-difference",
+      "title": "Finite Difference Methods for Ordinary and Partial Differential Equations",
+      "type": "book",
+      "authors": "Randall J. LeVeque",
+      "url": "https://epubs.siam.org/doi/book/10.1137/1.9780898717839"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.computational-physics.scientific-computing-foundations",
+      "name": "Scientific Computing Foundations",
+      "description": "Set up a reproducible scientific Python workflow (NumPy, SciPy, Matplotlib, version control) and reason about floating-point representation, machine epsilon, round-off and truncation error, and numerical stability. The learner can structure, run, and visualize a physics computation while controlling its sources of numerical error.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["newman-computational", "press-numerical-recipes", "landau-paez-computational"]
+    },
+    {
+      "id": "phys.computational-physics.numerical-differentiation-integration",
+      "name": "Numerical Differentiation & Integration",
+      "description": "Approximate derivatives with finite differences and evaluate definite integrals using the trapezoidal rule, Simpson's rule, Romberg integration, adaptive quadrature, and Gaussian quadrature, with control of step size and error. The learner can numerically integrate and differentiate physical functions and choose a method matched to required accuracy.",
+      "level": "foundational",
+      "prerequisites": ["phys.computational-physics.scientific-computing-foundations"],
+      "readings": ["newman-computational", "press-numerical-recipes"]
+    },
+    {
+      "id": "phys.computational-physics.root-finding-nonlinear-equations",
+      "name": "Root Finding & Nonlinear Equations",
+      "description": "Solve nonlinear scalar and vector equations using bisection, Newton-Raphson, the secant method, fixed-point iteration, and multidimensional Newton methods, accounting for convergence rate and robustness. The learner can locate roots and solve nonlinear systems arising from physical models such as equilibrium and dispersion relations.",
+      "level": "foundational",
+      "prerequisites": ["phys.computational-physics.numerical-differentiation-integration"],
+      "readings": ["newman-computational", "press-numerical-recipes"]
+    },
+    {
+      "id": "phys.computational-physics.numerical-linear-algebra",
+      "name": "Numerical Linear Algebra",
+      "description": "Solve dense and sparse linear systems via Gaussian elimination and LU, QR, and SVD decompositions, compute eigenvalues and eigenvectors, and reason about conditioning, stability, and iterative solvers such as conjugate gradient. The learner can cast and robustly solve the linear-algebra problems at the core of discretized physics.",
+      "level": "intermediate",
+      "prerequisites": ["phys.computational-physics.root-finding-nonlinear-equations", "math.linear-algebra"],
+      "readings": ["press-numerical-recipes", "newman-computational"]
+    },
+    {
+      "id": "phys.computational-physics.interpolation-fitting-fourier",
+      "name": "Interpolation, Curve Fitting & Fourier Analysis",
+      "description": "Interpolate data with polynomials and splines, fit models by linear and nonlinear least squares (including Levenberg-Marquardt), and analyze signals with the discrete and fast Fourier transform, the convolution theorem, aliasing, and the Nyquist limit. The learner can model, smooth, and spectrally analyze experimental and simulated physical data.",
+      "level": "intermediate",
+      "prerequisites": ["phys.computational-physics.numerical-linear-algebra"],
+      "readings": ["press-numerical-recipes", "newman-computational"]
+    },
+    {
+      "id": "phys.computational-physics.ode-integration",
+      "name": "Ordinary Differential Equation Integration",
+      "description": "Integrate initial- and boundary-value ODE problems using Euler, Runge-Kutta, and adaptive-step methods, handle stiff systems with implicit schemes, and apply symplectic integrators for energy-conserving dynamics plus shooting and relaxation for boundary-value problems. The learner can simulate the time evolution of mechanical, orbital, and field-driven physical systems.",
+      "level": "intermediate",
+      "prerequisites": ["phys.computational-physics.root-finding-nonlinear-equations", "phys.classical-mechanics"],
+      "readings": ["newman-computational", "press-numerical-recipes", "landau-paez-computational"]
+    },
+    {
+      "id": "phys.computational-physics.finite-difference-pde",
+      "name": "Finite-Difference PDE Methods",
+      "description": "Discretize elliptic, parabolic, and hyperbolic PDEs (Poisson, diffusion/heat, wave, advection) with finite-difference and finite-volume schemes, and analyze stability via the CFL condition and von Neumann analysis, accuracy, and numerical dissipation. The learner can numerically solve the field equations of electromagnetism, heat flow, and wave propagation.",
+      "level": "advanced",
+      "prerequisites": ["phys.computational-physics.ode-integration", "phys.computational-physics.numerical-linear-algebra"],
+      "readings": ["leveque-finite-difference", "newman-computational", "press-numerical-recipes"]
+    },
+    {
+      "id": "phys.computational-physics.finite-element-spectral-pde",
+      "name": "Finite-Element & Spectral PDE Methods",
+      "description": "Formulate PDEs in weak/variational form, build finite-element discretizations on meshes with appropriate basis and shape functions, and apply spectral methods for smooth problems, assembling and solving the resulting linear systems. The learner can model physics on complex geometries where finite-element and spectral methods outperform regular grids.",
+      "level": "advanced",
+      "prerequisites": ["phys.computational-physics.finite-difference-pde"],
+      "readings": ["leveque-finite-difference", "press-numerical-recipes"]
+    },
+    {
+      "id": "phys.computational-physics.monte-carlo-methods",
+      "name": "Monte Carlo Methods",
+      "description": "Generate and transform random variates, estimate high-dimensional integrals by Monte Carlo and importance sampling, and sample from physical distributions using Markov-chain Monte Carlo with the Metropolis-Hastings algorithm, assessing autocorrelation and error bars. The learner can compute statistical-mechanical observables such as those of the Ising model and thermodynamic averages.",
+      "level": "advanced",
+      "prerequisites": ["phys.computational-physics.numerical-differentiation-integration", "phys.thermo-stat-mech"],
+      "readings": ["newman-computational", "frenkel-smit-molecular-simulation", "press-numerical-recipes"]
+    },
+    {
+      "id": "phys.computational-physics.molecular-dynamics",
+      "name": "Molecular Dynamics Simulation",
+      "description": "Build molecular-dynamics simulations using interatomic potentials and velocity-Verlet integration, with neighbor lists, periodic boundary conditions, and thermostats/barostats to sample microcanonical and other ensembles. The learner can simulate many-particle systems and extract structural, dynamical, and thermodynamic properties.",
+      "level": "advanced",
+      "prerequisites": ["phys.computational-physics.ode-integration", "phys.computational-physics.monte-carlo-methods"],
+      "readings": ["frenkel-smit-molecular-simulation", "landau-paez-computational"]
+    },
+    {
+      "id": "phys.computational-physics.hpc-performance-parallelism",
+      "name": "HPC, Performance & Parallelism",
+      "description": "Profile and optimize numerical code, exploit vectorization and compiled extensions, and parallelize physics simulations across cores, clusters, and GPUs using shared- and distributed-memory models. The learner can scale a working simulation to the problem sizes demanded by research- and production-grade physical modeling.",
+      "level": "expert",
+      "prerequisites": ["phys.computational-physics.finite-element-spectral-pde", "phys.computational-physics.molecular-dynamics"],
+      "readings": ["landau-paez-computational", "press-numerical-recipes"]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "ai.reinforcement-learning",
+  "name": "Reinforcement Learning",
+  "description": "Learning to act from reward: Markov decision processes, value-based and policy-gradient methods, deep RL, and the RL machinery (PPO, preference optimization) now central to aligning and fine-tuning language models.",
+  "sources": [
+    {
+      "slug": "sutton-barto",
+      "title": "Reinforcement Learning: An Introduction, 2nd ed.",
+      "type": "book",
+      "url": "http://incompleteideas.net/book/the-book-2nd.html",
+      "authors": "Sutton & Barto"
+    },
+    {
+      "slug": "mnih-dqn",
+      "title": "Human-level Control through Deep Reinforcement Learning (DQN)",
+      "type": "paper",
+      "url": "https://www.nature.com/articles/nature14236",
+      "authors": "Mnih et al."
+    },
+    {
+      "slug": "schulman-ppo",
+      "title": "Proximal Policy Optimization Algorithms",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "authors": "Schulman et al."
+    },
+    {
+      "slug": "berkeley-cs285",
+      "title": "CS285: Deep Reinforcement Learning",
+      "type": "course",
+      "url": "https://rail.eecs.berkeley.edu/deeprlcourse/",
+      "authors": "UC Berkeley (Sergey Levine)"
+    },
+    {
+      "slug": "stanford-cs234",
+      "title": "CS234: Reinforcement Learning",
+      "type": "course",
+      "url": "https://web.stanford.edu/class/cs234/",
+      "authors": "Stanford University (Emma Brunskill)"
+    },
+    {
+      "slug": "schulman-gae",
+      "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation (GAE)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1506.02438",
+      "authors": "Schulman et al."
+    },
+    {
+      "slug": "ziegler-rlhf",
+      "title": "Fine-Tuning Language Models from Human Preferences (RLHF)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1909.08593",
+      "authors": "Ziegler et al."
+    },
+    {
+      "slug": "ouyang-instructgpt",
+      "title": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "authors": "Ouyang et al."
+    },
+    {
+      "slug": "rafailov-dpo",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "authors": "Rafailov et al."
+    },
+    {
+      "slug": "levine-offline-rl",
+      "title": "Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2005.01643",
+      "authors": "Levine et al."
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.reinforcement-learning.mdp-foundations",
+      "name": "MDPs & the Reinforcement Learning Problem",
+      "description": "Formalize sequential decision-making as a Markov decision process: states, actions, transition dynamics, rewards, discounting, returns, policies, and the agent-environment interface. The learner can model a control problem as an MDP and define the objective an RL agent maximizes.",
+      "level": "foundational",
+      "prerequisites": ["ai.math-of-intelligence"],
+      "readings": ["sutton-barto", "stanford-cs234", "berkeley-cs285"]
+    },
+    {
+      "id": "ai.reinforcement-learning.multi-armed-bandits",
+      "name": "Multi-Armed Bandits & Exploration-Exploitation",
+      "description": "Solve the single-state bandit problem to isolate the exploration-exploitation tradeoff: epsilon-greedy, optimistic initialization, upper-confidence-bound (UCB), and gradient-bandit methods. The learner can reason about regret and choose an action-selection strategy under uncertainty.",
+      "level": "foundational",
+      "prerequisites": ["ai.reinforcement-learning.mdp-foundations"],
+      "readings": ["sutton-barto"]
+    },
+    {
+      "id": "ai.reinforcement-learning.bellman-dynamic-programming",
+      "name": "Bellman Equations & Dynamic Programming",
+      "description": "Derive the Bellman expectation and optimality equations and solve known MDPs with policy evaluation, policy iteration, and value iteration. The learner can compute optimal value functions and policies when the model is fully specified and understand convergence guarantees.",
+      "level": "foundational",
+      "prerequisites": ["ai.reinforcement-learning.mdp-foundations"],
+      "readings": ["sutton-barto", "stanford-cs234"]
+    },
+    {
+      "id": "ai.reinforcement-learning.monte-carlo-td-learning",
+      "name": "Model-Free Prediction: Monte Carlo & Temporal-Difference Learning",
+      "description": "Estimate value functions from sampled experience without a model: Monte Carlo returns, TD(0) bootstrapping, the bias-variance tradeoff between them, n-step returns, and TD(lambda) with eligibility traces. The learner can perform policy evaluation directly from trajectories.",
+      "level": "intermediate",
+      "prerequisites": ["ai.reinforcement-learning.bellman-dynamic-programming"],
+      "readings": ["sutton-barto", "stanford-cs234"]
+    },
+    {
+      "id": "ai.reinforcement-learning.tabular-control-q-learning",
+      "name": "Model-Free Control: SARSA & Q-Learning",
+      "description": "Learn optimal policies from experience with on-policy SARSA and off-policy Q-learning, including Expected SARSA and the on-policy vs. off-policy distinction. The learner can implement tabular control agents and explain the role of behavior vs. target policies.",
+      "level": "intermediate",
+      "prerequisites": ["ai.reinforcement-learning.monte-carlo-td-learning", "ai.reinforcement-learning.multi-armed-bandits"],
+      "readings": ["sutton-barto", "stanford-cs234"]
+    },
+    {
+      "id": "ai.reinforcement-learning.function-approximation",
+      "name": "RL with Function Approximation",
+      "description": "Scale value-based RL beyond lookup tables using linear and nonlinear function approximators, the gradient-MC and semi-gradient-TD updates, and the dangers of the deadly triad (bootstrapping, off-policy training, and approximation). The learner can generalize value estimates across large or continuous state spaces.",
+      "level": "intermediate",
+      "prerequisites": ["ai.reinforcement-learning.tabular-control-q-learning"],
+      "readings": ["sutton-barto", "berkeley-cs285"]
+    },
+    {
+      "id": "ai.reinforcement-learning.deep-q-networks",
+      "name": "Deep Q-Networks & Value-Based Deep RL",
+      "description": "Combine Q-learning with deep neural networks to learn from high-dimensional inputs, using experience replay and target networks to stabilize training, plus key refinements (Double DQN, dueling architectures, prioritized replay). The learner can implement and stabilize a DQN-style agent.",
+      "level": "advanced",
+      "prerequisites": ["ai.reinforcement-learning.function-approximation", "ai.deep-learning-foundations"],
+      "readings": ["mnih-dqn", "berkeley-cs285", "sutton-barto"]
+    },
+    {
+      "id": "ai.reinforcement-learning.policy-gradient-actor-critic",
+      "name": "Policy Gradients & Actor-Critic Methods",
+      "description": "Optimize parameterized policies directly via the policy gradient theorem and REINFORCE, reduce variance with baselines and advantage estimation, and combine policy and value learning in actor-critic and A2C/A3C architectures. The learner can train stochastic policies in discrete and continuous action spaces.",
+      "level": "advanced",
+      "prerequisites": ["ai.reinforcement-learning.function-approximation", "ai.deep-learning-foundations"],
+      "readings": ["sutton-barto", "berkeley-cs285", "schulman-gae"]
+    },
+    {
+      "id": "ai.reinforcement-learning.trust-region-ppo",
+      "name": "Trust-Region Methods & PPO",
+      "description": "Control destructive policy updates with trust-region and proximal objectives: natural policy gradients, TRPO, generalized advantage estimation (GAE), and the clipped surrogate objective of PPO that is the default deep-RL workhorse. The learner can implement and tune PPO for stable continuous-control and language-model training.",
+      "level": "advanced",
+      "prerequisites": ["ai.reinforcement-learning.policy-gradient-actor-critic"],
+      "readings": ["schulman-ppo", "schulman-gae", "berkeley-cs285"]
+    },
+    {
+      "id": "ai.reinforcement-learning.model-based-rl",
+      "name": "Model-Based RL & Planning",
+      "description": "Improve sample efficiency by learning or using a dynamics model: Dyna-style integration of planning and learning, Monte Carlo Tree Search, and learned-model planning as used in AlphaZero/MuZero-style systems. The learner can decide when to plan with a model versus learn model-free.",
+      "level": "advanced",
+      "prerequisites": ["ai.reinforcement-learning.deep-q-networks", "ai.reinforcement-learning.policy-gradient-actor-critic"],
+      "readings": ["sutton-barto", "berkeley-cs285", "stanford-cs234"]
+    },
+    {
+      "id": "ai.reinforcement-learning.offline-imitation-rl",
+      "name": "Offline RL & Imitation Learning",
+      "description": "Learn policies without active environment interaction: behavioral cloning and imitation learning, distribution-shift failure modes, and offline RL methods that constrain policies to a fixed dataset. The learner can train agents from logged data and recognize when online interaction is required.",
+      "level": "advanced",
+      "prerequisites": ["ai.reinforcement-learning.deep-q-networks", "ai.reinforcement-learning.policy-gradient-actor-critic"],
+      "readings": ["levine-offline-rl", "berkeley-cs285", "stanford-cs234"]
+    },
+    {
+      "id": "ai.reinforcement-learning.rlhf-preference-optimization",
+      "name": "RLHF & Preference Optimization for Language Models",
+      "description": "Apply RL to align and fine-tune foundation models: reward modeling from human preference data, PPO-based RLHF (InstructGPT recipe), the KL-to-reference penalty, and reward-free alternatives like Direct Preference Optimization (DPO). The learner can implement a preference-tuning pipeline and reason about reward hacking and over-optimization.",
+      "level": "expert",
+      "prerequisites": ["ai.reinforcement-learning.trust-region-ppo"],
+      "readings": ["ziegler-rlhf", "ouyang-instructgpt", "rafailov-dpo", "berkeley-cs285"]
+    }
+  ]
+}

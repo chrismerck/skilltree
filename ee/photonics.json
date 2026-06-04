@@ -1,0 +1,148 @@
+{
+  "id": "ee.photonics",
+  "name": "Photonics & Optoelectronics",
+  "description": "Engineering with light: ray and wave optics, lasers and LEDs, photodetectors and modulators, optical fibers and waveguides, and the design of fiber-optic and integrated-photonic communication and sensing links.",
+  "sources": [
+    {
+      "slug": "saleh-teich-photonics",
+      "title": "Fundamentals of Photonics",
+      "authors": "Bahaa E. A. Saleh & Malvin Carl Teich",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Fundamentals+of+Photonics%2C+3rd+Edition-p-9781119506874"
+    },
+    {
+      "slug": "agrawal-fiber-optic",
+      "title": "Fiber-Optic Communication Systems",
+      "authors": "Govind P. Agrawal",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Fiber+Optic+Communication+Systems%2C+5th+Edition-p-9781119737360"
+    },
+    {
+      "slug": "hecht-optics",
+      "title": "Optics",
+      "authors": "Eugene Hecht",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/optics/P200000006793"
+    },
+    {
+      "slug": "coldren-photonic-ics",
+      "title": "Diode Lasers and Photonic Integrated Circuits",
+      "authors": "Larry A. Coldren, Scott W. Corzine & Milan L. Mašanović",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Diode+Lasers+and+Photonic+Integrated+Circuits%2C+2nd+Edition-p-9780470484128"
+    },
+    {
+      "slug": "mit-ocw-346-photonic-devices",
+      "title": "MIT 3.46 Photonic Materials and Devices (OpenCourseWare)",
+      "authors": "MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/3-46-photonic-materials-and-devices-spring-2006/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.photonics.ray-optics",
+      "name": "Ray Optics & Optical Systems",
+      "description": "Trace light as rays through lenses, mirrors, prisms, and graded-index media using Fermat's principle, Snell's law, and ABCD matrix optics, and design and analyze imaging systems from their focal lengths and apertures. The learner can lay out a multi-element optical system and compute image location, magnification, and ray transfer.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["hecht-optics", "saleh-teich-photonics"]
+    },
+    {
+      "id": "ee.photonics.wave-optics-interference-diffraction",
+      "name": "Wave Optics: Interference & Diffraction",
+      "description": "Treat light as a scalar wave to predict interference (thin films, interferometers), diffraction (Fraunhofer/Fresnel, single/multiple slits, gratings), and the resolution limits of optical instruments. The learner can compute fringe patterns, grating dispersion, and the diffraction-limited spot size of a system.",
+      "level": "foundational",
+      "prerequisites": ["ee.photonics.ray-optics"],
+      "readings": ["hecht-optics", "saleh-teich-photonics"]
+    },
+    {
+      "id": "ee.photonics.electromagnetic-polarization-optics",
+      "name": "Electromagnetic & Polarization Optics",
+      "description": "Connect optics to Maxwell's equations: treat light as a transverse electromagnetic wave, and analyze polarization states, birefringence, retarders, and polarizers using Jones and Mueller/Stokes calculus. The learner can determine how anisotropic media and polarization components transform the state of light, building on the field theory owned by the electromagnetics subdomain.",
+      "level": "intermediate",
+      "prerequisites": ["ee.photonics.wave-optics-interference-diffraction", "ee.electromagnetics"],
+      "readings": ["saleh-teich-photonics", "hecht-optics"]
+    },
+    {
+      "id": "ee.photonics.gaussian-beams-resonators",
+      "name": "Gaussian Beams & Optical Resonators",
+      "description": "Describe laser light as Gaussian (and higher-order Hermite/Laguerre) beams with a defined waist, Rayleigh range, divergence, and ABCD propagation, and analyze Fabry-Perot and other optical resonators for their longitudinal/transverse modes, free spectral range, finesse, and Q. The learner can design beam-shaping optics and resonant cavities for lasers and filters.",
+      "level": "intermediate",
+      "prerequisites": ["ee.photonics.electromagnetic-polarization-optics"],
+      "readings": ["saleh-teich-photonics", "hecht-optics"]
+    },
+    {
+      "id": "ee.photonics.guided-wave-optics",
+      "name": "Guided-Wave & Waveguide Optics",
+      "description": "Solve for guided modes of planar and channel dielectric waveguides via total internal reflection and the mode eigenvalue equation, characterizing effective index, mode confinement, dispersion, and coupling between guides. The learner can design slab and rib/ridge waveguides and directional couplers that form the building blocks of integrated photonics.",
+      "level": "intermediate",
+      "prerequisites": ["ee.photonics.electromagnetic-polarization-optics"],
+      "readings": ["saleh-teich-photonics", "mit-ocw-346-photonic-devices", "coldren-photonic-ics"]
+    },
+    {
+      "id": "ee.photonics.fiber-optics",
+      "name": "Optical Fibers",
+      "description": "Analyze step- and graded-index optical fibers for their guided modes, numerical aperture, single-mode condition (V-number), and the attenuation, chromatic, modal, and polarization-mode dispersion that limit reach and bandwidth. The learner can choose a fiber type, compute its dispersion and loss budget, and reason about nonlinear and bending effects in real cable plant.",
+      "level": "intermediate",
+      "prerequisites": ["ee.photonics.guided-wave-optics"],
+      "readings": ["agrawal-fiber-optic", "saleh-teich-photonics"]
+    },
+    {
+      "id": "ee.photonics.light-matter-laser-physics",
+      "name": "Light-Matter Interaction & Laser Physics",
+      "description": "Explain absorption, spontaneous and stimulated emission, and population inversion via the Einstein coefficients and rate equations, and analyze how gain media plus a resonator yield laser threshold, output power, linewidth, and continuous-wave vs. pulsed (Q-switched, mode-locked) operation. The learner can reason quantitatively about how any laser oscillator works.",
+      "level": "advanced",
+      "prerequisites": ["ee.photonics.gaussian-beams-resonators"],
+      "readings": ["saleh-teich-photonics", "hecht-optics"]
+    },
+    {
+      "id": "ee.photonics.leds-laser-diodes",
+      "name": "LEDs & Semiconductor Laser Diodes",
+      "description": "Design and characterize semiconductor light sources — LEDs, Fabry-Perot, DFB/DBR, and VCSEL laser diodes — from their band structure, heterojunction/quantum-well gain, threshold current, slope efficiency, modulation bandwidth, and spectral behavior. The learner can select and specify a source for a given optical link, building on semiconductor device physics.",
+      "level": "advanced",
+      "prerequisites": ["ee.photonics.light-matter-laser-physics", "ee.electronics"],
+      "readings": ["coldren-photonic-ics", "saleh-teich-photonics", "mit-ocw-346-photonic-devices"]
+    },
+    {
+      "id": "ee.photonics.photodetectors",
+      "name": "Photodetectors & Optical Receivers",
+      "description": "Analyze photodiodes (p-i-n and avalanche), phototransistors, and image sensors for their responsivity, quantum efficiency, bandwidth, dark current, and the shot/thermal noise that sets receiver sensitivity, and design the transimpedance front-end of an optical receiver. The learner can compute the SNR and BER of a detection link.",
+      "level": "advanced",
+      "prerequisites": ["ee.photonics.light-matter-laser-physics", "ee.electronics"],
+      "readings": ["saleh-teich-photonics", "agrawal-fiber-optic", "mit-ocw-346-photonic-devices"]
+    },
+    {
+      "id": "ee.photonics.modulators-electro-acousto-optics",
+      "name": "Optical Modulators: Electro- & Acousto-Optics",
+      "description": "Impress information onto light using electro-optic (Pockels) phase and Mach-Zehnder intensity modulators, electroabsorption modulators, and acousto-optic deflectors/modulators, characterizing Vπ, bandwidth, chirp, and insertion loss. The learner can choose and specify a modulator and bias scheme for high-speed external modulation of an optical carrier.",
+      "level": "advanced",
+      "prerequisites": ["ee.photonics.guided-wave-optics", "ee.photonics.electromagnetic-polarization-optics"],
+      "readings": ["saleh-teich-photonics", "coldren-photonic-ics"]
+    },
+    {
+      "id": "ee.photonics.nonlinear-optics",
+      "name": "Nonlinear & Ultrafast Optics",
+      "description": "Predict second- and third-order nonlinear effects — second-harmonic and sum/difference-frequency generation, the electro-optic and Kerr effects, four-wave mixing, self-phase modulation, and Raman/Brillouin scattering — and reason about phase matching and ultrafast pulse propagation. The learner can analyze frequency conversion, optical parametric processes, and the nonlinear impairments and solitons that arise in high-power fiber systems.",
+      "level": "expert",
+      "prerequisites": ["ee.photonics.light-matter-laser-physics", "ee.photonics.fiber-optics"],
+      "readings": ["saleh-teich-photonics", "agrawal-fiber-optic"]
+    },
+    {
+      "id": "ee.photonics.fiber-optic-communication-systems",
+      "name": "Fiber-Optic Communication Link Design",
+      "description": "Engineer an end-to-end optical communication link: choose modulation format (OOK, coherent QAM), compute the power and dispersion budget, place EDFA/Raman amplifiers, apply WDM and dispersion compensation, and predict OSNR and bit-error rate over a fiber span. The learner can design and trade off a metro/long-haul or datacenter optical link to a target reach and capacity.",
+      "level": "expert",
+      "prerequisites": ["ee.photonics.fiber-optics", "ee.photonics.leds-laser-diodes", "ee.photonics.photodetectors", "ee.photonics.modulators-electro-acousto-optics"],
+      "readings": ["agrawal-fiber-optic", "saleh-teich-photonics"]
+    },
+    {
+      "id": "ee.photonics.integrated-photonics",
+      "name": "Integrated & Silicon Photonics",
+      "description": "Design photonic integrated circuits on silicon, silicon-nitride, or InP platforms — composing waveguides, grating/edge couplers, ring resonators, Mach-Zehnder interferometers, AWG multiplexers, modulators, and detectors — and reason about the foundry process, layout, simulation, and packaging flow. The learner can architect a PIC for communication, sensing, or computing and take it toward tape-out.",
+      "level": "expert",
+      "prerequisites": ["ee.photonics.guided-wave-optics", "ee.photonics.modulators-electro-acousto-optics", "ee.photonics.photodetectors"],
+      "readings": ["coldren-photonic-ics", "saleh-teich-photonics", "mit-ocw-346-photonic-devices"]
+    }
+  ]
+}

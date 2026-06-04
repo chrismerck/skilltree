@@ -1,0 +1,148 @@
+{
+  "id": "phys.condensed-matter",
+  "name": "Condensed Matter & Solid State Physics",
+  "description": "Crystal structure, lattice dynamics and phonons, electronic band theory, the free-electron and nearly-free-electron models, and the physics of metals, insulators, and magnetic and superconducting phases.",
+  "sources": [
+    {
+      "slug": "ashcroft-mermin",
+      "title": "Solid State Physics",
+      "type": "book",
+      "authors": "Neil W. Ashcroft, N. David Mermin",
+      "url": "https://www.cengage.com/c/solid-state-physics-1e-ashcroft-mermin/9780030839931/"
+    },
+    {
+      "slug": "kittel-issp",
+      "title": "Introduction to Solid State Physics (8th ed.)",
+      "type": "book",
+      "authors": "Charles Kittel",
+      "url": "https://www.wiley.com/en-us/Introduction+to+Solid+State+Physics%2C+8th+Edition-p-9780471415268"
+    },
+    {
+      "slug": "simon-oxford-solid",
+      "title": "The Oxford Solid State Basics",
+      "type": "book",
+      "authors": "Steven H. Simon",
+      "url": "https://www.oup.com/academic/product/the-oxford-solid-state-basics-9780199680771"
+    },
+    {
+      "slug": "mit-8231-solids",
+      "title": "8.231 Physics of Solids I (MIT OpenCourseWare)",
+      "type": "course",
+      "authors": "Xiao-Gang Wen, MIT",
+      "url": "https://ocw.mit.edu/courses/8-231-physics-of-solids-i-fall-2006/"
+    },
+    {
+      "slug": "tinkham-superconductivity",
+      "title": "Introduction to Superconductivity (2nd ed.)",
+      "type": "book",
+      "authors": "Michael Tinkham",
+      "url": "https://store.doverpublications.com/products/9780486435039"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.condensed-matter.free-electron-models",
+      "name": "Free-Electron Models of Metals (Drude & Sommerfeld)",
+      "description": "Apply the classical Drude and quantum Sommerfeld free-electron theories to compute electrical and thermal conductivity, the Wiedemann-Franz law, the electronic specific heat, and Pauli paramagnetism, and articulate where each model succeeds and fails.",
+      "level": "foundational",
+      "prerequisites": ["phys.quantum-mechanics.identical-particles", "phys.thermo-stat-mech.quantum-statistics-ideal-gases"],
+      "readings": ["ashcroft-mermin", "kittel-issp", "simon-oxford-solid"]
+    },
+    {
+      "id": "phys.condensed-matter.crystal-structure-bravais-lattices",
+      "name": "Crystal Structure & Bravais Lattices",
+      "description": "Describe periodic solids using Bravais lattices, bases, primitive and conventional cells, and the 14 lattice types with their point-group and space-group symmetries, and index lattice planes and directions with Miller indices.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["ashcroft-mermin", "kittel-issp", "simon-oxford-solid"]
+    },
+    {
+      "id": "phys.condensed-matter.reciprocal-lattice-diffraction",
+      "name": "Reciprocal Lattice & X-Ray Diffraction",
+      "description": "Construct the reciprocal lattice and Brillouin zones, and use the Laue and Bragg conditions, structure factors, and form factors to predict and interpret X-ray, neutron, and electron diffraction patterns to determine crystal structures.",
+      "level": "foundational",
+      "prerequisites": ["phys.condensed-matter.crystal-structure-bravais-lattices", "phys.oscillations-waves-optics.diffraction-fourier-optics"],
+      "readings": ["ashcroft-mermin", "kittel-issp", "simon-oxford-solid"]
+    },
+    {
+      "id": "phys.condensed-matter.lattice-dynamics-phonons",
+      "name": "Lattice Dynamics & Phonons",
+      "description": "Derive phonon dispersion relations for monatomic and diatomic chains and 3D crystals in the harmonic approximation, quantize lattice vibrations as phonons, and compute the lattice specific heat via the Einstein and Debye models.",
+      "level": "intermediate",
+      "prerequisites": ["phys.condensed-matter.reciprocal-lattice-diffraction", "phys.oscillations-waves-optics.coupled-oscillators-normal-modes", "phys.quantum-mechanics.time-independent-1d-systems"],
+      "readings": ["ashcroft-mermin", "kittel-issp", "simon-oxford-solid"]
+    },
+    {
+      "id": "phys.condensed-matter.bloch-theorem-band-theory",
+      "name": "Bloch's Theorem & Electronic Band Theory",
+      "description": "State and apply Bloch's theorem for electrons in a periodic potential, work with crystal momentum and Bloch wavevectors, and explain how energy bands and band gaps arise and distinguish metals, semiconductors, and insulators.",
+      "level": "intermediate",
+      "prerequisites": ["phys.condensed-matter.free-electron-models", "phys.condensed-matter.reciprocal-lattice-diffraction", "phys.quantum-mechanics.time-independent-1d-systems"],
+      "readings": ["ashcroft-mermin", "kittel-issp", "simon-oxford-solid"]
+    },
+    {
+      "id": "phys.condensed-matter.nearly-free-electron-tight-binding",
+      "name": "Nearly-Free-Electron & Tight-Binding Methods",
+      "description": "Compute band structures in the two complementary limits — the nearly-free-electron model where a weak periodic potential opens gaps at zone boundaries, and the tight-binding model that builds bands from atomic orbitals via hopping integrals.",
+      "level": "intermediate",
+      "prerequisites": ["phys.condensed-matter.bloch-theorem-band-theory", "phys.quantum-mechanics.time-independent-perturbation-theory"],
+      "readings": ["ashcroft-mermin", "kittel-issp", "simon-oxford-solid"]
+    },
+    {
+      "id": "phys.condensed-matter.semiclassical-dynamics-fermi-surface",
+      "name": "Semiclassical Dynamics & the Fermi Surface",
+      "description": "Use the semiclassical equations of motion to describe electron and hole dynamics, effective mass, and Bloch oscillations in applied fields, and characterize Fermi surfaces and their experimental measurement via de Haas-van Alphen and cyclotron resonance.",
+      "level": "advanced",
+      "prerequisites": ["phys.condensed-matter.nearly-free-electron-tight-binding"],
+      "readings": ["ashcroft-mermin", "kittel-issp"]
+    },
+    {
+      "id": "phys.condensed-matter.band-edge-effective-mass-theory",
+      "name": "Band-Edge Structure & Effective-Mass Theory",
+      "description": "Characterize the band structure of crystalline solids near band edges using k·p and effective-mass theory, deriving electron and hole effective-mass tensors, band warping, and degeneracy from crystal symmetry; doping, carrier statistics, and device behavior are deferred to phys.semiconductor-device-physics.",
+      "level": "advanced",
+      "prerequisites": ["phys.condensed-matter.semiclassical-dynamics-fermi-surface"],
+      "readings": ["ashcroft-mermin", "kittel-issp"]
+    },
+    {
+      "id": "phys.condensed-matter.transport-thermal-properties",
+      "name": "Electronic Transport & Thermal Properties of Solids",
+      "description": "Model conduction beyond the relaxation-time approximation using the Boltzmann transport equation, treat electron scattering by phonons and impurities, and explain thermoelectric, magnetotransport, and thermal-conductivity phenomena including the Hall effect.",
+      "level": "advanced",
+      "prerequisites": ["phys.condensed-matter.semiclassical-dynamics-fermi-surface", "phys.condensed-matter.lattice-dynamics-phonons"],
+      "readings": ["ashcroft-mermin", "kittel-issp"]
+    },
+    {
+      "id": "phys.condensed-matter.defects-disorder-optical-properties",
+      "name": "Defects, Disorder & Optical Properties of Solids",
+      "description": "Describe point defects, color centers, and the consequences of disorder, and model the dielectric function and optical response of solids — interband transitions, plasmons, polaritons, and excitons — that govern reflectivity, absorption, and emission.",
+      "level": "advanced",
+      "prerequisites": ["phys.condensed-matter.bloch-theorem-band-theory", "phys.oscillations-waves-optics.electromagnetic-waves-polarization"],
+      "readings": ["kittel-issp", "ashcroft-mermin", "simon-oxford-solid"]
+    },
+    {
+      "id": "phys.condensed-matter.electron-correlations-correlated-solids",
+      "name": "Electron-Electron Interactions & Correlated Solids",
+      "description": "Go beyond the independent-electron approximation using the Hartree-Fock and screening pictures, the Hubbard model, and Fermi-liquid theory to understand exchange-correlation effects, Mott insulators, and the foundations of magnetic order.",
+      "level": "expert",
+      "prerequisites": ["phys.condensed-matter.nearly-free-electron-tight-binding", "phys.quantum-mechanics.identical-particles"],
+      "readings": ["ashcroft-mermin", "kittel-issp"]
+    },
+    {
+      "id": "phys.condensed-matter.magnetism",
+      "name": "Magnetism in Solids",
+      "description": "Explain the microscopic origins of diamagnetism, paramagnetism, and cooperative magnetic order, using exchange interactions, the Heisenberg and Ising models, mean-field theory, magnetic domains, and spin waves (magnons) to describe ferro-, antiferro-, and ferrimagnetism.",
+      "level": "expert",
+      "prerequisites": ["phys.condensed-matter.electron-correlations-correlated-solids", "phys.thermo-stat-mech.interacting-systems-critical-phenomena"],
+      "readings": ["ashcroft-mermin", "kittel-issp", "simon-oxford-solid"]
+    },
+    {
+      "id": "phys.condensed-matter.superconductivity",
+      "name": "Superconductivity",
+      "description": "Describe the phenomenology of superconductors (zero resistance, the Meissner effect, type-I/II behavior, flux quantization) via London and Ginzburg-Landau theory, and explain conventional superconductivity through Cooper pairing and the BCS mechanism.",
+      "level": "expert",
+      "prerequisites": ["phys.condensed-matter.electron-correlations-correlated-solids", "phys.condensed-matter.lattice-dynamics-phonons"],
+      "readings": ["kittel-issp", "tinkham-superconductivity", "ashcroft-mermin"]
+    }
+  ]
+}

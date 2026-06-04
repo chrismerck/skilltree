@@ -1,0 +1,193 @@
+{
+  "id": "hw.signal-power-integrity",
+  "name": "Signal & Power Integrity, EMC",
+  "description": "Keeping high-speed and high-power boards working: transmission lines, controlled impedance, crosstalk, return paths, power-delivery networks, decoupling, and electromagnetic compatibility. The discipline that separates a board that works on the bench from one that ships.",
+  "sources": [
+    {
+      "slug": "johnson-graham-hsdd",
+      "title": "High-Speed Digital Design: A Handbook of Black Magic",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/high-speed-digital-design-a-handbook-of-black-magic/P200000009377",
+      "authors": "Howard Johnson & Martin Graham"
+    },
+    {
+      "slug": "ott-emc",
+      "title": "Electromagnetic Compatibility Engineering",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Electromagnetic+Compatibility+Engineering-p-9780470189306",
+      "authors": "Henry W. Ott"
+    },
+    {
+      "slug": "bogatin-si",
+      "title": "Signal and Power Integrity – Simplified",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/signal-and-power-integrity-simplified/P200000009418",
+      "authors": "Eric Bogatin"
+    },
+    {
+      "slug": "johnson-graham-advanced",
+      "title": "High-Speed Signal Propagation: Advanced Black Magic",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/high-speed-signal-propagation-advanced-black-magic/P200000009376",
+      "authors": "Howard Johnson & Martin Graham"
+    },
+    {
+      "slug": "montana-eele461",
+      "title": "EELE 461/561 Digital System Design (Signal & Power Integrity) Course Notes",
+      "type": "lectures",
+      "url": "https://www.montana.edu/blameres/courses/eele461/index.html",
+      "authors": "Brock J. LaMeres, Montana State University"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.signal-power-integrity.rise-time-bandwidth-foundations",
+      "name": "Rise Time, Bandwidth & the Frequency Domain",
+      "description": "Reason about why a digital edge — not the clock rate — sets a signal's bandwidth, and convert between rise time, knee frequency, and harmonic spectra to decide when a net must be treated as high-speed. Forms the mental model underpinning all SI/PI work.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": [
+        "bogatin-si",
+        "johnson-graham-hsdd"
+      ]
+    },
+    {
+      "id": "hw.signal-power-integrity.impedance-parasitics",
+      "name": "Impedance, Parasitics & Equivalent Circuits",
+      "description": "Model real interconnect — traces, vias, planes, components — as frequency-dependent R, L, and C, and read impedance vs. frequency to predict where capacitance, inductance, or resonance dominates. The unifying language of both signal and power integrity.",
+      "level": "foundational",
+      "prerequisites": [
+        "hw.signal-power-integrity.rise-time-bandwidth-foundations"
+      ],
+      "readings": [
+        "bogatin-si"
+      ]
+    },
+    {
+      "id": "hw.signal-power-integrity.transmission-lines-controlled-impedance",
+      "name": "Transmission Lines & Controlled Impedance",
+      "description": "Treat a PCB trace as a transmission line, compute characteristic impedance and propagation delay for microstrip and stripline geometries, and specify stackup and trace dimensions to hit a controlled-impedance target (e.g. 50 ohm / 100 ohm differential).",
+      "level": "intermediate",
+      "prerequisites": [
+        "hw.signal-power-integrity.impedance-parasitics"
+      ],
+      "readings": [
+        "bogatin-si",
+        "johnson-graham-hsdd"
+      ]
+    },
+    {
+      "id": "hw.signal-power-integrity.reflections-termination",
+      "name": "Reflections & Termination",
+      "description": "Apply the reflection coefficient and lattice/bounce diagrams to predict ringing and overshoot from impedance discontinuities, and choose source-series, parallel, Thevenin, or AC termination schemes to keep edges clean.",
+      "level": "intermediate",
+      "prerequisites": [
+        "hw.signal-power-integrity.transmission-lines-controlled-impedance"
+      ],
+      "readings": [
+        "bogatin-si",
+        "johnson-graham-hsdd"
+      ]
+    },
+    {
+      "id": "hw.signal-power-integrity.return-paths-reference-planes",
+      "name": "Return Paths, Reference Planes & Stackup",
+      "description": "Trace where signal return current actually flows, design continuous reference planes and stackups that keep loops tight, and avoid plane splits, gaps, and reference changes that inflate inductance and radiation. The single most under-appreciated SI/EMC discipline.",
+      "level": "intermediate",
+      "prerequisites": [
+        "hw.signal-power-integrity.transmission-lines-controlled-impedance"
+      ],
+      "readings": [
+        "johnson-graham-hsdd",
+        "ott-emc",
+        "bogatin-si"
+      ]
+    },
+    {
+      "id": "hw.signal-power-integrity.crosstalk",
+      "name": "Crosstalk: NEXT, FEXT & Coupling",
+      "description": "Quantify capacitive and inductive coupling between adjacent nets, distinguish near-end from far-end crosstalk, and use spacing, guard traces, reference-plane proximity, and routing rules to hold coupled noise within budget.",
+      "level": "advanced",
+      "prerequisites": [
+        "hw.signal-power-integrity.reflections-termination",
+        "hw.signal-power-integrity.return-paths-reference-planes"
+      ],
+      "readings": [
+        "bogatin-si",
+        "johnson-graham-hsdd",
+        "ott-emc"
+      ]
+    },
+    {
+      "id": "hw.signal-power-integrity.differential-pairs-high-speed-links",
+      "name": "Differential Pairs & High-Speed Serial Links",
+      "description": "Design differential interconnect — coupling, odd/even modes, intra-pair skew, and common-mode control — and analyze a multi-gigabit channel end to end, including loss, equalization, and via/connector discontinuities for links like USB, PCIe, and Ethernet.",
+      "level": "advanced",
+      "prerequisites": [
+        "hw.signal-power-integrity.crosstalk"
+      ],
+      "readings": [
+        "bogatin-si",
+        "johnson-graham-advanced"
+      ]
+    },
+    {
+      "id": "hw.signal-power-integrity.eye-diagrams-jitter",
+      "name": "Eye Diagrams, Jitter & Channel Budgeting",
+      "description": "Read and construct eye diagrams, decompose jitter into random and deterministic components (ISI, DCD, periodic), and build a timing/voltage margin budget to certify that a high-speed link meets its bit-error-rate target.",
+      "level": "advanced",
+      "prerequisites": [
+        "hw.signal-power-integrity.differential-pairs-high-speed-links"
+      ],
+      "readings": [
+        "johnson-graham-advanced",
+        "bogatin-si",
+        "montana-eele461"
+      ]
+    },
+    {
+      "id": "hw.signal-power-integrity.pdn-decoupling",
+      "name": "Power Delivery Networks & Decoupling",
+      "description": "Design a power distribution network to a target impedance across frequency: select and place decoupling capacitors, exploit plane capacitance, manage spreading inductance and anti-resonance, and suppress simultaneous-switching (ground-bounce) noise.",
+      "level": "advanced",
+      "prerequisites": [
+        "hw.signal-power-integrity.impedance-parasitics",
+        "hw.signal-power-integrity.return-paths-reference-planes"
+      ],
+      "readings": [
+        "bogatin-si",
+        "ott-emc",
+        "johnson-graham-hsdd"
+      ]
+    },
+    {
+      "id": "hw.signal-power-integrity.emc-emissions-immunity-esd",
+      "name": "EMC: Emissions, Immunity & ESD",
+      "description": "Identify radiated and conducted emission mechanisms (common-mode currents, loop antennas, cable resonance), apply grounding, shielding, filtering, and layout countermeasures, and harden a board against immunity threats and electrostatic discharge to pass regulatory limits.",
+      "level": "advanced",
+      "prerequisites": [
+        "hw.signal-power-integrity.return-paths-reference-planes",
+        "hw.signal-power-integrity.pdn-decoupling"
+      ],
+      "readings": [
+        "ott-emc",
+        "johnson-graham-hsdd"
+      ]
+    },
+    {
+      "id": "hw.signal-power-integrity.measurement-simulation-compliance",
+      "name": "Measurement, Simulation & Compliance",
+      "description": "Characterize interconnect with TDR, VNA/S-parameters, and high-bandwidth scope/probe techniques, run 2D/3D field solvers and SPICE/IBIS channel simulations, and plan pre-compliance EMC testing to validate a board before tape-out and certification.",
+      "level": "expert",
+      "prerequisites": [
+        "hw.signal-power-integrity.eye-diagrams-jitter",
+        "hw.signal-power-integrity.emc-emissions-immunity-esd"
+      ],
+      "readings": [
+        "bogatin-si",
+        "ott-emc",
+        "johnson-graham-advanced"
+      ]
+    }
+  ]
+}

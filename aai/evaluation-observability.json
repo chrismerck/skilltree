@@ -1,0 +1,255 @@
+{
+  "id": "aai.evaluation-observability",
+  "name": "Evaluation, Observability & LLMOps",
+  "description": "Measuring and operating AI systems in production: building eval suites and guidelines, LLM-as-judge, regression and red-team testing, tracing/observability, and the deployment, monitoring, and cost/latency management collectively known as LLMOps.",
+  "sources": [
+    {
+      "slug": "huyen-eval",
+      "title": "AI Engineering, Ch. 3-4: Evaluation Methodology & Evaluating AI Systems",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+      "authors": "Chip Huyen"
+    },
+    {
+      "slug": "huyen-architecture",
+      "title": "AI Engineering, Ch. 10: AI Engineering Architecture and User Feedback",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+      "authors": "Chip Huyen"
+    },
+    {
+      "slug": "helm",
+      "title": "HELM: Holistic Evaluation of Language Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2211.09110",
+      "authors": "Percy Liang et al. (Stanford CRFM)"
+    },
+    {
+      "slug": "mlops-llmops",
+      "title": "MLOps and LLMOps: Deploying and Scaling AI in Production",
+      "type": "course",
+      "url": "https://www.coursera.org/learn/mlops-and-llmops-deploying-and-scaling-ai-in-production",
+      "authors": "Duke University (Coursera)"
+    },
+    {
+      "slug": "pluralsight-llmops-eval",
+      "title": "LLMOps: Evaluation, Observability, and Quality",
+      "type": "course",
+      "url": "https://www.pluralsight.com/courses/llmops-evaluation-observability-quality",
+      "authors": "Yasir Khan (Pluralsight)"
+    },
+    {
+      "slug": "anthropic-stats-evals",
+      "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2411.00640",
+      "authors": "Evan Miller (Anthropic)"
+    },
+    {
+      "slug": "zheng-mt-bench",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "authors": "Lianmin Zheng et al."
+    },
+    {
+      "slug": "otel-genai-semconv",
+      "title": "OpenTelemetry Semantic Conventions for Generative AI Systems",
+      "type": "docs",
+      "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/",
+      "authors": "OpenTelemetry / CNCF"
+    },
+    {
+      "slug": "owasp-redteam",
+      "title": "GenAI Red Teaming Guide",
+      "type": "docs",
+      "url": "https://genai.owasp.org/initiative/red-teaming-evaluation/",
+      "authors": "OWASP GenAI Security Project"
+    },
+    {
+      "slug": "evidently-llm-eval",
+      "title": "LLM Evaluation & Observability Course",
+      "type": "course",
+      "url": "https://www.evidentlyai.com/ml-observability-course",
+      "authors": "Evidently AI"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.evaluation-observability.why-evaluation-is-hard",
+      "name": "Why Evaluating Foundation Models Is Hard",
+      "description": "Articulate why evaluating open-ended generative systems differs fundamentally from classical ML evaluation — no single ground-truth output, non-determinism, open-ended tasks, contamination of public benchmarks, and the gap between component metrics and end-to-end product quality. Lets the learner frame evaluation as a first-class engineering problem rather than an afterthought, and recognize where naive accuracy-style thinking breaks down.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.foundations"
+      ],
+      "readings": [
+        "huyen-eval"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.evaluation-methods-taxonomy",
+      "name": "Evaluation Methods: Exact, Functional and Similarity-Based",
+      "description": "Map the landscape of evaluation methods — exact match and functional correctness (does the code run, does the answer match), similarity measurements against reference data (lexical overlap like BLEU/ROUGE versus embedding-based semantic similarity), and language-modeling metrics like perplexity — and choose the right method for a given task type. Equips the learner to pick a measurement that actually captures the quality dimension they care about instead of defaulting to whatever is convenient.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.evaluation-observability.why-evaluation-is-hard"
+      ],
+      "readings": [
+        "huyen-eval",
+        "helm"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.eval-datasets-guidelines",
+      "name": "Building Evaluation Datasets and Guidelines",
+      "description": "Construct realistic evaluation datasets that sample edge cases, failure modes, and the true production distribution, and write the explicit evaluation guidelines (rubrics, scoring criteria, and what 'good' means) that make scoring reproducible across human and automated graders. Lets the learner turn vague 'vibes-based' quality judgments into a stable, versioned benchmark the whole team can trust and reuse.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.evaluation-observability.evaluation-methods-taxonomy"
+      ],
+      "readings": [
+        "huyen-eval",
+        "mlops-llmops",
+        "evidently-llm-eval"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.llm-as-judge",
+      "name": "LLM-as-a-Judge",
+      "description": "Design, prompt, and calibrate an LLM that scores or compares other models' outputs — pointwise scoring, pairwise comparison, and reference-guided grading — and recognize its known biases (position, verbosity, self-preference) and how to mitigate them. Equips the learner to scale qualitative evaluation far beyond what human review allows while staying honest about where the judge can mislead.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.evaluation-observability.eval-datasets-guidelines"
+      ],
+      "readings": [
+        "huyen-eval",
+        "zheng-mt-bench"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.benchmarks-comparative-eval",
+      "name": "Public Benchmarks and Comparative Evaluation",
+      "description": "Read and critically interpret public benchmarks and leaderboards — holistic multi-metric suites (HELM), capability benchmarks, and human-preference arenas with Elo-style ranking — and understand their construction, contamination risks, and limits when applied to a specific use case. Lets the learner use benchmarks to shortlist models without being misled into treating a leaderboard rank as a guarantee of fitness for their product.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.evaluation-observability.evaluation-methods-taxonomy"
+      ],
+      "readings": [
+        "helm",
+        "zheng-mt-bench",
+        "huyen-eval"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.eval-pipeline-design",
+      "name": "Designing the End-to-End Evaluation Pipeline",
+      "description": "Assemble the pieces into a working evaluation pipeline: evaluate every component of a compound system as well as the system end-to-end, select methods and data per component, and tie results to model-selection and release decisions. Gives the learner the integrating workflow that connects metrics, datasets, judges, and benchmarks into a repeatable process for deciding whether a system is good enough to ship.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.evaluation-observability.llm-as-judge",
+        "aai.evaluation-observability.benchmarks-comparative-eval"
+      ],
+      "readings": [
+        "huyen-eval",
+        "mlops-llmops"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.statistical-rigor",
+      "name": "Statistical Rigor in Evaluation",
+      "description": "Treat evaluations as experiments — report confidence intervals and error bars, reason about sample size and statistical power, use paired/clustered analysis for correlated questions, and apply significance tests and multiple-comparison corrections when claiming one system beats another. Equips the learner to distinguish a real improvement from noise and to size eval sets so that conclusions are trustworthy.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.evaluation-observability.eval-pipeline-design"
+      ],
+      "readings": [
+        "anthropic-stats-evals",
+        "huyen-eval"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.regression-testing-cicd",
+      "name": "Regression Testing and CI/CD Quality Gates",
+      "description": "Wire evaluations into the development lifecycle as automated tests — a GenAI testing pyramid of unit, integration, and property-based tests plus eval-driven quality gates that block a prompt, model, or pipeline change from shipping when scores regress. Lets the learner catch quality regressions before release and make 'did this change make things worse?' a routine, automated question rather than a manual scramble.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.evaluation-observability.eval-pipeline-design"
+      ],
+      "readings": [
+        "pluralsight-llmops-eval",
+        "mlops-llmops"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.red-team-safety-testing",
+      "name": "Red-Team and Adversarial Safety Testing",
+      "description": "Plan and run red-team and adversarial evaluations that probe an AI system for harmful, biased, jailbroken, or prompt-injected behavior, combining manual creative attacks with automated adversarial generation against a structured taxonomy of risks. Equips the learner to surface safety and security failures before adversaries do, and to quantify residual risk for deployment decisions — coordinating with the security work owned by aai.governance-security.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.evaluation-observability.eval-pipeline-design"
+      ],
+      "readings": [
+        "owasp-redteam",
+        "huyen-eval"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.tracing-observability",
+      "name": "Tracing and Observability for AI Systems",
+      "description": "Instrument LLM and agent applications with structured logging and distributed tracing — capturing prompts, responses, token usage, latency, tool calls, and retrieval steps as spans following standards like the OpenTelemetry GenAI semantic conventions — so that any production interaction can be reconstructed and debugged. Lets the learner see inside a non-deterministic, multi-step system and trace a bad output back to the exact component and input that caused it.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.evaluation-observability.eval-pipeline-design"
+      ],
+      "readings": [
+        "otel-genai-semconv",
+        "huyen-architecture",
+        "pluralsight-llmops-eval"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.production-monitoring-drift-feedback",
+      "name": "Production Monitoring, Drift Detection and User Feedback",
+      "description": "Run continuous evaluation in production: monitor quality, cost, and latency on live traffic, detect data and behavioral drift, design dashboards and alerts, and capture explicit and implicit user feedback to close the loop back into evals and the dataset. Equips the learner to operate a deployed AI system that stays healthy over time and to know when a model, prompt, or pipeline needs updating before users notice.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.evaluation-observability.tracing-observability",
+        "aai.evaluation-observability.statistical-rigor"
+      ],
+      "readings": [
+        "pluralsight-llmops-eval",
+        "huyen-architecture",
+        "mlops-llmops"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.llmops-deployment-lifecycle",
+      "name": "LLMOps Deployment Lifecycle: Versioning, Registries and Rollouts",
+      "description": "Operate the deployment lifecycle for AI systems — semantic versioning of models, prompts, and datasets; model/experiment registries and lineage tracking; reproducible environments; and safe rollout strategies including canary releases, A/B tests, and rollback. Lets the learner ship and evolve AI systems with the same operational discipline as any production software, with every change traceable and reversible.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.evaluation-observability.regression-testing-cicd",
+        "aai.evaluation-observability.production-monitoring-drift-feedback"
+      ],
+      "readings": [
+        "mlops-llmops",
+        "huyen-architecture"
+      ]
+    },
+    {
+      "id": "aai.evaluation-observability.cost-latency-management",
+      "name": "Operating Cost and Latency at Scale",
+      "description": "Manage the ongoing economics of a deployed AI system — track per-request and aggregate token cost and latency, set and enforce budgets, and apply operational levers like caching, batching, streaming, model routing, and model gateways to hold cost and latency within target. Equips the learner to keep a production AI feature financially and experientially viable as traffic grows, building on the inference economics introduced in aai.foundations.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.evaluation-observability.production-monitoring-drift-feedback",
+        "aai.foundations"
+      ],
+      "readings": [
+        "huyen-architecture",
+        "mlops-llmops"
+      ]
+    }
+  ]
+}

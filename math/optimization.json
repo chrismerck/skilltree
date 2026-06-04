@@ -1,0 +1,140 @@
+{
+  "id": "math.optimization",
+  "name": "Optimization",
+  "description": "Theory and methods for minimizing or maximizing objective functions: linear and convex programming, duality, Lagrangian and KKT conditions, gradient and interior-point methods, and an introduction to nonlinear and combinatorial optimization. The mathematical engine behind operations research and machine learning.",
+  "sources": [
+    {
+      "slug": "boyd-vandenberghe",
+      "title": "Convex Optimization",
+      "type": "book",
+      "authors": "Stephen Boyd, Lieven Vandenberghe",
+      "url": "https://stanford.edu/~boyd/cvxbook/"
+    },
+    {
+      "slug": "nocedal-wright",
+      "title": "Numerical Optimization",
+      "type": "book",
+      "authors": "Jorge Nocedal, Stephen J. Wright",
+      "url": "https://link.springer.com/book/10.1007/978-0-387-40065-5"
+    },
+    {
+      "slug": "bertsimas-tsitsiklis",
+      "title": "Introduction to Linear Optimization",
+      "type": "book",
+      "authors": "Dimitris Bertsimas, John N. Tsitsiklis",
+      "url": "http://www.athenasc.com/linoptbook.html"
+    },
+    {
+      "slug": "ee364a-stanford",
+      "title": "Stanford EE364A Convex Optimization I (Lectures)",
+      "type": "lectures",
+      "authors": "Stephen Boyd",
+      "url": "https://web.stanford.edu/class/ee364a/"
+    },
+    {
+      "slug": "boyd-admm",
+      "title": "Distributed Optimization and Statistical Learning via the Alternating Direction Method of Multipliers",
+      "type": "book",
+      "authors": "Stephen Boyd, Neal Parikh, Eric Chu, Borja Peleato, Jonathan Eckstein",
+      "url": "https://stanford.edu/~boyd/papers/admm_distr_stats.html"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.optimization.problem-formulation-modeling",
+      "name": "Optimization Problem Formulation & Modeling",
+      "description": "Translate a real decision problem into a standard mathematical program with objective, decision variables, and constraints, and classify it (linear, quadratic, convex, nonlinear, integer) to choose an appropriate solution approach. The essential first step that determines whether a problem is tractable.",
+      "level": "foundational",
+      "prerequisites": ["math.linear-algebra", "math.calculus"],
+      "readings": ["boyd-vandenberghe", "bertsimas-tsitsiklis", "ee364a-stanford"]
+    },
+    {
+      "id": "math.optimization.convex-sets-functions",
+      "name": "Convex Sets & Functions",
+      "description": "Recognize and manipulate convex sets (hyperplanes, halfspaces, polyhedra, norm balls, cones) and convex functions, applying the operations that preserve convexity and tests such as the first- and second-order conditions. The structural property that makes optimization globally solvable.",
+      "level": "foundational",
+      "prerequisites": ["math.optimization.problem-formulation-modeling", "math.real-complex-analysis"],
+      "readings": ["boyd-vandenberghe", "ee364a-stanford"]
+    },
+    {
+      "id": "math.optimization.linear-programming-simplex",
+      "name": "Linear Programming & the Simplex Method",
+      "description": "Model and solve linear programs by exploiting the geometry of polyhedra (vertices and basic feasible solutions) and executing the simplex method, including handling degeneracy and finding an initial feasible point. The workhorse of operations research and the foundation of linear optimization.",
+      "level": "intermediate",
+      "prerequisites": ["math.optimization.convex-sets-functions"],
+      "readings": ["bertsimas-tsitsiklis", "nocedal-wright"]
+    },
+    {
+      "id": "math.optimization.lp-duality-sensitivity",
+      "name": "LP Duality & Sensitivity Analysis",
+      "description": "Construct the dual of a linear program, apply weak and strong duality and complementary slackness, use theorems of the alternative (Farkas' lemma), and perform sensitivity and post-optimality analysis on the optimal solution. The theory that gives certificates of optimality and shadow prices.",
+      "level": "intermediate",
+      "prerequisites": ["math.optimization.linear-programming-simplex"],
+      "readings": ["bertsimas-tsitsiklis", "boyd-vandenberghe"]
+    },
+    {
+      "id": "math.optimization.lagrangian-duality-kkt",
+      "name": "Lagrangian Duality & KKT Conditions",
+      "description": "Form the Lagrangian and Lagrange dual of a general constrained problem, reason about the duality gap and Slater's constraint qualification, and apply the Karush-Kuhn-Tucker conditions to characterize and verify optima. The central optimality theory unifying constrained optimization.",
+      "level": "intermediate",
+      "prerequisites": ["math.optimization.convex-sets-functions", "math.optimization.lp-duality-sensitivity"],
+      "readings": ["boyd-vandenberghe", "nocedal-wright", "ee364a-stanford"]
+    },
+    {
+      "id": "math.optimization.unconstrained-gradient-newton",
+      "name": "Unconstrained Minimization: Gradient & Newton Methods",
+      "description": "Minimize smooth unconstrained functions with descent methods: gradient descent, steepest descent, and Newton's method, using line search (backtracking, Wolfe conditions) and analyzing convergence rates and the effect of conditioning. The core iterative machinery of continuous optimization.",
+      "level": "intermediate",
+      "prerequisites": ["math.optimization.convex-sets-functions"],
+      "readings": ["nocedal-wright", "boyd-vandenberghe", "ee364a-stanford"]
+    },
+    {
+      "id": "math.optimization.quasi-newton-large-scale",
+      "name": "Quasi-Newton, Conjugate-Gradient & Large-Scale Methods",
+      "description": "Apply trust-region and curvature-aware methods that avoid full Hessians: nonlinear conjugate gradient, BFGS and L-BFGS quasi-Newton updates, and inexact/Newton-CG schemes suited to high-dimensional problems. The practical algorithms behind large-scale numerical optimization and model training.",
+      "level": "advanced",
+      "prerequisites": ["math.optimization.unconstrained-gradient-newton"],
+      "readings": ["nocedal-wright"]
+    },
+    {
+      "id": "math.optimization.conic-qp-socp-sdp",
+      "name": "Conic Programming: QP, SOCP & SDP",
+      "description": "Recognize and model problems as quadratic programs, second-order cone programs, and semidefinite programs, transform constraints into conic form, and use convex relaxations to attack otherwise hard problems. The expressive modeling layer that covers most convex problems arising in engineering and machine learning.",
+      "level": "advanced",
+      "prerequisites": ["math.optimization.lagrangian-duality-kkt"],
+      "readings": ["boyd-vandenberghe", "ee364a-stanford"]
+    },
+    {
+      "id": "math.optimization.constrained-nonlinear-sqp",
+      "name": "Constrained Nonlinear Optimization: SQP, Penalty & Augmented Lagrangian",
+      "description": "Solve general nonlinearly constrained problems using penalty and barrier reformulations, the augmented Lagrangian (method of multipliers), and sequential quadratic programming, while managing constraint qualifications and merit functions. The standard toolkit for real-world nonconvex engineering optimization.",
+      "level": "advanced",
+      "prerequisites": ["math.optimization.lagrangian-duality-kkt", "math.optimization.quasi-newton-large-scale"],
+      "readings": ["nocedal-wright"]
+    },
+    {
+      "id": "math.optimization.interior-point-methods",
+      "name": "Interior-Point Methods",
+      "description": "Solve linear, conic, and nonlinear convex programs with primal-dual interior-point methods: the log-barrier function, the central path, Newton steps on the perturbed KKT system, and polynomial-time complexity guarantees. The algorithmic breakthrough that made large convex and conic programs routinely solvable.",
+      "level": "advanced",
+      "prerequisites": ["math.optimization.lagrangian-duality-kkt", "math.optimization.unconstrained-gradient-newton", "math.optimization.conic-qp-socp-sdp"],
+      "readings": ["boyd-vandenberghe", "nocedal-wright", "ee364a-stanford"]
+    },
+    {
+      "id": "math.optimization.first-order-distributed-admm",
+      "name": "Large-Scale & Distributed Convex Optimization: Subgradient, Proximal & ADMM",
+      "description": "Optimize large, possibly nondifferentiable convex objectives with first-order and splitting methods: subgradient and stochastic-subgradient methods, proximal operators and proximal-gradient descent, dual decomposition, and the alternating direction method of multipliers (ADMM) for distributed and consensus problems. The scalable methods underpinning modern machine learning and distributed systems.",
+      "level": "expert",
+      "prerequisites": ["math.optimization.lagrangian-duality-kkt", "math.optimization.unconstrained-gradient-newton"],
+      "readings": ["boyd-admm", "boyd-vandenberghe", "ee364a-stanford"]
+    },
+    {
+      "id": "math.optimization.integer-combinatorial",
+      "name": "Integer & Combinatorial Optimization",
+      "description": "Formulate and solve discrete optimization problems with integer and mixed-integer programming: model logical and combinatorial constraints, use LP relaxations and cutting planes, and apply branch-and-bound and branch-and-cut, with awareness of NP-hardness and approximation. The discipline behind scheduling, routing, and resource-allocation decisions.",
+      "level": "advanced",
+      "prerequisites": ["math.optimization.lp-duality-sensitivity", "math.discrete-combinatorics"],
+      "readings": ["bertsimas-tsitsiklis", "nocedal-wright"]
+    }
+  ]
+}

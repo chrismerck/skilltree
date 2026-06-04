@@ -1,0 +1,162 @@
+{
+  "id": "phys.electromagnetism",
+  "name": "Electromagnetism",
+  "description": "Electrostatics and magnetostatics, Maxwell's equations, electromagnetic waves, radiation, and the relativistic formulation of the field — the physical basis of all electrical engineering.",
+  "sources": [
+    {
+      "slug": "griffiths-em",
+      "title": "Introduction to Electrodynamics (4th ed.)",
+      "authors": "David J. Griffiths",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/introduction-to-electrodynamics/F8C9F6B1B9E5E9E1F8C9F6B1B9E5E9E1"
+    },
+    {
+      "slug": "jackson-em",
+      "title": "Classical Electrodynamics (3rd ed.)",
+      "authors": "John David Jackson",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321"
+    },
+    {
+      "slug": "purcell-morin",
+      "title": "Electricity and Magnetism (3rd ed.)",
+      "authors": "Edward M. Purcell, David J. Morin",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/electricity-and-magnetism/"
+    },
+    {
+      "slug": "feynman-vol2",
+      "title": "The Feynman Lectures on Physics, Vol. II",
+      "authors": "Richard P. Feynman, Robert B. Leighton, Matthew Sands",
+      "type": "lectures",
+      "url": "https://www.feynmanlectures.caltech.edu/II_toc.html"
+    },
+    {
+      "slug": "mit-802-ocw",
+      "title": "MIT 8.02 Physics II: Electricity and Magnetism (OCW)",
+      "authors": "MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2019/"
+    },
+    {
+      "slug": "mit-807-ocw",
+      "title": "MIT 8.07 Electromagnetism II (OCW)",
+      "authors": "MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/"
+    },
+    {
+      "slug": "pozar-microwave",
+      "title": "Microwave Engineering (4th ed.)",
+      "authors": "David M. Pozar",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Microwave+Engineering%2C+4th+Edition-p-9780470631553"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.electromagnetism.fields-vector-calculus",
+      "name": "Fields & the Vector Calculus of Electromagnetism",
+      "description": "Represent scalar and vector fields and operate fluently with grad, div, curl, and the Laplacian in Cartesian, cylindrical, and spherical coordinates; apply the divergence and Stokes' theorems and the Dirac delta function to set up electromagnetic problems.",
+      "level": "foundational",
+      "prerequisites": ["math.calculus"],
+      "readings": ["griffiths-em", "purcell-morin", "feynman-vol2"]
+    },
+    {
+      "id": "phys.electromagnetism.electrostatics",
+      "name": "Electrostatics: Charge, Coulomb's Law & Gauss's Law",
+      "description": "Compute electric fields of discrete and continuous charge distributions via Coulomb's law and superposition, and exploit symmetry with Gauss's law to find fields of charged planes, lines, spheres, and conductors.",
+      "level": "foundational",
+      "prerequisites": ["phys.electromagnetism.fields-vector-calculus"],
+      "readings": ["griffiths-em", "purcell-morin", "mit-802-ocw"]
+    },
+    {
+      "id": "phys.electromagnetism.potential-energy-conductors",
+      "name": "Electric Potential, Energy & Conductors",
+      "description": "Relate the electrostatic field to the scalar potential, compute potentials and the energy stored in charge configurations and capacitors, and analyze the behavior of conductors, induced charge, and capacitance.",
+      "level": "foundational",
+      "prerequisites": ["phys.electromagnetism.electrostatics"],
+      "readings": ["griffiths-em", "purcell-morin", "mit-802-ocw"]
+    },
+    {
+      "id": "phys.electromagnetism.boundary-value-problems",
+      "name": "Laplace's Equation & Boundary-Value Problems",
+      "description": "Solve electrostatic boundary-value problems using the method of images, separation of variables, and multipole expansions, applying uniqueness theorems to determine potentials in regions with specified boundary conditions.",
+      "level": "intermediate",
+      "prerequisites": ["phys.electromagnetism.potential-energy-conductors", "math.differential-equations"],
+      "readings": ["griffiths-em", "jackson-em"]
+    },
+    {
+      "id": "phys.electromagnetism.fields-in-matter-dielectrics",
+      "name": "Electric Fields in Matter: Polarization & Dielectrics",
+      "description": "Describe how dielectrics respond to fields through polarization and bound charge, introduce the displacement field D, and apply electrostatic boundary conditions to solve problems involving linear dielectric media.",
+      "level": "intermediate",
+      "prerequisites": ["phys.electromagnetism.boundary-value-problems"],
+      "readings": ["griffiths-em", "purcell-morin", "feynman-vol2"]
+    },
+    {
+      "id": "phys.electromagnetism.magnetostatics",
+      "name": "Magnetostatics: Currents, Biot-Savart & Ampere's Law",
+      "description": "Compute magnetic fields of steady currents using the Biot-Savart law and exploit symmetry with Ampere's law, and analyze the magnetic vector potential and the Lorentz force on charges and current-carrying conductors.",
+      "level": "intermediate",
+      "prerequisites": ["phys.electromagnetism.electrostatics"],
+      "readings": ["griffiths-em", "purcell-morin", "mit-802-ocw"]
+    },
+    {
+      "id": "phys.electromagnetism.magnetic-materials",
+      "name": "Magnetic Fields in Matter",
+      "description": "Characterize magnetization, bound currents, and the auxiliary field H, and distinguish diamagnetic, paramagnetic, and ferromagnetic behavior to solve magnetostatics problems in linear magnetic media.",
+      "level": "intermediate",
+      "prerequisites": ["phys.electromagnetism.magnetostatics", "phys.electromagnetism.fields-in-matter-dielectrics"],
+      "readings": ["griffiths-em", "feynman-vol2"]
+    },
+    {
+      "id": "phys.electromagnetism.induction-electrodynamics",
+      "name": "Electrodynamics & Electromagnetic Induction",
+      "description": "Apply Faraday's law of induction and Lenz's law to compute motional and transformer EMFs, analyze self- and mutual inductance and the energy stored in magnetic fields, and introduce Maxwell's displacement current.",
+      "level": "intermediate",
+      "prerequisites": ["phys.electromagnetism.magnetostatics"],
+      "readings": ["griffiths-em", "purcell-morin", "mit-802-ocw"]
+    },
+    {
+      "id": "phys.electromagnetism.maxwell-equations-conservation",
+      "name": "Maxwell's Equations, Energy & Momentum",
+      "description": "Assemble Maxwell's equations in differential and integral form, derive the continuity equation, and account for electromagnetic energy and momentum via Poynting's theorem and the Maxwell stress tensor.",
+      "level": "advanced",
+      "prerequisites": ["phys.electromagnetism.induction-electrodynamics", "phys.electromagnetism.magnetic-materials"],
+      "readings": ["griffiths-em", "jackson-em", "feynman-vol2"]
+    },
+    {
+      "id": "phys.electromagnetism.electromagnetic-waves",
+      "name": "Electromagnetic Waves & Propagation in Media",
+      "description": "Derive plane-wave solutions of Maxwell's equations in vacuum, dielectrics, and conductors; analyze polarization, energy and intensity, and reflection, transmission, dispersion, and absorption at interfaces.",
+      "level": "advanced",
+      "prerequisites": ["phys.electromagnetism.maxwell-equations-conservation"],
+      "readings": ["griffiths-em", "jackson-em", "mit-807-ocw"]
+    },
+    {
+      "id": "phys.electromagnetism.guided-waves-transmission-lines",
+      "name": "Guided Waves, Waveguides & Transmission Lines",
+      "description": "Analyze TEM, TE, and TM modes in transmission lines and waveguides using the telegrapher's equations, characteristic impedance, and cutoff frequencies — the practical bridge from EM theory to RF and high-speed interconnect engineering.",
+      "level": "advanced",
+      "prerequisites": ["phys.electromagnetism.electromagnetic-waves"],
+      "readings": ["pozar-microwave", "jackson-em", "feynman-vol2"]
+    },
+    {
+      "id": "phys.electromagnetism.potentials-radiation",
+      "name": "Potentials, Gauge & Radiation",
+      "description": "Express the fields through the scalar and vector potentials and gauge transformations, compute retarded potentials, and derive the radiation from oscillating electric and magnetic dipoles and accelerating point charges (Lienard-Wiechert).",
+      "level": "advanced",
+      "prerequisites": ["phys.electromagnetism.electromagnetic-waves"],
+      "readings": ["griffiths-em", "jackson-em", "mit-807-ocw"]
+    },
+    {
+      "id": "phys.electromagnetism.relativistic-electrodynamics",
+      "name": "Relativistic Formulation of Electrodynamics",
+      "description": "Recast electrodynamics in covariant form: the field strength tensor, four-potential, and four-current, showing how electric and magnetic fields transform between frames and unify into a single relativistic field.",
+      "level": "expert",
+      "prerequisites": ["phys.electromagnetism.potentials-radiation", "phys.special-relativity"],
+      "readings": ["griffiths-em", "jackson-em", "mit-807-ocw"]
+    }
+  ]
+}

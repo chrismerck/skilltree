@@ -1,0 +1,235 @@
+{
+  "id": "cs.programming-languages",
+  "name": "Programming Language Theory",
+  "description": "The formal study of programming languages — operational, denotational, and axiomatic semantics; lambda calculus; type systems and type inference; and language-design principles (Cambridge Semantics of Programming Languages; Pierce TAPL; CMU 15-312).",
+  "sources": [
+    {
+      "slug": "pierce-tapl",
+      "title": "Types and Programming Languages",
+      "authors": "Benjamin C. Pierce",
+      "type": "book",
+      "url": "https://www.cis.upenn.edu/~bcpierce/tapl/"
+    },
+    {
+      "slug": "harper-pfpl",
+      "title": "Practical Foundations for Programming Languages (2nd ed.)",
+      "authors": "Robert Harper",
+      "type": "book",
+      "url": "https://www.cs.cmu.edu/~rwh/pfpl/"
+    },
+    {
+      "slug": "winskel-semantics",
+      "title": "The Formal Semantics of Programming Languages: An Introduction",
+      "authors": "Glynn Winskel",
+      "type": "book",
+      "url": "https://mitpress.mit.edu/9780262731034/the-formal-semantics-of-programming-languages/"
+    },
+    {
+      "slug": "krishnamurthi-plai",
+      "title": "Programming Languages: Application and Interpretation",
+      "authors": "Shriram Krishnamurthi",
+      "type": "book",
+      "url": "https://www.plai.org/"
+    },
+    {
+      "slug": "cambridge-semantics",
+      "title": "Semantics of Programming Languages (Cambridge Computer Science Tripos, Part IB)",
+      "authors": "Neel Krishnaswami, Peter Sewell, Andrew Pitts",
+      "type": "lectures",
+      "url": "https://www.cl.cam.ac.uk/teaching/2021/Semantics/notes.pdf"
+    },
+    {
+      "slug": "pierce-atapl",
+      "title": "Advanced Topics in Types and Programming Languages",
+      "authors": "Benjamin C. Pierce (ed.)",
+      "type": "book",
+      "url": "https://www.cis.upenn.edu/~bcpierce/attapl/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.programming-languages.abstract-syntax-binding",
+      "name": "Abstract Syntax, Binding & Scope",
+      "description": "Distinguish concrete from abstract syntax, represent programs as abstract syntax trees over a defined set of operators, and treat variable binding precisely — free vs. bound occurrences, alpha-equivalence, and capture-avoiding substitution. Reason about scope and renaming as the prerequisite for stating any rule that ranges over program phrases.",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.programming-abstraction.algebraic-types-pattern-matching"
+      ],
+      "readings": [
+        "harper-pfpl",
+        "pierce-tapl",
+        "cambridge-semantics"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.inductive-definitions-rule-induction",
+      "name": "Inductive Definitions & Rule Induction",
+      "description": "Define syntax, judgments, and relations inductively as the least set closed under a collection of inference rules, and prove properties of everything so defined by rule induction (and structural induction over terms). Wield the inductive-definition discipline that underlies every later statement of typing and evaluation rules.",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.programming-languages.abstract-syntax-binding",
+        "cs.discrete-foundations.induction-recursion"
+      ],
+      "readings": [
+        "harper-pfpl",
+        "winskel-semantics",
+        "cambridge-semantics"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.operational-semantics",
+      "name": "Operational Semantics: Small-Step & Big-Step",
+      "description": "Give a structural operational semantics for a small imperative and expression language, defining a transition (small-step) relation and an evaluation (big-step) relation by inference rules, and prove their agreement and basic properties such as determinacy. Specify exactly how a program executes, abstractly, without committing to any implementation.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.programming-languages.inductive-definitions-rule-induction"
+      ],
+      "readings": [
+        "winskel-semantics",
+        "cambridge-semantics",
+        "harper-pfpl"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.lambda-calculus",
+      "name": "The Lambda Calculus",
+      "description": "Encode computation in the untyped lambda calculus — beta-reduction, normal forms, evaluation strategies (call-by-name vs. call-by-value), Church encodings of data, and fixed-point combinators for recursion — and appreciate confluence (Church–Rosser) and Turing-completeness. Use the lambda calculus as the minimal core into which functional languages elaborate.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.programming-languages.operational-semantics"
+      ],
+      "readings": [
+        "pierce-tapl",
+        "harper-pfpl",
+        "cambridge-semantics"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.definitional-interpreters",
+      "name": "Definitional Interpreters & Abstract Machines",
+      "description": "Turn a previously-defined statics and dynamics into a faithful interpreter — a definitional interpreter that implements the operational rules directly — and refactor it into an explicit abstract machine (CEK / environment-machine style) that makes control and environment first-class. Relate substitution-based and environment-based evaluators rather than re-introducing closures and environments from scratch.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.programming-languages.lambda-calculus",
+        "cs.programming-abstraction.metalinguistic-abstraction-interpreters"
+      ],
+      "readings": [
+        "krishnamurthi-plai",
+        "harper-pfpl",
+        "pierce-tapl"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.type-systems-safety",
+      "name": "Type Systems & Type Safety",
+      "description": "Define the statics of a simply-typed language with a typing judgment and typing contexts, and prove type safety as the combination of progress (well-typed terms are not stuck) and preservation (subject reduction) over the operational semantics. Establish that a sound type system rules out a precise class of runtime errors.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.programming-languages.lambda-calculus",
+        "cs.programming-languages.operational-semantics"
+      ],
+      "readings": [
+        "pierce-tapl",
+        "harper-pfpl",
+        "cambridge-semantics"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.data-and-control-types",
+      "name": "Typing State, Exceptions & Recursive Data",
+      "description": "Extend a typed core with the data and imperative features real languages need — products, sums, and recursive types; mutable references and a typed store; and exceptions — and re-prove safety in the presence of effects. Understand how each feature complicates progress and preservation and how the store and effect typing restore soundness.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.programming-languages.type-systems-safety"
+      ],
+      "readings": [
+        "pierce-tapl",
+        "harper-pfpl"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.continuations-control-effects",
+      "name": "Continuations, CPS & Control Operators",
+      "description": "Make control explicit via continuation-passing style (CPS), transform a direct-style program into CPS, and give a semantics to first-class control operators (call/cc, exceptions, generators) in terms of continuations. Use CPS as both a compilation intermediate form and a tool for designing and explaining advanced control and effect features.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.programming-languages.definitional-interpreters",
+        "cs.programming-languages.data-and-control-types"
+      ],
+      "readings": [
+        "krishnamurthi-plai",
+        "harper-pfpl",
+        "pierce-atapl"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.type-inference",
+      "name": "Type Inference & Unification",
+      "description": "Reconstruct types without annotations by generating equality constraints over type variables and solving them with unification, formalizing let-polymorphism via the Hindley–Milner / Damas–Milner algorithm (Algorithm W) and proving it computes principal types. Implement the inference engine at the heart of ML- and Haskell-family languages.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.programming-languages.type-systems-safety"
+      ],
+      "readings": [
+        "pierce-tapl",
+        "harper-pfpl"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.polymorphism-abstraction",
+      "name": "Parametric Polymorphism & Data Abstraction",
+      "description": "Type generic code with universal polymorphism (System F), capture abstract data types with existential types, and reason about representation independence and parametricity (the consequences of the abstraction theorem / 'theorems for free'). Connect the theory of quantified types to generics, modules, and information hiding in real languages.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.programming-languages.type-inference"
+      ],
+      "readings": [
+        "pierce-tapl",
+        "harper-pfpl",
+        "pierce-atapl"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.subtyping-objects",
+      "name": "Subtyping & Object Encodings",
+      "description": "Define a subtype relation with subsumption, derive variance for functions, records, and references, and reason about the metatheory (algorithmic subtyping, joins/meets, bounded quantification). Apply the theory to encode objects and to explain the type discipline of object-oriented languages such as Featherweight Java.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.programming-languages.polymorphism-abstraction"
+      ],
+      "readings": [
+        "pierce-tapl",
+        "pierce-atapl"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.denotational-semantics",
+      "name": "Denotational Semantics & Domain Theory",
+      "description": "Interpret programs as mathematical objects by mapping each phrase to an element of a semantic domain, using complete partial orders, continuous functions, and least fixed points to model recursion and nontermination, and prove the denotational semantics adequate with respect to the operational one. Reason about meaning compositionally and prove program equivalences the operational view obscures.",
+      "level": "expert",
+      "prerequisites": [
+        "cs.programming-languages.type-systems-safety",
+        "cs.programming-languages.lambda-calculus"
+      ],
+      "readings": [
+        "winskel-semantics",
+        "cambridge-semantics"
+      ]
+    },
+    {
+      "id": "cs.programming-languages.axiomatic-semantics-metatheory",
+      "name": "Axiomatic Semantics & Relating the Three Accounts",
+      "description": "Define the Hoare-triple proof system as a third, axiomatic account of meaning, prove its soundness (and, for the assertion language, relative completeness) with respect to the operational semantics, and lay out the relationships among operational, denotational, and axiomatic semantics. Focus on the metatheory of the program logic — why the rules are valid — rather than the practical verification workflow, which is developed in cs.logic.",
+      "level": "expert",
+      "prerequisites": [
+        "cs.programming-languages.operational-semantics",
+        "cs.programming-languages.denotational-semantics",
+        "cs.logic.predicate-logic"
+      ],
+      "readings": [
+        "winskel-semantics",
+        "cambridge-semantics"
+      ]
+    }
+  ]
+}

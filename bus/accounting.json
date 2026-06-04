@@ -1,0 +1,206 @@
+{
+  "id": "bus.accounting",
+  "name": "Accounting",
+  "description": "Financial and managerial accounting: reading and constructing the income statement, balance sheet, and cash-flow statement, plus cost accounting and budgeting for internal decision-making. The language used to record and report a firm's economic activity.",
+  "sources": [
+    {
+      "slug": "libby-financial-accounting",
+      "title": "Financial Accounting (Robert Libby, Patricia Libby, Frank Hodge)",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/financial-accounting-libby-libby.html",
+      "authors": "Robert Libby, Patricia Libby, Frank Hodge"
+    },
+    {
+      "slug": "horngren-managerial",
+      "title": "Cost Accounting: A Managerial Emphasis (Charles T. Horngren, Srikant M. Datar, Madhav V. Rajan)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/cost-accounting-a-managerial-emphasis/P200000005706",
+      "authors": "Charles T. Horngren, Srikant M. Datar, Madhav V. Rajan"
+    },
+    {
+      "slug": "mit-1501-financial-accounting",
+      "title": "15.501 Introduction to Financial and Managerial Accounting (MIT OCW)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/15-501-introduction-to-financial-and-managerial-accounting-spring-2004/",
+      "authors": "MIT Sloan"
+    },
+    {
+      "slug": "wharton-intro-financial-accounting",
+      "title": "Introduction to Financial Accounting (Wharton / Coursera, Brian Bushee)",
+      "type": "course",
+      "url": "https://www.coursera.org/learn/wharton-accounting",
+      "authors": "Brian J. Bushee, The Wharton School"
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.accounting.accounting-framework-equation",
+      "name": "The Accounting Framework & Equation",
+      "description": "Explain the purpose of financial reporting and the roles of GAAP/IFRS and standard-setters, and apply the fundamental accounting equation (Assets = Liabilities + Owners' Equity) and the principle of double entry to classify the elements of a firm's financial position.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": [
+        "libby-financial-accounting",
+        "mit-1501-financial-accounting",
+        "wharton-intro-financial-accounting"
+      ]
+    },
+    {
+      "id": "bus.accounting.recording-transactions-cycle",
+      "name": "Recording Transactions & the Accounting Cycle",
+      "description": "Analyze business transactions using debits and credits, post journal entries to the ledger, and walk the full accounting cycle including adjusting entries, the trial balance, and the closing process to produce a set of unadjusted-to-closed accounts.",
+      "level": "foundational",
+      "prerequisites": [
+        "bus.accounting.accounting-framework-equation"
+      ],
+      "readings": [
+        "libby-financial-accounting",
+        "mit-1501-financial-accounting"
+      ]
+    },
+    {
+      "id": "bus.accounting.accrual-income-statement",
+      "name": "Accrual Accounting & the Income Statement",
+      "description": "Distinguish accrual from cash accounting and apply the revenue-recognition and matching/expense-recognition principles to construct and interpret an income statement, measuring a period's earnings independent of cash timing.",
+      "level": "foundational",
+      "prerequisites": [
+        "bus.accounting.recording-transactions-cycle"
+      ],
+      "readings": [
+        "libby-financial-accounting",
+        "mit-1501-financial-accounting",
+        "wharton-intro-financial-accounting"
+      ]
+    },
+    {
+      "id": "bus.accounting.balance-sheet-construction",
+      "name": "Building & Interpreting the Balance Sheet",
+      "description": "Construct a classified balance sheet, distinguishing current from non-current assets and liabilities and the components of owners' equity, and read a real balance sheet to assess what a firm owns, owes, and the residual claim of its owners at a point in time.",
+      "level": "intermediate",
+      "prerequisites": [
+        "bus.accounting.accrual-income-statement"
+      ],
+      "readings": [
+        "libby-financial-accounting",
+        "wharton-intro-financial-accounting"
+      ]
+    },
+    {
+      "id": "bus.accounting.revenue-receivables-inventory",
+      "name": "Revenue, Receivables & Inventory/COGS",
+      "description": "Apply revenue recognition to sales and receivables (including allowance for doubtful accounts) and account for inventory and cost of goods sold under FIFO, LIFO, and weighted-average, analyzing how method choice affects reported margins and the balance sheet.",
+      "level": "intermediate",
+      "prerequisites": [
+        "bus.accounting.balance-sheet-construction"
+      ],
+      "readings": [
+        "libby-financial-accounting",
+        "mit-1501-financial-accounting"
+      ]
+    },
+    {
+      "id": "bus.accounting.long-term-assets-depreciation",
+      "name": "Long-Term Assets, Depreciation & Amortization",
+      "description": "Capitalize property, plant, and equipment and intangibles, compute depreciation/amortization under straight-line and accelerated methods, and account for impairments and disposals, applying the matching principle to allocate asset cost over its useful life.",
+      "level": "intermediate",
+      "prerequisites": [
+        "bus.accounting.revenue-receivables-inventory"
+      ],
+      "readings": [
+        "libby-financial-accounting",
+        "mit-1501-financial-accounting"
+      ]
+    },
+    {
+      "id": "bus.accounting.liabilities-bonds-equity",
+      "name": "Liabilities, Bonds & Stockholders' Equity",
+      "description": "Account for current and long-term liabilities, the issuance and amortization of bonds payable (premium/discount, effective-interest method), and the equity section, recording stock issuance, dividends, and retained earnings to report how a firm is financed.",
+      "level": "intermediate",
+      "prerequisites": [
+        "bus.accounting.long-term-assets-depreciation",
+        "bus.corporate-finance"
+      ],
+      "readings": [
+        "libby-financial-accounting",
+        "mit-1501-financial-accounting"
+      ]
+    },
+    {
+      "id": "bus.accounting.statement-of-cash-flows",
+      "name": "The Statement of Cash Flows",
+      "description": "Construct a statement of cash flows by the indirect method, classifying flows into operating, investing, and financing activities and reconciling net income to cash from operations, to reveal a firm's liquidity and cash-generating ability behind its accrual earnings.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.accounting.liabilities-bonds-equity"
+      ],
+      "readings": [
+        "libby-financial-accounting",
+        "mit-1501-financial-accounting",
+        "wharton-intro-financial-accounting"
+      ]
+    },
+    {
+      "id": "bus.accounting.financial-statement-analysis",
+      "name": "Financial Statement & Ratio Analysis",
+      "description": "Analyze a complete set of financial statements using ratio analysis (liquidity, solvency, profitability, efficiency) and the DuPont decomposition of return on equity, and read disclosures and a 10-K to evaluate a firm's performance and financial health.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.accounting.statement-of-cash-flows"
+      ],
+      "readings": [
+        "libby-financial-accounting",
+        "wharton-intro-financial-accounting"
+      ]
+    },
+    {
+      "id": "bus.accounting.cost-terms-behavior",
+      "name": "Cost Terms, Behavior & CVP Analysis",
+      "description": "Classify costs (direct/indirect, fixed/variable, product/period) and estimate cost behavior, then apply cost-volume-profit analysis to compute contribution margin, break-even, and target profit for short-run operating decisions.",
+      "level": "intermediate",
+      "prerequisites": [
+        "bus.accounting.accrual-income-statement"
+      ],
+      "readings": [
+        "horngren-managerial",
+        "mit-1501-financial-accounting"
+      ]
+    },
+    {
+      "id": "bus.accounting.costing-systems-abc",
+      "name": "Costing Systems & Activity-Based Costing",
+      "description": "Assign costs to products and services using job-order and process costing, allocate overhead via predetermined rates, and apply activity-based costing to trace indirect costs to cost objects for more accurate product and customer profitability.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.accounting.cost-terms-behavior"
+      ],
+      "readings": [
+        "horngren-managerial"
+      ]
+    },
+    {
+      "id": "bus.accounting.budgeting-variance-analysis",
+      "name": "Budgeting & Variance Analysis",
+      "description": "Build a master budget and flexible budgets with responsibility accounting, and compute and interpret direct-cost and overhead variances to control operations and evaluate managerial performance against plan.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.accounting.costing-systems-abc"
+      ],
+      "readings": [
+        "horngren-managerial"
+      ]
+    },
+    {
+      "id": "bus.accounting.relevant-costs-decision-making",
+      "name": "Relevant Costs & Managerial Decision-Making",
+      "description": "Identify relevant costs and revenues (incremental, opportunity, sunk) for short-run choices such as make-or-buy, special orders, product-line drops, and constrained-resource allocation, and apply cost information to pricing decisions.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.accounting.budgeting-variance-analysis"
+      ],
+      "readings": [
+        "horngren-managerial",
+        "mit-1501-financial-accounting"
+      ]
+    }
+  ]
+}

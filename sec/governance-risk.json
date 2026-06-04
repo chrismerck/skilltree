@@ -1,0 +1,218 @@
+{
+  "id": "sec.governance-risk",
+  "name": "Governance, Risk & Compliance",
+  "description": "Managing security as a program: risk assessment, security frameworks and controls (NIST CSF, ISO 27001), compliance regimes, privacy and data protection, secure SDLC, and security policy. The organizational and managerial layer that prioritizes and audits defenses.",
+  "sources": [
+    {
+      "slug": "nist-csf",
+      "title": "NIST Cybersecurity Framework (CSF) 2.0",
+      "type": "docs",
+      "url": "https://www.nist.gov/cyberframework",
+      "authors": "NIST"
+    },
+    {
+      "slug": "nist-800-53",
+      "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "authors": "NIST"
+    },
+    {
+      "slug": "iso-27001",
+      "title": "ISO/IEC 27001 Information Security Management Systems",
+      "type": "docs",
+      "url": "https://www.iso.org/standard/27001",
+      "authors": "ISO/IEC"
+    },
+    {
+      "slug": "nist-800-37",
+      "title": "NIST SP 800-37 Rev. 2: Risk Management Framework for Information Systems and Organizations",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+      "authors": "NIST"
+    },
+    {
+      "slug": "nist-800-30",
+      "title": "NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+      "authors": "NIST"
+    },
+    {
+      "slug": "nist-800-39",
+      "title": "NIST SP 800-39: Managing Information Security Risk — Organization, Mission, and Information System View",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/39/final",
+      "authors": "NIST"
+    },
+    {
+      "slug": "iso-27002",
+      "title": "ISO/IEC 27002 Information Security Controls",
+      "type": "docs",
+      "url": "https://www.iso.org/standard/75652.html",
+      "authors": "ISO/IEC"
+    },
+    {
+      "slug": "iso-27005",
+      "title": "ISO/IEC 27005 Guidance on Managing Information Security Risks",
+      "type": "docs",
+      "url": "https://www.iso.org/standard/80585.html",
+      "authors": "ISO/IEC"
+    },
+    {
+      "slug": "nist-privacy-framework",
+      "title": "NIST Privacy Framework v1.0: A Tool for Improving Privacy through Enterprise Risk Management",
+      "type": "docs",
+      "url": "https://www.nist.gov/privacy-framework",
+      "authors": "NIST"
+    },
+    {
+      "slug": "nist-800-218-ssdf",
+      "title": "NIST SP 800-218: Secure Software Development Framework (SSDF) v1.1",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "authors": "NIST"
+    },
+    {
+      "slug": "nist-800-161-c-scrm",
+      "title": "NIST SP 800-161 Rev. 1: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/final",
+      "authors": "NIST"
+    },
+    {
+      "slug": "nist-800-115",
+      "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+      "authors": "NIST"
+    },
+    {
+      "slug": "anderson-sec-eng",
+      "title": "Security Engineering: A Guide to Building Dependable Distributed Systems (3rd ed.)",
+      "type": "book",
+      "url": "https://www.cl.cam.ac.uk/~rja14/book.html",
+      "authors": "Ross Anderson"
+    },
+    {
+      "slug": "gdpr-text",
+      "title": "Regulation (EU) 2016/679 (General Data Protection Regulation), Official Text",
+      "type": "docs",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "authors": "European Parliament and Council"
+    },
+    {
+      "slug": "nist-800-50",
+      "title": "NIST SP 800-50 Rev. 1: Building a Cybersecurity and Privacy Learning Program",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/50/r1/final",
+      "authors": "NIST"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.governance-risk.security-governance-program",
+      "name": "Security Governance, Program and Policy",
+      "description": "Distinguish governance (direction, accountability, and oversight set by leadership) from day-to-day security management, place security as a managed program aligned to business objectives and the board, and author the supporting hierarchy of policies, standards, procedures, and guidelines. Lets the learner articulate why a security program exists, who owns risk decisions, and how the GOVERN function and enforceable policy documentation frame every other activity.",
+      "level": "foundational",
+      "prerequisites": ["sec.foundations"],
+      "readings": ["nist-csf", "anderson-sec-eng"]
+    },
+    {
+      "id": "sec.governance-risk.isms-iso-27001",
+      "name": "Information Security Management Systems (ISO 27001)",
+      "description": "Build and run an Information Security Management System using ISO/IEC 27001 — defining scope and context, leadership commitment, the Plan-Do-Check-Act cycle, the Statement of Applicability, and continual improvement. Equips the learner to stand up an auditable, certifiable management system rather than a loose collection of controls.",
+      "level": "foundational",
+      "prerequisites": ["sec.governance-risk.security-governance-program"],
+      "readings": ["iso-27001", "iso-27002"]
+    },
+    {
+      "id": "sec.governance-risk.frameworks-csf",
+      "name": "Security Frameworks and the NIST CSF",
+      "description": "Navigate the framework landscape and apply NIST CSF 2.0 — its six Functions (Govern, Identify, Protect, Detect, Respond, Recover), Categories, Subcategories, Profiles, and Implementation Tiers — to organize a security program. Gives the learner a common vocabulary for describing current and target security posture and for comparing frameworks.",
+      "level": "foundational",
+      "prerequisites": ["sec.governance-risk.security-governance-program"],
+      "readings": ["nist-csf"]
+    },
+    {
+      "id": "sec.governance-risk.asset-management-bia",
+      "name": "Asset Inventory and Business Impact Analysis",
+      "description": "Maintain an inventory of information assets, systems, and data flows, then categorize systems by the impact of a confidentiality, integrity, or availability loss to drive a business impact analysis, including the recovery-time and recovery-point objectives that seed business continuity and disaster-recovery planning. Provides the asset and impact baseline that all risk assessment and control selection depend on; deeper continuity and resilience engineering is treated where systems and operations are built.",
+      "level": "intermediate",
+      "prerequisites": ["sec.governance-risk.frameworks-csf"],
+      "readings": ["nist-800-37", "nist-csf"]
+    },
+    {
+      "id": "sec.governance-risk.controls-frameworks",
+      "name": "Security Control Frameworks and Selection",
+      "description": "Select, tailor, and document a baseline of administrative, technical, and physical controls using NIST SP 800-53 control families and the ISO 27002 control set, and map controls across frameworks. Lets the learner translate risk and compliance requirements into a concrete, traceable set of controls and a control baseline.",
+      "level": "intermediate",
+      "prerequisites": ["sec.governance-risk.isms-iso-27001", "sec.governance-risk.frameworks-csf"],
+      "readings": ["nist-800-53", "iso-27002"]
+    },
+    {
+      "id": "sec.governance-risk.awareness-personnel-security",
+      "name": "Security Awareness, Training and Personnel Security",
+      "description": "Stand up the human side of the security program — a tiered awareness, training, and education program (NIST SP 800-50 Rev. 1) with role-based training, phishing simulations, and audit artifacts — together with the personnel-security controls of ISO 27002 Clause 6: screening, terms of employment, onboarding and offboarding, disciplinary process, and insider-risk management. Lets the learner reduce human risk by making the workforce a measurable, governed control rather than an unmanaged weak point.",
+      "level": "intermediate",
+      "prerequisites": ["sec.governance-risk.controls-frameworks"],
+      "readings": ["nist-800-50", "iso-27002"]
+    },
+    {
+      "id": "sec.governance-risk.risk-assessment",
+      "name": "Risk Assessment Methodology",
+      "description": "Frame information security risk across the organization, business-process, and system tiers (NIST SP 800-39), then conduct a structured risk assessment — identifying threat sources and events, vulnerabilities, likelihood, and impact — and rank risk using qualitative and quantitative methods per NIST SP 800-30 and ISO 27005. Builds on threat modeling to produce a prioritized, defensible risk register that drives control investment.",
+      "level": "intermediate",
+      "prerequisites": ["sec.governance-risk.asset-management-bia", "sec.foundations"],
+      "readings": ["nist-800-30", "iso-27005", "nist-800-39"]
+    },
+    {
+      "id": "sec.governance-risk.risk-treatment",
+      "name": "Risk Treatment and Acceptance",
+      "description": "Choose and document risk responses — mitigate, transfer (including insurance and contracts), avoid, or accept — set residual risk targets, and obtain risk acceptance from accountable owners. Equips the learner to close the loop from assessed risk to formal, signed-off treatment decisions and a tracked risk register.",
+      "level": "intermediate",
+      "prerequisites": ["sec.governance-risk.risk-assessment", "sec.governance-risk.controls-frameworks"],
+      "readings": ["iso-27005", "nist-800-39"]
+    },
+    {
+      "id": "sec.governance-risk.rmf-lifecycle",
+      "name": "Risk Management Framework Lifecycle (NIST RMF)",
+      "description": "Execute the NIST Risk Management Framework end to end — Prepare, Categorize, Select, Implement, Assess, Authorize, and Monitor — to bring a system through authorization to operate (ATO) and into continuous monitoring. Lets the learner run the full system-authorization lifecycle that ties categorization, controls, and risk acceptance together.",
+      "level": "advanced",
+      "prerequisites": ["sec.governance-risk.risk-treatment", "sec.governance-risk.asset-management-bia"],
+      "readings": ["nist-800-37", "nist-800-53"]
+    },
+    {
+      "id": "sec.governance-risk.compliance-regimes",
+      "name": "Compliance Regimes and Crosswalks",
+      "description": "Interpret and operate against major compliance regimes — SOC 2, PCI DSS, HIPAA, and ISO 27001 certification — and build crosswalks that map a single control set to multiple regimes to avoid duplicated effort. Enables the learner to scope an audit, gather evidence, and demonstrate compliance across overlapping obligations efficiently.",
+      "level": "advanced",
+      "prerequisites": ["sec.governance-risk.controls-frameworks", "sec.governance-risk.isms-iso-27001"],
+      "readings": ["nist-csf", "iso-27001"]
+    },
+    {
+      "id": "sec.governance-risk.privacy-data-protection",
+      "name": "Privacy and Data Protection",
+      "description": "Apply privacy risk management and data protection law — the NIST Privacy Framework, GDPR principles (lawful basis, data minimization, subject rights, DPIAs, breach notification), and data classification and retention. Lets the learner manage personal-data risk and meet privacy obligations alongside security controls.",
+      "level": "advanced",
+      "prerequisites": ["sec.governance-risk.compliance-regimes", "sec.governance-risk.risk-assessment"],
+      "readings": ["nist-privacy-framework", "gdpr-text"]
+    },
+    {
+      "id": "sec.governance-risk.secure-sdlc",
+      "name": "Secure SDLC, Supply-Chain and Third-Party Governance",
+      "description": "Govern security across the software development lifecycle using the NIST Secure Software Development Framework (SSDF), manage cybersecurity supply-chain risk (C-SCRM) including open-source dependencies and SBOMs, and govern third-party vendors and cloud providers through due diligence, contracts, and shared-responsibility models. Embeds security requirements into how software is built and extends governance beyond the organization's own perimeter.",
+      "level": "advanced",
+      "prerequisites": ["sec.governance-risk.controls-frameworks", "sec.governance-risk.risk-treatment"],
+      "readings": ["nist-800-218-ssdf", "nist-800-161-c-scrm"]
+    },
+    {
+      "id": "sec.governance-risk.audit-metrics-monitoring",
+      "name": "Audit, Metrics and Continuous Monitoring",
+      "description": "Plan and run control assessments and audits, collect evidence, design security metrics and KRIs, and operate continuous monitoring to measure control effectiveness and report risk to leadership over time. Closes the GRC loop by validating that controls work and feeding results back into governance and improvement.",
+      "level": "expert",
+      "prerequisites": ["sec.governance-risk.rmf-lifecycle", "sec.governance-risk.compliance-regimes"],
+      "readings": ["nist-800-115", "nist-800-53"]
+    }
+  ]
+}

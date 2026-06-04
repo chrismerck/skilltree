@@ -1,0 +1,132 @@
+{
+  "id": "math.number-theory",
+  "name": "Number Theory",
+  "description": "The study of the integers: divisibility, congruences, prime distribution, quadratic reciprocity, and elementary, algebraic, and analytic number theory. Foundational to modern cryptography and a historic driver of pure mathematics.",
+  "sources": [
+    {
+      "slug": "hardy-wright",
+      "title": "An Introduction to the Theory of Numbers",
+      "authors": "G. H. Hardy, E. M. Wright",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/an-introduction-to-the-theory-of-numbers-9780199219865"
+    },
+    {
+      "slug": "ireland-rosen",
+      "title": "A Classical Introduction to Modern Number Theory",
+      "authors": "Kenneth Ireland, Michael Rosen",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-2103-4"
+    },
+    {
+      "slug": "niven-zuckerman",
+      "title": "An Introduction to the Theory of Numbers",
+      "authors": "Niven, Zuckerman, Montgomery",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/An+Introduction+to+the+Theory+of+Numbers%2C+5th+Edition-p-9780471625469"
+    },
+    {
+      "slug": "mit-18781-ocw",
+      "title": "MIT 18.781 Theory of Numbers (OCW)",
+      "authors": "MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/"
+    },
+    {
+      "slug": "apostol-ant",
+      "title": "Introduction to Analytic Number Theory",
+      "authors": "Tom M. Apostol",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-1-4757-5579-4"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.number-theory.divisibility-euclidean",
+      "name": "Divisibility, GCD & the Euclidean Algorithm",
+      "description": "Reason about divisibility and primes in the integers, compute greatest common divisors via the Euclidean algorithm, and solve linear Diophantine equations using Bezout's identity and the extended Euclidean algorithm.",
+      "level": "foundational",
+      "prerequisites": ["math.foundations-proof"],
+      "readings": ["niven-zuckerman", "hardy-wright", "mit-18781-ocw"]
+    },
+    {
+      "id": "math.number-theory.fundamental-theorem-arithmetic",
+      "name": "Unique Factorization & the Fundamental Theorem of Arithmetic",
+      "description": "Prove and apply the fundamental theorem of arithmetic, work with prime factorizations to compute GCDs and LCMs, and understand unique factorization as a structural property that can fail in other rings.",
+      "level": "foundational",
+      "prerequisites": ["math.number-theory.divisibility-euclidean"],
+      "readings": ["niven-zuckerman", "hardy-wright", "ireland-rosen"]
+    },
+    {
+      "id": "math.number-theory.congruences-modular-arithmetic",
+      "name": "Congruences & Modular Arithmetic",
+      "description": "Manipulate congruences and residue classes, solve linear congruences, apply the Chinese Remainder Theorem to systems of congruences, and use Hensel's lemma to lift solutions to prime-power moduli.",
+      "level": "foundational",
+      "prerequisites": ["math.number-theory.fundamental-theorem-arithmetic"],
+      "readings": ["niven-zuckerman", "ireland-rosen", "mit-18781-ocw"]
+    },
+    {
+      "id": "math.number-theory.fermat-euler-wilson",
+      "name": "Fermat, Euler & Wilson Theorems",
+      "description": "Apply Fermat's little theorem, Euler's theorem, and Wilson's theorem; compute with the Euler totient function; and use these results in primality testing and as the arithmetic foundation of public-key cryptography.",
+      "level": "intermediate",
+      "prerequisites": ["math.number-theory.congruences-modular-arithmetic"],
+      "readings": ["niven-zuckerman", "hardy-wright", "mit-18781-ocw"]
+    },
+    {
+      "id": "math.number-theory.primitive-roots-index",
+      "name": "Primitive Roots, Order & Index Calculus",
+      "description": "Determine the multiplicative order of elements modulo n, characterize which moduli possess primitive roots (the cyclic structure of the unit group), and use discrete logarithms (index calculus) to solve power and exponential congruences.",
+      "level": "intermediate",
+      "prerequisites": ["math.number-theory.fermat-euler-wilson"],
+      "readings": ["ireland-rosen", "niven-zuckerman", "mit-18781-ocw"]
+    },
+    {
+      "id": "math.number-theory.quadratic-reciprocity",
+      "name": "Quadratic Residues & Quadratic Reciprocity",
+      "description": "Decide solvability of quadratic congruences using the Legendre and Jacobi symbols, and apply the law of quadratic reciprocity together with its supplements to evaluate these symbols efficiently.",
+      "level": "intermediate",
+      "prerequisites": ["math.number-theory.primitive-roots-index"],
+      "readings": ["niven-zuckerman", "ireland-rosen", "hardy-wright"]
+    },
+    {
+      "id": "math.number-theory.arithmetic-functions",
+      "name": "Arithmetic Functions & Mobius Inversion",
+      "description": "Work with multiplicative arithmetic functions (totient, divisor-count, divisor-sum, Mobius), exploit Dirichlet convolution, and apply the Mobius inversion formula to relate summatory and pointwise identities.",
+      "level": "intermediate",
+      "prerequisites": ["math.number-theory.fermat-euler-wilson"],
+      "readings": ["apostol-ant", "hardy-wright", "niven-zuckerman"]
+    },
+    {
+      "id": "math.number-theory.continued-fractions-pell",
+      "name": "Continued Fractions & Pell's Equation",
+      "description": "Compute simple continued-fraction expansions, use convergents as best rational approximations to irrationals, and solve Pell's equation via periodic continued fractions of quadratic irrationalities.",
+      "level": "advanced",
+      "prerequisites": ["math.number-theory.fundamental-theorem-arithmetic"],
+      "readings": ["niven-zuckerman", "hardy-wright", "mit-18781-ocw"]
+    },
+    {
+      "id": "math.number-theory.diophantine-equations",
+      "name": "Diophantine Equations & Sums of Squares",
+      "description": "Solve classical Diophantine equations including Pythagorean triples and representations as sums of two and four squares, and apply the method of infinite descent and rational points on conics.",
+      "level": "advanced",
+      "prerequisites": ["math.number-theory.quadratic-reciprocity", "math.number-theory.continued-fractions-pell"],
+      "readings": ["niven-zuckerman", "hardy-wright", "mit-18781-ocw"]
+    },
+    {
+      "id": "math.number-theory.algebraic-number-theory",
+      "name": "Algebraic Number Theory & Gaussian Integers",
+      "description": "Work in rings of algebraic integers such as the Gaussian integers and quadratic and cyclotomic fields, reason about ideals and unique factorization of ideals, and use higher reciprocity laws and Gauss/Jacobi sums.",
+      "level": "advanced",
+      "prerequisites": ["math.number-theory.quadratic-reciprocity", "math.abstract-algebra"],
+      "readings": ["ireland-rosen", "hardy-wright"]
+    },
+    {
+      "id": "math.number-theory.analytic-prime-distribution",
+      "name": "Analytic Number Theory & Prime Distribution",
+      "description": "Analyze the distribution of primes via the Riemann zeta function and Dirichlet L-functions, understand Dirichlet's theorem on primes in arithmetic progressions, and grasp the statement and analytic ideas behind the prime number theorem.",
+      "level": "expert",
+      "prerequisites": ["math.number-theory.arithmetic-functions", "math.real-complex-analysis"],
+      "readings": ["apostol-ant", "ireland-rosen", "hardy-wright"]
+    }
+  ]
+}

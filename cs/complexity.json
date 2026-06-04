@@ -1,0 +1,210 @@
+{
+  "id": "cs.complexity",
+  "name": "Computational Complexity",
+  "description": "Classifying problems by the resources they require — time and space complexity classes, P vs. NP, NP-completeness and reductions, hardness, and the limits of efficient computation (Sipser Part III; Arora–Barak; CMU 15-455).",
+  "sources": [
+    {
+      "slug": "garey-johnson",
+      "title": "Computers and Intractability: A Guide to the Theory of NP-Completeness",
+      "type": "book",
+      "authors": "Michael R. Garey, David S. Johnson",
+      "url": "https://www.worldcat.org/title/computers-and-intractability-a-guide-to-the-theory-of-np-completeness/oclc/4195125"
+    },
+    {
+      "slug": "arora-barak",
+      "title": "Computational Complexity: A Modern Approach",
+      "type": "book",
+      "authors": "Sanjeev Arora, Boaz Barak",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf"
+    },
+    {
+      "slug": "sipser-complexity",
+      "title": "Introduction to the Theory of Computation (3rd ed.), Part III: Complexity Theory",
+      "type": "book",
+      "authors": "Michael Sipser",
+      "url": "https://math.mit.edu/~sipser/book.html"
+    },
+    {
+      "slug": "odonnell-15455",
+      "title": "15-455 Undergraduate Complexity Theory (lecture notes and schedule)",
+      "type": "lectures",
+      "authors": "Ryan O'Donnell (Carnegie Mellon University)",
+      "url": "https://www.cs.cmu.edu/~odonnell/15455-s17/"
+    },
+    {
+      "slug": "goldreich-cc",
+      "title": "Computational Complexity: A Conceptual Perspective",
+      "type": "book",
+      "authors": "Oded Goldreich",
+      "url": "https://www.wisdom.weizmann.ac.il/~oded/cc-book.html"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.complexity.computational-model-resources",
+      "name": "The Computational Model & Resource Measures",
+      "description": "Define time and space as resources consumed by a multi-tape Turing machine, and justify why the choice of reasonable model (and polynomial-time robustness) does not affect the major complexity classes. The learner can formalize what it means to measure the cost of a computation.",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.theory-of-computation"
+      ],
+      "readings": [
+        "sipser-complexity",
+        "arora-barak"
+      ]
+    },
+    {
+      "id": "cs.complexity.time-complexity-class-p",
+      "name": "Time Complexity & the Class P",
+      "description": "Measure worst-case running time as a function of input length, define the class P of polynomially decidable problems, and place concrete problems (e.g., PATH, RELPRIME, context-free recognition) inside P. The learner can argue rigorously that a problem is efficiently solvable.",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.complexity.computational-model-resources"
+      ],
+      "readings": [
+        "sipser-complexity",
+        "arora-barak"
+      ]
+    },
+    {
+      "id": "cs.complexity.np-verifiers-nondeterminism",
+      "name": "NP, Verifiers & Nondeterminism",
+      "description": "Define NP via polynomial-time verifiers and equivalently via nondeterministic Turing machines, and recognize problems (SAT, CLIQUE, HAMPATH, SUBSET-SUM) whose solutions are easy to check but apparently hard to find. The learner can frame the P vs. NP question precisely.",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.complexity.time-complexity-class-p"
+      ],
+      "readings": [
+        "sipser-complexity",
+        "arora-barak"
+      ]
+    },
+    {
+      "id": "cs.complexity.reductions-np-completeness",
+      "name": "Polynomial-Time Reductions & NP-Completeness",
+      "description": "Use polynomial-time many-one reductions to transfer hardness between problems, and prove the Cook–Levin theorem establishing SAT (and 3SAT) as NP-complete. The learner can state and apply the formal definition of NP-completeness and its consequences for P vs. NP.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.complexity.np-verifiers-nondeterminism"
+      ],
+      "readings": [
+        "sipser-complexity",
+        "arora-barak",
+        "garey-johnson"
+      ]
+    },
+    {
+      "id": "cs.complexity.np-complete-problem-catalog",
+      "name": "Proving NP-Completeness: The Reduction Toolkit",
+      "description": "Construct reductions among the canonical NP-complete problems — 3SAT, VERTEX-COVER, CLIQUE, INDEPENDENT-SET, HAMILTONIAN-CYCLE, 3-COLORING, SUBSET-SUM — to certify new problems as intractable. The learner can independently prove a problem NP-complete and consult the standard catalog of known hard problems.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.complexity.reductions-np-completeness"
+      ],
+      "readings": [
+        "garey-johnson",
+        "sipser-complexity"
+      ]
+    },
+    {
+      "id": "cs.complexity.space-complexity-savitch-nl",
+      "name": "Space Complexity: PSPACE, L, NL, Savitch & Immerman–Szelepcsényi",
+      "description": "Measure memory usage to define PSPACE, L, and NL; prove Savitch's theorem and PSPACE = NPSPACE; use log-space reductions for PSPACE-, NL-, and P-completeness (TQBF, PATH, CIRCUIT-VALUE); and prove the Immerman–Szelepcsényi theorem (NL = coNL). The learner can classify problems by space and reason about the fine structure of space classes.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.complexity.np-verifiers-nondeterminism"
+      ],
+      "readings": [
+        "sipser-complexity",
+        "arora-barak",
+        "odonnell-15455"
+      ]
+    },
+    {
+      "id": "cs.complexity.diagonalization-hierarchy-theorems",
+      "name": "Diagonalization & the Hierarchy Theorems",
+      "description": "Apply diagonalization to prove the time and space hierarchy theorems (more resource yields strictly more computational power) and understand its limits via the Baker–Gill–Solovay relativization barrier. The learner can prove unconditional separations between resource-bounded classes.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.complexity.time-complexity-class-p",
+        "cs.complexity.space-complexity-savitch-nl"
+      ],
+      "readings": [
+        "arora-barak",
+        "sipser-complexity"
+      ]
+    },
+    {
+      "id": "cs.complexity.polynomial-hierarchy-alternation",
+      "name": "coNP, the Polynomial Hierarchy & Alternation",
+      "description": "Define coNP (= Π₁ᵖ) and the full polynomial hierarchy via alternating quantifiers, oracle (relativized) Turing machines, and alternating Turing machines; relate hierarchy collapse to P = NP or NP = coNP; and survey the structure of NP through Ladner's and Mahaney's theorems. The learner can place quantified problems at their proper level of the hierarchy and reason about oracle separations and NP-intermediate problems.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.complexity.reductions-np-completeness",
+        "cs.complexity.space-complexity-savitch-nl"
+      ],
+      "readings": [
+        "arora-barak",
+        "odonnell-15455",
+        "sipser-complexity"
+      ]
+    },
+    {
+      "id": "cs.complexity.randomized-complexity",
+      "name": "Randomized Complexity: RP, coRP, ZPP & BPP",
+      "description": "Define probabilistic complexity classes (RP, coRP, ZPP, BPP), apply amplification to drive down error, and locate BPP relative to P, NP, P/poly, and the polynomial hierarchy (BPP ⊆ Σ₂ ∩ Π₂). The learner can analyze randomized algorithms as a resource-bounded complexity class and motivate derandomization.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.complexity.polynomial-hierarchy-alternation",
+        "cs.discrete-foundations"
+      ],
+      "readings": [
+        "arora-barak",
+        "odonnell-15455",
+        "sipser-complexity"
+      ]
+    },
+    {
+      "id": "cs.complexity.circuit-complexity-lower-bounds",
+      "name": "Circuit Complexity & Lower Bounds",
+      "description": "Use Boolean circuits and the nonuniform class P/poly as a model for lower bounds, prove results such as the Karp–Lipton theorem and parity's hardness for AC⁰, and explain why circuit lower bounds are a leading approach to (and obstacle for) separating P from NP. The learner can reason about nonuniform computation and natural-proofs barriers.",
+      "level": "expert",
+      "prerequisites": [
+        "cs.complexity.polynomial-hierarchy-alternation",
+        "cs.complexity.diagonalization-hierarchy-theorems"
+      ],
+      "readings": [
+        "arora-barak",
+        "goldreich-cc"
+      ]
+    },
+    {
+      "id": "cs.complexity.interactive-proofs-pcp-hardness-approximation",
+      "name": "Interactive Proofs, PCP & Hardness of Approximation",
+      "description": "Define interactive proof systems (IP = PSPACE), state the PCP theorem characterizing NP by locally checkable proofs, and use it to derive inapproximability results for optimization problems like MAX-3SAT. The learner can explain why many NP-hard problems are also hard to approximate.",
+      "level": "expert",
+      "prerequisites": [
+        "cs.complexity.np-complete-problem-catalog",
+        "cs.complexity.randomized-complexity"
+      ],
+      "readings": [
+        "arora-barak",
+        "goldreich-cc"
+      ]
+    },
+    {
+      "id": "cs.complexity.fine-grained-complexity",
+      "name": "Fine-Grained Complexity & Hardness Within P",
+      "description": "Use conditional hardness hypotheses (SETH, 3SUM, all-pairs shortest paths) and fine-grained reductions to prove tight lower bounds for polynomial-time problems such as edit distance and orthogonal vectors. The learner can argue that a specific polynomial running time is likely optimal, not merely that a problem is in P.",
+      "level": "expert",
+      "prerequisites": [
+        "cs.complexity.np-complete-problem-catalog",
+        "cs.complexity.diagonalization-hierarchy-theorems"
+      ],
+      "readings": [
+        "odonnell-15455",
+        "arora-barak"
+      ]
+    }
+  ]
+}

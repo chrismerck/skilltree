@@ -1,0 +1,182 @@
+{
+  "id": "aai.ai-driven-engineering",
+  "name": "AI-Driven Software Engineering",
+  "description": "Using AI coding assistants and agentic coding tools (Claude Code, Codex, Copilot) to plan, write, review, and refactor software — including agent configuration, prompting for code, and integrating AI into the development lifecycle while understanding its limits.",
+  "sources": [
+    {
+      "slug": "cmu-coding-ai",
+      "title": "15-113: Effective Coding with AI",
+      "type": "course",
+      "url": "https://www.cs.cmu.edu/~113/",
+      "authors": "Carnegie Mellon University (Kosbie et al.)"
+    },
+    {
+      "slug": "claude-code-docs",
+      "title": "Claude Code Documentation",
+      "type": "docs",
+      "url": "https://code.claude.com/docs/en/overview",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "swe-bench",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "authors": "Jimenez et al. (Princeton)"
+    },
+    {
+      "slug": "cc-best-practices",
+      "title": "Claude Code: Best Practices & Common Workflows",
+      "type": "docs",
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "cc-memory",
+      "title": "Claude Code: Memory & CLAUDE.md",
+      "type": "docs",
+      "url": "https://code.claude.com/docs/en/memory",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "cc-subagents",
+      "title": "Claude Code: Subagents & Agent Teams",
+      "type": "docs",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "cc-sdk",
+      "title": "Claude Code: Headless Mode, CLI & Agent SDK",
+      "type": "docs",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "dlai-genai-swe",
+      "title": "Generative AI for Software Development (Specialization)",
+      "type": "course",
+      "url": "https://www.deeplearning.ai/courses/generative-ai-for-software-development/",
+      "authors": "DeepLearning.AI"
+    },
+    {
+      "slug": "github-spec-kit",
+      "title": "Spec Kit & Spec-Driven Development with AI",
+      "type": "docs",
+      "url": "https://github.github.com/spec-kit/",
+      "authors": "GitHub"
+    },
+    {
+      "slug": "copilot-docs",
+      "title": "GitHub Copilot Documentation",
+      "type": "docs",
+      "url": "https://docs.github.com/en/copilot",
+      "authors": "GitHub"
+    },
+    {
+      "slug": "sok-hallucinations",
+      "title": "SoK: Exploring Hallucinations and Security Risks in AI-Assisted Software Development",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2502.18468",
+      "authors": "Various"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.ai-driven-engineering.assistant-landscape",
+      "name": "The AI Coding Assistant Landscape",
+      "description": "Distinguish the major classes of AI coding tools — inline completion (Copilot), chat/ask assistants, IDE-integrated edit modes, and terminal/agentic coders (Claude Code, Codex) — and choose the right tool and interaction mode for a given task. Understand how each fits into an existing development workflow.",
+      "level": "foundational",
+      "prerequisites": ["aai.foundations"],
+      "readings": ["cmu-coding-ai", "claude-code-docs", "copilot-docs"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.prompting-for-code",
+      "name": "Prompting for Code Generation",
+      "description": "Write precise coding prompts that specify intent, constraints, interfaces, and examples, and apply structured strategies (naive vs. plan-adjust-execute vs. detailed prompting) to get correct, idiomatic code. Iterate on suggestions rather than copy-pasting blindly.",
+      "level": "foundational",
+      "prerequisites": ["aai.ai-driven-engineering.assistant-landscape", "aai.prompting"],
+      "readings": ["cmu-coding-ai", "dlai-genai-swe"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.verifying-ai-code",
+      "name": "Verifying & Critiquing AI-Generated Code",
+      "description": "Critically evaluate model output for correctness, security, performance, and maintainability before accepting it, and recognize characteristic failure modes — hallucinated APIs and non-existent packages, subtle logic errors, and insecure defaults. Treat the model as a fast but fallible collaborator.",
+      "level": "foundational",
+      "prerequisites": ["aai.ai-driven-engineering.prompting-for-code"],
+      "readings": ["cmu-coding-ai", "sok-hallucinations"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.agentic-coding-tools",
+      "name": "Working with Agentic Coding Tools",
+      "description": "Drive a terminal/IDE agentic coder (Claude Code, Codex, Copilot agent mode) that reads a whole codebase, edits across files, runs commands and tests, and iterates on failures. Understand the Explore → Plan → Implement → Commit loop and when to let the agent run versus intervene.",
+      "level": "intermediate",
+      "prerequisites": ["aai.ai-driven-engineering.verifying-ai-code", "aai.agentic-systems"],
+      "readings": ["claude-code-docs", "cc-best-practices"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.plan-mode-supervised-autonomy",
+      "name": "Plan Mode & Supervised Autonomy",
+      "description": "Use plan-first workflows to review an agent's proposed approach before any code is written, and calibrate how much autonomy to grant based on blast radius and reversibility. Keep the developer firmly in the loop for production-critical changes.",
+      "level": "intermediate",
+      "prerequisites": ["aai.ai-driven-engineering.agentic-coding-tools"],
+      "readings": ["cc-best-practices", "claude-code-docs"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.context-engineering-claude-md",
+      "name": "Project Context Engineering (CLAUDE.md & Memory)",
+      "description": "Configure persistent project context — CLAUDE.md / instruction files, coding standards, architecture notes, build commands, and review checklists — so the agent produces consistent, codebase-appropriate output across sessions. Curate memory and avoid context bloat.",
+      "level": "intermediate",
+      "prerequisites": ["aai.ai-driven-engineering.agentic-coding-tools"],
+      "readings": ["cc-memory", "cc-best-practices"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.spec-driven-development",
+      "name": "Spec-Driven Development",
+      "description": "Apply the Spec → Plan → Tasks → Implement methodology, producing structured specification and plan artifacts that give the coding agent unambiguous context and turn ad-hoc 'vibe coding' into reviewable, decomposed work. Use spec layers to encode non-negotiable requirements up front.",
+      "level": "intermediate",
+      "prerequisites": ["aai.ai-driven-engineering.plan-mode-supervised-autonomy", "aai.ai-driven-engineering.context-engineering-claude-md"],
+      "readings": ["github-spec-kit", "dlai-genai-swe"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.ai-debugging-testing",
+      "name": "AI-Assisted Debugging & Testing",
+      "description": "Use AI to reproduce bugs, trace root causes across a codebase, generate and run test suites, and fix failures in a loop. Generate tests as a verification harness for AI-written code rather than trusting output by inspection alone.",
+      "level": "intermediate",
+      "prerequisites": ["aai.ai-driven-engineering.agentic-coding-tools", "aai.ai-driven-engineering.verifying-ai-code"],
+      "readings": ["dlai-genai-swe", "claude-code-docs"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.ai-refactoring-migration",
+      "name": "AI-Driven Refactoring & Large-Scale Migration",
+      "description": "Use agentic tools for codebase-wide refactors, dependency upgrades, framework migrations, and lint/test cleanup, scoping the change and verifying behavior preservation. Decompose large migrations into independently reviewable steps.",
+      "level": "advanced",
+      "prerequisites": ["aai.ai-driven-engineering.spec-driven-development", "aai.ai-driven-engineering.ai-debugging-testing"],
+      "readings": ["claude-code-docs", "dlai-genai-swe"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.custom-agents-slash-commands-hooks",
+      "name": "Customizing Coding Agents: Subagents, Skills & Hooks",
+      "description": "Extend a coding agent with custom skills/slash commands, subagents and agent teams, MCP tool connections, and hooks (e.g. auto-format on edit, lint before commit) to encode repeatable team workflows. Decompose larger features into parallel agent workstreams.",
+      "level": "advanced",
+      "prerequisites": ["aai.ai-driven-engineering.context-engineering-claude-md", "aai.mcp-tooling"],
+      "readings": ["cc-subagents", "claude-code-docs"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.ai-in-sdlc",
+      "name": "Integrating AI into the Development Lifecycle",
+      "description": "Embed AI coding into the team SDLC — headless/CLI automation, CI-driven code review and issue triage, PR generation, and scheduled maintenance tasks — with policies for review gates, attribution, and responsible use. Wire agents into existing branching and review processes safely.",
+      "level": "advanced",
+      "prerequisites": ["aai.ai-driven-engineering.custom-agents-slash-commands-hooks", "aai.ai-driven-engineering.ai-refactoring-migration"],
+      "readings": ["cc-sdk", "claude-code-docs", "cmu-coding-ai"]
+    },
+    {
+      "id": "aai.ai-driven-engineering.capabilities-and-limits",
+      "name": "Understanding Capabilities & Limits (Benchmarks & Risks)",
+      "description": "Reason about what coding agents can and cannot do using benchmarks like SWE-bench (Verified/Pro) and the literature on hallucination, insecure code, and slopsquatting risks. Form a realistic, current model of where AI helps, where it fails, and where human judgment remains essential.",
+      "level": "advanced",
+      "prerequisites": ["aai.ai-driven-engineering.verifying-ai-code", "aai.ai-driven-engineering.ai-in-sdlc"],
+      "readings": ["swe-bench", "sok-hallucinations"]
+    }
+  ]
+}

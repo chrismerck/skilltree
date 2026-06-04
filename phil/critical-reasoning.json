@@ -1,0 +1,139 @@
+{
+  "id": "phil.critical-reasoning",
+  "name": "Critical Reasoning & Argumentation",
+  "description": "Informal logic, argument analysis, fallacies, and the structure of good reasoning — the entry point before formal symbolic logic. Covers identifying premises and conclusions, evaluating inductive and deductive arguments, and cognitive biases.",
+  "sources": [
+    {
+      "slug": "with-good-reason",
+      "title": "With Good Reason: An Introduction to Informal Fallacies",
+      "type": "book",
+      "url": "https://www.macmillanlearning.com/college/us/product/With-Good-Reason/p/0312157584",
+      "authors": "S. Morris Engel"
+    },
+    {
+      "slug": "critical-thinking-moore-parker",
+      "title": "Critical Thinking",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/critical-thinking-moore-parker.html",
+      "authors": "Brooke Noel Moore & Richard Parker"
+    },
+    {
+      "slug": "informal-logic-sep",
+      "title": "Informal Logic (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/logic-informal/",
+      "authors": "Leo Groarke"
+    },
+    {
+      "slug": "thinking-fast-slow",
+      "title": "Thinking, Fast and Slow",
+      "type": "book",
+      "url": "https://us.macmillan.com/books/9780374533557/thinkingfastandslow",
+      "authors": "Daniel Kahneman"
+    },
+    {
+      "slug": "weston-rulebook",
+      "title": "A Rulebook for Arguments",
+      "type": "book",
+      "url": "https://www.hackettpublishing.com/a-rulebook-for-arguments",
+      "authors": "Anthony Weston"
+    },
+    {
+      "slug": "vangelder-argument-mapping",
+      "title": "Using Argument Mapping to Improve Critical Thinking Skills",
+      "type": "paper",
+      "url": "https://link.springer.com/chapter/10.1057/9781137378057_12",
+      "authors": "Tim van Gelder"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.critical-reasoning.identifying-arguments",
+      "name": "Identifying Arguments: Premises & Conclusions",
+      "description": "Recognize when a passage contains an argument rather than mere description, explanation, or persuasion, and pick out its conclusion and supporting premises using indicator words and the principle of charity. The indispensable first move in all argument analysis.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["weston-rulebook", "critical-thinking-moore-parker", "informal-logic-sep"]
+    },
+    {
+      "id": "phil.critical-reasoning.standardizing-diagramming-arguments",
+      "name": "Standardizing & Diagramming Arguments",
+      "description": "Rewrite a messy real-world argument into a clear premise-and-conclusion standard form, supply unstated assumptions, and draw an argument map showing convergent, linked, and serial support among claims. Makes an argument's structure explicit so it can be evaluated.",
+      "level": "foundational",
+      "prerequisites": ["phil.critical-reasoning.identifying-arguments"],
+      "readings": ["vangelder-argument-mapping", "informal-logic-sep", "weston-rulebook"]
+    },
+    {
+      "id": "phil.critical-reasoning.deductive-vs-inductive",
+      "name": "Deductive vs. Inductive Reasoning",
+      "description": "Distinguish arguments that claim their conclusion follows with certainty from those that claim only probable support, and apply the right evaluative standard to each. Frames every subsequent assessment of an argument's strength.",
+      "level": "foundational",
+      "prerequisites": ["phil.critical-reasoning.identifying-arguments"],
+      "readings": ["critical-thinking-moore-parker", "informal-logic-sep"]
+    },
+    {
+      "id": "phil.critical-reasoning.validity-soundness-common-forms",
+      "name": "Validity, Soundness & Common Argument Forms",
+      "description": "Test a deductive argument for validity, separate validity from truth of premises and from soundness, and recognize recurring valid and invalid patterns such as modus ponens, modus tollens, and the formal fallacies of affirming the consequent and denying the antecedent.",
+      "level": "intermediate",
+      "prerequisites": ["phil.critical-reasoning.deductive-vs-inductive", "phil.critical-reasoning.standardizing-diagramming-arguments"],
+      "readings": ["critical-thinking-moore-parker", "weston-rulebook"]
+    },
+    {
+      "id": "phil.critical-reasoning.evaluating-arguments-acceptability-relevance-sufficiency",
+      "name": "Evaluating Arguments: Acceptability, Relevance & Sufficiency",
+      "description": "Judge whether premises are acceptable, whether they are relevant to the conclusion, and whether together they are sufficient to support it — the core ARS criteria of informal-logic argument assessment. The general rubric for grading any argument's quality.",
+      "level": "intermediate",
+      "prerequisites": ["phil.critical-reasoning.standardizing-diagramming-arguments", "phil.critical-reasoning.deductive-vs-inductive"],
+      "readings": ["informal-logic-sep", "critical-thinking-moore-parker"]
+    },
+    {
+      "id": "phil.critical-reasoning.inductive-argument-forms",
+      "name": "Inductive Argument Forms: Generalization, Analogy, Causal & IBE",
+      "description": "Evaluate the major patterns of non-deductive reasoning — statistical generalization from a sample, argument from analogy, causal arguments, and inference to the best explanation — using the critical questions appropriate to each. The everyday engine of empirical and engineering judgment.",
+      "level": "intermediate",
+      "prerequisites": ["phil.critical-reasoning.evaluating-arguments-acceptability-relevance-sufficiency"],
+      "readings": ["critical-thinking-moore-parker", "informal-logic-sep", "weston-rulebook"]
+    },
+    {
+      "id": "phil.critical-reasoning.informal-fallacies",
+      "name": "Informal Fallacies",
+      "description": "Detect and name the common informal fallacies — relevance fallacies (ad hominem, straw man, red herring, appeal to emotion), presumption fallacies (begging the question, false dilemma, hasty generalization), and fallacies of ambiguity — and explain why each fails as reasoning rather than merely labeling it.",
+      "level": "intermediate",
+      "prerequisites": ["phil.critical-reasoning.evaluating-arguments-acceptability-relevance-sufficiency"],
+      "readings": ["with-good-reason", "critical-thinking-moore-parker", "informal-logic-sep"]
+    },
+    {
+      "id": "phil.critical-reasoning.language-definitions-vagueness",
+      "name": "Language, Definitions & Vagueness",
+      "description": "Spot how ambiguity, vagueness, equivocation, and loaded or weasel language distort reasoning, and craft precise definitions to pin down disputed terms before an argument proceeds. Closely linked to the fallacies of ambiguity but applied to clarifying one's own claims.",
+      "level": "intermediate",
+      "prerequisites": ["phil.critical-reasoning.identifying-arguments"],
+      "readings": ["with-good-reason", "critical-thinking-moore-parker"]
+    },
+    {
+      "id": "phil.critical-reasoning.rhetoric-credibility-source-evaluation",
+      "name": "Rhetoric, Credibility & Source Evaluation",
+      "description": "See through rhetorical devices (euphemism, innuendo, framing, weaselers, downplayers) used to persuade without arguing, and assess the credibility of claims and sources by weighing expertise, bias, and corroboration. Essential for navigating media, advertising, and 'fake news.'",
+      "level": "intermediate",
+      "prerequisites": ["phil.critical-reasoning.informal-fallacies"],
+      "readings": ["critical-thinking-moore-parker", "with-good-reason"]
+    },
+    {
+      "id": "phil.critical-reasoning.cognitive-biases-heuristics",
+      "name": "Cognitive Biases & Heuristics",
+      "description": "Explain how dual-process thinking and heuristics produce systematic biases — anchoring, availability, representativeness, confirmation bias, framing, and overconfidence — and apply debiasing strategies to one's own reasoning. Bridges informal logic to the empirical psychology of judgment.",
+      "level": "advanced",
+      "prerequisites": ["phil.critical-reasoning.deductive-vs-inductive", "phil.critical-reasoning.informal-fallacies"],
+      "readings": ["thinking-fast-slow", "critical-thinking-moore-parker"]
+    },
+    {
+      "id": "phil.critical-reasoning.constructing-defending-arguments",
+      "name": "Constructing & Defending Arguments",
+      "description": "Build a well-structured argument of one's own for a thesis, anticipate and respond to objections and counterexamples, and revise it under critique — synthesizing identification, evaluation, and fallacy-avoidance into productive argumentation and debate.",
+      "level": "advanced",
+      "prerequisites": ["phil.critical-reasoning.validity-soundness-common-forms", "phil.critical-reasoning.inductive-argument-forms", "phil.critical-reasoning.informal-fallacies", "phil.critical-reasoning.rhetoric-credibility-source-evaluation"],
+      "readings": ["weston-rulebook", "vangelder-argument-mapping", "critical-thinking-moore-parker"]
+    }
+  ]
+}

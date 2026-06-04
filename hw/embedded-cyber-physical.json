@@ -1,0 +1,133 @@
+{
+  "id": "hw.embedded-cyber-physical",
+  "name": "Embedded & Cyber-Physical Systems",
+  "description": "Modeling and designing systems that couple computation with physical dynamics: continuous and discrete models, state machines, concurrency, sensors and actuators, and analysis of timed/embedded behavior. The integrative systems view (Berkeley EECS 149, Lee & Seshia).",
+  "sources": [
+    {
+      "slug": "lee-seshia-embedded",
+      "title": "Introduction to Embedded Systems: A Cyber-Physical Systems Approach, 2nd Edition",
+      "authors": "Edward A. Lee & Sanjit A. Seshia",
+      "type": "book",
+      "url": "https://ptolemy.berkeley.edu/books/leeseshia/"
+    },
+    {
+      "slug": "berkeley-eecs149",
+      "title": "Berkeley EECS 149/249A: Introduction to Embedded Systems",
+      "authors": "UC Berkeley EECS",
+      "type": "course",
+      "url": "https://inst.eecs.berkeley.edu/~ee149/"
+    },
+    {
+      "slug": "alur-principles-cps",
+      "title": "Principles of Cyber-Physical Systems",
+      "authors": "Rajeev Alur",
+      "type": "book",
+      "url": "https://mitpress.mit.edu/9780262029117/principles-of-cyber-physical-systems/"
+    },
+    {
+      "slug": "huang-baier-katoen-mc",
+      "title": "Principles of Model Checking",
+      "authors": "Christel Baier & Joost-Pieter Katoen",
+      "type": "book",
+      "url": "https://mitpress.mit.edu/9780262026499/principles-of-model-checking/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.embedded-cyber-physical.cps-modeling-design-analysis",
+      "name": "The Cyber-Physical Systems Mindset: Modeling, Design, Analysis",
+      "description": "Frame an embedded system as the tight coupling of computation with physical dynamics, and distinguish the three complementary activities — building models of behavior, designing implementations, and analyzing systems against requirements. Recognize where model fidelity, real-time constraints, and physical interaction make CPS harder than ordinary software.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["lee-seshia-embedded", "berkeley-eecs149", "alur-principles-cps"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.continuous-dynamics",
+      "name": "Continuous Dynamics & Feedback Models",
+      "description": "Model physical processes with ordinary differential equations and the actor/signal abstraction, build linear time-invariant systems from integrators and gains, and reason about feedback, stability, and the continuous side of a plant that an embedded controller must regulate.",
+      "level": "foundational",
+      "prerequisites": ["hw.embedded-cyber-physical.cps-modeling-design-analysis"],
+      "readings": ["lee-seshia-embedded", "alur-principles-cps"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.discrete-dynamics-fsm",
+      "name": "Discrete Dynamics & Finite-State Machines",
+      "description": "Model the discrete, event-driven side of a system as extended finite-state machines with inputs, outputs, guards, and actions, capture reactive behavior over discrete time, and distinguish deterministic from nondeterministic machines. The modeling counterpart to the hardware FSMs of digital logic, applied to system behavior.",
+      "level": "foundational",
+      "prerequisites": ["hw.embedded-cyber-physical.cps-modeling-design-analysis", "hw.digital-logic"],
+      "readings": ["lee-seshia-embedded", "alur-principles-cps"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.hybrid-systems-automata",
+      "name": "Hybrid Systems & Hybrid Automata",
+      "description": "Combine continuous dynamics and discrete state into hybrid automata — modes with continuous flows, guarded transitions, and reset maps — to model systems whose physical behavior switches (thermostats, gear shifts, bouncing dynamics). Simulate and reason about the interplay of jumps and flows.",
+      "level": "intermediate",
+      "prerequisites": ["hw.embedded-cyber-physical.continuous-dynamics", "hw.embedded-cyber-physical.discrete-dynamics-fsm"],
+      "readings": ["lee-seshia-embedded", "alur-principles-cps"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.composition-concurrency",
+      "name": "Composition of State Machines & Concurrency",
+      "description": "Compose interacting state machines side-by-side and in feedback, and reason about synchronous vs. asynchronous composition, the difference between concurrency and parallelism, and the semantics that determine how concurrent components communicate and interleave.",
+      "level": "intermediate",
+      "prerequisites": ["hw.embedded-cyber-physical.discrete-dynamics-fsm"],
+      "readings": ["lee-seshia-embedded", "alur-principles-cps"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.models-of-computation",
+      "name": "Concurrent Models of Computation",
+      "description": "Choose and apply formal models of computation — synchronous-reactive, dataflow, discrete-event, and timed/process-network models — that give well-defined semantics to concurrent and timed component interaction, and understand the tradeoffs that make each suited to particular cyber-physical designs.",
+      "level": "advanced",
+      "prerequisites": ["hw.embedded-cyber-physical.composition-concurrency", "hw.embedded-cyber-physical.hybrid-systems-automata"],
+      "readings": ["lee-seshia-embedded", "alur-principles-cps"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.sensors-actuators-modeling",
+      "name": "Sensors & Actuators: Models and Error",
+      "description": "Model sensors and actuators at the system level — range, dynamic range, sensitivity, linearity, bias, drift, noise, sampling, and quantization — and characterize how measurement and actuation imperfections propagate into the behavior of a cyber-physical loop. The modeling layer above the electrical interfacing details.",
+      "level": "intermediate",
+      "prerequisites": ["hw.embedded-cyber-physical.continuous-dynamics", "hw.peripheral-interfacing"],
+      "readings": ["lee-seshia-embedded", "berkeley-eecs149"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.timed-models-real-time-scheduling",
+      "name": "Timed Models & Real-Time Scheduling Analysis",
+      "description": "Model time explicitly with timed automata and clocks, specify deadlines and timing constraints, and analyze schedulability of real-time task sets (rate-monotonic, EDF, response-time analysis) to guarantee that computation meets the deadlines the physics demands. Bridges modeling to the scheduling practice of real-time software.",
+      "level": "advanced",
+      "prerequisites": ["hw.embedded-cyber-physical.composition-concurrency", "hw.rtos-embedded-software"],
+      "readings": ["lee-seshia-embedded", "alur-principles-cps"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.specification-temporal-logic",
+      "name": "Specification: Invariants, Safety, Liveness & Temporal Logic",
+      "description": "Write precise requirements for cyber-physical behavior as invariants and temporal-logic formulas (LTL/CTL), distinguish safety from liveness properties, and express the correctness conditions a system must satisfy as the basis for formal analysis.",
+      "level": "advanced",
+      "prerequisites": ["hw.embedded-cyber-physical.discrete-dynamics-fsm", "hw.embedded-cyber-physical.composition-concurrency"],
+      "readings": ["lee-seshia-embedded", "huang-baier-katoen-mc", "alur-principles-cps"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.reachability-model-checking",
+      "name": "Reachability Analysis & Model Checking",
+      "description": "Analyze whether a model satisfies its specification by computing reachable states, applying model checking to finite-state and timed models, interpreting counterexamples, and understanding equivalence and refinement relations between models. Apply these techniques to verify high-confidence embedded behavior.",
+      "level": "expert",
+      "prerequisites": ["hw.embedded-cyber-physical.specification-temporal-logic", "hw.embedded-cyber-physical.timed-models-real-time-scheduling"],
+      "readings": ["lee-seshia-embedded", "huang-baier-katoen-mc", "alur-principles-cps"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.quantitative-analysis-wcet",
+      "name": "Quantitative Analysis & Worst-Case Execution Time",
+      "description": "Quantify non-functional behavior of embedded code — worst-case execution time, memory footprint, and the effect of caches, pipelines, and architecture on timing predictability — to obtain the bounds that real-time and safety arguments depend on.",
+      "level": "expert",
+      "prerequisites": ["hw.embedded-cyber-physical.timed-models-real-time-scheduling", "hw.computer-architecture"],
+      "readings": ["lee-seshia-embedded", "berkeley-eecs149"]
+    },
+    {
+      "id": "hw.embedded-cyber-physical.cps-design-project",
+      "name": "Cyber-Physical System Design & Integration",
+      "description": "Integrate modeling, design, and analysis into a working cyber-physical system: model the plant and controller, map computation onto an embedded platform with sensors and actuators, close the loop, and validate timing and correctness on real hardware — the semester-project capstone of an embedded-systems course.",
+      "level": "expert",
+      "prerequisites": ["hw.embedded-cyber-physical.models-of-computation", "hw.embedded-cyber-physical.sensors-actuators-modeling", "hw.embedded-cyber-physical.reachability-model-checking", "hw.embedded-cyber-physical.quantitative-analysis-wcet"],
+      "readings": ["lee-seshia-embedded", "berkeley-eecs149"]
+    }
+  ]
+}

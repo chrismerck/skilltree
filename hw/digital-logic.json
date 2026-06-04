@@ -1,0 +1,132 @@
+{
+  "id": "hw.digital-logic",
+  "name": "Digital Logic Design",
+  "description": "Boolean algebra, combinational and sequential logic, finite-state machines, timing, and number representations — the foundation beneath every digital system. The entry point of the hardware sequence (MIT 6.004, Berkeley EECS 151, CMU 18-240).",
+  "sources": [
+    {
+      "slug": "harris-ddca",
+      "title": "Digital Design and Computer Architecture, RISC-V Edition",
+      "authors": "Sarah L. Harris & David Money Harris",
+      "type": "book",
+      "url": "https://shop.elsevier.com/books/digital-design-and-computer-architecture-risc-v-edition/harris/978-0-12-820064-3"
+    },
+    {
+      "slug": "wakerly-digital",
+      "title": "Digital Design: Principles and Practices",
+      "authors": "John F. Wakerly",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/digital-design-principles-and-practices/P200000003364"
+    },
+    {
+      "slug": "mit-6004",
+      "title": "MIT 6.004 Computation Structures",
+      "authors": "Chris Terman et al.",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+    },
+    {
+      "slug": "cmu-18240",
+      "title": "CMU 18-240 Structure and Design of Digital Systems",
+      "authors": "Carnegie Mellon University, Dept. of Electrical & Computer Engineering",
+      "type": "course",
+      "url": "https://courses.ece.cmu.edu/18240"
+    },
+    {
+      "slug": "katz-borriello-cld",
+      "title": "Contemporary Logic Design, 2nd Edition",
+      "authors": "Randy H. Katz & Gaetano Borriello",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/contemporary-logic-design/P200000003352"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.digital-logic.number-systems",
+      "name": "Number Systems & Binary Representation",
+      "description": "Represent unsigned and signed integers in binary, octal, and hexadecimal, convert between bases, and reason about two's-complement, sign-magnitude, range, and overflow. Foundation for all digital arithmetic and data encoding.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["harris-ddca", "wakerly-digital", "mit-6004"]
+    },
+    {
+      "id": "hw.digital-logic.digital-abstraction-gates",
+      "name": "Digital Abstraction & Logic Gates",
+      "description": "Explain the digital abstraction over continuous voltages — logic levels, noise margins, and the static discipline — and use the basic gates (AND, OR, NOT, NAND, NOR, XOR) and their truth tables to build simple logic. Optionally relate gates to CMOS transistor implementations.",
+      "level": "foundational",
+      "prerequisites": ["hw.digital-logic.number-systems"],
+      "readings": ["harris-ddca", "mit-6004", "wakerly-digital"]
+    },
+    {
+      "id": "hw.digital-logic.boolean-algebra",
+      "name": "Boolean Algebra & Logic Equations",
+      "description": "Write and manipulate Boolean equations, apply the axioms and theorems (DeMorgan's, distribution, consensus), and convert between truth tables, sum-of-products, and product-of-sums canonical forms. The algebraic basis for specifying and transforming logic.",
+      "level": "foundational",
+      "prerequisites": ["hw.digital-logic.digital-abstraction-gates"],
+      "readings": ["harris-ddca", "wakerly-digital", "mit-6004"]
+    },
+    {
+      "id": "hw.digital-logic.combinational-synthesis-minimization",
+      "name": "Combinational Synthesis & Minimization",
+      "description": "Synthesize gate-level circuits from a specification and minimize them using Karnaugh maps (including don't-cares) and the Quine-McCluskey method, trading off two-level versus multilevel implementations. Produces correct, economical combinational logic.",
+      "level": "intermediate",
+      "prerequisites": ["hw.digital-logic.boolean-algebra"],
+      "readings": ["harris-ddca", "wakerly-digital", "katz-borriello-cld"]
+    },
+    {
+      "id": "hw.digital-logic.combinational-building-blocks",
+      "name": "Combinational Building Blocks",
+      "description": "Design and apply standard combinational modules — multiplexers, decoders, encoders, priority encoders, comparators, and ROM/PLA-based logic — and compose them into larger datapath structures. The reusable vocabulary of combinational design.",
+      "level": "intermediate",
+      "prerequisites": ["hw.digital-logic.combinational-synthesis-minimization"],
+      "readings": ["harris-ddca", "wakerly-digital", "mit-6004"]
+    },
+    {
+      "id": "hw.digital-logic.arithmetic-circuits",
+      "name": "Arithmetic Circuits",
+      "description": "Build adders (ripple-carry, carry-lookahead), subtractors, shifters, multipliers, and a basic ALU, and analyze their delay and area trade-offs. Connects number representation to working datapath hardware.",
+      "level": "intermediate",
+      "prerequisites": ["hw.digital-logic.combinational-building-blocks", "hw.digital-logic.number-systems"],
+      "readings": ["harris-ddca", "wakerly-digital"]
+    },
+    {
+      "id": "hw.digital-logic.latches-flip-flops",
+      "name": "Latches & Flip-Flops",
+      "description": "Explain how cross-coupled gates create bistable storage, distinguish SR latches, D latches, and edge-triggered D flip-flops, and reason about setup/hold time and clocking. The transition from memoryless logic to state.",
+      "level": "intermediate",
+      "prerequisites": ["hw.digital-logic.combinational-synthesis-minimization"],
+      "readings": ["harris-ddca", "mit-6004", "wakerly-digital"]
+    },
+    {
+      "id": "hw.digital-logic.finite-state-machines",
+      "name": "Finite-State Machines",
+      "description": "Design synchronous sequential circuits as Moore and Mealy finite-state machines: draw state diagrams, build state-transition and output tables, encode states, and synthesize next-state and output logic. The core methodology for clocked control.",
+      "level": "intermediate",
+      "prerequisites": ["hw.digital-logic.latches-flip-flops", "hw.digital-logic.combinational-building-blocks"],
+      "readings": ["harris-ddca", "mit-6004", "cmu-18240", "katz-borriello-cld"]
+    },
+    {
+      "id": "hw.digital-logic.timing-metastability",
+      "name": "Timing, Clocking & Metastability",
+      "description": "Analyze propagation and contamination delay, glitches and hazards, setup/hold timing constraints, clock skew, and maximum clock frequency, and apply synchronizers to handle metastability when crossing clock domains. Ensures sequential circuits are reliable, not just logically correct.",
+      "level": "advanced",
+      "prerequisites": ["hw.digital-logic.finite-state-machines"],
+      "readings": ["harris-ddca", "mit-6004", "wakerly-digital"]
+    },
+    {
+      "id": "hw.digital-logic.sequential-building-blocks-memory",
+      "name": "Sequential Building Blocks & Memory Arrays",
+      "description": "Design registers, shift registers, and counters, and understand register files and memory arrays (SRAM, DRAM, ROM) as the storage primitives of digital systems. Bridges FSM control to the datapath state used in processors.",
+      "level": "advanced",
+      "prerequisites": ["hw.digital-logic.finite-state-machines", "hw.digital-logic.arithmetic-circuits"],
+      "readings": ["harris-ddca", "wakerly-digital", "mit-6004"]
+    },
+    {
+      "id": "hw.digital-logic.fsmd-rtl-partitioning",
+      "name": "FSM + Datapath (RTL Partitioning)",
+      "description": "Partition a digital system into a controller FSM and a datapath of registers and combinational/arithmetic blocks, and specify the register-transfer-level behavior that links them. The capstone abstraction that leads into HDL/RTL design.",
+      "level": "advanced",
+      "prerequisites": ["hw.digital-logic.sequential-building-blocks-memory", "hw.digital-logic.timing-metastability"],
+      "readings": ["harris-ddca", "cmu-18240", "katz-borriello-cld"]
+    }
+  ]
+}

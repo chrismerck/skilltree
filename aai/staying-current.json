@@ -1,0 +1,180 @@
+{
+  "id": "aai.staying-current",
+  "name": "Tracking Releases & Staying Current",
+  "description": "Maintaining a continuously updated working model of the frontier: reading model/feature release notes and system cards from major labs, evaluating new capabilities, and folding them into products and engineering practice as they ship.",
+  "sources": [
+    {
+      "slug": "anthropic-release-notes",
+      "title": "Claude Platform API Release Notes",
+      "authors": "Anthropic",
+      "type": "docs",
+      "url": "https://docs.anthropic.com/en/release-notes/api"
+    },
+    {
+      "slug": "openai-changelog",
+      "title": "OpenAI API Changelog",
+      "authors": "OpenAI",
+      "type": "docs",
+      "url": "https://platform.openai.com/docs/changelog"
+    },
+    {
+      "slug": "anthropic-news",
+      "title": "Anthropic News & Model Announcements",
+      "authors": "Anthropic",
+      "type": "docs",
+      "url": "https://www.anthropic.com/news"
+    },
+    {
+      "slug": "anthropic-system-cards",
+      "title": "Claude Model System Cards",
+      "authors": "Anthropic",
+      "type": "docs",
+      "url": "https://www.anthropic.com/system-cards"
+    },
+    {
+      "slug": "anthropic-deprecations",
+      "title": "Model Deprecations & Lifecycle Policy",
+      "authors": "Anthropic",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "slug": "anthropic-migration-guide",
+      "title": "Claude Model Migration Guide",
+      "authors": "Anthropic",
+      "type": "docs",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/migration-guide"
+    },
+    {
+      "slug": "openai-deprecations",
+      "title": "OpenAI API Deprecations & Model Lifecycle",
+      "authors": "OpenAI",
+      "type": "docs",
+      "url": "https://platform.openai.com/docs/deprecations"
+    },
+    {
+      "slug": "openai-model-release-notes",
+      "title": "OpenAI Model Release Notes",
+      "authors": "OpenAI",
+      "type": "docs",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+    },
+    {
+      "slug": "leaderboard-illusion",
+      "title": "The Leaderboard Illusion",
+      "authors": "Shivalika Singh et al. (Cohere Labs)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2504.20879"
+    },
+    {
+      "slug": "epoch-ai",
+      "title": "Epoch AI — Benchmarking Hub & Data on Frontier Models",
+      "authors": "Epoch AI",
+      "type": "docs",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "slug": "anthropic-rsp",
+      "title": "Anthropic Responsible Scaling Policy",
+      "authors": "Anthropic",
+      "type": "docs",
+      "url": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy"
+    },
+    {
+      "slug": "huyen-selecting-models",
+      "title": "AI Engineering, Ch. 4: Evaluate AI Systems & Selecting Models",
+      "authors": "Chip Huyen",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"
+    },
+    {
+      "slug": "hf-open-llm-leaderboard",
+      "title": "Open LLM Leaderboard (Open-Weight Model Tracking)",
+      "authors": "Hugging Face",
+      "type": "docs",
+      "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.staying-current.why-stay-current",
+      "name": "Why Staying Current Is an Engineering Discipline",
+      "description": "Articulate why the foundation-model frontier moves fast enough that a static mental model decays in months — models that topped benchmarks half a year ago fall to mid-pack, prices drop by an order of magnitude, and whole capabilities appear — and frame currency as a deliberate, ongoing engineering practice rather than incidental news-reading. Lets the learner justify investing routine time in tracking the frontier and set the expectation that capability and cost assumptions must be continuously refreshed.",
+      "level": "foundational",
+      "prerequisites": ["aai.foundations"],
+      "readings": ["anthropic-news", "huyen-selecting-models"]
+    },
+    {
+      "id": "aai.staying-current.canonical-sources",
+      "name": "Mapping the Canonical Primary Sources",
+      "description": "Identify and bookmark the authoritative first-party channels across the ecosystem — closed-lab API changelogs, model-announcement blogs, deprecation pages, and system-card repositories, plus the open-weight and tooling channels (Hugging Face model hub and leaderboards, SDK and agent-framework release notes) — and distinguish primary sources from secondary commentary, aggregators, and social-media hype. Lets the learner build a trustworthy, broad source list and default to reading first-party documentation before reacting to third-party summaries.",
+      "level": "foundational",
+      "prerequisites": ["aai.staying-current.why-stay-current"],
+      "readings": ["anthropic-release-notes", "openai-changelog", "anthropic-news", "openai-model-release-notes", "hf-open-llm-leaderboard"]
+    },
+    {
+      "id": "aai.staying-current.reading-release-notes",
+      "name": "Reading API Release Notes & Changelogs",
+      "description": "Parse a lab's API changelog and model release notes to extract what actually changed — new models and snapshots, new API parameters and features, behavioral changes, and breaking changes — and separate marketing framing from concrete developer-facing deltas. Lets the learner turn a release announcement into a precise list of what is new, what changed, and what might break in their own code.",
+      "level": "foundational",
+      "prerequisites": ["aai.staying-current.canonical-sources"],
+      "readings": ["anthropic-release-notes", "openai-changelog", "openai-model-release-notes"]
+    },
+    {
+      "id": "aai.staying-current.model-lifecycle-deprecation",
+      "name": "Model Lifecycle, Versioning & Deprecation Policy",
+      "description": "Explain the model lifecycle states used by major labs (active, legacy, deprecated, retired), the dated-snapshot versus alias naming conventions, the minimum notice periods before retirement, and how to audit your own usage for soon-to-retire models. Lets the learner avoid pinning critical workloads to expiring snapshots and plan ahead of forced migrations instead of being surprised by a failing endpoint.",
+      "level": "intermediate",
+      "prerequisites": ["aai.staying-current.reading-release-notes"],
+      "readings": ["anthropic-deprecations", "openai-deprecations"]
+    },
+    {
+      "id": "aai.staying-current.reading-system-cards",
+      "name": "Reading System Cards for Adoption Calibration",
+      "description": "Read a model/system card to extract the facts that calibrate an adoption decision — intended uses, capabilities, training and knowledge-cutoff information, documented limitations, and the residual risks the lab itself flags — and convert them into realistic expectations for whether and where to deploy the model. Treats responsible-scaling and safety-policy frameworks (e.g. an RSP) only as context for interpreting a card, deferring the policy frameworks themselves to aai.governance-security and red-team/safety evals to aai.evaluation-observability.",
+      "level": "intermediate",
+      "prerequisites": ["aai.staying-current.canonical-sources"],
+      "readings": ["anthropic-system-cards", "anthropic-rsp"]
+    },
+    {
+      "id": "aai.staying-current.triangulating-launch-claims",
+      "name": "Triangulating Launch Claims Against Independent Trackers",
+      "description": "Apply the general benchmark-literacy owned by aai.evaluation-observability to the currency-specific problem of a fresh launch: triangulate a newly released model's self-reported scores against independent third-party trackers (Epoch AI, open-weight leaderboards), watch for selective disclosure and cherry-picked comparisons in launch announcements, and account for the leaderboard-gaming dynamics — private variant testing, alias-swapping, and selective publication — documented in The Leaderboard Illusion. Lets the learner form a defensible, source-triangulated view of where a just-shipped model really stands rather than trusting the launch blog's headline number.",
+      "level": "advanced",
+      "prerequisites": ["aai.staying-current.reading-release-notes", "aai.staying-current.reading-system-cards", "aai.evaluation-observability"],
+      "readings": ["leaderboard-illusion", "epoch-ai", "hf-open-llm-leaderboard"]
+    },
+    {
+      "id": "aai.staying-current.probing-release-deltas",
+      "name": "Probing a New Release Against Your Existing Eval Suite",
+      "description": "Run a newly released model through the eval suite and harness already built in aai.evaluation-observability — reusing the existing datasets, guidelines, and judges rather than constructing new ones — and read the resulting deltas against the incumbent to answer 'is this actually better for us, and where?' Focuses purely on the release-triggered workflow: pointing existing evaluation infrastructure at a fresh snapshot, interpreting per-task regressions and gains, and probing the specific new capabilities the launch advertises.",
+      "level": "advanced",
+      "prerequisites": ["aai.staying-current.triangulating-launch-claims", "aai.evaluation-observability", "aai.foundations.model-landscape-selection"],
+      "readings": ["huyen-selecting-models", "anthropic-release-notes"]
+    },
+    {
+      "id": "aai.staying-current.deprecation-driven-migration",
+      "name": "Deprecation-Driven Model Migration",
+      "description": "Plan and execute a model migration that is triggered by the lifecycle clock — moving off a legacy or deprecated snapshot on a schedule that beats forced retirement — by working the lab's migration guide, mapping behavioral shifts between versions, and re-tuning prompts and defaults that changed across the model family. Defers the controlled-rollout mechanics (canary, A/B, eval-gating, rollback) to aai.evaluation-observability and the deprecated-parameter and error-handling mechanics to aai.major-lab-platforms, focusing on the deprecation trigger and the cross-version behavioral re-tuning unique to this subdomain.",
+      "level": "advanced",
+      "prerequisites": ["aai.staying-current.model-lifecycle-deprecation", "aai.staying-current.probing-release-deltas", "aai.major-lab-platforms.production-platform-operations"],
+      "readings": ["anthropic-migration-guide", "anthropic-deprecations", "openai-deprecations"]
+    },
+    {
+      "id": "aai.staying-current.folding-into-practice",
+      "name": "Folding New Capabilities into Products & Practice",
+      "description": "Decide when and how a newly shipped capability — a more capable model, a new API feature, a larger context window, lower pricing, or a new SDK, agent-framework, or MCP release in the surrounding tooling frontier — should change product scope, architecture, prompts, or engineering workflow, weighing the value of adoption against migration cost and stability risk. Lets the learner translate frontier movement into concrete, prioritized changes rather than either chasing every release or ignoring them all.",
+      "level": "advanced",
+      "prerequisites": ["aai.staying-current.probing-release-deltas"],
+      "readings": ["anthropic-news", "openai-changelog", "huyen-selecting-models"]
+    },
+    {
+      "id": "aai.staying-current.currency-system",
+      "name": "Building a Personal & Team Currency System",
+      "description": "Design a sustainable, low-overhead routine that keeps an individual and a team continuously current — subscriptions and digests for primary sources across closed labs, open-weight ecosystems, and tooling channels; a regular review cadence; a shared internal capability log or radar; and a triage rule for what warrants deeper evaluation. Lets the learner operationalize staying-current as a repeatable team habit instead of a heroic, ad hoc effort that lapses under delivery pressure.",
+      "level": "expert",
+      "prerequisites": ["aai.staying-current.deprecation-driven-migration", "aai.staying-current.folding-into-practice", "aai.staying-current.canonical-sources"],
+      "readings": ["anthropic-news", "epoch-ai", "openai-model-release-notes", "hf-open-llm-leaderboard"]
+    }
+  ]
+}

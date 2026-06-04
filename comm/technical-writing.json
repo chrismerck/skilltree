@@ -1,0 +1,154 @@
+{
+  "id": "comm.technical-writing",
+  "name": "Technical Writing",
+  "description": "Producing clear, accurate documents for scientific, engineering, and professional audiences: reports, specifications, instructions, proposals, and correspondence. Emphasizes audience analysis, structure, and precision.",
+  "sources": [
+    {
+      "slug": "mit-tech-comm",
+      "title": "Introduction to Technical Communication: Explorations in Scientific and Technical Writing (21W.732)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/comparative-media-studies-writing/21w-732-5-introduction-to-technical-communication-explorations-in-scientific-and-technical-writing-fall-2006/syllabus/",
+      "authors": "MIT Comparative Media Studies/Writing"
+    },
+    {
+      "slug": "mayfield-handbook",
+      "title": "The Mayfield Handbook of Technical and Scientific Writing",
+      "type": "book",
+      "url": "https://www.mit.edu/course/21/21.guide/",
+      "authors": "Leslie C. Perelman, James Paradis, Edward Barrett"
+    },
+    {
+      "slug": "markel-technical-communication",
+      "title": "Technical Communication (Markel & Selber)",
+      "type": "book",
+      "url": "https://www.macmillanlearning.com/college/us/product/Technical-Communication/p/1319058620",
+      "authors": "Mike Markel, Stuart A. Selber"
+    },
+    {
+      "slug": "alred-handbook",
+      "title": "Handbook of Technical Writing",
+      "type": "book",
+      "url": "https://www.macmillanlearning.com/college/us/product/Handbook-of-Technical-Writing/p/1319058523",
+      "authors": "Gerald J. Alred, Charles T. Brusaw, Walter E. Oliu"
+    },
+    {
+      "slug": "rude-carolyn-technical-editing",
+      "title": "Technical Editing (6th ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/technical-editing/P200000003650",
+      "authors": "Carolyn D. Rude, Angela Eaton"
+    },
+    {
+      "slug": "redish-letting-go-of-words",
+      "title": "Letting Go of the Words: Writing Web Content that Works (2nd ed.)",
+      "type": "book",
+      "url": "https://www.elsevier.com/books/letting-go-of-the-words/redish/978-0-12-385930-3",
+      "authors": "Janice (Ginny) Redish"
+    },
+    {
+      "slug": "ieee-std-830-srs",
+      "title": "IEEE/ISO/IEC 29148 — Systems and Software Engineering: Requirements Engineering (Specifications)",
+      "type": "docs",
+      "url": "https://standards.ieee.org/ieee/29148/6937/",
+      "authors": "IEEE / ISO / IEC"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.technical-writing.foundations-of-technical-communication",
+      "name": "Foundations of Technical Communication",
+      "description": "Explain what distinguishes technical communication from other writing — its goals of accuracy, clarity, comprehensiveness, accessibility, and conciseness — and identify the characteristic genres, contexts, and reader needs of professional and engineering documents.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["mit-tech-comm", "markel-technical-communication", "alred-handbook"]
+    },
+    {
+      "id": "comm.technical-writing.audience-purpose-analysis",
+      "name": "Audience & Purpose Analysis",
+      "description": "Analyze a document's readers — their roles, technical level, motivations, and contexts of use — and define a precise purpose, so that content, depth, terminology, and structure are matched to what the audience actually needs to know and do.",
+      "level": "foundational",
+      "prerequisites": ["comm.technical-writing.foundations-of-technical-communication"],
+      "readings": ["markel-technical-communication", "alred-handbook", "mayfield-handbook"]
+    },
+    {
+      "id": "comm.technical-writing.technical-writing-process",
+      "name": "The Technical Writing Process",
+      "description": "Carry a document through a deliberate process — preparation and scoping, research and gathering of source material, organizing, drafting, and revising — using the five-step process to manage complex documents systematically rather than ad hoc.",
+      "level": "foundational",
+      "prerequisites": ["comm.technical-writing.audience-purpose-analysis"],
+      "readings": ["alred-handbook", "markel-technical-communication", "mayfield-handbook"]
+    },
+    {
+      "id": "comm.technical-writing.organizing-structuring-documents",
+      "name": "Organizing & Structuring Documents",
+      "description": "Select and apply organizational patterns (chronological, spatial, general-to-specific, problem-method-solution, more-to-less important) and build navigable structure with headings, lists, summaries, and front/back matter so readers can find and follow information.",
+      "level": "intermediate",
+      "prerequisites": ["comm.technical-writing.technical-writing-process"],
+      "readings": ["markel-technical-communication", "mayfield-handbook", "alred-handbook"]
+    },
+    {
+      "id": "comm.technical-writing.precision-plain-language",
+      "name": "Precision & Plain Language",
+      "description": "Write at the sentence and term level with the precision technical content demands: define terms consistently, prefer plain over inflated language, control ambiguity, and use accurate, unambiguous phrasing for quantities, conditions, and requirements.",
+      "level": "intermediate",
+      "prerequisites": ["comm.technical-writing.technical-writing-process", "comm.writing-fundamentals"],
+      "readings": ["mayfield-handbook", "alred-handbook", "redish-letting-go-of-words"]
+    },
+    {
+      "id": "comm.technical-writing.document-design-formatting",
+      "name": "Document Design & Formatting",
+      "description": "Apply principles of page and screen design — typography, white space, alignment, chunking, and consistent use of headings, lists, tables, and captions — to make documents scannable and to reinforce structure visually.",
+      "level": "intermediate",
+      "prerequisites": ["comm.technical-writing.organizing-structuring-documents"],
+      "readings": ["markel-technical-communication", "redish-letting-go-of-words", "alred-handbook"]
+    },
+    {
+      "id": "comm.technical-writing.definitions-descriptions-instructions",
+      "name": "Definitions, Descriptions & Instructions",
+      "description": "Write technical definitions, mechanism and process descriptions, and step-by-step instructions and procedures — sequencing actions, warning of hazards, and integrating visuals — so that a reader can understand or perform a task correctly and safely.",
+      "level": "intermediate",
+      "prerequisites": ["comm.technical-writing.organizing-structuring-documents", "comm.technical-writing.precision-plain-language"],
+      "readings": ["markel-technical-communication", "alred-handbook", "redish-letting-go-of-words"]
+    },
+    {
+      "id": "comm.technical-writing.professional-correspondence",
+      "name": "Professional Correspondence",
+      "description": "Compose effective workplace correspondence — emails, memos, and formal letters — with appropriate purpose statements, structure, tone, and directness for the recipient, and observe the conventions of professional, on-the-record communication.",
+      "level": "intermediate",
+      "prerequisites": ["comm.technical-writing.audience-purpose-analysis", "comm.technical-writing.precision-plain-language"],
+      "readings": ["alred-handbook", "markel-technical-communication"]
+    },
+    {
+      "id": "comm.technical-writing.reports-informational-recommendation",
+      "name": "Reports: Informational & Recommendation",
+      "description": "Produce the major report genres — progress, field, lab, feasibility, and recommendation reports — with sound front matter, executive summaries, clearly reported results, and conclusions and recommendations that follow defensibly from the evidence.",
+      "level": "advanced",
+      "prerequisites": ["comm.technical-writing.organizing-structuring-documents", "comm.technical-writing.document-design-formatting"],
+      "readings": ["markel-technical-communication", "alred-handbook", "mayfield-handbook"]
+    },
+    {
+      "id": "comm.technical-writing.proposals-specifications",
+      "name": "Proposals & Specifications",
+      "description": "Write persuasive proposals and rigorous specifications — stating problems and objectives, scoping deliverables, and expressing requirements precisely, testably, and without ambiguity — to win work and to define what a system or product must do.",
+      "level": "advanced",
+      "prerequisites": ["comm.technical-writing.reports-informational-recommendation", "comm.technical-writing.precision-plain-language"],
+      "readings": ["markel-technical-communication", "ieee-std-830-srs", "alred-handbook"]
+    },
+    {
+      "id": "comm.technical-writing.ethics-legal-accessibility",
+      "name": "Ethics, Legal & Accessibility Considerations",
+      "description": "Apply ethical and legal obligations in technical documents — honesty about data and limitations, intellectual-property and liability awareness, safety and warning conventions, and accessible design — so documents serve readers responsibly and inclusively.",
+      "level": "advanced",
+      "prerequisites": ["comm.technical-writing.definitions-descriptions-instructions"],
+      "readings": ["markel-technical-communication", "alred-handbook", "redish-letting-go-of-words"]
+    },
+    {
+      "id": "comm.technical-writing.reviewing-editing-usability-testing",
+      "name": "Reviewing, Editing & Usability Testing",
+      "description": "Improve documents after drafting: edit for correctness, consistency, completeness, and clarity at every level; run and incorporate peer and technical reviews; and test documents and instructions with real users to verify they can be used as intended.",
+      "level": "advanced",
+      "prerequisites": ["comm.technical-writing.reports-informational-recommendation", "comm.technical-writing.definitions-descriptions-instructions"],
+      "readings": ["rude-carolyn-technical-editing", "markel-technical-communication", "redish-letting-go-of-words"]
+    }
+  ]
+}

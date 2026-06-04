@@ -1,0 +1,237 @@
+{
+  "id": "phys.classical-mechanics",
+  "name": "Classical Mechanics",
+  "description": "Newtonian dynamics through the Lagrangian and Hamiltonian formulations: conservation laws, central forces, rigid bodies, oscillations, and an introduction to nonlinear dynamics and chaos.",
+  "sources": [
+    {
+      "slug": "taylor-classmech",
+      "title": "Classical Mechanics (John R. Taylor)",
+      "type": "book",
+      "url": "https://uscibooks.aip.org/books/classical-mechanics/",
+      "authors": "John R. Taylor"
+    },
+    {
+      "slug": "goldstein",
+      "title": "Classical Mechanics (3rd ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/classical-mechanics/P200000006932",
+      "authors": "Herbert Goldstein, Charles Poole, John Safko"
+    },
+    {
+      "slug": "landau-mechanics",
+      "title": "Mechanics (Course of Theoretical Physics, Vol. 1)",
+      "type": "book",
+      "url": "https://www.elsevier.com/books/mechanics/landau/978-0-7506-2896-9",
+      "authors": "L. D. Landau, E. M. Lifshitz"
+    },
+    {
+      "slug": "mit-803-classmech",
+      "title": "8.01/8.012 Classical Mechanics (OCW)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "authors": "MIT OpenCourseWare"
+    },
+    {
+      "slug": "kleppner-kolenkow",
+      "title": "An Introduction to Mechanics (2nd ed.)",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/an-introduction-to-mechanics/4F1AC4C42FD7E605F9B0A9C90BFC7DF3",
+      "authors": "Daniel Kleppner, Robert Kolenkow"
+    },
+    {
+      "slug": "strogatz-nonlinear",
+      "title": "Nonlinear Dynamics and Chaos (2nd ed.)",
+      "type": "book",
+      "url": "https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780813349107",
+      "authors": "Steven H. Strogatz"
+    },
+    {
+      "slug": "mit-809-classmech3",
+      "title": "8.09 Classical Mechanics III (OCW)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/",
+      "authors": "MIT OpenCourseWare"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.classical-mechanics.newtonian-dynamics",
+      "name": "Newtonian Dynamics & Free-Body Analysis",
+      "description": "Apply Newton's three laws to draw free-body diagrams and set up and solve the equations of motion for particles under forces such as gravity, tension, friction, and drag in Cartesian and polar coordinates.",
+      "level": "foundational",
+      "prerequisites": [
+        "math.calculus",
+        "math.differential-equations"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "kleppner-kolenkow",
+        "mit-803-classmech"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.conservation-laws",
+      "name": "Momentum, Angular Momentum & Energy Conservation",
+      "description": "Use the work-energy theorem, conservative forces and potential energy, and conservation of linear and angular momentum to analyze particle and many-body systems, including collisions, rockets, and motion in a potential.",
+      "level": "foundational",
+      "prerequisites": [
+        "phys.classical-mechanics.newtonian-dynamics"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "kleppner-kolenkow",
+        "mit-803-classmech"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.simple-harmonic-motion",
+      "name": "Simple Harmonic Motion",
+      "description": "Model free, undamped oscillation about a stable equilibrium by linearizing a conservative potential, and solve the harmonic-oscillator equation for amplitude, frequency, phase, and energy exchange. This is the energy-conservation seed for oscillation; damped, driven, and resonant behavior is owned by phys.oscillations-waves-optics.",
+      "level": "foundational",
+      "prerequisites": [
+        "phys.classical-mechanics.conservation-laws"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "kleppner-kolenkow",
+        "mit-803-classmech"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.calculus-of-variations",
+      "name": "Calculus of Variations & Hamilton's Principle",
+      "description": "Derive the Euler-Lagrange equation from a stationary-action principle and apply it to classic extremal problems (brachistochrone, geodesics), establishing the variational foundation for analytical mechanics.",
+      "level": "intermediate",
+      "prerequisites": [
+        "phys.classical-mechanics.conservation-laws",
+        "math.calculus"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "goldstein",
+        "landau-mechanics"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.lagrangian-mechanics",
+      "name": "Lagrangian Mechanics & Generalized Coordinates",
+      "description": "Formulate the Lagrangian in generalized coordinates, handle holonomic constraints with Lagrange multipliers, and derive equations of motion via the Euler-Lagrange equations. Apply the small-oscillations / normal-mode matrix formulation (mass and stiffness matrices, generalized eigenvalue problem) to multi-degree-of-freedom systems near equilibrium; the wave/continuum treatment of coupled oscillators is owned by phys.oscillations-waves-optics.",
+      "level": "intermediate",
+      "prerequisites": [
+        "phys.classical-mechanics.calculus-of-variations",
+        "math.linear-algebra"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "goldstein",
+        "landau-mechanics",
+        "mit-809-classmech3"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.symmetries-noether",
+      "name": "Symmetries & Noether's Theorem",
+      "description": "Identify cyclic coordinates and conserved generalized momenta, and apply Noether's theorem to connect continuous symmetries of the Lagrangian (translation, rotation, time-translation) to conservation of momentum, angular momentum, and energy.",
+      "level": "intermediate",
+      "prerequisites": [
+        "phys.classical-mechanics.lagrangian-mechanics"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "goldstein",
+        "landau-mechanics"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.central-force-motion",
+      "name": "Central-Force & Two-Body Problems",
+      "description": "Reduce the two-body problem to an equivalent one-body problem, use the effective potential to classify orbits, and solve the Kepler problem for bound conic-section orbits and for scattering trajectories and cross-sections.",
+      "level": "intermediate",
+      "prerequisites": [
+        "phys.classical-mechanics.lagrangian-mechanics",
+        "phys.classical-mechanics.symmetries-noether"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "goldstein",
+        "landau-mechanics"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.noninertial-frames",
+      "name": "Mechanics in Non-Inertial Frames",
+      "description": "Transform the equations of motion into rotating and accelerating reference frames, accounting for centrifugal, Coriolis, and Euler pseudo-forces in problems such as projectile deflection, Foucault's pendulum, and rotating systems.",
+      "level": "intermediate",
+      "prerequisites": [
+        "phys.classical-mechanics.newtonian-dynamics",
+        "phys.classical-mechanics.conservation-laws"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "goldstein",
+        "mit-803-classmech"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.rigid-body-dynamics",
+      "name": "Rigid-Body Dynamics",
+      "description": "Compute the inertia tensor and principal axes, apply Euler's equations for rigid-body rotation, and describe orientation with Euler angles to analyze tops, gyroscopes, precession, nutation, and free-body tumbling.",
+      "level": "advanced",
+      "prerequisites": [
+        "phys.classical-mechanics.lagrangian-mechanics",
+        "phys.classical-mechanics.noninertial-frames"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "goldstein",
+        "landau-mechanics"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.hamiltonian-mechanics",
+      "name": "Hamiltonian Mechanics & Phase Space",
+      "description": "Construct the Hamiltonian via the Legendre transform, write Hamilton's canonical equations, and analyze dynamics geometrically in phase space, including fixed points and Liouville's theorem on phase-space volume conservation.",
+      "level": "advanced",
+      "prerequisites": [
+        "phys.classical-mechanics.lagrangian-mechanics",
+        "phys.classical-mechanics.symmetries-noether"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "goldstein",
+        "landau-mechanics",
+        "mit-809-classmech3"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.canonical-transformations",
+      "name": "Canonical Transformations, Poisson Brackets & Hamilton-Jacobi Theory",
+      "description": "Use generating functions and the symplectic structure to perform canonical transformations, manipulate Poisson brackets, and solve the Hamilton-Jacobi equation and action-angle variables for integrable systems such as the harmonic oscillator and the Kepler problem.",
+      "level": "expert",
+      "prerequisites": [
+        "phys.classical-mechanics.hamiltonian-mechanics",
+        "phys.classical-mechanics.central-force-motion"
+      ],
+      "readings": [
+        "goldstein",
+        "landau-mechanics",
+        "mit-809-classmech3"
+      ]
+    },
+    {
+      "id": "phys.classical-mechanics.nonlinear-dynamics-chaos",
+      "name": "Nonlinear Dynamics & Chaos",
+      "description": "Analyze nonlinear oscillators and dynamical systems using fixed points, stability, bifurcations, Poincare sections, Lyapunov exponents, and sensitivity to initial conditions to identify and characterize deterministic chaos and routes to it such as period doubling.",
+      "level": "expert",
+      "prerequisites": [
+        "phys.classical-mechanics.hamiltonian-mechanics",
+        "phys.classical-mechanics.simple-harmonic-motion"
+      ],
+      "readings": [
+        "taylor-classmech",
+        "strogatz-nonlinear",
+        "mit-809-classmech3"
+      ]
+    }
+  ]
+}

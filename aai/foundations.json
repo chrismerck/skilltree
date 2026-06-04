@@ -1,0 +1,146 @@
+{
+  "id": "aai.foundations",
+  "name": "Applied AI Engineering Foundations",
+  "description": "The practice of building applications on top of pre-trained foundation models: how to think about the AI application stack, model selection, capabilities and limitations, and the economics of inference. Establishes vocabulary and mental models for everything downstream.",
+  "sources": [
+    {
+      "slug": "huyen-ai-eng",
+      "title": "AI Engineering: Building Applications with Foundation Models",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+      "authors": "Chip Huyen"
+    },
+    {
+      "slug": "aie-book-repo",
+      "title": "AI Engineering — Companion Resources & Notes",
+      "type": "docs",
+      "url": "https://github.com/chiphuyen/aie-book",
+      "authors": "Chip Huyen"
+    },
+    {
+      "slug": "cme295",
+      "title": "CME 295: Transformers & Large Language Models",
+      "type": "course",
+      "url": "https://cme295.stanford.edu/",
+      "authors": "Afshine Amidi, Shervine Amidi (Stanford)"
+    },
+    {
+      "slug": "mit-llm-apps",
+      "title": "AI System Architecture and Large Language Model Applications",
+      "type": "course",
+      "url": "https://professional.mit.edu/llm",
+      "authors": "MIT Professional Education"
+    },
+    {
+      "slug": "bommasani-foundation-models",
+      "title": "On the Opportunities and Risks of Foundation Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2108.07258",
+      "authors": "Rishi Bommasani et al. (Stanford CRFM)"
+    },
+    {
+      "slug": "kaplan-scaling-laws",
+      "title": "Scaling Laws for Neural Language Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2001.08361",
+      "authors": "Jared Kaplan et al."
+    },
+    {
+      "slug": "amidi-super-study-guide",
+      "title": "Super Study Guide: Transformers & Large Language Models",
+      "type": "book",
+      "url": "https://superstudy.guide/",
+      "authors": "Afshine Amidi, Shervine Amidi"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.foundations.what-is-ai-engineering",
+      "name": "What AI Engineering Is",
+      "description": "Define AI engineering as building applications on top of readily available pre-trained foundation models, and contrast it with classical ML engineering (which trains models from data) and full-stack engineering. Lets the learner place their own work on the right discipline and set realistic expectations for what building with foundation models does and does not involve.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["huyen-ai-eng", "aie-book-repo"]
+    },
+    {
+      "id": "aai.foundations.foundation-model-concept",
+      "name": "The Foundation Model Concept",
+      "description": "Explain what makes a model a foundation model — a single large model pre-trained on broad data that is adapted to many downstream tasks — and how the field moved from task-specific language models to general LLMs to multimodal foundation models. Gives the learner the central abstraction that the entire applied-AI stack is built around.",
+      "level": "foundational",
+      "prerequisites": ["aai.foundations.what-is-ai-engineering"],
+      "readings": ["bommasani-foundation-models", "huyen-ai-eng"]
+    },
+    {
+      "id": "aai.foundations.transformer-mental-model",
+      "name": "Transformer Architecture Mental Model",
+      "description": "Hold a working mental model of the transformer — embeddings, self-attention, multi-head attention, position encoding, and stacked decoder blocks — at the level needed to reason about behavior, not to implement it. Equips the learner to understand why context, attention, and model depth shape capability and cost, deferring the deep math to AI fundamentals.",
+      "level": "foundational",
+      "prerequisites": ["aai.foundations.foundation-model-concept"],
+      "readings": ["cme295", "amidi-super-study-guide"]
+    },
+    {
+      "id": "aai.foundations.tokenization-context",
+      "name": "Tokenization, Embeddings and the Context Window",
+      "description": "Explain how text is split into tokens, mapped to embeddings, and processed within a finite context window, and estimate token counts and context budgets for real inputs. Lets the learner reason concretely about what fits in a prompt, why costs and limits are measured in tokens, and where context length constrains an application.",
+      "level": "foundational",
+      "prerequisites": ["aai.foundations.transformer-mental-model"],
+      "readings": ["cme295", "huyen-ai-eng", "amidi-super-study-guide"]
+    },
+    {
+      "id": "aai.foundations.training-pipeline",
+      "name": "The Model Training Pipeline: Pretraining to Post-Training",
+      "description": "Trace how a foundation model is produced — self-supervised pretraining on large corpora, then post-training via supervised fine-tuning and preference tuning (RLHF/DPO) to make it follow instructions — and explain what each stage contributes to behavior. Helps the learner understand why a base model and an aligned chat model behave so differently and what fine-tuning can and cannot change.",
+      "level": "intermediate",
+      "prerequisites": ["aai.foundations.foundation-model-concept"],
+      "readings": ["huyen-ai-eng", "cme295"]
+    },
+    {
+      "id": "aai.foundations.sampling-determinism",
+      "name": "Sampling, Temperature and the Probabilistic Nature of Outputs",
+      "description": "Explain how models generate text by sampling from a probability distribution over tokens, and how temperature, top-p, and related controls trade off determinism against diversity. Lets the learner reason about why identical prompts yield varying outputs and tune generation parameters for the reliability a use case needs.",
+      "level": "intermediate",
+      "prerequisites": ["aai.foundations.tokenization-context"],
+      "readings": ["huyen-ai-eng", "cme295"]
+    },
+    {
+      "id": "aai.foundations.capabilities-limitations",
+      "name": "Capabilities, Limitations and Failure Modes",
+      "description": "Catalog what foundation models do well and where they fail — hallucination, knowledge cutoffs, weak arithmetic and long-horizon reasoning, sensitivity to phrasing, and the absence of guaranteed factuality — and map each limitation to the mitigation pattern that addresses it. Gives the learner a realistic capability model so they choose the right technique (grounding, tools, evaluation) for each weakness.",
+      "level": "intermediate",
+      "prerequisites": ["aai.foundations.sampling-determinism", "aai.foundations.training-pipeline"],
+      "readings": ["huyen-ai-eng", "bommasani-foundation-models"]
+    },
+    {
+      "id": "aai.foundations.scaling-laws-frontier",
+      "name": "Scaling Laws and the Model Frontier",
+      "description": "Read scaling laws relating model size, data, and compute to capability, and use them to interpret why frontier models improve, where emergent abilities appear, and how reasoning/test-time compute shifts the picture. Lets the learner reason about the trajectory of model capability rather than treating each release as an isolated event.",
+      "level": "advanced",
+      "prerequisites": ["aai.foundations.capabilities-limitations"],
+      "readings": ["kaplan-scaling-laws", "huyen-ai-eng"]
+    },
+    {
+      "id": "aai.foundations.model-landscape-selection",
+      "name": "Model Landscape and Selection",
+      "description": "Navigate the model landscape — proprietary API models versus open-weight models, model families and sizes, and the build-versus-buy and host-yourself-versus-call-an-API decisions — and run a structured selection workflow against capability, cost, latency, privacy, and control criteria. Equips the learner to choose the right model for a given application instead of defaulting to the most familiar one.",
+      "level": "advanced",
+      "prerequisites": ["aai.foundations.capabilities-limitations"],
+      "readings": ["huyen-ai-eng", "mit-llm-apps"]
+    },
+    {
+      "id": "aai.foundations.inference-economics",
+      "name": "Economics of Inference: Cost and Latency",
+      "description": "Decompose the cost and latency of serving foundation models — input/output token pricing, prefill versus decode, time-to-first-token and inter-token latency, batching, and the levers (caching, smaller models, routing) that move them. Lets the learner build a cost-and-latency model for an application and make economically grounded architecture decisions.",
+      "level": "advanced",
+      "prerequisites": ["aai.foundations.tokenization-context", "aai.foundations.model-landscape-selection"],
+      "readings": ["huyen-ai-eng", "mit-llm-apps"]
+    },
+    {
+      "id": "aai.foundations.ai-application-stack",
+      "name": "The AI Application Stack and Reference Architecture",
+      "description": "Lay out the three-layer AI engineering stack (model development, application development, and infrastructure) and the canonical application architecture — context enhancement, guardrails, model gateway/router, caching, and observability — as the map onto which every downstream subdomain (prompting, RAG, agents, evaluation, ops) attaches. Gives the learner the integrating blueprint that connects all of applied AI into a single system view.",
+      "level": "advanced",
+      "prerequisites": ["aai.foundations.model-landscape-selection", "aai.foundations.inference-economics"],
+      "readings": ["huyen-ai-eng", "mit-llm-apps", "aie-book-repo"]
+    }
+  ]
+}

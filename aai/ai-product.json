@@ -1,0 +1,154 @@
+{
+  "id": "aai.ai-product",
+  "name": "Building AI Products",
+  "description": "Turning AI capabilities into products: identifying problems suited to generative AI, designing AI-native user experiences, managing non-determinism and trust, scoping data and model requirements, and the product-management discipline specific to AI features.",
+  "sources": [
+    {
+      "slug": "stanford-genai-product",
+      "title": "Mastering Generative AI for Product Innovation",
+      "type": "course",
+      "url": "https://online.stanford.edu/courses/xapro210-mastering-generative-ai-product-innovation",
+      "authors": "Stanford Online (Edison Tse, Aditya Challapally)"
+    },
+    {
+      "slug": "huyen-product",
+      "title": "AI Engineering, Ch. 1–2: Foundation Models & Application Planning",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+      "authors": "Chip Huyen"
+    },
+    {
+      "slug": "ibm-ai-pm",
+      "title": "IBM AI Product Manager Professional Certificate",
+      "type": "course",
+      "url": "https://www.coursera.org/professional-certificates/ibm-ai-product-manager",
+      "authors": "IBM / Coursera"
+    },
+    {
+      "slug": "genai-pm-specialization",
+      "title": "Generative AI for Product Managers Specialization",
+      "type": "course",
+      "url": "https://www.coursera.org/specializations/generative-ai-for-product-managers",
+      "authors": "IBM / Coursera"
+    },
+    {
+      "slug": "ms-hax-toolkit",
+      "title": "Guidelines for Human-AI Interaction (HAX Toolkit)",
+      "type": "docs",
+      "url": "https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/",
+      "authors": "Microsoft Research"
+    },
+    {
+      "slug": "google-pair-guidebook",
+      "title": "People + AI Guidebook",
+      "type": "docs",
+      "url": "https://pair.withgoogle.com/guidebook/",
+      "authors": "Google PAIR"
+    },
+    {
+      "slug": "weng-genai-design-principles",
+      "title": "Design Principles for Generative AI Applications",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2401.14484",
+      "authors": "Justin D. Weisz et al. (IBM Research)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.ai-product.ai-pm-role",
+      "name": "The AI Product Manager Role",
+      "description": "Describe what distinguishes managing an AI product from managing a conventional software product — probabilistic behavior, data dependence, model lifecycle, and cross-functional work with applied scientists and ML engineers — and locate the AI PM's responsibilities across discovery, scoping, delivery, and ongoing operation. Lets the learner orient themselves to the discipline and know which decisions they own versus partner on.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["ibm-ai-pm", "genai-pm-specialization"]
+    },
+    {
+      "id": "aai.ai-product.problem-suitability",
+      "name": "Identifying Problems Suited to Generative AI",
+      "description": "Evaluate whether a problem is a good fit for generative AI by weighing tolerance for error, value of automation versus augmentation, availability of context/data, and the cost of being wrong, and recognize the anti-patterns where deterministic software or no software is the better answer. Equips the learner to say no to AI-for-AI's-sake and channel effort toward problems where foundation models create real leverage.",
+      "level": "foundational",
+      "prerequisites": ["aai.ai-product.ai-pm-role", "aai.foundations"],
+      "readings": ["stanford-genai-product", "huyen-product"]
+    },
+    {
+      "id": "aai.ai-product.use-case-patterns",
+      "name": "Generative AI Use-Case Patterns and Opportunity Mapping",
+      "description": "Map a domain to the recurring application patterns generative AI supports — summarization, extraction, classification, drafting, conversational assistance, search/RAG, code, and multimodal generation — and run an opportunity-mapping exercise that prioritizes candidate use cases by value and feasibility. Gives the learner a vocabulary of proven patterns and a method for turning a blank page into a ranked backlog.",
+      "level": "foundational",
+      "prerequisites": ["aai.ai-product.problem-suitability"],
+      "readings": ["huyen-product", "stanford-genai-product", "genai-pm-specialization"]
+    },
+    {
+      "id": "aai.ai-product.feasibility-build-vs-buy",
+      "name": "Feasibility Scoping and Build-vs-Buy",
+      "description": "Assess the feasibility of a proposed AI feature against current model capabilities and limitations, and frame the build-versus-buy decision across calling a frontier API, fine-tuning, or composing existing AI products. Lets the learner pressure-test an idea early and choose an implementation path before committing roadmap and budget, leaning on AI foundations for the underlying capability and economics analysis.",
+      "level": "intermediate",
+      "prerequisites": ["aai.ai-product.use-case-patterns", "aai.foundations"],
+      "readings": ["huyen-product", "stanford-genai-product"]
+    },
+    {
+      "id": "aai.ai-product.ai-native-ux",
+      "name": "Designing AI-Native User Experiences",
+      "description": "Apply established human-AI interaction guidelines to design experiences around generative features — setting expectations up front, exposing system capabilities and confidence, supporting efficient correction, and choosing the right level of automation versus user control. Equips the learner to design interactions that fit how models actually behave rather than bolting a chat box onto an existing UI.",
+      "level": "intermediate",
+      "prerequisites": ["aai.ai-product.use-case-patterns"],
+      "readings": ["ms-hax-toolkit", "google-pair-guidebook", "weng-genai-design-principles"]
+    },
+    {
+      "id": "aai.ai-product.non-determinism-trust",
+      "name": "Designing for Non-Determinism, Errors and Trust",
+      "description": "Design product behavior that copes with variability, hallucination, and outright failure — graceful fallbacks, confidence signals, citations and provenance, undo and human-in-the-loop checkpoints, and calibrated trust that neither over- nor under-relies on the model. Lets the learner ship features that stay usable and trustworthy precisely because the underlying model is imperfect and stochastic.",
+      "level": "intermediate",
+      "prerequisites": ["aai.ai-product.ai-native-ux", "aai.foundations"],
+      "readings": ["google-pair-guidebook", "ms-hax-toolkit", "weng-genai-design-principles"]
+    },
+    {
+      "id": "aai.ai-product.data-model-requirements",
+      "name": "Scoping Data and Model Requirements",
+      "description": "Translate a product concept into concrete data and model requirements — what context and proprietary data the feature needs, where that data comes from, what evaluation data is required, and which model characteristics (capability, latency, cost, privacy, modality) the use case demands. Equips the learner to specify the inputs an AI feature depends on so engineering can scope retrieval, fine-tuning, and model selection accurately.",
+      "level": "intermediate",
+      "prerequisites": ["aai.ai-product.feasibility-build-vs-buy"],
+      "readings": ["huyen-product", "ibm-ai-pm"]
+    },
+    {
+      "id": "aai.ai-product.ai-prd",
+      "name": "Writing AI Product Requirements and Specs",
+      "description": "Author a product requirements document for an AI feature that goes beyond conventional specs — defining target behavior and acceptance criteria in terms of quality bars and eval results, specifying prompts/policies, guardrails, fallback paths, and the non-deterministic edge cases the team must handle. Gives the learner a written artifact that aligns design, engineering, and evaluation around what 'good' means for a probabilistic feature.",
+      "level": "intermediate",
+      "prerequisites": ["aai.ai-product.data-model-requirements", "aai.ai-product.non-determinism-trust"],
+      "readings": ["ibm-ai-pm", "stanford-genai-product"]
+    },
+    {
+      "id": "aai.ai-product.metrics-roi-business-case",
+      "name": "Success Metrics, ROI and the Business Case",
+      "description": "Define product success metrics for an AI feature that connect model-level quality to user and business outcomes, and build the business case — quantifying value, inference and operating cost, and ROI under uncertainty. Lets the learner justify investment, set measurable goals, and defend an AI feature's economics to leadership, drawing eval design from the evaluation-and-observability subdomain.",
+      "level": "advanced",
+      "prerequisites": ["aai.ai-product.ai-prd", "aai.evaluation-observability"],
+      "readings": ["stanford-genai-product", "ibm-ai-pm"]
+    },
+    {
+      "id": "aai.ai-product.product-lifecycle-iteration",
+      "name": "The AI Product Lifecycle: MVP, Iteration and Continuous Improvement",
+      "description": "Run an AI product through its lifecycle — shipping a thin MVP behind feedback instrumentation, using real usage and eval results to iterate prompts, retrieval, and models, and managing the ongoing improvement loop as data and models change. Equips the learner to treat an AI product as a continuously tuned system rather than a one-time launch, coordinating with LLMOps for monitoring and rollout.",
+      "level": "advanced",
+      "prerequisites": ["aai.ai-product.metrics-roi-business-case", "aai.evaluation-observability"],
+      "readings": ["huyen-product", "stanford-genai-product", "ibm-ai-pm"]
+    },
+    {
+      "id": "aai.ai-product.responsible-ai-product",
+      "name": "Responsible AI Product Decisions",
+      "description": "Bake responsible-AI considerations into product decisions — surfacing fairness, transparency, consent, and harm risks during scoping, setting acceptable-use boundaries, and designing disclosures and user controls that meet ethical and emerging regulatory expectations. Lets the learner make trustworthy product choices and defer organizational policy and governance frameworks to the governance-and-security subdomain.",
+      "level": "advanced",
+      "prerequisites": ["aai.ai-product.ai-prd", "aai.governance-security"],
+      "readings": ["genai-pm-specialization", "ibm-ai-pm", "google-pair-guidebook"]
+    },
+    {
+      "id": "aai.ai-product.pricing-gtm",
+      "name": "Pricing, Packaging and Go-to-Market for AI Features",
+      "description": "Design pricing and packaging for AI features given variable per-use inference cost — usage- versus seat-based models, free-tier and margin management, and feature gating — and plan a go-to-market that sets accurate expectations about what the AI can and cannot do. Equips the learner to commercialize an AI product so it is both adopted and economically sustainable.",
+      "level": "advanced",
+      "prerequisites": ["aai.ai-product.metrics-roi-business-case"],
+      "readings": ["stanford-genai-product", "ibm-ai-pm"]
+    }
+  ]
+}

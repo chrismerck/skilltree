@@ -1,0 +1,162 @@
+{
+  "id": "bus.business-analytics",
+  "name": "Business Analytics & Decision Modeling",
+  "description": "Data-driven managerial decision-making: statistics and regression for inference, optimization and simulation modeling, decision analysis, and A/B experimentation. The quantitative-reasoning core of the modern MBA (e.g. Stanford's Analytical Foundations, MIT's Data Models and Decisions).",
+  "sources": [
+    {
+      "slug": "albright-winston-business-analytics",
+      "title": "Business Analytics: Data Analysis and Decision Making",
+      "authors": "S. Christian Albright, Wayne L. Winston",
+      "type": "book",
+      "url": "https://www.cengage.com/c/business-analytics-data-analysis-and-decision-making-7e-albright-winston/9780357109953/"
+    },
+    {
+      "slug": "provost-fawcett-data-science",
+      "title": "Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking",
+      "authors": "Foster Provost, Tom Fawcett",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/data-science-for/9781449374273/"
+    },
+    {
+      "slug": "kohavi-controlled-experiments",
+      "title": "Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing",
+      "authors": "Ron Kohavi, Diane Tang, Ya Xu",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/trustworthy-online-controlled-experiments/D97B26382EB0EB2DC2019A7A7B518F59"
+    },
+    {
+      "slug": "stine-foster-statistics-business",
+      "title": "Statistics for Business: Decision Making and Analysis",
+      "authors": "Robert Stine, Dean Foster",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/statistics-for-business-decision-making-and-analysis/P200000005932"
+    },
+    {
+      "slug": "ragsdale-spreadsheet-modeling",
+      "title": "Spreadsheet Modeling and Decision Analysis: A Practical Introduction to Business Analytics",
+      "authors": "Cliff T. Ragsdale",
+      "type": "book",
+      "url": "https://www.cengage.com/c/spreadsheet-modeling-decision-analysis-9e-ragsdale/9780357901243/"
+    },
+    {
+      "slug": "mit-15060-dmd",
+      "title": "15.060 Data, Models, and Decisions (MIT Sloan, OpenCourseWare)",
+      "authors": "MIT Sloan School of Management",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/15-060-data-models-and-decisions-fall-2014/"
+    },
+    {
+      "slug": "knaflic-storytelling-data",
+      "title": "Storytelling with Data: A Data Visualization Guide for Business Professionals",
+      "authors": "Cole Nussbaumer Knaflic",
+      "type": "book",
+      "url": "https://www.storytellingwithdata.com/books"
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.business-analytics.descriptive-statistics-eda",
+      "name": "Descriptive Statistics and Exploratory Data Analysis",
+      "description": "Summarize a managerial dataset with measures of center, spread, and shape, build and read histograms, boxplots, and scatterplots, and use exploratory analysis to spot patterns, outliers, and data-quality problems before any modeling. This is the applied spreadsheet-and-EDA use of summary statistics; the underlying theory is owned by math.statistics.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["albright-winston-business-analytics", "stine-foster-statistics-business"]
+    },
+    {
+      "id": "bus.business-analytics.probability-distributions",
+      "name": "Probability and Probability Distributions for Business",
+      "description": "Apply the laws of probability including conditional probability and Bayes' rule, and work with the key discrete and continuous distributions (binomial, Poisson, normal) to model business uncertainty and compute event probabilities in a spreadsheet. The measure-theoretic and random-variable theory is deferred to math.probability; here the focus is managerial modeling of uncertainty.",
+      "level": "foundational",
+      "prerequisites": ["bus.business-analytics.descriptive-statistics-eda", "math.probability.random-variables-distributions"],
+      "readings": ["albright-winston-business-analytics", "stine-foster-statistics-business", "mit-15060-dmd"]
+    },
+    {
+      "id": "bus.business-analytics.sampling-confidence-intervals",
+      "name": "Sampling Distributions and Confidence Intervals",
+      "description": "Use sampling distributions and the central limit theorem to quantify estimation error, and construct and interpret confidence intervals for means and proportions to express uncertainty in a sample-based business estimate. The frequentist coverage theory and interval-estimation machinery live in math.statistics; this skill is the applied managerial use.",
+      "level": "foundational",
+      "prerequisites": ["bus.business-analytics.probability-distributions", "math.statistics.interval-estimation"],
+      "readings": ["albright-winston-business-analytics", "stine-foster-statistics-business"]
+    },
+    {
+      "id": "bus.business-analytics.hypothesis-testing",
+      "name": "Hypothesis Testing and Statistical Inference",
+      "description": "Frame a managerial question as a null and alternative hypothesis and run the standard tests — t-tests, tests of proportions, chi-square tests for categorical association, and ANOVA for comparing several group means — interpreting p-values, significance levels, power, and the difference between statistical and practical significance. The test theory (Neyman-Pearson, likelihood-ratio, goodness-of-fit) is owned by math.statistics; this is its applied business use.",
+      "level": "intermediate",
+      "prerequisites": ["bus.business-analytics.sampling-confidence-intervals", "math.statistics.hypothesis-testing"],
+      "readings": ["albright-winston-business-analytics", "stine-foster-statistics-business"]
+    },
+    {
+      "id": "bus.business-analytics.regression-modeling",
+      "name": "Regression Modeling and Inference",
+      "description": "Build, interpret, and validate simple and multiple linear regression models, read coefficients, R-squared, and residual diagnostics, handle dummy variables and interactions, and draw defensible inferences while guarding against multicollinearity and overfitting. The least-squares theory and ANOVA decomposition are owned by math.statistics; here regression is the central applied tool of the MBA analytics core.",
+      "level": "intermediate",
+      "prerequisites": ["bus.business-analytics.hypothesis-testing", "math.statistics.linear-regression"],
+      "readings": ["stine-foster-statistics-business", "albright-winston-business-analytics", "mit-15060-dmd"]
+    },
+    {
+      "id": "bus.business-analytics.data-visualization-communication",
+      "name": "Data Visualization and Communicating Results",
+      "description": "Choose and design effective charts, dashboards, and narratives that convey analytical findings honestly and persuasively to non-technical decision-makers, avoiding misleading scales and chartjunk, and frame a recommendation around the business decision rather than the statistics. The distinct competency of turning analysis into action that standard MBA analytics texts treat beyond raw EDA charting.",
+      "level": "intermediate",
+      "prerequisites": ["bus.business-analytics.descriptive-statistics-eda"],
+      "readings": ["albright-winston-business-analytics", "stine-foster-statistics-business", "knaflic-storytelling-data"]
+    },
+    {
+      "id": "bus.business-analytics.time-series-forecasting",
+      "name": "Time Series Analysis and Forecasting",
+      "description": "Decompose a time series into trend, seasonality, and noise, and produce and evaluate forecasts using moving averages, exponential smoothing, and regression-based methods, choosing models by out-of-sample error metrics. The applied forecasting toolkit for demand, revenue, and capacity planning.",
+      "level": "intermediate",
+      "prerequisites": ["bus.business-analytics.regression-modeling"],
+      "readings": ["albright-winston-business-analytics", "stine-foster-statistics-business"]
+    },
+    {
+      "id": "bus.business-analytics.decision-analysis-uncertainty",
+      "name": "Decision Analysis under Uncertainty",
+      "description": "Structure choices under uncertainty with decision trees and payoff tables, compute expected monetary value and the value of information, and incorporate risk attitudes via utility theory to recommend a defensible course of action. The prescriptive framework that motivates probability for managerial decisions.",
+      "level": "intermediate",
+      "prerequisites": ["bus.business-analytics.probability-distributions"],
+      "readings": ["albright-winston-business-analytics", "ragsdale-spreadsheet-modeling", "mit-15060-dmd"]
+    },
+    {
+      "id": "bus.business-analytics.linear-integer-optimization",
+      "name": "Linear and Integer Optimization Modeling",
+      "description": "Formulate business problems such as production planning, allocation, blending, and scheduling as linear and integer programs, solve them with a spreadsheet solver, and interpret shadow prices, reduced costs, and sensitivity ranges to guide decisions. This is the managerial formulate-and-solve-with-a-solver craft; the simplex algorithm, duality theory, and branch-and-bound are owned by math.optimization, on which the shadow-price and sensitivity interpretation here depends.",
+      "level": "advanced",
+      "prerequisites": ["bus.business-analytics.descriptive-statistics-eda", "math.optimization.lp-duality-sensitivity", "math.optimization.integer-combinatorial"],
+      "readings": ["ragsdale-spreadsheet-modeling", "albright-winston-business-analytics", "mit-15060-dmd"]
+    },
+    {
+      "id": "bus.business-analytics.nonlinear-optimization",
+      "name": "Nonlinear Optimization and Portfolio Models",
+      "description": "Extend spreadsheet-solver optimization to nonlinear objectives and constraints, formulate and solve problems such as risk-return portfolio optimization and nonlinear pricing, and recognize convexity, local versus global optima, and solver limitations. The convex-analysis and KKT theory behind these solvers is owned by math.optimization; here the focus is business modeling and interpretation.",
+      "level": "advanced",
+      "prerequisites": ["bus.business-analytics.linear-integer-optimization", "math.optimization.lagrangian-duality-kkt"],
+      "readings": ["ragsdale-spreadsheet-modeling", "mit-15060-dmd"]
+    },
+    {
+      "id": "bus.business-analytics.simulation-modeling",
+      "name": "Monte Carlo Simulation Modeling",
+      "description": "Build Monte Carlo simulation models of risky business systems, choose and fit input distributions, run replications to estimate output distributions and confidence bounds, and use the results for risk analysis and decision support. The prescriptive what-if tool that complements optimization when uncertainty is central.",
+      "level": "advanced",
+      "prerequisites": ["bus.business-analytics.decision-analysis-uncertainty", "bus.business-analytics.sampling-confidence-intervals"],
+      "readings": ["albright-winston-business-analytics", "ragsdale-spreadsheet-modeling", "mit-15060-dmd"]
+    },
+    {
+      "id": "bus.business-analytics.controlled-experiment-statistics",
+      "name": "Statistics of Trustworthy Controlled Experiments",
+      "description": "Own the rigorous statistical and causal machinery of trustworthy online controlled experiments: design an Overall Evaluation Criterion, compute the sample size needed for adequate power, detect sample-ratio mismatch and other Twyman's-law trustworthiness violations, apply sequential testing and CUPED/variance-reduction for sensitivity, and control for multiple comparisons. Scoped to the experiment-statistics craft; the product-decision workflow of which experiment to run and how to act on results lives in bus.product-management.experimentation-ab-testing, which builds on this skill.",
+      "level": "advanced",
+      "prerequisites": ["bus.business-analytics.hypothesis-testing"],
+      "readings": ["kohavi-controlled-experiments", "albright-winston-business-analytics"]
+    },
+    {
+      "id": "bus.business-analytics.predictive-analytics-data-mining",
+      "name": "Predictive Analytics and Data-Analytic Thinking",
+      "description": "Frame a business problem as a supervised learning task, apply classification and regression data-mining methods, evaluate models with holdout/cross-validation and metrics like lift, ROC, and expected value, and translate predictive results into decisions while avoiding leakage and overfitting. The capstone that connects managerial analytics to data science and machine learning.",
+      "level": "expert",
+      "prerequisites": ["bus.business-analytics.regression-modeling", "bus.business-analytics.controlled-experiment-statistics"],
+      "readings": ["provost-fawcett-data-science", "albright-winston-business-analytics"]
+    }
+  ]
+}

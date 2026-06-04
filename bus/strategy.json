@@ -1,0 +1,176 @@
+{
+  "id": "bus.strategy",
+  "name": "Business & Corporate Strategy",
+  "description": "Industry analysis (five forces), competitive advantage and the value chain, generic and corporate-level strategy, and disruptive innovation. How a firm positions itself to create and sustain superior performance.",
+  "sources": [
+    {
+      "slug": "porter-competitive-strategy",
+      "title": "Competitive Strategy: Techniques for Analyzing Industries and Competitors",
+      "authors": "Michael E. Porter",
+      "type": "book",
+      "url": "https://www.simonandschuster.com/books/Competitive-Strategy/Michael-E-Porter/9780743260886"
+    },
+    {
+      "slug": "porter-competitive-advantage",
+      "title": "Competitive Advantage: Creating and Sustaining Superior Performance",
+      "authors": "Michael E. Porter",
+      "type": "book",
+      "url": "https://www.simonandschuster.com/books/Competitive-Advantage/Michael-E-Porter/9780684841465"
+    },
+    {
+      "slug": "christensen-innovators-dilemma",
+      "title": "The Innovator's Dilemma: When New Technologies Cause Great Firms to Fail",
+      "authors": "Clayton M. Christensen",
+      "type": "book",
+      "url": "https://www.harvardbusiness.org/the-innovators-dilemma/"
+    },
+    {
+      "slug": "ghemawat-business-landscape",
+      "title": "Strategy and the Business Landscape",
+      "authors": "Pankaj Ghemawat",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/strategy-and-the-business-landscape/P200000003388"
+    },
+    {
+      "slug": "grant-strategy-analysis",
+      "title": "Contemporary Strategy Analysis",
+      "authors": "Robert M. Grant",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Contemporary+Strategy+Analysis%2C+11th+Edition-p-9781119815235"
+    },
+    {
+      "slug": "porter-what-is-strategy",
+      "title": "What Is Strategy? (Harvard Business Review)",
+      "authors": "Michael E. Porter",
+      "type": "paper",
+      "url": "https://hbr.org/1996/11/what-is-strategy"
+    },
+    {
+      "slug": "hamel-prahalad-core-competence",
+      "title": "The Core Competence of the Corporation (Harvard Business Review)",
+      "authors": "C.K. Prahalad, Gary Hamel",
+      "type": "paper",
+      "url": "https://hbr.org/1990/05/the-core-competence-of-the-corporation"
+    },
+    {
+      "slug": "barney-firm-resources",
+      "title": "Firm Resources and Sustained Competitive Advantage (Journal of Management)",
+      "authors": "Jay B. Barney",
+      "type": "paper",
+      "url": "https://journals.sagepub.com/doi/10.1177/014920639101700108"
+    },
+    {
+      "slug": "shapiro-varian-information-rules",
+      "title": "Information Rules: A Strategic Guide to the Network Economy",
+      "authors": "Carl Shapiro, Hal R. Varian",
+      "type": "book",
+      "url": "https://www.hbsp.harvard.edu/product/4002-HBK-ENG"
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.strategy.industry-analysis-five-forces",
+      "name": "Industry Analysis and the Five Forces",
+      "description": "Use Porter's five-forces framework to assess the structural attractiveness of an industry by analyzing rivalry, threat of entry, substitutes, and the bargaining power of buyers and suppliers, and explain how structure determines the profit potential available to incumbents.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["porter-competitive-strategy", "ghemawat-business-landscape"]
+    },
+    {
+      "id": "bus.strategy.value-chain-competitive-advantage",
+      "name": "The Value Chain and Sources of Competitive Advantage",
+      "description": "Disaggregate a firm into its primary and support activities using the value chain, identify where cost and differentiation advantages originate, and trace how linkages among activities and the broader value system create or destroy advantage.",
+      "level": "foundational",
+      "prerequisites": ["bus.strategy.industry-analysis-five-forces"],
+      "readings": ["porter-competitive-advantage", "grant-strategy-analysis"]
+    },
+    {
+      "id": "bus.strategy.generic-competitive-strategies",
+      "name": "Generic Competitive Strategies and Positioning",
+      "description": "Choose and defend a generic strategy of cost leadership, differentiation, or focus, recognize the risks of being 'stuck in the middle,' and articulate how a coherent set of tailored activities, not operational effectiveness alone, constitutes a strategic position.",
+      "level": "intermediate",
+      "prerequisites": ["bus.strategy.value-chain-competitive-advantage"],
+      "readings": ["porter-competitive-strategy", "porter-what-is-strategy"]
+    },
+    {
+      "id": "bus.strategy.cost-analysis-differentiation",
+      "name": "Cost Analysis and Differentiation",
+      "description": "Quantify a firm's relative cost position using cost drivers and the experience curve, and build differentiation by raising buyer value and signaling it, while ensuring the price premium exceeds the cost of differentiating.",
+      "level": "intermediate",
+      "prerequisites": ["bus.strategy.generic-competitive-strategies"],
+      "readings": ["porter-competitive-advantage", "grant-strategy-analysis"]
+    },
+    {
+      "id": "bus.strategy.competitor-analysis-signaling",
+      "name": "Competitor Analysis and Market Signaling",
+      "description": "Build a competitor's profile from its goals, assumptions, current strategy, and capabilities to predict its likely moves and reactions, and read market signals and competitive moves to anticipate and shape industry behavior.",
+      "level": "intermediate",
+      "prerequisites": ["bus.strategy.industry-analysis-five-forces", "bus.managerial-economics.game-theory-strategic-behavior"],
+      "readings": ["porter-competitive-strategy", "ghemawat-business-landscape"]
+    },
+    {
+      "id": "bus.strategy.industry-evolution-environments",
+      "name": "Industry Evolution and Generic Environments",
+      "description": "Tailor competitive strategy to an industry's life-cycle stage and structural setting—emerging, fragmented, maturing, declining, or global—and anticipate how technological and structural change reshapes the basis of competition over time.",
+      "level": "advanced",
+      "prerequisites": ["bus.strategy.competitor-analysis-signaling", "bus.strategy.cost-analysis-differentiation"],
+      "readings": ["porter-competitive-strategy", "grant-strategy-analysis"]
+    },
+    {
+      "id": "bus.strategy.resource-based-view-capabilities",
+      "name": "Resource-Based View and Core Competencies",
+      "description": "Apply the resource-based view to identify resources and capabilities that are valuable, rare, inimitable, and organizationally exploitable (VRIO), and use core competencies and dynamic capabilities to explain why advantage persists or erodes.",
+      "level": "advanced",
+      "prerequisites": ["bus.strategy.value-chain-competitive-advantage"],
+      "readings": ["barney-firm-resources", "hamel-prahalad-core-competence", "grant-strategy-analysis"]
+    },
+    {
+      "id": "bus.strategy.sustaining-advantage-isolating-mechanisms",
+      "name": "Sustaining Advantage and Imitation Barriers",
+      "description": "Diagnose the isolating mechanisms—scale, learning, switching costs, causal ambiguity, and commitment—that protect a competitive advantage from imitation and substitution, and assess whether a given advantage is durable enough to defend.",
+      "level": "advanced",
+      "prerequisites": ["bus.strategy.resource-based-view-capabilities", "bus.strategy.industry-evolution-environments"],
+      "readings": ["ghemawat-business-landscape", "porter-competitive-advantage"]
+    },
+    {
+      "id": "bus.strategy.corporate-strategy-scope",
+      "name": "Corporate Strategy: Diversification and Vertical Integration",
+      "description": "Decide the scope of the firm—which businesses to enter, the degree of vertical integration, and the limits of related and unrelated diversification—and justify corporate moves through economies of scope, shared competencies, and a credible corporate-parent advantage.",
+      "level": "advanced",
+      "prerequisites": ["bus.strategy.resource-based-view-capabilities", "bus.managerial-economics.economics-of-competitive-strategy"],
+      "readings": ["grant-strategy-analysis", "hamel-prahalad-core-competence", "ghemawat-business-landscape"]
+    },
+    {
+      "id": "bus.strategy.mergers-alliances-growth-modes",
+      "name": "Mergers, Acquisitions, and Strategic Alliances",
+      "description": "Choose among organic growth, alliances, and acquisitions as modes of expansion, evaluate acquisition targets and synergies, and structure alliances and post-merger integration so the deal creates rather than destroys value.",
+      "level": "advanced",
+      "prerequisites": ["bus.strategy.corporate-strategy-scope", "bus.corporate-finance.dcf-firm-valuation"],
+      "readings": ["grant-strategy-analysis", "ghemawat-business-landscape"]
+    },
+    {
+      "id": "bus.strategy.disruptive-innovation",
+      "name": "Disruptive Innovation and the Innovator's Dilemma",
+      "description": "Distinguish sustaining from disruptive innovation, explain why well-managed incumbents predictably lose to disruptive entrants, and use the theory to decide when to set up an autonomous unit or pursue a disruptive opportunity rather than defend the core.",
+      "level": "expert",
+      "prerequisites": ["bus.strategy.industry-evolution-environments", "bus.strategy.sustaining-advantage-isolating-mechanisms"],
+      "readings": ["christensen-innovators-dilemma", "grant-strategy-analysis"]
+    },
+    {
+      "id": "bus.strategy.platform-network-strategy",
+      "name": "Network Effects and Platform Strategy",
+      "description": "Craft strategy for information-goods, network-effect, and multi-sided-platform markets—managing switching costs and lock-in, standards wars, complementors, and tipping toward winner-take-most outcomes—to build and defend advantage in technology businesses.",
+      "level": "expert",
+      "prerequisites": ["bus.strategy.sustaining-advantage-isolating-mechanisms", "bus.managerial-economics.economics-of-competitive-strategy"],
+      "readings": ["shapiro-varian-information-rules", "ghemawat-business-landscape"]
+    },
+    {
+      "id": "bus.strategy.strategy-formulation-synthesis",
+      "name": "Strategy Formulation and Synthesis",
+      "description": "Integrate industry analysis, positioning, capabilities, and corporate scope into a coherent strategy with reinforcing trade-offs and fit, define what the firm will and will not do, and articulate, stress-test, and communicate the resulting strategic agenda.",
+      "level": "expert",
+      "prerequisites": ["bus.strategy.disruptive-innovation", "bus.strategy.corporate-strategy-scope", "bus.strategy.generic-competitive-strategies"],
+      "readings": ["porter-what-is-strategy", "grant-strategy-analysis"]
+    }
+  ]
+}

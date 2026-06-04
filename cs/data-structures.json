@@ -1,0 +1,232 @@
+{
+  "id": "cs.data-structures",
+  "name": "Data Structures",
+  "description": "The design, implementation, and analysis of the canonical containers and abstractions — arrays, lists, stacks, queues, trees, heaps, hash tables, balanced search trees, tries, and disjoint-set structures — together with the amortized and worst-case reasoning behind them.",
+  "sources": [
+    {
+      "slug": "clrs-ds",
+      "title": "Introduction to Algorithms (4th ed.), Data Structures Parts (III & V)",
+      "type": "book",
+      "authors": "Cormen, Leiserson, Rivest, Stein",
+      "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
+    },
+    {
+      "slug": "clrs-fib-heaps",
+      "title": "Introduction to Algorithms — Fibonacci Heaps (online supplemental chapter to the 4th ed.)",
+      "type": "book",
+      "authors": "Cormen, Leiserson, Rivest, Stein",
+      "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
+    },
+    {
+      "slug": "sedgewick-algs",
+      "title": "Algorithms (4th ed.)",
+      "type": "book",
+      "authors": "Robert Sedgewick, Kevin Wayne",
+      "url": "https://algs4.cs.princeton.edu/home/"
+    },
+    {
+      "slug": "okasaki-purely-functional",
+      "title": "Purely Functional Data Structures",
+      "type": "book",
+      "authors": "Chris Okasaki",
+      "url": "https://www.cambridge.org/core/books/purely-functional-data-structures/0409255DA1B48FA731859AC72E34D494"
+    },
+    {
+      "slug": "cmu-15122",
+      "title": "15-122: Principles of Imperative Computation (course notes & lectures)",
+      "type": "course",
+      "authors": "Frank Pfenning et al., Carnegie Mellon University",
+      "url": "https://www.cs.cmu.edu/~15122/"
+    },
+    {
+      "slug": "pugh-skip-lists",
+      "title": "Skip Lists: A Probabilistic Alternative to Balanced Trees (CACM 1990)",
+      "type": "paper",
+      "authors": "William Pugh",
+      "url": "https://dl.acm.org/doi/10.1145/78973.78977"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.data-structures.adts-and-cost-analysis",
+      "name": "Abstract Data Types & Cost Analysis",
+      "description": "Separate a container's abstract interface (operations, behavioral contract, representation invariant) from its concrete implementation, and characterize the worst-case and average-case time and space of its operations with big-O, big-Theta, and big-Omega. Enables principled, interchangeable implementations chosen by their cost profiles.",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.programming-abstraction",
+        "cs.discrete-foundations"
+      ],
+      "readings": [
+        "clrs-ds",
+        "sedgewick-algs",
+        "cmu-15122"
+      ]
+    },
+    {
+      "id": "cs.data-structures.arrays-and-linked-lists",
+      "name": "Arrays, Dynamic Arrays & Linked Lists",
+      "description": "Implement contiguous fixed-size and resizable (geometrically reallocated) arrays as well as singly, doubly, and circular linked lists, and contrast their random-access, insertion, and deletion costs. The learner can choose and build the right elementary linear-storage representation for an access pattern, and justify why doubling-on-resize gives constant-amortized append (deferring the general amortization technique to cs.algorithms.amortized-analysis).",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.data-structures.adts-and-cost-analysis"
+      ],
+      "readings": [
+        "clrs-ds",
+        "sedgewick-algs",
+        "cmu-15122"
+      ]
+    },
+    {
+      "id": "cs.data-structures.stacks-queues-deques",
+      "name": "Stacks, Queues & Deques",
+      "description": "Implement LIFO stacks, FIFO queues, and double-ended queues over both array and linked representations, and apply them to problems such as expression evaluation, backtracking, and breadth-first traversal. The learner can select and build the right linear discipline for a use case.",
+      "level": "foundational",
+      "prerequisites": [
+        "cs.data-structures.arrays-and-linked-lists"
+      ],
+      "readings": [
+        "clrs-ds",
+        "sedgewick-algs",
+        "cmu-15122"
+      ]
+    },
+    {
+      "id": "cs.data-structures.priority-queues-heaps",
+      "name": "Priority Queues & Binary Heaps",
+      "description": "Implement a priority queue as an array-backed binary heap supporting insert, find-min/max, and delete-min/max in logarithmic time and build-heap in linear time, and apply it to event-driven simulation and scheduling, including powering the heapsort algorithm whose analysis is owned by cs.algorithms.sorting-selection. The learner can maintain an efficient ordered-by-priority collection.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.data-structures.arrays-and-linked-lists"
+      ],
+      "readings": [
+        "clrs-ds",
+        "sedgewick-algs",
+        "cmu-15122"
+      ]
+    },
+    {
+      "id": "cs.data-structures.hash-tables",
+      "name": "Hash Tables & Hash Functions",
+      "description": "Design hash functions and build hash tables with separate chaining and open addressing (linear probing), analyze expected cost under the simple-uniform-hashing assumption, and manage load factor by resizing — applying the amortized resizing argument from cs.algorithms.amortized-analysis. The learner can build expected constant-time dictionaries and sets.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.data-structures.stacks-queues-deques",
+        "cs.algorithms.asymptotic-analysis"
+      ],
+      "readings": [
+        "clrs-ds",
+        "sedgewick-algs",
+        "cmu-15122"
+      ]
+    },
+    {
+      "id": "cs.data-structures.binary-search-trees",
+      "name": "Binary Search Trees & Ordered Symbol Tables",
+      "description": "Implement an ordered symbol table as a binary search tree supporting search, insert, delete, predecessor/successor, and range queries, and analyze how tree height governs operation cost. The learner can maintain a sorted associative container with ordered-iteration support.",
+      "level": "intermediate",
+      "prerequisites": [
+        "cs.data-structures.adts-and-cost-analysis"
+      ],
+      "readings": [
+        "clrs-ds",
+        "sedgewick-algs",
+        "cmu-15122"
+      ]
+    },
+    {
+      "id": "cs.data-structures.balanced-search-trees",
+      "name": "Balanced Search Trees (AVL, Red-Black, B-Trees)",
+      "description": "Maintain logarithmic-height search trees through rotations and structural invariants in AVL and red-black trees, and use B-trees / B+-trees for high-fanout external and on-disk storage. The learner can guarantee worst-case logarithmic ordered-dictionary operations.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.data-structures.binary-search-trees"
+      ],
+      "readings": [
+        "clrs-ds",
+        "sedgewick-algs"
+      ]
+    },
+    {
+      "id": "cs.data-structures.skip-lists",
+      "name": "Skip Lists",
+      "description": "Implement the skip list — a tower of randomized forward-linked levels — and analyze its expected logarithmic search, insert, and delete without the rotation bookkeeping of balanced trees. The learner can use randomization as a simpler alternative to deterministic balancing and reason about expected- versus worst-case guarantees.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.data-structures.balanced-search-trees",
+        "cs.discrete-foundations"
+      ],
+      "readings": [
+        "pugh-skip-lists",
+        "sedgewick-algs"
+      ]
+    },
+    {
+      "id": "cs.data-structures.tries-string-structures",
+      "name": "Tries & String-Indexed Structures",
+      "description": "Build R-way and ternary search tries for string keys to support fast lookup, ordered iteration, prefix matching, and longest-prefix queries, and weigh their space-versus-speed tradeoffs against hashing. The learner can index and search large collections of string keys.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.data-structures.binary-search-trees",
+        "cs.data-structures.hash-tables"
+      ],
+      "readings": [
+        "sedgewick-algs"
+      ]
+    },
+    {
+      "id": "cs.data-structures.disjoint-sets",
+      "name": "Disjoint-Set (Union-Find) Structures",
+      "description": "Implement a disjoint-set forest with union by rank/size and path compression, achieving the near-constant inverse-Ackermann amortized cost per operation (whose proof technique is owned by cs.algorithms.amortized-analysis), and apply it to connectivity and minimum-spanning-tree algorithms. The learner can efficiently track and merge equivalence classes.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.data-structures.arrays-and-linked-lists",
+        "cs.algorithms.asymptotic-analysis"
+      ],
+      "readings": [
+        "clrs-ds",
+        "sedgewick-algs"
+      ]
+    },
+    {
+      "id": "cs.data-structures.mergeable-priority-queues",
+      "name": "Mergeable & Advanced Priority Queues",
+      "description": "Implement mergeable heaps — binomial and Fibonacci heaps — that add an efficient meld/union, and exploit the Fibonacci heap's constant amortized decrease-key, the bound that improves Dijkstra's and Prim's running times. The learner can choose an advanced priority queue when meld or decrease-key dominates the workload, and justify when the simpler binary heap suffices.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.data-structures.priority-queues-heaps",
+        "cs.algorithms.asymptotic-analysis"
+      ],
+      "readings": [
+        "clrs-fib-heaps",
+        "clrs-ds"
+      ]
+    },
+    {
+      "id": "cs.data-structures.augmenting-data-structures",
+      "name": "Augmenting & Composing Data Structures",
+      "description": "Extend a base structure with extra fields maintained under its operations — for example order-statistic trees or interval trees — and prove the augmented invariants are preserved. The learner can derive a custom structure that answers application-specific queries efficiently.",
+      "level": "advanced",
+      "prerequisites": [
+        "cs.data-structures.balanced-search-trees",
+        "cs.data-structures.priority-queues-heaps"
+      ],
+      "readings": [
+        "clrs-ds"
+      ]
+    },
+    {
+      "id": "cs.data-structures.persistent-functional",
+      "name": "Persistent & Purely Functional Structures",
+      "description": "Build immutable, persistent versions of lists, trees, and queues that preserve prior versions through structural sharing, and use lazy evaluation and amortization to recover efficient functional queues and deques. The learner can design data structures suited to functional and concurrent settings.",
+      "level": "expert",
+      "prerequisites": [
+        "cs.data-structures.balanced-search-trees",
+        "cs.data-structures.priority-queues-heaps",
+        "cs.programming-abstraction"
+      ],
+      "readings": [
+        "okasaki-purely-functional"
+      ]
+    }
+  ]
+}

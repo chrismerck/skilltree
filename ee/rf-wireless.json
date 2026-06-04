@@ -1,0 +1,211 @@
+{
+  "id": "ee.rf-wireless",
+  "name": "RF, Microwave & Wireless Engineering",
+  "description": "Practical RF/microwave engineering: transmission lines and the Smith chart, impedance matching, S-parameters, antennas and propagation, low-noise/power amplifiers, mixers, oscillators, PLLs, transceiver front-ends, and software-defined radio.",
+  "sources": [
+    {
+      "slug": "pozar-microwave",
+      "title": "Microwave Engineering",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Microwave+Engineering%2C+4th+Edition-p-9780470631553",
+      "authors": "David M. Pozar"
+    },
+    {
+      "slug": "razavi-rf-microelectronics",
+      "title": "RF Microelectronics",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/rf-microelectronics/P200000009393",
+      "authors": "Behzad Razavi"
+    },
+    {
+      "slug": "balanis-antenna-theory",
+      "title": "Antenna Theory: Analysis and Design",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Antenna+Theory%3A+Analysis+and+Design%2C+4th+Edition-p-9781118642061",
+      "authors": "Constantine A. Balanis"
+    },
+    {
+      "slug": "ettus-sdr-docs",
+      "title": "USRP / GNU Radio Software-Defined Radio Documentation",
+      "type": "docs",
+      "url": "https://wiki.gnuradio.org/index.php/Main_Page",
+      "authors": "Ettus Research & GNU Radio Project"
+    },
+    {
+      "slug": "gonzalez-microwave-transistor-amplifiers",
+      "title": "Microwave Transistor Amplifiers: Analysis and Design",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/microwave-transistor-amplifiers-analysis-and-design/P200000003305",
+      "authors": "Guillermo Gonzalez"
+    },
+    {
+      "slug": "rappaport-wireless-communications",
+      "title": "Wireless Communications: Principles and Practice",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/wireless-communications-principles-and-practice/P200000003436",
+      "authors": "Theodore S. Rappaport"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.rf-wireless.transmission-lines",
+      "name": "Transmission-Line Theory",
+      "description": "Model distributed RLGC lines, compute characteristic impedance, propagation constant, reflection coefficient, VSWR, and input impedance of terminated and lossy lines. Analyze quarter-wave transformers, stubs, and standing-wave behavior at RF.",
+      "level": "foundational",
+      "prerequisites": [
+        "ee.electromagnetics"
+      ],
+      "readings": [
+        "pozar-microwave"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.smith-chart",
+      "name": "Smith Chart & Impedance Manipulation",
+      "description": "Read and plot impedances, admittances, and reflection coefficients on the Smith chart, and use it to track impedance transformation along lines and through lumped elements. Apply it as the working tool for matching and tuning problems.",
+      "level": "foundational",
+      "prerequisites": [
+        "ee.rf-wireless.transmission-lines"
+      ],
+      "readings": [
+        "pozar-microwave"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.impedance-matching",
+      "name": "Impedance Matching & Tuning Networks",
+      "description": "Design L-section, single- and double-stub, and quarter-wave matching networks, and evaluate bandwidth and loaded-Q tradeoffs. Match a source to a load both analytically and on the Smith chart for maximum power transfer.",
+      "level": "intermediate",
+      "prerequisites": [
+        "ee.rf-wireless.smith-chart"
+      ],
+      "readings": [
+        "pozar-microwave"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.s-parameters",
+      "name": "Microwave Network Analysis & S-Parameters",
+      "description": "Characterize multiport microwave networks with impedance, admittance, ABCD, and scattering (S) parameters, convert between representations, and interpret S-parameter datasheets and VNA measurements. Cascade and de-embed networks for circuit design.",
+      "level": "intermediate",
+      "prerequisites": [
+        "ee.rf-wireless.transmission-lines",
+        "ee.signals-systems"
+      ],
+      "readings": [
+        "pozar-microwave"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.passive-components",
+      "name": "Resonators, Couplers & Filters",
+      "description": "Design microwave resonators, power dividers, directional couplers, and filters (low-pass prototype, image-parameter, and insertion-loss methods) realized in lumped, microstrip, and waveguide form. Specify and lay out the passive building blocks of an RF front-end.",
+      "level": "advanced",
+      "prerequisites": [
+        "ee.rf-wireless.s-parameters",
+        "ee.rf-wireless.impedance-matching"
+      ],
+      "readings": [
+        "pozar-microwave"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.noise-nonlinearity",
+      "name": "RF Noise & Nonlinearity",
+      "description": "Quantify noise figure, noise temperature, and cascaded noise (Friis), and characterize nonlinear distortion through gain compression, harmonics, and intermodulation (1-dB compression, IP3). Compute the dynamic range and sensitivity of an RF chain.",
+      "level": "advanced",
+      "prerequisites": [
+        "ee.rf-wireless.s-parameters"
+      ],
+      "readings": [
+        "pozar-microwave",
+        "razavi-rf-microelectronics"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.amplifier-design",
+      "name": "RF Amplifier Design (LNA & PA)",
+      "description": "Design transistor amplifiers from S-parameters: assess stability (K-Delta, stability circles), synthesize input/output matching for gain or minimum noise figure using gain and noise circles, and understand low-noise vs. power-amplifier (efficiency, load-line, class A/AB/E/F) tradeoffs.",
+      "level": "advanced",
+      "prerequisites": [
+        "ee.rf-wireless.noise-nonlinearity",
+        "ee.rf-wireless.passive-components"
+      ],
+      "readings": [
+        "pozar-microwave",
+        "gonzalez-microwave-transistor-amplifiers",
+        "razavi-rf-microelectronics"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.mixers-oscillators",
+      "name": "Mixers & Oscillators",
+      "description": "Analyze and design frequency mixers (conversion gain, image, spurious products, passive vs. active topologies) and RF oscillators/VCOs (Barkhausen criterion, negative-resistance design, phase noise and Leeson's model). Implement frequency translation and signal generation in a transceiver.",
+      "level": "advanced",
+      "prerequisites": [
+        "ee.rf-wireless.amplifier-design"
+      ],
+      "readings": [
+        "pozar-microwave",
+        "razavi-rf-microelectronics"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.pll-synthesizers",
+      "name": "PLLs & Frequency Synthesizers",
+      "description": "Design phase-locked loops and integer-N/fractional-N frequency synthesizers: loop dynamics and bandwidth, phase detectors and charge pumps, loop-filter design, and the phase-noise and spurious-tone behavior that sets a radio's local-oscillator quality.",
+      "level": "expert",
+      "prerequisites": [
+        "ee.rf-wireless.mixers-oscillators",
+        "ee.control"
+      ],
+      "readings": [
+        "razavi-rf-microelectronics"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.antennas-propagation",
+      "name": "Antennas & Propagation",
+      "description": "Compute antenna parameters (radiation pattern, gain, directivity, impedance, polarization, effective aperture) for dipoles, patches, and arrays, and model channel propagation (free-space/Friis path loss, fading, multipath) to close a link budget.",
+      "level": "advanced",
+      "prerequisites": [
+        "ee.rf-wireless.s-parameters",
+        "ee.electromagnetics"
+      ],
+      "readings": [
+        "balanis-antenna-theory",
+        "rappaport-wireless-communications",
+        "pozar-microwave"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.transceiver-architecture",
+      "name": "Transceiver Architectures & Front-End Integration",
+      "description": "Architect and budget a complete radio front-end: superheterodyne, direct-conversion (zero-IF), and low-IF receivers; image rejection and I/Q imbalance; and partitioning gain, noise figure, and linearity across the chain to meet a wireless standard's specifications.",
+      "level": "expert",
+      "prerequisites": [
+        "ee.rf-wireless.pll-synthesizers",
+        "ee.rf-wireless.mixers-oscillators",
+        "ee.rf-wireless.noise-nonlinearity"
+      ],
+      "readings": [
+        "razavi-rf-microelectronics",
+        "pozar-microwave"
+      ]
+    },
+    {
+      "id": "ee.rf-wireless.software-defined-radio",
+      "name": "Software-Defined Radio",
+      "description": "Build working radios on SDR hardware (e.g., USRP) and GNU Radio: sampling and I/Q baseband, flowgraph-based DSP, digital up/down-conversion, and implementing modulation/demodulation, filtering, and synchronization for real over-the-air links.",
+      "level": "expert",
+      "prerequisites": [
+        "ee.rf-wireless.transceiver-architecture",
+        "ee.dsp"
+      ],
+      "readings": [
+        "ettus-sdr-docs",
+        "rappaport-wireless-communications"
+      ]
+    }
+  ]
+}

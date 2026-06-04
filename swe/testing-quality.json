@@ -1,0 +1,183 @@
+{
+  "id": "swe.testing-quality",
+  "name": "Testing & Software Quality",
+  "description": "Verifying correctness and preventing regressions: unit, integration, and end-to-end testing, test-driven and behavior-driven development, coverage and mutation testing, property-based and fuzz testing, and static analysis.",
+  "sources": [
+    {
+      "slug": "xunit-test-patterns",
+      "title": "xUnit Test Patterns: Refactoring Test Code",
+      "type": "book",
+      "authors": "Gerard Meszaros",
+      "url": "https://www.oreilly.com/library/view/xunit-test-patterns/9780131495050/"
+    },
+    {
+      "slug": "tdd-by-example",
+      "title": "Test-Driven Development: By Example",
+      "type": "book",
+      "authors": "Kent Beck",
+      "url": "https://www.oreilly.com/library/view/test-driven-development/0321146530/"
+    },
+    {
+      "slug": "swe-at-google-testing",
+      "title": "Software Engineering at Google — Testing chapters (Ch. 11-14)",
+      "type": "book",
+      "authors": "Titus Winters, Tom Manshreck, Hyrum Wright (eds.)",
+      "url": "https://abseil.io/resources/swe-book"
+    },
+    {
+      "slug": "berkeley-cs169",
+      "title": "UC Berkeley CS169: Software Engineering (BDD/TDD)",
+      "type": "course",
+      "authors": "UC Berkeley EECS",
+      "url": "https://www2.eecs.berkeley.edu/Courses/CS169A/"
+    },
+    {
+      "slug": "growing-oo-software",
+      "title": "Growing Object-Oriented Software, Guided by Tests",
+      "type": "book",
+      "authors": "Steve Freeman, Nat Pryce",
+      "url": "https://www.oreilly.com/library/view/growing-object-oriented-software/9780321574442/"
+    },
+    {
+      "slug": "esaas-textbook",
+      "title": "Engineering Software as a Service: An Agile Approach Using Cloud Computing (CS169 text)",
+      "type": "book",
+      "authors": "Armando Fox, David Patterson",
+      "url": "https://www.saasbook.info/"
+    },
+    {
+      "slug": "the-fuzzing-book",
+      "title": "The Fuzzing Book: Tools and Techniques for Generating Software Tests",
+      "type": "book",
+      "authors": "Andreas Zeller, Rahul Gopinath, Marcel Böhme, Gordon Fraser, Christian Holler",
+      "url": "https://www.fuzzingbook.org/"
+    },
+    {
+      "slug": "hypothesis-docs",
+      "title": "Hypothesis: Property-Based Testing for Python — Documentation",
+      "type": "docs",
+      "authors": "David R. MacIver et al.",
+      "url": "https://hypothesis.readthedocs.io/"
+    },
+    {
+      "slug": "pitest-docs",
+      "title": "PIT Mutation Testing — Documentation",
+      "type": "docs",
+      "authors": "Henry Coles",
+      "url": "https://pitest.org/"
+    },
+    {
+      "slug": "k6-load-testing-docs",
+      "title": "Grafana k6 — Load Testing Documentation",
+      "type": "docs",
+      "authors": "Grafana Labs",
+      "url": "https://grafana.com/docs/k6/latest/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.testing-quality.testing-foundations",
+      "name": "Testing Foundations & Vocabulary",
+      "description": "Explain why automated tests exist, distinguish verification from validation, and use the core vocabulary (test case, fixture, assertion, expected vs. actual, false positive/negative, regression) to reason about what a failing or passing test actually tells you.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["xunit-test-patterns", "swe-at-google-testing"]
+    },
+    {
+      "id": "swe.testing-quality.unit-testing-xunit",
+      "name": "Unit Testing with an xUnit Framework",
+      "description": "Write, organize, and run automated unit tests in a mainstream xUnit-style framework (JUnit, pytest, etc.), using setup/teardown, the Arrange-Act-Assert structure, and the standard assertion library to verify a single unit in isolation.",
+      "level": "foundational",
+      "prerequisites": ["swe.testing-quality.testing-foundations", "swe.programming-practice"],
+      "readings": ["xunit-test-patterns", "swe-at-google-testing"]
+    },
+    {
+      "id": "swe.testing-quality.test-doubles-isolation",
+      "name": "Test Doubles & Isolating the Unit Under Test",
+      "description": "Choose and apply the right test double — dummy, stub, spy, mock, or fake — to isolate code from slow or non-deterministic collaborators, and recognize when mocking implementation detail leads to brittle, over-specified tests.",
+      "level": "intermediate",
+      "prerequisites": ["swe.testing-quality.unit-testing-xunit"],
+      "readings": ["xunit-test-patterns", "swe-at-google-testing", "growing-oo-software"]
+    },
+    {
+      "id": "swe.testing-quality.test-driven-development",
+      "name": "Test-Driven Development",
+      "description": "Drive design and implementation through the red-green-refactor cycle, writing a failing test before production code, and use TDD to grow both small units and object-oriented systems incrementally from the outside in.",
+      "level": "intermediate",
+      "prerequisites": ["swe.testing-quality.unit-testing-xunit", "swe.testing-quality.test-doubles-isolation"],
+      "readings": ["tdd-by-example", "growing-oo-software", "berkeley-cs169"]
+    },
+    {
+      "id": "swe.testing-quality.readable-maintainable-tests",
+      "name": "Readable, Maintainable & Non-Brittle Tests",
+      "description": "Write tests that act as living documentation: name tests after behaviors, keep them DAMP rather than DRY, test through public APIs to avoid brittleness, and refactor test code to eliminate the common xUnit test smells.",
+      "level": "intermediate",
+      "prerequisites": ["swe.testing-quality.unit-testing-xunit", "swe.testing-quality.test-doubles-isolation"],
+      "readings": ["swe-at-google-testing", "xunit-test-patterns"]
+    },
+    {
+      "id": "swe.testing-quality.integration-e2e-test-scope",
+      "name": "Integration, End-to-End & the Test Pyramid",
+      "description": "Design tests across scopes — from focused integration tests to full end-to-end browser/system tests — manage fixtures, test data, and golden/snapshot baselines for larger tests, and balance the test pyramid for fast, reliable feedback.",
+      "level": "advanced",
+      "prerequisites": ["swe.testing-quality.unit-testing-xunit", "swe.testing-quality.test-doubles-isolation"],
+      "readings": ["swe-at-google-testing", "xunit-test-patterns", "esaas-textbook"]
+    },
+    {
+      "id": "swe.testing-quality.behavior-driven-development",
+      "name": "Behavior-Driven Development & Acceptance Testing",
+      "description": "Turn already-authored user stories into executable acceptance tests: write Given/When/Then scenarios, wire them to step definitions in a Cucumber-style runner, and use these behavior specifications to drive development from the outside in. Story authoring and backlog management are owned by the process subdomain and treated here as a prerequisite.",
+      "level": "advanced",
+      "prerequisites": ["swe.testing-quality.test-driven-development", "swe.testing-quality.integration-e2e-test-scope", "swe.process-collaboration.user-stories-backlog"],
+      "readings": ["berkeley-cs169", "esaas-textbook"]
+    },
+    {
+      "id": "swe.testing-quality.coverage-and-mutation",
+      "name": "Test Coverage & Mutation Testing",
+      "description": "Measure line, branch, and path coverage and interpret it without gaming it, then use mutation testing to assess whether a suite actually detects injected faults rather than merely executing the code.",
+      "level": "advanced",
+      "prerequisites": ["swe.testing-quality.unit-testing-xunit", "swe.testing-quality.readable-maintainable-tests"],
+      "readings": ["swe-at-google-testing", "pitest-docs", "the-fuzzing-book"]
+    },
+    {
+      "id": "swe.testing-quality.property-based-testing",
+      "name": "Property-Based Testing",
+      "description": "Specify invariants and properties that should hold over a generated space of inputs, use a generator/shrinking framework (Hypothesis, QuickCheck) to find minimal counterexamples, and apply tactics like round-trip and model-based properties.",
+      "level": "advanced",
+      "prerequisites": ["swe.testing-quality.unit-testing-xunit", "swe.testing-quality.readable-maintainable-tests"],
+      "readings": ["hypothesis-docs", "the-fuzzing-book"]
+    },
+    {
+      "id": "swe.testing-quality.fuzz-testing",
+      "name": "Fuzz Testing",
+      "description": "Find crashes and edge-case failures with random, mutation-based, grammar-based, and coverage-guided (greybox) fuzzers, integrate continuous fuzzing into a pipeline, and triage and minimize the inputs a fuzzer discovers.",
+      "level": "expert",
+      "prerequisites": ["swe.testing-quality.property-based-testing", "swe.testing-quality.coverage-and-mutation"],
+      "readings": ["the-fuzzing-book"]
+    },
+    {
+      "id": "swe.testing-quality.static-analysis",
+      "name": "Static Analysis & Linting",
+      "description": "Run and tune static analyzers and linters that detect bugs, smells, and security issues without executing code, understand the trade-off between false positives and recall, and wire analysis findings into review and CI gates.",
+      "level": "intermediate",
+      "prerequisites": ["swe.testing-quality.testing-foundations", "swe.programming-practice"],
+      "readings": ["swe-at-google-testing", "berkeley-cs169"]
+    },
+    {
+      "id": "swe.testing-quality.performance-load-testing",
+      "name": "Performance & Load Testing",
+      "description": "Verify non-functional behavior under realistic and peak demand: define throughput/latency objectives, script load, stress, soak, and spike tests with a tool like k6 or JMeter, interpret percentile latencies, and find scalability bottlenecks that functional tests cannot surface.",
+      "level": "advanced",
+      "prerequisites": ["swe.testing-quality.integration-e2e-test-scope"],
+      "readings": ["k6-load-testing-docs", "swe-at-google-testing"]
+    },
+    {
+      "id": "swe.testing-quality.flaky-tests-ci-quality",
+      "name": "Flaky Tests & Test-Suite Health at Scale",
+      "description": "Diagnose and root-cause non-deterministic (flaky) tests, control test size and hermeticity, manage suite speed and reliability, and steward a large test suite so it stays a trustworthy CI asset rather than a liability.",
+      "level": "expert",
+      "prerequisites": ["swe.testing-quality.integration-e2e-test-scope", "swe.testing-quality.coverage-and-mutation", "swe.dev-tooling-vcs.distributed-collaboration-workflows"],
+      "readings": ["swe-at-google-testing"]
+    }
+  ]
+}

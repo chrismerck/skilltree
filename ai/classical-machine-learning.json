@@ -1,0 +1,155 @@
+{
+  "id": "ai.classical-machine-learning",
+  "name": "Classical Machine Learning",
+  "description": "Supervised and unsupervised learning before deep nets: linear and logistic regression, SVMs and kernels, decision trees and ensembles, clustering and dimensionality reduction, probabilistic/Bayesian models, and learning theory (bias-variance, generalization).",
+  "sources": [
+    {
+      "slug": "cs229",
+      "title": "CS229: Machine Learning (lecture notes & syllabus)",
+      "type": "course",
+      "url": "https://cs229.stanford.edu/syllabus-spring2022.html",
+      "authors": "Stanford University"
+    },
+    {
+      "slug": "hastie-esl",
+      "title": "The Elements of Statistical Learning",
+      "type": "book",
+      "url": "https://hastie.su.domains/ElemStatLearn/",
+      "authors": "Hastie, Tibshirani & Friedman"
+    },
+    {
+      "slug": "bishop-prml",
+      "title": "Pattern Recognition and Machine Learning",
+      "type": "book",
+      "url": "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/",
+      "authors": "Christopher M. Bishop"
+    },
+    {
+      "slug": "murphy-pml",
+      "title": "Probabilistic Machine Learning: An Introduction",
+      "type": "book",
+      "url": "https://probml.github.io/pml-book/book1.html",
+      "authors": "Kevin P. Murphy"
+    },
+    {
+      "slug": "james-isl",
+      "title": "An Introduction to Statistical Learning (with Applications in Python)",
+      "type": "book",
+      "url": "https://www.statlearning.com/",
+      "authors": "James, Witten, Hastie, Tibshirani & Taylor"
+    },
+    {
+      "slug": "sklearn-ug",
+      "title": "scikit-learn User Guide",
+      "type": "docs",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "authors": "scikit-learn developers"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.classical-machine-learning.supervised-learning-setup",
+      "name": "Supervised Learning Setup & Linear Regression",
+      "description": "Frame supervised learning as fitting a hypothesis to labeled data, and fit linear regression by least squares using both the gradient-descent (LMS) and closed-form normal-equations solutions. The learner can derive the cost function, train a model, and interpret coefficients.",
+      "level": "foundational",
+      "prerequisites": ["ai.math-of-intelligence"],
+      "readings": ["cs229", "hastie-esl", "james-isl"]
+    },
+    {
+      "id": "ai.classical-machine-learning.logistic-regression-glm",
+      "name": "Logistic Regression & Generalized Linear Models",
+      "description": "Fit logistic regression for classification via maximum likelihood, optimize with gradient ascent and Newton's method, and place it within the exponential-family / GLM framework that unifies linear, logistic, and Poisson regression. The learner can build and calibrate probabilistic discriminative classifiers.",
+      "level": "foundational",
+      "prerequisites": ["ai.classical-machine-learning.supervised-learning-setup"],
+      "readings": ["cs229", "hastie-esl", "murphy-pml"]
+    },
+    {
+      "id": "ai.classical-machine-learning.nearest-neighbors-instance-based",
+      "name": "Nearest Neighbors & Instance-Based Learning",
+      "description": "Classify and regress with k-nearest-neighbors and prototype methods that make predictions directly from stored training instances rather than a fitted parametric model, choosing a distance metric and k. The learner can apply non-parametric learning and use KNN as the canonical worked example of how model flexibility trades bias against variance.",
+      "level": "foundational",
+      "prerequisites": ["ai.classical-machine-learning.supervised-learning-setup"],
+      "readings": ["hastie-esl", "james-isl", "sklearn-ug"]
+    },
+    {
+      "id": "ai.classical-machine-learning.generative-classifiers",
+      "name": "Generative Classifiers: GDA & Naive Bayes",
+      "description": "Build generative models that learn class-conditional distributions: Gaussian discriminant analysis (LDA/QDA) and Naive Bayes with Laplace smoothing, and contrast generative vs. discriminative learning. The learner can choose between modeling the joint or the conditional distribution for a given task.",
+      "level": "intermediate",
+      "prerequisites": ["ai.classical-machine-learning.logistic-regression-glm"],
+      "readings": ["cs229", "hastie-esl", "murphy-pml"]
+    },
+    {
+      "id": "ai.classical-machine-learning.kernels-svm",
+      "name": "Kernels & Support Vector Machines",
+      "description": "Derive the maximum-margin classifier, its dual formulation, soft-margin slack, and the kernel trick that lets linear methods learn nonlinear decision boundaries in high-dimensional feature spaces. The learner can train SVMs, select kernels, and tune the regularization and kernel hyperparameters.",
+      "level": "intermediate",
+      "prerequisites": ["ai.classical-machine-learning.logistic-regression-glm"],
+      "readings": ["cs229", "hastie-esl", "bishop-prml"]
+    },
+    {
+      "id": "ai.classical-machine-learning.decision-trees",
+      "name": "Decision Trees & CART",
+      "description": "Grow classification and regression trees using impurity criteria (Gini, entropy, variance), control overfitting via depth limits and cost-complexity pruning, and read off interpretable decision rules. The learner can fit, prune, and interpret tree models on tabular data.",
+      "level": "intermediate",
+      "prerequisites": ["ai.classical-machine-learning.supervised-learning-setup"],
+      "readings": ["hastie-esl", "james-isl", "sklearn-ug"]
+    },
+    {
+      "id": "ai.classical-machine-learning.ensemble-methods",
+      "name": "Ensemble Methods: Bagging, Random Forests & Boosting",
+      "description": "Combine weak learners into strong ones: bagging and random forests to reduce variance, and AdaBoost / gradient boosting (including modern toolkits like XGBoost) to reduce bias. The learner can build and tune ensembles that are the workhorse of tabular ML.",
+      "level": "advanced",
+      "prerequisites": ["ai.classical-machine-learning.decision-trees"],
+      "readings": ["hastie-esl", "james-isl", "sklearn-ug"]
+    },
+    {
+      "id": "ai.classical-machine-learning.bias-variance-generalization",
+      "name": "Bias-Variance, Regularization & Model Selection",
+      "description": "Diagnose underfitting vs. overfitting through the bias-variance tradeoff; apply L1/L2 regularization (ridge, lasso, elastic net); and run the cross-validation loop strictly as a model-and-hyperparameter selection knob (deferring held-out integrity and data leakage to the data-and-evaluation subdomain). The learner can systematically tune models and read learning curves.",
+      "level": "intermediate",
+      "prerequisites": ["ai.classical-machine-learning.logistic-regression-glm"],
+      "readings": ["cs229", "hastie-esl", "james-isl"]
+    },
+    {
+      "id": "ai.classical-machine-learning.learning-theory",
+      "name": "Statistical Learning Theory",
+      "description": "Reason about generalization with the formal tools of learning theory: empirical vs. expected risk, uniform convergence, VC dimension, and PAC-style generalization bounds. The learner can explain why and when learning generalizes and bound sample complexity.",
+      "level": "advanced",
+      "prerequisites": ["ai.classical-machine-learning.bias-variance-generalization"],
+      "readings": ["cs229", "hastie-esl"]
+    },
+    {
+      "id": "ai.classical-machine-learning.clustering",
+      "name": "Clustering: K-Means & Hierarchical",
+      "description": "Discover structure in unlabeled data with k-means (Lloyd's algorithm, initialization, choosing k) and hierarchical/agglomerative clustering, and evaluate clusters with silhouette and related metrics. The learner can segment data and judge clustering quality.",
+      "level": "intermediate",
+      "prerequisites": ["ai.classical-machine-learning.supervised-learning-setup"],
+      "readings": ["cs229", "hastie-esl", "sklearn-ug"]
+    },
+    {
+      "id": "ai.classical-machine-learning.gmm-em",
+      "name": "Mixture Models & Expectation-Maximization",
+      "description": "Fit Gaussian mixture models for soft probabilistic clustering and density estimation, and derive and apply the Expectation-Maximization algorithm for maximum likelihood with latent variables. The learner can implement EM and recognize it as a general latent-variable optimization tool.",
+      "level": "advanced",
+      "prerequisites": ["ai.classical-machine-learning.clustering", "ai.classical-machine-learning.generative-classifiers"],
+      "readings": ["cs229", "bishop-prml", "murphy-pml"]
+    },
+    {
+      "id": "ai.classical-machine-learning.dimensionality-reduction",
+      "name": "Dimensionality Reduction: PCA, Factor Analysis & ICA",
+      "description": "Reduce and visualize high-dimensional data with principal component analysis (via the eigendecomposition / SVD), factor analysis, and independent component analysis for source separation, plus nonlinear embeddings like t-SNE/UMAP. The learner can compress, denoise, and visualize feature spaces.",
+      "level": "advanced",
+      "prerequisites": ["ai.classical-machine-learning.bias-variance-generalization"],
+      "readings": ["cs229", "hastie-esl", "bishop-prml"]
+    },
+    {
+      "id": "ai.classical-machine-learning.bayesian-methods",
+      "name": "Probabilistic & Bayesian Models",
+      "description": "Reason about parameters and predictions probabilistically: MLE vs. MAP estimation, conjugate priors, full Bayesian inference, the bias-variance view of priors, and Gaussian processes as nonparametric Bayesian regressors. The learner can build models that quantify predictive uncertainty.",
+      "level": "advanced",
+      "prerequisites": ["ai.classical-machine-learning.generative-classifiers", "ai.classical-machine-learning.bias-variance-generalization"],
+      "readings": ["bishop-prml", "murphy-pml", "hastie-esl"]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "hw.pcb-design",
+  "name": "PCB Design & Layout",
+  "description": "Translating a circuit into a manufacturable board: schematic capture, component selection, layout and routing, layer stack-ups, design rules, and fabrication/assembly documentation using EDA tools (KiCad, Altium). The practical board-bring-up skill at the heart of hardware product work.",
+  "sources": [
+    {
+      "slug": "ipc-2221",
+      "title": "IPC-2221: Generic Standard on Printed Board Design",
+      "authors": "IPC (Association Connecting Electronics Industries)",
+      "type": "docs",
+      "url": "https://www.ipc.org/TOC/IPC-2221B.pdf"
+    },
+    {
+      "slug": "kicad-docs",
+      "title": "KiCad EDA Documentation",
+      "authors": "KiCad Project",
+      "type": "docs",
+      "url": "https://docs.kicad.org/"
+    },
+    {
+      "slug": "horowitz-hill-aoe",
+      "title": "The Art of Electronics, 3rd Edition",
+      "authors": "Paul Horowitz & Winfield Hill",
+      "type": "book",
+      "url": "https://artofelectronics.net/"
+    },
+    {
+      "slug": "coombs-pchb",
+      "title": "Printed Circuits Handbook, 7th Edition",
+      "authors": "Clyde F. Coombs Jr. & Happy T. Holden (eds.)",
+      "type": "book",
+      "url": "https://www.mhprofessional.com/printed-circuits-handbook-seventh-edition-9781259834387-usa"
+    },
+    {
+      "slug": "bogatin-spi",
+      "title": "Signal and Power Integrity — Simplified, 3rd Edition",
+      "authors": "Eric Bogatin",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/signal-and-power-integrity-simplified/P200000009404"
+    },
+    {
+      "slug": "ipc-7351",
+      "title": "IPC-7351: Generic Requirements for Surface Mount Design and Land Pattern Standard",
+      "authors": "IPC (Association Connecting Electronics Industries)",
+      "type": "docs",
+      "url": "https://www.ipc.org/TOC/IPC-7351B.pdf"
+    },
+    {
+      "slug": "ucsd-pcb-basics",
+      "title": "PCB Basics: Learn PCB Design and Create Professional Circuit Boards (UC San Diego Extended Studies, EE-41004)",
+      "authors": "UC San Diego Division of Extended Studies",
+      "type": "course",
+      "url": "https://extendedstudies.ucsd.edu/courses/basic-pcb-design-ee-41004"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.pcb-design.eda-workflow-design-flow",
+      "name": "EDA Tools & the PCB Design Flow",
+      "description": "Navigate an EDA suite (KiCad, Altium) and articulate the end-to-end PCB flow — schematic capture, netlist, footprint association, board layout, design-rule checking, and fabrication output. Sets up a project, libraries, and project settings before any real design begins.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["kicad-docs", "ucsd-pcb-basics"]
+    },
+    {
+      "id": "hw.pcb-design.schematic-capture",
+      "name": "Schematic Capture",
+      "description": "Draw a correct, readable schematic: place symbols, wire nets, assign reference designators and net labels, use power/ground symbols and hierarchical sheets, and run an electrical-rules check (ERC). Captures design intent as the source of truth for the board.",
+      "level": "foundational",
+      "prerequisites": ["hw.pcb-design.eda-workflow-design-flow", "ee.circuit-analysis"],
+      "readings": ["kicad-docs", "horowitz-hill-aoe", "ucsd-pcb-basics"]
+    },
+    {
+      "id": "hw.pcb-design.component-selection-bom",
+      "name": "Component Selection & BOM",
+      "description": "Choose real parts against electrical, package, availability, and cost constraints; read datasheets and distributor data; and produce a clean, sourceable bill of materials with manufacturer part numbers. Connects the schematic to parts that can actually be bought and built.",
+      "level": "foundational",
+      "prerequisites": ["hw.pcb-design.schematic-capture"],
+      "readings": ["horowitz-hill-aoe", "coombs-pchb"]
+    },
+    {
+      "id": "hw.pcb-design.footprints-land-patterns-libraries",
+      "name": "Footprints, Land Patterns & Library Management",
+      "description": "Create and verify component footprints and symbols, choose correct IPC-7351 land patterns for through-hole and surface-mount parts, define courtyards and pad stacks, and maintain a trustworthy parts library. The link between a part's package and its copper on the board.",
+      "level": "intermediate",
+      "prerequisites": ["hw.pcb-design.component-selection-bom"],
+      "readings": ["ipc-7351", "kicad-docs", "coombs-pchb"]
+    },
+    {
+      "id": "hw.pcb-design.board-outline-mechanical-placement",
+      "name": "Board Outline, Mechanical Constraints & Placement",
+      "description": "Define the board outline, mounting holes, keep-outs, and connector/edge constraints, then place components for signal flow, thermal spread, and mechanical fit. Establishes the physical framework and a placement that makes routing tractable.",
+      "level": "intermediate",
+      "prerequisites": ["hw.pcb-design.footprints-land-patterns-libraries"],
+      "readings": ["ipc-2221", "kicad-docs", "ucsd-pcb-basics"]
+    },
+    {
+      "id": "hw.pcb-design.layer-stackup-planes",
+      "name": "Layer Stack-Up & Power/Ground Planes",
+      "description": "Plan a 2-, 4-, or multilayer stack-up: assign signal, power, and ground layers, choose dielectric and copper thicknesses, and use solid reference planes to provide return paths and a low-impedance power distribution. The structural decision that governs integrity of the whole board.",
+      "level": "intermediate",
+      "prerequisites": ["hw.pcb-design.board-outline-mechanical-placement"],
+      "readings": ["ipc-2221", "coombs-pchb", "bogatin-spi"]
+    },
+    {
+      "id": "hw.pcb-design.routing-vias-design-rules",
+      "name": "Routing, Vias & Design Rules",
+      "description": "Route nets manually and interactively, place and tent vias, set trace-width / clearance / via design rules, pour copper fills, and resolve a clean design-rule check (DRC). The core craft of turning a placed board into connected, manufacturable copper.",
+      "level": "intermediate",
+      "prerequisites": ["hw.pcb-design.layer-stackup-planes"],
+      "readings": ["kicad-docs", "ipc-2221", "ucsd-pcb-basics"]
+    },
+    {
+      "id": "hw.pcb-design.conductor-sizing-spacing-thermal",
+      "name": "Conductor Sizing, Spacing & Thermal Management",
+      "description": "Size trace widths for current capacity and temperature rise, set creepage/clearance for voltage, and manage heat with copper pours, thermal vias, and component spacing using IPC-2221 charts. Ensures the board carries its power and heat without failing.",
+      "level": "advanced",
+      "prerequisites": ["hw.pcb-design.routing-vias-design-rules", "ee.power"],
+      "readings": ["ipc-2221", "horowitz-hill-aoe", "coombs-pchb"]
+    },
+    {
+      "id": "hw.pcb-design.controlled-impedance-differential-pairs",
+      "name": "Controlled Impedance & High-Speed Routing",
+      "description": "Route high-speed signals as controlled-impedance single-ended and differential-pair traces: compute trace geometry from the stack-up, length-match and manage skew, keep return paths continuous, and apply USB/Ethernet/PCIe routing rules. Where layout meets signal integrity.",
+      "level": "advanced",
+      "prerequisites": ["hw.pcb-design.routing-vias-design-rules", "hw.signal-power-integrity"],
+      "readings": ["bogatin-spi", "ipc-2221", "kicad-docs"]
+    },
+    {
+      "id": "hw.pcb-design.dfm-dft-design-rules",
+      "name": "Design for Manufacturability & Test (DFM/DFT)",
+      "description": "Apply a fabricator's capability rules (minimum trace/space, drill, annular ring, solder-mask sliver), add test points and fiducials, and adjust placement and silkscreen so the board can be reliably fabricated, assembled, and tested. Turns a working design into a yieldable product.",
+      "level": "advanced",
+      "prerequisites": ["hw.pcb-design.conductor-sizing-spacing-thermal", "hw.pcb-design.controlled-impedance-differential-pairs"],
+      "readings": ["coombs-pchb", "ipc-2221", "kicad-docs"]
+    },
+    {
+      "id": "hw.pcb-design.fabrication-assembly-outputs",
+      "name": "Fabrication & Assembly Documentation",
+      "description": "Generate and verify a complete manufacturing package — Gerber/ODB++ or IPC-2581 data, drill files, pick-and-place (centroid) files, BOM, fabrication and assembly drawings, and a stack-up/impedance spec — and communicate it to a fab/assembly house. The deliverable that gets a board built.",
+      "level": "advanced",
+      "prerequisites": ["hw.pcb-design.dfm-dft-design-rules"],
+      "readings": ["kicad-docs", "coombs-pchb", "ipc-2221"]
+    },
+    {
+      "id": "hw.pcb-design.board-bringup-rework",
+      "name": "Board Bring-Up, Inspection & Rework",
+      "description": "Bring up a fabricated board safely: inspect assembly, power up incrementally with current limiting, probe and debug to schematic/layout, and rework with soldering, reflow, and modifications. Closes the loop from design to a working, validated prototype.",
+      "level": "advanced",
+      "prerequisites": ["hw.pcb-design.fabrication-assembly-outputs"],
+      "readings": ["horowitz-hill-aoe", "coombs-pchb"]
+    }
+  ]
+}

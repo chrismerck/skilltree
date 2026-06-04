@@ -1,0 +1,139 @@
+{
+  "id": "hw.fpga-reconfigurable",
+  "name": "FPGA & Reconfigurable Computing",
+  "description": "Mapping RTL onto field-programmable gate arrays: the synthesis/place-and-route flow, LUTs and block RAM, hardware acceleration, and high-level synthesis. The reconfigurable-hardware path emphasized in Berkeley EECS 151 (FPGA lab) and CMU hardware electives.",
+  "sources": [
+    {
+      "slug": "hauck-dehon-rc",
+      "title": "Reconfigurable Computing: The Theory and Practice of FPGA-Based Computation",
+      "authors": "Scott Hauck & André DeHon (eds.)",
+      "type": "book",
+      "url": "https://www.elsevier.com/books/reconfigurable-computing/hauck/978-0-12-370522-8"
+    },
+    {
+      "slug": "berkeley-eecs151-fpga",
+      "title": "Berkeley EECS 151LB: FPGA Lab",
+      "authors": "UC Berkeley EECS",
+      "type": "course",
+      "url": "https://inst.eecs.berkeley.edu/~eecs151/sp18/"
+    },
+    {
+      "slug": "xilinx-ug",
+      "title": "AMD/Xilinx Vivado Design Suite User Guides",
+      "authors": "AMD/Xilinx",
+      "type": "docs",
+      "url": "https://docs.amd.com/r/en-US/ug910-vivado-getting-started"
+    },
+    {
+      "slug": "xilinx-ug949-timing",
+      "title": "UG949: Vivado Design Suite User Guide — Design Analysis and Closure Techniques (Timing Closure)",
+      "authors": "AMD/Xilinx",
+      "type": "docs",
+      "url": "https://docs.amd.com/r/en-US/ug949-vivado-design-methodology"
+    },
+    {
+      "slug": "xilinx-ug909-dfx",
+      "title": "UG909: Vivado Design Suite User Guide — Dynamic Function eXchange (Partial Reconfiguration)",
+      "authors": "AMD/Xilinx",
+      "type": "docs",
+      "url": "https://docs.amd.com/r/en-US/ug909-vivado-partial-reconfiguration"
+    },
+    {
+      "slug": "xilinx-ug1399-vitis-hls",
+      "title": "UG1399: Vitis High-Level Synthesis User Guide",
+      "authors": "AMD/Xilinx",
+      "type": "docs",
+      "url": "https://docs.amd.com/r/en-US/ug1399-vitis-hls"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.fpga-reconfigurable.fpga-fabric-architecture",
+      "name": "FPGA Fabric & Architecture",
+      "description": "Explain how an FPGA implements arbitrary logic from a sea of configurable logic blocks: SRAM-based lookup tables (LUTs), flip-flops, carry chains, the programmable routing fabric, and configurable I/O. Contrast FPGAs with ASICs and CPLDs and reason about the area/speed/power cost of programmability.",
+      "level": "foundational",
+      "prerequisites": ["hw.digital-logic"],
+      "readings": ["hauck-dehon-rc", "berkeley-eecs151-fpga"]
+    },
+    {
+      "id": "hw.fpga-reconfigurable.cad-flow-overview",
+      "name": "FPGA CAD Flow & Toolchain",
+      "description": "Take a design from HDL to a configured device by driving the vendor toolchain end to end: elaboration, synthesis, implementation (place and route), bitstream generation, and device programming. Read the reports each stage produces and understand what artifact each step consumes and emits.",
+      "level": "foundational",
+      "prerequisites": ["hw.fpga-reconfigurable.fpga-fabric-architecture", "hw.hdl-rtl-design"],
+      "readings": ["xilinx-ug", "berkeley-eecs151-fpga", "hauck-dehon-rc"]
+    },
+    {
+      "id": "hw.fpga-reconfigurable.synthesis-technology-mapping",
+      "name": "Logic Synthesis & Technology Mapping",
+      "description": "Understand how RTL is compiled into a technology-mapped netlist: logic optimization, mapping Boolean functions onto K-input LUTs, register packing, and inference of dedicated resources. Read synthesis reports, control mapping with attributes, and diagnose why synthesis produced more or different logic than intended.",
+      "level": "intermediate",
+      "prerequisites": ["hw.fpga-reconfigurable.cad-flow-overview"],
+      "readings": ["hauck-dehon-rc", "xilinx-ug"]
+    },
+    {
+      "id": "hw.fpga-reconfigurable.placement-routing",
+      "name": "Placement & Routing",
+      "description": "Explain how the implementation tools assign mapped logic to physical sites (placement) and connect them through the routing fabric (routing), and why congestion, fanout, and placement quality drive achievable performance. Read utilization and congestion reports and apply placement constraints and floorplanning when needed.",
+      "level": "intermediate",
+      "prerequisites": ["hw.fpga-reconfigurable.synthesis-technology-mapping"],
+      "readings": ["hauck-dehon-rc", "xilinx-ug949-timing", "xilinx-ug"]
+    },
+    {
+      "id": "hw.fpga-reconfigurable.on-chip-memory-bram",
+      "name": "On-Chip Memory: Block RAM & Distributed RAM",
+      "description": "Map storage onto FPGA memory resources: infer or instantiate block RAM and distributed (LUT) RAM, build single/dual-port memories, FIFOs, and ROMs, and choose configurations and initialization to meet width, depth, and timing requirements. Recognize when a coding style fails to infer the intended memory primitive.",
+      "level": "intermediate",
+      "prerequisites": ["hw.fpga-reconfigurable.cad-flow-overview"],
+      "readings": ["berkeley-eecs151-fpga", "xilinx-ug", "hauck-dehon-rc"]
+    },
+    {
+      "id": "hw.fpga-reconfigurable.clocking-cdc",
+      "name": "Clocking Resources & Clock-Domain Crossing",
+      "description": "Use the FPGA clocking subsystem — global clock buffers, PLLs/MMCMs, and clock regions — to generate and distribute clocks, and safely move data between asynchronous clock domains using two-flop synchronizers, asynchronous FIFOs, and handshakes. Apply the correct timing exceptions (max-delay rather than false-path) to CDC structures.",
+      "level": "advanced",
+      "prerequisites": ["hw.fpga-reconfigurable.on-chip-memory-bram"],
+      "readings": ["xilinx-ug949-timing", "xilinx-ug", "hauck-dehon-rc"]
+    },
+    {
+      "id": "hw.fpga-reconfigurable.timing-constraints-closure",
+      "name": "Timing Constraints & Closure",
+      "description": "Write SDC/XDC constraints — clock definitions, input/output delays, clock groups, and timing exceptions — and read static-timing reports to find setup/hold violations. Close timing by adjusting constraints, pipelining, retiming, and physical optimization until the design meets its target frequency.",
+      "level": "advanced",
+      "prerequisites": ["hw.fpga-reconfigurable.placement-routing", "hw.fpga-reconfigurable.clocking-cdc"],
+      "readings": ["xilinx-ug949-timing", "xilinx-ug", "hauck-dehon-rc"]
+    },
+    {
+      "id": "hw.fpga-reconfigurable.ip-integration-soc",
+      "name": "IP Integration & FPGA SoC Design",
+      "description": "Assemble a system from vendor and third-party IP using a block-design/IP-integrator flow: connect AXI/streaming interfaces, configure DSP and memory-controller IP, and integrate soft or hard processor cores (e.g., MicroBlaze, Zynq PS) with programmable logic. Build a working processor-plus-accelerator platform on the fabric.",
+      "level": "advanced",
+      "prerequisites": ["hw.fpga-reconfigurable.timing-constraints-closure"],
+      "readings": ["xilinx-ug", "berkeley-eecs151-fpga", "hauck-dehon-rc"]
+    },
+    {
+      "id": "hw.fpga-reconfigurable.high-level-synthesis",
+      "name": "High-Level Synthesis (HLS)",
+      "description": "Generate RTL from C/C++ using an HLS tool, applying directives for pipelining, loop unrolling, array partitioning, interface synthesis, and dataflow/task-level parallelism. Read II and resource estimates, and understand when HLS productivity wins and when hand-written RTL is still required.",
+      "level": "advanced",
+      "prerequisites": ["hw.fpga-reconfigurable.ip-integration-soc"],
+      "readings": ["xilinx-ug1399-vitis-hls", "hauck-dehon-rc"]
+    },
+    {
+      "id": "hw.fpga-reconfigurable.hardware-acceleration-mapping",
+      "name": "Hardware Acceleration & Spatial Computing",
+      "description": "Map a compute-bound algorithm to a spatial FPGA architecture: choose between deep pipelines, parallel processing elements, and systolic arrays; partition work between host CPU and fabric; and manage data movement and on-chip buffering to maximize throughput per unit of bandwidth. Evaluate FPGA versus CPU/GPU for a given workload.",
+      "level": "expert",
+      "prerequisites": ["hw.fpga-reconfigurable.high-level-synthesis"],
+      "readings": ["hauck-dehon-rc", "xilinx-ug1399-vitis-hls"]
+    },
+    {
+      "id": "hw.fpga-reconfigurable.partial-dynamic-reconfiguration",
+      "name": "Partial & Dynamic Reconfiguration",
+      "description": "Use run-time reconfiguration to swap functional blocks while the rest of the device keeps running: define reconfigurable partitions, build and manage partial bitstreams, and reason about the time/area trade-offs of dynamic function exchange. Apply it to plugin-style accelerators and resource-constrained, multi-function designs.",
+      "level": "expert",
+      "prerequisites": ["hw.fpga-reconfigurable.hardware-acceleration-mapping"],
+      "readings": ["xilinx-ug909-dfx", "hauck-dehon-rc"]
+    }
+  ]
+}

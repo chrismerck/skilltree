@@ -1,0 +1,146 @@
+{
+  "id": "comm.linguistics",
+  "name": "Linguistics",
+  "description": "The scientific study of human language: phonetics and phonology, morphology, syntax, semantics, and pragmatics. The structural foundation underlying all natural-language communication and a sister discipline to computational language work.",
+  "sources": [
+    {
+      "slug": "fromkin-intro-language",
+      "title": "An Introduction to Language",
+      "authors": "Victoria Fromkin, Robert Rodman, Nina Hyams",
+      "type": "book",
+      "url": "https://www.cengage.com/c/an-introduction-to-language-11e-fromkin/"
+    },
+    {
+      "slug": "ohio-language-files",
+      "title": "Language Files: Materials for an Introduction to Language and Linguistics",
+      "authors": "Department of Linguistics, The Ohio State University",
+      "type": "book",
+      "url": "https://linguistics.osu.edu/research/pubs/lang-files"
+    },
+    {
+      "slug": "uw-ling-catalog",
+      "title": "Linguistics Course Catalog and Topics",
+      "authors": "University of Washington Department of Linguistics",
+      "type": "course",
+      "url": "https://linguistics.washington.edu/course-catalog-and-topics"
+    },
+    {
+      "slug": "yule-study-of-language",
+      "title": "The Study of Language",
+      "authors": "George Yule",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/the-study-of-language/"
+    },
+    {
+      "slug": "ladefoged-course-phonetics",
+      "title": "A Course in Phonetics",
+      "authors": "Peter Ladefoged, Keith Johnson",
+      "type": "book",
+      "url": "https://www.cengage.com/c/a-course-in-phonetics-7e-ladefoged/"
+    },
+    {
+      "slug": "carnie-syntax-intro",
+      "title": "Syntax: A Generative Introduction",
+      "authors": "Andrew Carnie",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Syntax%3A+A+Generative+Introduction%2C+4th+Edition-p-9781119569237"
+    },
+    {
+      "slug": "saeed-semantics",
+      "title": "Semantics",
+      "authors": "John I. Saeed",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Semantics%2C+5th+Edition-p-9781119665366"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.linguistics.nature-of-language",
+      "name": "The Nature of Language & Linguistic Inquiry",
+      "description": "Explain the design features of human language (arbitrariness, productivity, displacement, duality), distinguish descriptive from prescriptive approaches, and recognize the difference between linguistic competence and performance. Frame linguistics as the empirical, scientific study of an internalized grammar.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["fromkin-intro-language", "yule-study-of-language", "ohio-language-files"]
+    },
+    {
+      "id": "comm.linguistics.phonetics",
+      "name": "Phonetics: Articulation & Transcription",
+      "description": "Describe how speech sounds are produced (place and manner of articulation, voicing) and transcribe utterances using the International Phonetic Alphabet. Distinguish consonants, vowels, and basic acoustic and auditory properties of speech.",
+      "level": "foundational",
+      "prerequisites": ["comm.linguistics.nature-of-language"],
+      "readings": ["ladefoged-course-phonetics", "ohio-language-files", "fromkin-intro-language"]
+    },
+    {
+      "id": "comm.linguistics.phonology",
+      "name": "Phonology: Sound Systems & Patterns",
+      "description": "Analyze the sound system of a language: identify phonemes versus allophones, discover complementary and contrastive distribution, and state phonological rules and natural classes using distinctive features. Solve phonology problem sets from language data.",
+      "level": "intermediate",
+      "prerequisites": ["comm.linguistics.phonetics"],
+      "readings": ["fromkin-intro-language", "ohio-language-files", "yule-study-of-language"]
+    },
+    {
+      "id": "comm.linguistics.morphology",
+      "name": "Morphology: Word Structure",
+      "description": "Segment words into morphemes, distinguish inflection from derivation and free from bound forms, and account for word-formation processes (affixation, compounding, conversion). Analyze morphological data to determine the rules of word structure in unfamiliar languages.",
+      "level": "intermediate",
+      "prerequisites": ["comm.linguistics.nature-of-language"],
+      "readings": ["fromkin-intro-language", "ohio-language-files", "yule-study-of-language"]
+    },
+    {
+      "id": "comm.linguistics.syntax",
+      "name": "Syntax: Sentence Structure",
+      "description": "Identify constituents and lexical categories, draw phrase-structure trees, and apply tests for constituency and grammatical relations. Use a generative framework (X-bar / phrase structure, movement) to model the structure of sentences.",
+      "level": "intermediate",
+      "prerequisites": ["comm.linguistics.morphology"],
+      "readings": ["carnie-syntax-intro", "fromkin-intro-language", "ohio-language-files"]
+    },
+    {
+      "id": "comm.linguistics.semantics",
+      "name": "Semantics: Linguistic Meaning",
+      "description": "Analyze word and sentence meaning: lexical relations (synonymy, antonymy, hyponymy), thematic roles, compositional meaning, truth conditions, and ambiguity. Distinguish sense from reference and represent meaning compositionally.",
+      "level": "intermediate",
+      "prerequisites": ["comm.linguistics.syntax"],
+      "readings": ["saeed-semantics", "fromkin-intro-language", "ohio-language-files"]
+    },
+    {
+      "id": "comm.linguistics.pragmatics",
+      "name": "Pragmatics & Discourse",
+      "description": "Explain how context shapes interpretation: deixis, presupposition, the cooperative principle and Gricean implicature, speech acts, and discourse and information structure. Account for meaning that goes beyond the literal content of sentences.",
+      "level": "intermediate",
+      "prerequisites": ["comm.linguistics.semantics"],
+      "readings": ["saeed-semantics", "yule-study-of-language", "ohio-language-files"]
+    },
+    {
+      "id": "comm.linguistics.sociolinguistics",
+      "name": "Sociolinguistics & Language Variation",
+      "description": "Analyze how language varies across social and regional groups: dialects, registers, style-shifting, the relationship of language to identity and power, and standard versus nonstandard varieties. Interpret sociolinguistic variation as systematic rather than erroneous.",
+      "level": "intermediate",
+      "prerequisites": ["comm.linguistics.phonology", "comm.linguistics.morphology"],
+      "readings": ["fromkin-intro-language", "yule-study-of-language", "ohio-language-files"]
+    },
+    {
+      "id": "comm.linguistics.historical-linguistics",
+      "name": "Historical Linguistics & Language Change",
+      "description": "Trace how languages change over time through sound change, analogy, borrowing, and grammaticalization, and apply the comparative method to reconstruct relationships among related languages and language families.",
+      "level": "advanced",
+      "prerequisites": ["comm.linguistics.phonology", "comm.linguistics.morphology", "comm.linguistics.syntax"],
+      "readings": ["fromkin-intro-language", "yule-study-of-language", "ohio-language-files"]
+    },
+    {
+      "id": "comm.linguistics.psycholinguistics-acquisition",
+      "name": "Psycholinguistics & Language Acquisition",
+      "description": "Describe how language is acquired, produced, and comprehended: stages of first-language acquisition, the critical period, lexical access and parsing, and the relationship between language and the brain. Connect linguistic theory to cognitive and developmental evidence.",
+      "level": "advanced",
+      "prerequisites": ["comm.linguistics.phonology", "comm.linguistics.syntax", "comm.linguistics.semantics"],
+      "readings": ["fromkin-intro-language", "ohio-language-files", "yule-study-of-language"]
+    },
+    {
+      "id": "comm.linguistics.typology-writing-systems",
+      "name": "Linguistic Typology & Writing Systems",
+      "description": "Compare the structural diversity of the world's languages (word order, morphological type, phonological inventories) and the major types of writing systems (logographic, syllabic, alphabetic). Use typological generalizations and universals as a foundation for cross-linguistic and computational language work.",
+      "level": "advanced",
+      "prerequisites": ["comm.linguistics.phonology", "comm.linguistics.morphology", "comm.linguistics.syntax"],
+      "readings": ["yule-study-of-language", "ohio-language-files", "fromkin-intro-language"]
+    }
+  ]
+}

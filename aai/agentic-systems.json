@@ -1,0 +1,252 @@
+{
+  "id": "aai.agentic-systems",
+  "name": "Agentic Workflows, Orchestration & Harnesses",
+  "description": "Building and operating agents: planning loops, tool use, memory, multi-agent orchestration, and the harness that runs them. Covers reasoning patterns (ReAct, reflection), workflow vs. autonomous-agent trade-offs, failure modes, and the engineering of reliable agent runtimes.",
+  "sources": [
+    {
+      "slug": "berkeley-llm-agents",
+      "title": "CS294/194-196: Large Language Model Agents",
+      "type": "course",
+      "url": "https://rdi.berkeley.edu/llm-agents/f24",
+      "authors": "Dawn Song, Xinyun Chen et al. (UC Berkeley)"
+    },
+    {
+      "slug": "berkeley-adv-agents",
+      "title": "CS294/194-280: Advanced Large Language Model Agents",
+      "type": "course",
+      "url": "https://rdi.berkeley.edu/adv-llm-agents/sp25",
+      "authors": "Dawn Song et al. (UC Berkeley)"
+    },
+    {
+      "slug": "react-paper",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "authors": "Shunyu Yao et al."
+    },
+    {
+      "slug": "anthropic-agents",
+      "title": "Building Effective Agents",
+      "type": "docs",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "openai-agents-guide",
+      "title": "A Practical Guide to Building Agents",
+      "type": "docs",
+      "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+      "authors": "OpenAI"
+    },
+    {
+      "slug": "anthropic-context-engineering",
+      "title": "Effective Context Engineering for AI Agents",
+      "type": "docs",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "anthropic-harnesses",
+      "title": "Effective Harnesses for Long-Running Agents",
+      "type": "docs",
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "reflexion-paper",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2303.11366",
+      "authors": "Noah Shinn et al."
+    },
+    {
+      "slug": "tot-paper",
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2305.10601",
+      "authors": "Shunyu Yao et al."
+    },
+    {
+      "slug": "cot-paper",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2201.11903",
+      "authors": "Jason Wei et al."
+    },
+    {
+      "slug": "autogen-paper",
+      "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2308.08155",
+      "authors": "Qingyun Wu et al. (Microsoft)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.agentic-systems.what-is-an-agent",
+      "name": "What an LLM Agent Is",
+      "description": "Define an LLM agent as a system in which the model dynamically directs its own process and tool usage in a loop, and locate the four classic components — model/policy, planning, memory, and tools — relative to a plain model call. Lets the learner reason about whether a given system is an agent at all and what minimal pieces it must have.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.foundations"
+      ],
+      "readings": [
+        "anthropic-agents",
+        "berkeley-llm-agents"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.reasoning-foundations",
+      "name": "Reasoning Foundations: Chain-of-Thought to Tree-of-Thoughts",
+      "description": "Explain how eliciting intermediate reasoning (chain-of-thought) and exploring multiple reasoning paths (self-consistency, tree-of-thoughts) improve an agent's decision quality, and recognize that an agent's competence rests on its underlying reasoning. Lets the learner choose an inference-time reasoning strategy appropriate to a task's difficulty and search structure.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.agentic-systems.what-is-an-agent",
+        "aai.prompting"
+      ],
+      "readings": [
+        "cot-paper",
+        "tot-paper",
+        "berkeley-llm-agents"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.react-loop",
+      "name": "The ReAct Loop: Interleaving Reasoning and Acting",
+      "description": "Implement the core agent loop in which the model interleaves reasoning traces with actions (tool calls) and feeds observations back as context until the task is done. Lets the learner build a basic working agent and read or write a Thought/Action/Observation trace.",
+      "level": "foundational",
+      "prerequisites": [
+        "aai.agentic-systems.reasoning-foundations"
+      ],
+      "readings": [
+        "react-paper",
+        "anthropic-agents"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.tool-use-engineering",
+      "name": "Tool Design & the Augmented LLM",
+      "description": "Design the tools an agent calls — naming, parameter schemas, descriptions, error messages, and return shapes — so the model selects and uses them reliably, treating the tool surface as a prompt-engineering problem. Lets the learner expose capabilities to an agent in a way that maximizes correct invocation and minimizes wasted turns.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.agentic-systems.react-loop"
+      ],
+      "readings": [
+        "anthropic-agents",
+        "openai-agents-guide",
+        "berkeley-llm-agents"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.workflow-patterns",
+      "name": "Workflow Patterns & the Workflow-vs-Agent Decision",
+      "description": "Compose LLM calls through predefined code paths using the standard workflow patterns — prompt chaining, routing, parallelization (sectioning/voting), orchestrator-workers, and evaluator-optimizer — and decide between a fixed workflow and an autonomous agent by weighing task predictability, cost, latency, and compounding-error risk. Lets the learner build reliable multi-step systems and avoid over-engineering autonomy where a deterministic workflow is cheaper.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.agentic-systems.tool-use-engineering"
+      ],
+      "readings": [
+        "anthropic-agents",
+        "openai-agents-guide"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.memory-and-context",
+      "name": "Agent Memory & Context Management",
+      "description": "Manage the agent's working context across a long trajectory using compaction, tool-result clearing, and external (note-taking) memory, distinguishing short-term context from persistent long-term memory. Lets the learner keep a long-running agent coherent and on-budget instead of degrading as context fills.",
+      "level": "intermediate",
+      "prerequisites": [
+        "aai.agentic-systems.workflow-patterns",
+        "aai.rag"
+      ],
+      "readings": [
+        "anthropic-context-engineering",
+        "berkeley-adv-agents"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.planning-and-decomposition",
+      "name": "Planning & Task Decomposition",
+      "description": "Have an agent decompose a complex goal into subgoals and sequence them, choosing between plan-then-execute and interleaved (replanning) strategies and tracking progress against the plan. Lets the learner build agents that handle multi-stage objectives instead of greedily acting one step at a time.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.agentic-systems.memory-and-context"
+      ],
+      "readings": [
+        "berkeley-adv-agents",
+        "berkeley-llm-agents",
+        "anthropic-agents"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.reflection-self-correction",
+      "name": "Reflection & Self-Correction",
+      "description": "Add self-evaluation loops in which the agent critiques its own output or trajectory and revises — via evaluator-optimizer pairs or verbal self-reflection over remembered failures (Reflexion). Lets the learner improve agent reliability on tasks with checkable criteria without retraining the model.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.agentic-systems.planning-and-decomposition"
+      ],
+      "readings": [
+        "reflexion-paper",
+        "anthropic-agents",
+        "berkeley-adv-agents"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.multi-agent-orchestration",
+      "name": "Multi-Agent Orchestration",
+      "description": "Distribute a workflow across multiple coordinated agents using manager (orchestrator delegating to sub-agents) and decentralized (handoff) patterns, and judge when added agents are worth the coordination overhead. Lets the learner structure a system of specialized agents and reason about its communication topology and failure surface.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.agentic-systems.reflection-self-correction"
+      ],
+      "readings": [
+        "autogen-paper",
+        "openai-agents-guide",
+        "anthropic-agents",
+        "berkeley-llm-agents"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.harness-engineering",
+      "name": "Harness & Runtime Engineering for Long-Running Agents",
+      "description": "Build the harness that runs an agent in production — the execution loop, environment/sandbox setup, tool invocation and result handling, session and artifact management, and the initializer/worker split for long-running tasks. Lets the learner engineer a reliable runtime that lets an agent make incremental progress across many sessions.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.agentic-systems.multi-agent-orchestration"
+      ],
+      "readings": [
+        "anthropic-harnesses",
+        "anthropic-context-engineering"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.failure-modes-reliability",
+      "name": "Agent Failure Modes & Reliability",
+      "description": "Diagnose characteristic agent failures — compounding errors over long trajectories, infinite or stuck loops, tool misuse, hallucinated state, and context degradation — and apply guardrails, step/iteration limits, human-in-the-loop checkpoints, and bounded autonomy to contain them. Lets the learner harden an agent against the failure surface that grows with autonomy.",
+      "level": "advanced",
+      "prerequisites": [
+        "aai.agentic-systems.harness-engineering"
+      ],
+      "readings": [
+        "anthropic-agents",
+        "openai-agents-guide",
+        "berkeley-adv-agents"
+      ]
+    },
+    {
+      "id": "aai.agentic-systems.safe-and-secure-agents",
+      "name": "Building Safe & Secure Agentic Systems",
+      "description": "Reason about the security and safety of an autonomous agent — prompt injection through tool outputs, over-broad permissions, unsafe actions, and the need for layered guardrails and oversight — and scope an agent's authority to limit blast radius. Lets the learner design agents that are trustworthy enough to act on real systems, and hands off deeper organizational controls to governance.",
+      "level": "expert",
+      "prerequisites": [
+        "aai.agentic-systems.failure-modes-reliability"
+      ],
+      "readings": [
+        "berkeley-adv-agents",
+        "openai-agents-guide",
+        "anthropic-agents"
+      ]
+    }
+  ]
+}

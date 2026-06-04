@@ -1,0 +1,155 @@
+{
+  "id": "sec.cryptography",
+  "name": "Cryptography (Theory)",
+  "description": "The mathematical foundations of cryptography: security definitions and provable security, symmetric primitives (block/stream ciphers, hash functions, MACs), and public-key cryptography (RSA, Diffie-Hellman, El Gamal, elliptic curves, signatures). Emphasizes reductions and rigorous security models rather than implementation (Katz-Lindell; Boneh-Shoup; Stanford CS255).",
+  "sources": [
+    {
+      "slug": "katz-lindell",
+      "title": "Introduction to Modern Cryptography (3rd ed.)",
+      "type": "book",
+      "url": "https://www.cs.umd.edu/~jkatz/imc.html",
+      "authors": "Jonathan Katz, Yehuda Lindell"
+    },
+    {
+      "slug": "boneh-shoup",
+      "title": "A Graduate Course in Applied Cryptography",
+      "type": "book",
+      "url": "https://toc.cryptobook.us/",
+      "authors": "Dan Boneh, Victor Shoup"
+    },
+    {
+      "slug": "boneh-crypto1",
+      "title": "Cryptography I (Stanford Online / Coursera)",
+      "type": "course",
+      "url": "https://www.coursera.org/learn/crypto",
+      "authors": "Dan Boneh"
+    },
+    {
+      "slug": "stanford-cs255",
+      "title": "CS255: Introduction to Cryptography (Course Notes & Syllabus)",
+      "type": "lectures",
+      "url": "https://crypto.stanford.edu/~dabo/cs255/",
+      "authors": "Dan Boneh"
+    },
+    {
+      "slug": "goldwasser-micali-1984",
+      "title": "Probabilistic Encryption",
+      "type": "paper",
+      "url": "https://groups.csail.mit.edu/cis/pubs/shafi/1984-jcss.pdf",
+      "authors": "Shafi Goldwasser, Silvio Micali"
+    },
+    {
+      "slug": "diffie-hellman-1976",
+      "title": "New Directions in Cryptography",
+      "type": "paper",
+      "url": "https://ee.stanford.edu/~hellman/publications/24.pdf",
+      "authors": "Whitfield Diffie, Martin Hellman"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.cryptography.security-definitions-provable-security",
+      "name": "Security Definitions, Perfect Secrecy & Provable Security",
+      "description": "Frame cryptographic claims rigorously using the definitional paradigm — adversary models, security games, negligible functions, and computational vs. information-theoretic security — and structure security proofs as reductions to well-defined hard problems. Includes Shannon's perfect secrecy, the one-time pad, and the key-length lower bound that proves information-theoretic security is impractical and motivates computational security.",
+      "level": "foundational",
+      "prerequisites": ["sec.foundations", "cs.discrete-foundations", "math.probability"],
+      "readings": ["katz-lindell", "boneh-shoup", "goldwasser-micali-1984"]
+    },
+    {
+      "id": "sec.cryptography.prgs-stream-ciphers",
+      "name": "Pseudorandom Generators & Stream Ciphers",
+      "description": "Define computational indistinguishability and pseudorandom generators, and use them to build stream ciphers and computationally-secure (semantically secure) symmetric encryption against an eavesdropper.",
+      "level": "intermediate",
+      "prerequisites": ["sec.cryptography.security-definitions-provable-security"],
+      "readings": ["katz-lindell", "boneh-shoup", "boneh-crypto1"]
+    },
+    {
+      "id": "sec.cryptography.prfs-prps-block-ciphers",
+      "name": "PRFs, PRPs & Block Ciphers",
+      "description": "Define pseudorandom functions and permutations, understand the design principles of real block ciphers (Feistel/SPN networks, DES, AES), and reason about their security as concrete instantiations of these idealized objects.",
+      "level": "intermediate",
+      "prerequisites": ["sec.cryptography.prgs-stream-ciphers"],
+      "readings": ["katz-lindell", "boneh-shoup", "stanford-cs255"]
+    },
+    {
+      "id": "sec.cryptography.cpa-security-modes",
+      "name": "CPA Security & Encryption Modes",
+      "description": "Define chosen-plaintext-attack security, build CPA-secure encryption from PRFs/PRPs, and analyze the standard block-cipher modes of operation (CBC, CTR) and the role of nonces and randomized encryption.",
+      "level": "intermediate",
+      "prerequisites": ["sec.cryptography.prfs-prps-block-ciphers"],
+      "readings": ["katz-lindell", "boneh-shoup", "boneh-crypto1"]
+    },
+    {
+      "id": "sec.cryptography.macs-message-integrity",
+      "name": "Message Authentication Codes",
+      "description": "Define existential unforgeability under chosen-message attack and construct secure MACs — from PRF-based MACs to CBC-MAC and PMAC — to provide message integrity and authenticity in the symmetric setting.",
+      "level": "intermediate",
+      "prerequisites": ["sec.cryptography.prfs-prps-block-ciphers"],
+      "readings": ["katz-lindell", "boneh-shoup", "stanford-cs255"]
+    },
+    {
+      "id": "sec.cryptography.hash-functions",
+      "name": "Collision-Resistant Hash Functions",
+      "description": "Define collision, preimage, and second-preimage resistance, understand domain-extension via the Merkle-Damgard transform and modern designs (SHA-2/SHA-3), and apply hashing in HMAC and the birthday-bound analysis.",
+      "level": "intermediate",
+      "prerequisites": ["sec.cryptography.prfs-prps-block-ciphers", "cs.discrete-foundations"],
+      "readings": ["katz-lindell", "boneh-shoup", "stanford-cs255"]
+    },
+    {
+      "id": "sec.cryptography.authenticated-encryption",
+      "name": "Authenticated Encryption & CCA Security",
+      "description": "Define chosen-ciphertext-attack security and authenticated encryption (with associated data), prove the security of generic compositions such as encrypt-then-MAC, and explain why confidentiality without integrity is unsafe against active adversaries.",
+      "level": "advanced",
+      "prerequisites": ["sec.cryptography.cpa-security-modes", "sec.cryptography.macs-message-integrity"],
+      "readings": ["katz-lindell", "boneh-shoup", "boneh-crypto1"]
+    },
+    {
+      "id": "sec.cryptography.number-theory-for-crypto",
+      "name": "Number Theory & Algebra for Cryptography",
+      "description": "Work with the algebraic machinery underlying public-key cryptography — modular arithmetic, finite cyclic groups and generators, the Chinese Remainder Theorem, Euler's theorem, and group/subgroup structure — together with the candidate hard problems (factoring, discrete log) and Shamir secret sharing as a first information-theoretic application.",
+      "level": "intermediate",
+      "prerequisites": ["sec.cryptography.security-definitions-provable-security", "math.abstract-algebra", "math.number-theory"],
+      "readings": ["katz-lindell", "boneh-shoup", "stanford-cs255"]
+    },
+    {
+      "id": "sec.cryptography.diffie-hellman-discrete-log",
+      "name": "Diffie-Hellman, Discrete Log, El Gamal & Elliptic Curves",
+      "description": "State the discrete-logarithm, computational and decisional Diffie-Hellman assumptions over a finite cyclic group; construct and prove the security of Diffie-Hellman key exchange and El Gamal encryption; and analyze the discrete-log attacks (baby-step/giant-step, Pohlig-Hellman, index calculus) that dictate parameter sizes. Covers both group instantiations: finite fields (Z_p*) and the group law on elliptic curves over finite fields, including why EC groups are preferred (smaller keys, no sub-exponential index calculus) and an introduction to bilinear pairings.",
+      "level": "advanced",
+      "prerequisites": ["sec.cryptography.number-theory-for-crypto", "sec.cryptography.cpa-security-modes"],
+      "readings": ["katz-lindell", "boneh-shoup", "diffie-hellman-1976"]
+    },
+    {
+      "id": "sec.cryptography.rsa-public-key-encryption",
+      "name": "RSA, Trapdoor Permutations & Public-Key Encryption",
+      "description": "Build the RSA trapdoor permutation and reason about the RSA and factoring assumptions, then construct CPA- and CCA-secure public-key encryption (textbook-RSA pitfalls, padded RSA / RSA-OAEP, hybrid encryption).",
+      "level": "advanced",
+      "prerequisites": ["sec.cryptography.number-theory-for-crypto", "sec.cryptography.authenticated-encryption"],
+      "readings": ["katz-lindell", "boneh-shoup", "boneh-crypto1"]
+    },
+    {
+      "id": "sec.cryptography.digital-signatures",
+      "name": "Digital Signatures & the Random-Oracle Model",
+      "description": "Define unforgeability for signatures and construct provably secure schemes — hash-and-sign / Full-Domain-Hash RSA, Schnorr/DSA from discrete log, and hash-based (one-time and Merkle-tree) signatures. Includes the random-oracle model used to prove security of these efficient practical schemes (FDH, OAEP, Fiat-Shamir) and a critical assessment of its heuristic, idealized nature.",
+      "level": "advanced",
+      "prerequisites": ["sec.cryptography.rsa-public-key-encryption", "sec.cryptography.diffie-hellman-discrete-log", "sec.cryptography.hash-functions"],
+      "readings": ["katz-lindell", "boneh-shoup", "stanford-cs255"]
+    },
+    {
+      "id": "sec.cryptography.zero-knowledge-proofs",
+      "name": "Zero-Knowledge & Interactive Proofs",
+      "description": "Define interactive proofs, soundness, and the zero-knowledge property via simulation, build sigma protocols and identification schemes, and apply the Fiat-Shamir transform to turn them into signatures and non-interactive proofs.",
+      "level": "expert",
+      "prerequisites": ["sec.cryptography.digital-signatures", "cs.complexity"],
+      "readings": ["katz-lindell", "boneh-shoup", "stanford-cs255"]
+    },
+    {
+      "id": "sec.cryptography.post-quantum-lattices",
+      "name": "Post-Quantum Cryptography & Lattices",
+      "description": "Explain why Shor's algorithm breaks factoring- and discrete-log-based schemes, and understand the hard problems (LWE, lattice problems) and standardized constructions (Kyber, Dilithium) that underpin quantum-resistant encryption and signatures.",
+      "level": "expert",
+      "prerequisites": ["sec.cryptography.rsa-public-key-encryption", "sec.cryptography.digital-signatures"],
+      "readings": ["katz-lindell", "boneh-shoup"]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "comm.visual-communication",
+  "name": "Visual & Data Communication",
+  "description": "Communicating with images: information design, data visualization, charts, diagrams, and slide graphics. Principles of graphical integrity, the data-ink ratio, and turning quantitative evidence into clear visuals.",
+  "sources": [
+    {
+      "slug": "tufte-visual-display",
+      "title": "The Visual Display of Quantitative Information (2nd ed.)",
+      "type": "book",
+      "url": "https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/",
+      "authors": "Edward R. Tufte"
+    },
+    {
+      "slug": "cairo-truthful-art",
+      "title": "The Truthful Art: Data, Charts, and Maps for Communication",
+      "type": "book",
+      "url": "http://www.thefunctionalart.com/p/the-truthful-art-book.html",
+      "authors": "Alberto Cairo"
+    },
+    {
+      "slug": "knaflic-storytelling",
+      "title": "Storytelling with Data: A Data Visualization Guide for Business Professionals",
+      "type": "book",
+      "url": "https://www.storytellingwithdata.com/books",
+      "authors": "Cole Nussbaumer Knaflic"
+    },
+    {
+      "slug": "few-show-me-numbers",
+      "title": "Show Me the Numbers: Designing Tables and Graphs to Enlighten (2nd ed.)",
+      "type": "book",
+      "url": "https://www.perceptualedge.com/library.php",
+      "authors": "Stephen Few"
+    },
+    {
+      "slug": "munzner-vad",
+      "title": "Visualization Analysis and Design",
+      "type": "book",
+      "url": "https://www.cs.ubc.ca/~tmm/vadbook/",
+      "authors": "Tamara Munzner"
+    },
+    {
+      "slug": "ware-info-viz-perception",
+      "title": "Information Visualization: Perception for Design (3rd ed.)",
+      "type": "book",
+      "url": "https://www.elsevier.com/books/information-visualization/ware/978-0-12-381464-7",
+      "authors": "Colin Ware"
+    },
+    {
+      "slug": "cleveland-graphing-data",
+      "title": "The Elements of Graphing Data",
+      "type": "book",
+      "url": "https://www.routledge.com/The-Elements-of-Graphing-Data/Cleveland/p/book/9780963488404",
+      "authors": "William S. Cleveland"
+    },
+    {
+      "slug": "uw-cse412-datavis",
+      "title": "CSE 412: Introduction to Data Visualization (course materials)",
+      "type": "course",
+      "url": "https://courses.cs.washington.edu/courses/cse412/",
+      "authors": "Jeffrey Heer, University of Washington"
+    },
+    {
+      "slug": "wilke-fundamentals-dataviz",
+      "title": "Fundamentals of Data Visualization",
+      "type": "book",
+      "url": "https://clauswilke.com/dataviz/",
+      "authors": "Claus O. Wilke"
+    },
+    {
+      "slug": "brewer-colorbrewer",
+      "title": "ColorBrewer: Color Advice for Cartography",
+      "type": "docs",
+      "url": "https://colorbrewer2.org/",
+      "authors": "Cynthia A. Brewer"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.visual-communication.purpose-and-types-of-visualization",
+      "name": "Purpose and Types of Visualization",
+      "description": "Articulate why a visualization is being made, distinguish exploratory analysis from explanatory communication, and name the major chart families and their intended uses. The learner can pick an appropriate visual form for a given communication goal and audience.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": [
+        "cairo-truthful-art",
+        "few-show-me-numbers",
+        "uw-cse412-datavis"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.graphical-perception",
+      "name": "Graphical Perception and Pre-attentive Processing",
+      "description": "Apply findings from perceptual psychology — the accuracy ranking of position, length, angle, area, and color encodings, plus pre-attentive attributes and Gestalt grouping — to choose encodings the eye reads quickly and correctly. The learner can predict which designs will be perceived accurately.",
+      "level": "foundational",
+      "prerequisites": [
+        "comm.visual-communication.purpose-and-types-of-visualization"
+      ],
+      "readings": [
+        "ware-info-viz-perception",
+        "cleveland-graphing-data",
+        "uw-cse412-datavis"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.data-types-and-visual-encoding",
+      "name": "Data Types and Visual Encoding",
+      "description": "Classify data as nominal, ordinal, or quantitative and map each variable to an appropriate visual channel (position, length, color, shape, size). The learner can design a principled encoding for a multivariate dataset and justify each channel choice.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.visual-communication.graphical-perception"
+      ],
+      "readings": [
+        "munzner-vad",
+        "wilke-fundamentals-dataviz",
+        "uw-cse412-datavis"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.graphical-integrity-and-deception",
+      "name": "Graphical Integrity and Avoiding Deception",
+      "description": "Detect and avoid distortion: truncated and dual axes, the lie factor, misleading area scaling, chartjunk, and cherry-picked framing, and represent uncertainty honestly. The learner can audit a chart for integrity and redesign it to tell the truth.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.visual-communication.data-types-and-visual-encoding"
+      ],
+      "readings": [
+        "tufte-visual-display",
+        "cairo-truthful-art"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.designing-tables-and-graphs",
+      "name": "Designing Effective Tables and Graphs",
+      "description": "Apply data-ink-ratio thinking to strip non-data clutter and design clean tables, bar charts, line charts, scatterplots, and dot plots that are read accurately and quickly. The learner can take a default tool output and refine it into a publication-quality graph.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.visual-communication.data-types-and-visual-encoding",
+        "comm.visual-communication.graphical-integrity-and-deception"
+      ],
+      "readings": [
+        "few-show-me-numbers",
+        "tufte-visual-display",
+        "wilke-fundamentals-dataviz"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.color-theory-for-data",
+      "name": "Color Theory for Data Visualization",
+      "description": "Choose qualitative, sequential, and diverging color schemes that are perceptually uniform and colorblind-safe, and use color sparingly to encode and highlight rather than decorate. The learner can build a defensible palette for a given chart and data type.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.visual-communication.graphical-perception",
+        "comm.visual-communication.designing-tables-and-graphs"
+      ],
+      "readings": [
+        "brewer-colorbrewer",
+        "ware-info-viz-perception",
+        "wilke-fundamentals-dataviz"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.diagrams-and-information-design",
+      "name": "Diagrams and Information Design",
+      "description": "Design explanatory diagrams — flowcharts, architecture and system diagrams, timelines, and process maps — using layout, hierarchy, and labeling that make structure and flow legible. The learner can turn a complex system or process into a clear schematic.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.visual-communication.graphical-perception",
+        "comm.visual-communication.purpose-and-types-of-visualization"
+      ],
+      "readings": [
+        "tufte-visual-display",
+        "munzner-vad"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.visualizing-distributions-relationships-change",
+      "name": "Visualizing Distributions, Relationships, and Change",
+      "description": "Select and build the right view for analytical questions: histograms, density and box plots for distributions; scatterplots and small multiples for relationships; and time-series and slope graphs for change. The learner can match a statistical question to a chart and read it back correctly.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.visual-communication.designing-tables-and-graphs",
+        "comm.visual-communication.color-theory-for-data"
+      ],
+      "readings": [
+        "cairo-truthful-art",
+        "cleveland-graphing-data",
+        "wilke-fundamentals-dataviz"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.maps-and-spatial-data",
+      "name": "Maps and Spatial Data Visualization",
+      "description": "Build thematic maps — choropleths, proportional-symbol, and dot-density maps — handling projection choice, normalization, classification, and the area-population bias that distorts naive choropleths. The learner can present geographic data without misleading the reader.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.visual-communication.visualizing-distributions-relationships-change",
+        "comm.visual-communication.color-theory-for-data"
+      ],
+      "readings": [
+        "cairo-truthful-art",
+        "brewer-colorbrewer"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.visualizing-networks-and-hierarchies",
+      "name": "Visualizing Networks and Hierarchies",
+      "description": "Represent relational and tree-structured data with node-link diagrams, matrices, treemaps, and adjacency layouts, choosing layouts that scale and reveal structure. The learner can pick and tune a representation appropriate to a graph's size and the question being asked.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.visual-communication.data-types-and-visual-encoding",
+        "comm.visual-communication.diagrams-and-information-design"
+      ],
+      "readings": [
+        "munzner-vad",
+        "uw-cse412-datavis"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.data-storytelling-for-presentations",
+      "name": "Data Storytelling and Slide Graphics",
+      "description": "Compose charts into a narrative for business and conference audiences: leading with the takeaway, decluttering, directing attention with color and annotation, and designing slide graphics that land in seconds. The learner can turn an analysis into a persuasive, audience-tuned visual story.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.visual-communication.designing-tables-and-graphs",
+        "comm.visual-communication.color-theory-for-data"
+      ],
+      "readings": [
+        "knaflic-storytelling",
+        "few-show-me-numbers",
+        "cairo-truthful-art"
+      ]
+    },
+    {
+      "id": "comm.visual-communication.interactive-and-dashboard-design",
+      "name": "Interactive and Dashboard Design",
+      "description": "Design interactive visualizations and operational dashboards: overview-then-detail, filtering, brushing-and-linking, and arranging multiple coordinated views so a viewer can monitor and explore data without losing context. The learner can scope and lay out a dashboard that answers its users' real questions.",
+      "level": "expert",
+      "prerequisites": [
+        "comm.visual-communication.visualizing-distributions-relationships-change",
+        "comm.visual-communication.data-storytelling-for-presentations"
+      ],
+      "readings": [
+        "munzner-vad",
+        "few-show-me-numbers",
+        "uw-cse412-datavis"
+      ]
+    }
+  ]
+}

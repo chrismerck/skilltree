@@ -1,0 +1,190 @@
+{
+  "id": "sec.software-security",
+  "name": "Software & Memory Safety",
+  "description": "Vulnerabilities that arise from how programs are written and run: buffer overflows, control-flow hijacking, integer and format-string bugs, ROP, use-after-free, and the defenses (ASLR, stack canaries, DEP, CFI, sandboxing, memory-safe languages). The classic systems-security attack/defense core.",
+  "sources": [
+    {
+      "slug": "erickson-art-exploitation",
+      "title": "Hacking: The Art of Exploitation (2nd ed.)",
+      "type": "book",
+      "authors": "Jon Erickson",
+      "url": "https://nostarch.com/hacking2.htm"
+    },
+    {
+      "slug": "smashing-stack",
+      "title": "Smashing the Stack for Fun and Profit",
+      "type": "paper",
+      "authors": "Aleph One (Phrack 49)",
+      "url": "http://phrack.org/issues/49/14.html"
+    },
+    {
+      "slug": "mit-6858",
+      "title": "6.858 Computer Systems Security (lecture notes & labs)",
+      "type": "course",
+      "authors": "MIT CSAIL",
+      "url": "https://css.csail.mit.edu/6.858/"
+    },
+    {
+      "slug": "szekeres-eternal-war",
+      "title": "SoK: Eternal War in Memory",
+      "type": "paper",
+      "authors": "Szekeres, Payer, Wei, Song (IEEE S&P 2013)",
+      "url": "https://people.eecs.berkeley.edu/~dawnsong/papers/Oakland13-SoK-CR.pdf"
+    },
+    {
+      "slug": "shacham-rop",
+      "title": "The Geometry of Innocent Flesh on the Bone: Return-into-libc without Function Calls (on the x86)",
+      "type": "paper",
+      "authors": "Hovav Shacham (ACM CCS 2007)",
+      "url": "https://hovav.net/ucsd/dist/geometry.pdf"
+    },
+    {
+      "slug": "abadi-cfi",
+      "title": "Control-Flow Integrity: Principles, Implementations, and Applications",
+      "type": "paper",
+      "authors": "Abadi, Budiu, Erlingsson, Ligatti (ACM CCS 2005)",
+      "url": "https://research.microsoft.com/pubs/64250/ccs05.pdf"
+    },
+    {
+      "slug": "scut-format-strings",
+      "title": "Exploiting Format String Vulnerabilities",
+      "type": "paper",
+      "authors": "scut / team teso",
+      "url": "https://cs155.stanford.edu/papers/formatstring-1.2.pdf"
+    },
+    {
+      "slug": "cmu-18487",
+      "title": "18-487: Introduction to Computer Security (vulnerability analysis & exploitation lectures)",
+      "type": "course",
+      "authors": "David Brumley, Carnegie Mellon ECE",
+      "url": "https://users.ece.cmu.edu/~dbrumley/courses/18487-f15/"
+    },
+    {
+      "slug": "hicks-software-security",
+      "title": "Software Security (memory-based attacks & defenses)",
+      "type": "course",
+      "authors": "Michael Hicks, University of Maryland",
+      "url": "https://mhicks.me/courses/software-security/"
+    },
+    {
+      "slug": "drepper-secure-coding",
+      "title": "Defensive Programming for Red Hat Enterprise Linux (secure C coding)",
+      "type": "docs",
+      "authors": "Ulrich Drepper, Red Hat",
+      "url": "https://people.redhat.com/drepper/defprogramming.pdf"
+    },
+    {
+      "slug": "aflplusplus-docs",
+      "title": "AFL++ Documentation (coverage-guided fuzzing)",
+      "type": "docs",
+      "authors": "AFLplusplus project",
+      "url": "https://aflplus.plus/docs/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.software-security.process-memory-model",
+      "name": "Process Memory Model & Calling Conventions",
+      "description": "Explain how a compiled C program is laid out at runtime — text, data/BSS, heap, and stack — and how a function call builds a stack frame: arguments, saved frame pointer, return address, and locals under the platform ABI (x86-64 / cdecl/System V). The substrate every memory-corruption attack manipulates.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["smashing-stack", "erickson-art-exploitation", "mit-6858"]
+    },
+    {
+      "id": "sec.software-security.assembly-debugging-for-exploitation",
+      "name": "Assembly & Debugging for Exploitation",
+      "description": "Read x86/x86-64 assembly and drive a debugger (GDB/objdump) to inspect registers, the stack, and memory; trace how source constructs compile to instructions and how a corrupted return address or pointer redirects execution. The hands-on reverse-and-observe loop underlying all binary exploitation.",
+      "level": "foundational",
+      "prerequisites": ["sec.software-security.process-memory-model"],
+      "readings": ["erickson-art-exploitation", "mit-6858", "cmu-18487"]
+    },
+    {
+      "id": "sec.software-security.stack-buffer-overflows",
+      "name": "Stack Buffer Overflows",
+      "description": "Identify unbounded copies (strcpy, gets, sprintf) that let attacker input run past a stack buffer, and demonstrate how overwriting the saved return address hijacks control flow. The canonical 'smashing the stack' attack and the entry point to memory-corruption exploitation.",
+      "level": "foundational",
+      "prerequisites": ["sec.software-security.assembly-debugging-for-exploitation"],
+      "readings": ["smashing-stack", "erickson-art-exploitation", "mit-6858"]
+    },
+    {
+      "id": "sec.software-security.shellcode-injection",
+      "name": "Shellcode & Code Injection",
+      "description": "Write and inject position-independent machine-code payloads (e.g. spawning a shell), handle bad-byte constraints and NOP sleds, and reliably transfer control to injected code on a vulnerable (non-DEP) target. Connects a memory-write primitive to arbitrary code execution.",
+      "level": "intermediate",
+      "prerequisites": ["sec.software-security.stack-buffer-overflows"],
+      "readings": ["erickson-art-exploitation", "smashing-stack", "cmu-18487"]
+    },
+    {
+      "id": "sec.software-security.format-string-vulnerabilities",
+      "name": "Format-String Vulnerabilities",
+      "description": "Recognize uncontrolled format strings (printf(user_input)) and exploit them to leak stack/memory contents with %x/%s and write to arbitrary addresses with %n. A distinct primitive that yields both information disclosure and arbitrary writes.",
+      "level": "intermediate",
+      "prerequisites": ["sec.software-security.stack-buffer-overflows"],
+      "readings": ["scut-format-strings", "erickson-art-exploitation", "cmu-18487"]
+    },
+    {
+      "id": "sec.software-security.integer-bugs",
+      "name": "Integer Overflow & Conversion Bugs",
+      "description": "Analyze integer overflow, underflow, truncation, and signed/unsigned conversion errors, and explain how they corrupt size and bounds computations to produce undersized allocations or out-of-bounds accesses that escalate into memory corruption.",
+      "level": "intermediate",
+      "prerequisites": ["sec.software-security.stack-buffer-overflows"],
+      "readings": ["drepper-secure-coding", "szekeres-eternal-war", "cmu-18487"]
+    },
+    {
+      "id": "sec.software-security.heap-exploitation-uaf",
+      "name": "Heap Exploitation: Use-After-Free & Overflows",
+      "description": "Understand allocator internals (chunks, free lists, bins) and exploit heap-based bugs — heap buffer overflows, use-after-free, double-free, and type confusion — using heap grooming to corrupt allocator metadata or live objects and obtain control of a pointer or vtable.",
+      "level": "advanced",
+      "prerequisites": ["sec.software-security.shellcode-injection", "sec.software-security.integer-bugs"],
+      "readings": ["szekeres-eternal-war", "erickson-art-exploitation", "mit-6858"]
+    },
+    {
+      "id": "sec.software-security.deployed-mitigations",
+      "name": "Deployed Mitigations: Canaries, DEP/NX & ASLR",
+      "description": "Explain the standard exploit mitigations shipped by modern toolchains and OSes — stack canaries, non-executable memory (DEP/NX/W^X), and address-space layout randomization — what attack each stops, and their known weaknesses (info leaks, partial overwrites, low entropy).",
+      "level": "advanced",
+      "prerequisites": ["sec.software-security.shellcode-injection"],
+      "readings": ["szekeres-eternal-war", "mit-6858", "hicks-software-security"]
+    },
+    {
+      "id": "sec.software-security.return-oriented-programming",
+      "name": "Return-Oriented & Code-Reuse Attacks",
+      "description": "Defeat non-executable memory by reusing existing code: locate gadgets ending in ret/jmp, chain them into a ROP/JOP payload to perform arbitrary computation, and combine with an information leak to bypass ASLR. The dominant modern technique for control-flow hijacking on hardened targets.",
+      "level": "advanced",
+      "prerequisites": ["sec.software-security.deployed-mitigations", "sec.software-security.heap-exploitation-uaf"],
+      "readings": ["shacham-rop", "szekeres-eternal-war", "mit-6858"]
+    },
+    {
+      "id": "sec.software-security.control-flow-integrity",
+      "name": "Control-Flow Integrity & Advanced Defenses",
+      "description": "Reason about defenses that constrain a program's runtime control flow — control-flow integrity (forward/backward edges), shadow stacks, and hardware support (Intel CET) — plus pointer-protection schemes, their performance/precision tradeoffs, and how code-reuse attacks attempt to circumvent them.",
+      "level": "expert",
+      "prerequisites": ["sec.software-security.return-oriented-programming"],
+      "readings": ["abadi-cfi", "szekeres-eternal-war", "mit-6858"]
+    },
+    {
+      "id": "sec.software-security.memory-safe-languages",
+      "name": "Memory Safety & Safe Languages",
+      "description": "Articulate spatial and temporal memory safety as the root cause class, and how memory-safe languages (Rust, Go, managed runtimes) and enforcement tools (bounds checking, AddressSanitizer, SoftBound/CETS) eliminate or detect these bugs — and the migration tradeoffs for existing C/C++ codebases.",
+      "level": "expert",
+      "prerequisites": ["sec.software-security.heap-exploitation-uaf"],
+      "readings": ["szekeres-eternal-war", "hicks-software-security", "drepper-secure-coding"]
+    },
+    {
+      "id": "sec.software-security.fuzzing-bug-discovery",
+      "name": "Fuzzing & Automated Bug Discovery",
+      "description": "Find memory-safety bugs at scale by combining coverage-guided fuzzing (AFL++, libFuzzer) with sanitizers (ASan/UBSan), building harnesses, triaging and minimizing crashes, and understanding where dynamic fuzzing complements static and symbolic analysis. The practical vulnerability-discovery workflow used in industry.",
+      "level": "expert",
+      "prerequisites": ["sec.software-security.heap-exploitation-uaf", "sec.software-security.memory-safe-languages"],
+      "readings": ["aflplusplus-docs", "hicks-software-security", "mit-6858"]
+    },
+    {
+      "id": "sec.software-security.sandboxing-isolation",
+      "name": "Sandboxing & Software Fault Isolation",
+      "description": "Contain the impact of a compromised component using in-process and OS isolation: software fault isolation (SFI), privilege separation, seccomp/syscall filtering, and process/namespace sandboxing — limiting what code can do even after a memory-safety bug is exploited. Deeper OS/TEE isolation is covered by sec.systems-security.",
+      "level": "expert",
+      "prerequisites": ["sec.software-security.control-flow-integrity"],
+      "readings": ["mit-6858", "hicks-software-security", "cmu-18487"]
+    }
+  ]
+}

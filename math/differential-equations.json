@@ -1,0 +1,132 @@
+{
+  "id": "math.differential-equations",
+  "name": "Differential Equations & Mathematical Methods",
+  "description": "Ordinary and partial differential equations, dynamical systems, Fourier and transform methods, and the applied-mathematics toolkit for modeling continuous physical systems. Bridges pure analysis to physics and engineering.",
+  "sources": [
+    {
+      "slug": "boyce-diprima",
+      "title": "Elementary Differential Equations and Boundary Value Problems",
+      "type": "book",
+      "authors": "William E. Boyce, Richard C. DiPrima, Douglas B. Meade",
+      "url": "https://www.wiley.com/en-us/Elementary+Differential+Equations+and+Boundary+Value+Problems%2C+11th+Edition-p-9781119256007"
+    },
+    {
+      "slug": "strogatz-nonlinear",
+      "title": "Nonlinear Dynamics and Chaos",
+      "type": "book",
+      "authors": "Steven H. Strogatz",
+      "url": "https://www.taylorfrancis.com/books/mono/10.1201/9780429492563/nonlinear-dynamics-chaos-steven-strogatz"
+    },
+    {
+      "slug": "evans-pde",
+      "title": "Partial Differential Equations",
+      "type": "book",
+      "authors": "Lawrence C. Evans",
+      "url": "https://bookstore.ams.org/gsm-19-r"
+    },
+    {
+      "slug": "mit-1803-ocw",
+      "title": "MIT 18.03 Differential Equations (OCW)",
+      "type": "course",
+      "authors": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/"
+    },
+    {
+      "slug": "haberman-applied-pde",
+      "title": "Applied Partial Differential Equations with Fourier Series and Boundary Value Problems",
+      "type": "book",
+      "authors": "Richard Haberman",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/applied-partial-differential-equations-with-fourier-series-and-boundary-value-problems/P200000006212"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.differential-equations.first-order-odes",
+      "name": "First-Order ODEs & Modeling",
+      "description": "Classify and solve first-order ordinary differential equations (separable, linear via integrating factors, exact), interpret solutions with direction fields and Euler's method, and translate simple physical systems (growth, decay, mixing, RC circuits) into ODE models.",
+      "level": "foundational",
+      "prerequisites": ["math.calculus"],
+      "readings": ["boyce-diprima", "mit-1803-ocw"]
+    },
+    {
+      "id": "math.differential-equations.linear-higher-order",
+      "name": "Second- & Higher-Order Linear ODEs",
+      "description": "Solve constant-coefficient linear ODEs using the characteristic equation, superposition, and complex exponentials; find particular solutions by undetermined coefficients and variation of parameters; and analyze damped, driven oscillators including resonance.",
+      "level": "foundational",
+      "prerequisites": ["math.differential-equations.first-order-odes", "math.linear-algebra"],
+      "readings": ["boyce-diprima", "mit-1803-ocw"]
+    },
+    {
+      "id": "math.differential-equations.laplace-transforms",
+      "name": "Laplace Transforms & Operational Methods",
+      "description": "Use the Laplace transform to solve linear initial-value problems, handle discontinuous and impulsive (delta-function) forcing, and apply convolution and transfer-function ideas to step and impulse response of linear systems.",
+      "level": "intermediate",
+      "prerequisites": ["math.differential-equations.linear-higher-order"],
+      "readings": ["boyce-diprima", "mit-1803-ocw"]
+    },
+    {
+      "id": "math.differential-equations.series-solutions",
+      "name": "Power-Series Solutions & Special Functions",
+      "description": "Construct power-series solutions of linear ODEs about ordinary and regular singular points using the Frobenius method, and recognize the special functions (Bessel, Legendre) that arise in physics and engineering boundary-value problems.",
+      "level": "intermediate",
+      "prerequisites": ["math.differential-equations.linear-higher-order", "math.real-complex-analysis"],
+      "readings": ["boyce-diprima"]
+    },
+    {
+      "id": "math.differential-equations.linear-systems",
+      "name": "Systems of Linear ODEs",
+      "description": "Solve first-order linear systems using eigenvalues and eigenvectors, compute and apply the matrix exponential, classify fixed points of planar systems (nodes, saddles, spirals, centers), and sketch trajectories in the phase plane.",
+      "level": "intermediate",
+      "prerequisites": ["math.differential-equations.linear-higher-order", "math.linear-algebra"],
+      "readings": ["boyce-diprima", "mit-1803-ocw"]
+    },
+    {
+      "id": "math.differential-equations.numerical-methods",
+      "name": "Numerical Methods for ODEs",
+      "description": "Approximate solutions of initial-value problems with Euler, Runge-Kutta, and multistep schemes; reason about local and global truncation error, order of accuracy, stability, and stiffness; and choose appropriate solvers for nonlinear systems.",
+      "level": "intermediate",
+      "prerequisites": ["math.differential-equations.linear-systems"],
+      "readings": ["boyce-diprima"]
+    },
+    {
+      "id": "math.differential-equations.fourier-series-transforms",
+      "name": "Fourier Series & Transforms",
+      "description": "Expand periodic functions in Fourier series, analyze convergence and Gibbs phenomenon, find periodic steady-state responses of linear ODEs, and use the Fourier transform to represent and solve problems on infinite domains.",
+      "level": "intermediate",
+      "prerequisites": ["math.differential-equations.linear-higher-order", "math.real-complex-analysis"],
+      "readings": ["boyce-diprima", "haberman-applied-pde", "mit-1803-ocw"]
+    },
+    {
+      "id": "math.differential-equations.nonlinear-dynamics-stability",
+      "name": "Nonlinear Dynamics & Stability",
+      "description": "Analyze nonlinear autonomous systems by linearizing about fixed points, applying Lyapunov functions and the Poincare-Bendixson theorem, and identifying limit cycles and conservative/gradient structure in one- and two-dimensional flows.",
+      "level": "advanced",
+      "prerequisites": ["math.differential-equations.linear-systems"],
+      "readings": ["strogatz-nonlinear", "boyce-diprima"]
+    },
+    {
+      "id": "math.differential-equations.bifurcations-chaos",
+      "name": "Bifurcations & Chaos",
+      "description": "Identify saddle-node, transcritical, pitchfork, and Hopf bifurcations and draw bifurcation diagrams; characterize chaotic dynamics through the Lorenz system, one-dimensional maps, period-doubling routes to chaos, Lyapunov exponents, and fractal attractors.",
+      "level": "advanced",
+      "prerequisites": ["math.differential-equations.nonlinear-dynamics-stability"],
+      "readings": ["strogatz-nonlinear"]
+    },
+    {
+      "id": "math.differential-equations.pde-bvp-separation",
+      "name": "PDEs, Boundary Value Problems & Separation of Variables",
+      "description": "Solve the canonical linear PDEs (heat, wave, Laplace) on bounded domains by separation of variables and eigenfunction expansions, formulate Sturm-Liouville boundary-value problems, and apply the resulting orthogonal-function series to physical problems.",
+      "level": "advanced",
+      "prerequisites": ["math.differential-equations.fourier-series-transforms", "math.differential-equations.series-solutions"],
+      "readings": ["haberman-applied-pde", "boyce-diprima", "evans-pde"]
+    },
+    {
+      "id": "math.differential-equations.pde-theory",
+      "name": "Rigorous Theory of PDEs",
+      "description": "Derive representation formulas for the transport, Laplace, heat, and wave equations; solve nonlinear first-order PDEs by the method of characteristics; and work with Sobolev spaces, weak solutions, energy methods, and existence/uniqueness theory for second-order linear equations.",
+      "level": "expert",
+      "prerequisites": ["math.differential-equations.pde-bvp-separation", "math.real-complex-analysis"],
+      "readings": ["evans-pde"]
+    }
+  ]
+}

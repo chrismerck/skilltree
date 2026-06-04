@@ -1,0 +1,190 @@
+{
+  "id": "aai.governance-security",
+  "name": "Organizational AI Governance & Security",
+  "description": "Deploying AI responsibly across an organization: risk management frameworks, AI usage policy, data-handling and privacy controls, securing agentic systems against prompt injection and tool abuse, and accountability/oversight structures.",
+  "sources": [
+    {
+      "slug": "nist-ai-rmf",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+      "type": "docs",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+      "authors": "NIST"
+    },
+    {
+      "slug": "nist-ai-rmf-playbook",
+      "title": "NIST AI RMF Playbook (Govern / Map / Measure / Manage actions)",
+      "type": "docs",
+      "url": "https://airc.nist.gov/airmf-resources/playbook/",
+      "authors": "NIST AI Resource Center"
+    },
+    {
+      "slug": "nist-genai-profile",
+      "title": "AI RMF: Generative Artificial Intelligence Profile, NIST AI 600-1",
+      "type": "docs",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "authors": "NIST"
+    },
+    {
+      "slug": "owasp-llm",
+      "title": "OWASP Top 10 for Large Language Model Applications (2025)",
+      "type": "docs",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "authors": "OWASP Gen AI Security Project"
+    },
+    {
+      "slug": "owasp-agentic-threats",
+      "title": "OWASP Agentic AI — Threats and Mitigations / Agentic Security Guidance",
+      "type": "docs",
+      "url": "https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/",
+      "authors": "OWASP Gen AI Security Project"
+    },
+    {
+      "slug": "owasp-agent-cheatsheet",
+      "title": "AI Agent Security Cheat Sheet",
+      "type": "docs",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+      "authors": "OWASP Cheat Sheet Series"
+    },
+    {
+      "slug": "nist-agentic-profile",
+      "title": "NIST AI RMF: Agentic AI Profile (v1)",
+      "type": "docs",
+      "url": "https://labs.cloudsecurityalliance.org/agentic/agentic-nist-ai-rmf-profile-v1/",
+      "authors": "Cloud Security Alliance"
+    },
+    {
+      "slug": "iso-42001",
+      "title": "ISO/IEC 42001:2023 — Artificial Intelligence Management System (AIMS)",
+      "type": "docs",
+      "url": "https://www.iso.org/standard/81230.html",
+      "authors": "ISO/IEC"
+    },
+    {
+      "slug": "eu-ai-act",
+      "title": "Regulation (EU) 2024/1689 — The EU Artificial Intelligence Act",
+      "type": "docs",
+      "url": "https://artificialintelligenceact.eu/the-act/",
+      "authors": "European Union"
+    },
+    {
+      "slug": "mitre-atlas",
+      "title": "MITRE ATLAS — Adversarial Threat Landscape for AI Systems",
+      "type": "docs",
+      "url": "https://atlas.mitre.org/",
+      "authors": "MITRE"
+    },
+    {
+      "slug": "nist-genai-redteam",
+      "title": "Managing Misuse Risk for Dual-Use Foundation Models / GenAI Red-Teaming Guidance",
+      "type": "docs",
+      "url": "https://airc.nist.gov/",
+      "authors": "NIST AI Safety Institute"
+    }
+  ],
+  "skills": [
+    {
+      "id": "aai.governance-security.why-ai-governance",
+      "name": "Why AI Governance & the Risk Landscape",
+      "description": "Articulate why organizational AI deployment needs dedicated governance beyond existing IT/security controls, and name the distinctive risk classes generative and agentic AI introduce (confabulation, data leakage, prompt injection, excessive agency, bias, IP and information-integrity harms). Lets the learner frame AI risk to leadership and scope a governance effort.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["nist-ai-rmf", "nist-genai-profile"]
+    },
+    {
+      "id": "aai.governance-security.nist-ai-rmf-core",
+      "name": "NIST AI RMF Core: Govern, Map, Measure, Manage",
+      "description": "Apply the four AI RMF functions and their categories as an operating model for AI risk: establishing a risk culture (Govern), characterizing context and harms (Map), assessing and benchmarking risk (Measure), and prioritizing and treating it (Manage). Lets the learner structure an end-to-end risk-management program rather than ad-hoc controls.",
+      "level": "foundational",
+      "prerequisites": ["aai.governance-security.why-ai-governance"],
+      "readings": ["nist-ai-rmf", "nist-ai-rmf-playbook"]
+    },
+    {
+      "id": "aai.governance-security.ai-system-inventory-mapping",
+      "name": "AI System Inventory, Use-Case Mapping & AI-BOM",
+      "description": "Build and maintain an inventory of AI systems and use cases — including embedded vendor features and shadow AI — and produce an AI Bill of Materials capturing models, data sources, tools, and dependencies. Operationalizes the Map function and gives every other control a concrete asset to attach to.",
+      "level": "foundational",
+      "prerequisites": ["aai.governance-security.nist-ai-rmf-core"],
+      "readings": ["nist-ai-rmf-playbook", "nist-genai-profile"]
+    },
+    {
+      "id": "aai.governance-security.ai-usage-policy",
+      "name": "AI Acceptable-Use Policy & Approved Tooling",
+      "description": "Draft and roll out an acceptable-use policy defining permitted and prohibited AI uses, approved tools and tiers, data-classification rules for inputs, and escalation paths — paired with a model/tool approval (vetting) process. Lets the learner curb shadow AI and give employees clear, enforceable guardrails.",
+      "level": "intermediate",
+      "prerequisites": ["aai.governance-security.ai-system-inventory-mapping"],
+      "readings": ["nist-ai-rmf-playbook", "iso-42001"]
+    },
+    {
+      "id": "aai.governance-security.data-privacy-controls",
+      "name": "Data-Handling, Privacy & Confidentiality Controls",
+      "description": "Design controls for data flowing into and out of AI systems: PII/sensitive-data minimization and redaction, retention and training-on-data terms, residency, DLP for prompts and outputs, and confidentiality of proprietary context. Lets the learner prevent data leakage through AI tools while keeping them usable.",
+      "level": "intermediate",
+      "prerequisites": ["aai.governance-security.ai-usage-policy"],
+      "readings": ["nist-genai-profile", "iso-42001", "owasp-llm"]
+    },
+    {
+      "id": "aai.governance-security.regulatory-standards-landscape",
+      "name": "Regulatory & Standards Landscape: EU AI Act & ISO 42001",
+      "description": "Map the major external obligations onto internal practice: the EU AI Act risk tiers (prohibited, high-risk, GPAI, transparency) and timelines, and ISO/IEC 42001 as a certifiable AI management system, plus how each maps back to the NIST AI RMF. Lets the learner determine which obligations apply and build a compliance plan.",
+      "level": "intermediate",
+      "prerequisites": ["aai.governance-security.nist-ai-rmf-core"],
+      "readings": ["eu-ai-act", "iso-42001", "nist-ai-rmf"]
+    },
+    {
+      "id": "aai.governance-security.llm-application-threats",
+      "name": "LLM Application Threat Modeling (OWASP Top 10)",
+      "description": "Threat-model an LLM application using the OWASP Top 10 for LLM Applications — direct and indirect prompt injection, insecure output handling, sensitive-information disclosure, system-prompt leakage, supply-chain and data-poisoning, and unbounded consumption — and map threats to candidate mitigations. Lets the learner reason systematically about an AI app's attack surface.",
+      "level": "intermediate",
+      "prerequisites": ["aai.governance-security.why-ai-governance"],
+      "readings": ["owasp-llm", "mitre-atlas"]
+    },
+    {
+      "id": "aai.governance-security.prompt-injection-defense",
+      "name": "Defending Against Prompt Injection",
+      "description": "Implement defense-in-depth against direct and indirect prompt injection: trust boundaries between instructions and untrusted content, input/output filtering and guardrail classifiers, privilege separation, and constrained tool exposure — and understand why no single control is sufficient. Lets the learner harden an LLM feature against the top LLM-application risk.",
+      "level": "advanced",
+      "prerequisites": ["aai.governance-security.llm-application-threats", "aai.prompting"],
+      "readings": ["owasp-llm", "owasp-agentic-threats", "mitre-atlas"]
+    },
+    {
+      "id": "aai.governance-security.securing-agentic-systems",
+      "name": "Securing Agentic Systems: Excessive Agency & Tool Abuse",
+      "description": "Constrain agent autonomy to limit blast radius: least-privilege tool and credential scoping, sandboxing, human-in-the-loop approval for high-impact actions, action allow-lists, and rate/spend limits — addressing excessive agency, memory poisoning, and multi-tool attack chains. Lets the learner deploy agents that fail safely under adversarial or erroneous behavior.",
+      "level": "advanced",
+      "prerequisites": ["aai.governance-security.prompt-injection-defense", "aai.agentic-systems", "aai.mcp-tooling"],
+      "readings": ["nist-agentic-profile", "owasp-agentic-threats", "owasp-agent-cheatsheet"]
+    },
+    {
+      "id": "aai.governance-security.agent-identity-authz",
+      "name": "Agent Identity, Authorization & Auditability",
+      "description": "Give non-human agents their own identities with dynamically scoped, attribute-based permissions, delegate authority traceably from a responsible human, and log agent actions so every effect can be attributed back to the identity and authority that produced it. Lets the learner meet accountability and least-privilege requirements for autonomous systems.",
+      "level": "advanced",
+      "prerequisites": ["aai.governance-security.securing-agentic-systems"],
+      "readings": ["nist-agentic-profile", "owasp-agent-cheatsheet"]
+    },
+    {
+      "id": "aai.governance-security.ai-red-teaming-testing",
+      "name": "AI Red-Teaming & Adversarial Testing",
+      "description": "Plan and run red-team exercises against AI systems — adversarial prompting, jailbreaks, injection across multiple strategies, safety-filter probing, and supply-chain checks — using TEVV-style methodology and ATLAS-mapped techniques, and feed findings into remediation. Lets the learner empirically surface and prioritize AI security weaknesses before attackers do.",
+      "level": "advanced",
+      "prerequisites": ["aai.governance-security.llm-application-threats", "aai.evaluation-observability"],
+      "readings": ["nist-genai-redteam", "mitre-atlas", "owasp-llm"]
+    },
+    {
+      "id": "aai.governance-security.ai-incident-response",
+      "name": "AI Incident Response & Continuous Monitoring",
+      "description": "Build AI-specific incident-response playbooks (escalation, containment, remediation, disclosure) and continuous monitoring/logging for misuse, drift, and abuse, integrating with existing security operations and the Manage function. Lets the learner detect, contain, and learn from AI incidents in production.",
+      "level": "advanced",
+      "prerequisites": ["aai.governance-security.securing-agentic-systems", "aai.governance-security.ai-red-teaming-testing"],
+      "readings": ["nist-ai-rmf-playbook", "nist-genai-profile", "owasp-agentic-threats"]
+    },
+    {
+      "id": "aai.governance-security.governance-operating-model",
+      "name": "AI Governance Operating Model & Accountability",
+      "description": "Stand up the organizational structures that make governance durable: an AI governance committee with clear ownership, RACI for risk decisions and deployment approvals, third-party/vendor AI risk assessment, policy lifecycle, and metrics/reporting to leadership. Lets the learner institutionalize accountable, auditable oversight across the AI lifecycle.",
+      "level": "expert",
+      "prerequisites": ["aai.governance-security.ai-usage-policy", "aai.governance-security.data-privacy-controls", "aai.governance-security.regulatory-standards-landscape", "aai.governance-security.ai-incident-response"],
+      "readings": ["iso-42001", "nist-ai-rmf", "nist-ai-rmf-playbook"]
+    }
+  ]
+}

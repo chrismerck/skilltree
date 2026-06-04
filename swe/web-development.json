@@ -1,0 +1,140 @@
+{
+  "id": "swe.web-development",
+  "name": "Web Development",
+  "description": "Building web applications full-stack: HTTP and browser fundamentals, HTML/CSS/JavaScript, client-side frameworks and SPA architecture, server-side frameworks and templating, and rendering and state-management patterns.",
+  "sources": [
+    {
+      "slug": "stanford-cs142",
+      "title": "Stanford CS142: Web Applications",
+      "type": "course",
+      "url": "https://web.stanford.edu/class/cs142/",
+      "authors": "Stanford University"
+    },
+    {
+      "slug": "mdn-web-docs",
+      "title": "MDN Web Docs (HTML, CSS, JavaScript, HTTP)",
+      "type": "docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web",
+      "authors": "Mozilla"
+    },
+    {
+      "slug": "fullstack-open",
+      "title": "Full Stack Open",
+      "type": "course",
+      "url": "https://fullstackopen.com/en/",
+      "authors": "University of Helsinki"
+    },
+    {
+      "slug": "react-docs",
+      "title": "React (official documentation)",
+      "type": "docs",
+      "url": "https://react.dev/learn",
+      "authors": "Meta Open Source"
+    },
+    {
+      "slug": "node-express-book",
+      "title": "Web Development with Node and Express (2nd ed.)",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/web-development-with/9781492053507/",
+      "authors": "Ethan Brown"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.web-development.web-architecture-http",
+      "name": "Web Architecture & HTTP",
+      "description": "Explain how the web works end to end — URLs, DNS, the client/server request-response cycle, and the HTTP/HTTPS protocol including methods, status codes, headers, and statelessness — and inspect real traffic with browser dev tools.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["stanford-cs142", "mdn-web-docs", "fullstack-open"]
+    },
+    {
+      "id": "swe.web-development.html-semantic-markup",
+      "name": "HTML & Semantic Markup",
+      "description": "Author well-structured documents with semantic HTML5 elements, forms and inputs, links, media, and metadata, producing markup that is accessible and meaningful to browsers, assistive technology, and search engines.",
+      "level": "foundational",
+      "prerequisites": ["swe.web-development.web-architecture-http"],
+      "readings": ["mdn-web-docs", "stanford-cs142"]
+    },
+    {
+      "id": "swe.web-development.css-responsive-design",
+      "name": "CSS & Responsive Design",
+      "description": "Style and lay out pages with the CSS box model, selectors and specificity, Flexbox and Grid, and build responsive layouts with media queries and fluid units that adapt across phone, tablet, and desktop viewports.",
+      "level": "foundational",
+      "prerequisites": ["swe.web-development.html-semantic-markup"],
+      "readings": ["mdn-web-docs", "stanford-cs142"]
+    },
+    {
+      "id": "swe.web-development.javascript-for-the-web",
+      "name": "JavaScript for the Web",
+      "description": "Use modern JavaScript (ES6+) in the browser context — closures, modules, promises, and async/await — and call backend services with fetch over JSON, handling asynchronous results and errors cleanly.",
+      "level": "foundational",
+      "prerequisites": ["swe.web-development.web-architecture-http", "swe.programming-practice"],
+      "readings": ["mdn-web-docs", "stanford-cs142", "fullstack-open"]
+    },
+    {
+      "id": "swe.web-development.dom-events",
+      "name": "DOM Manipulation & Events",
+      "description": "Programmatically read and modify the live document via the DOM API, and wire up interactivity with the event model — listeners, the event loop, bubbling and capturing, and delegation — to build dynamic pages without a framework.",
+      "level": "intermediate",
+      "prerequisites": ["swe.web-development.javascript-for-the-web", "swe.web-development.css-responsive-design"],
+      "readings": ["mdn-web-docs", "stanford-cs142"]
+    },
+    {
+      "id": "swe.web-development.component-frameworks-react",
+      "name": "Component-Based UIs with React",
+      "description": "Build user interfaces from composable, declarative components using JSX, props, and local state with hooks, replacing manual DOM mutation with a reactive render model that keeps the view in sync with application data.",
+      "level": "intermediate",
+      "prerequisites": ["swe.web-development.dom-events"],
+      "readings": ["react-docs", "fullstack-open", "stanford-cs142"]
+    },
+    {
+      "id": "swe.web-development.spa-architecture-routing",
+      "name": "Single-Page Application Architecture & Routing",
+      "description": "Structure a single-page application that loads once and updates in place, using client-side routing to map URLs to views, manage navigation and history, and communicate with a backend over a REST or GraphQL API.",
+      "level": "intermediate",
+      "prerequisites": ["swe.web-development.component-frameworks-react"],
+      "readings": ["fullstack-open", "stanford-cs142", "react-docs"]
+    },
+    {
+      "id": "swe.web-development.client-state-management",
+      "name": "Client-Side State Management",
+      "description": "Model and manage application state across a component tree — lifting state, context, reducers, and dedicated stores — and handle server-cache state (loading, error, and revalidation) so the UI stays consistent as data changes.",
+      "level": "advanced",
+      "prerequisites": ["swe.web-development.spa-architecture-routing"],
+      "readings": ["react-docs", "fullstack-open"]
+    },
+    {
+      "id": "swe.web-development.server-side-node-express",
+      "name": "Server-Side Web Apps with Node & Express",
+      "description": "Build an HTTP backend with Node.js and the Express framework — defining routes, middleware, and request/response handling — to serve a web application and expose JSON endpoints that a client consumes.",
+      "level": "intermediate",
+      "prerequisites": ["swe.web-development.javascript-for-the-web", "swe.api-design-integration"],
+      "readings": ["node-express-book", "fullstack-open", "stanford-cs142"]
+    },
+    {
+      "id": "swe.web-development.rendering-templating",
+      "name": "Server Rendering & Templating",
+      "description": "Generate HTML on the server with templating engines and understand the trade-offs among server-side rendering, client-side rendering, and hydration for performance, SEO, and time-to-interactive.",
+      "level": "intermediate",
+      "prerequisites": ["swe.web-development.server-side-node-express", "swe.web-development.component-frameworks-react"],
+      "readings": ["node-express-book", "stanford-cs142", "mdn-web-docs"]
+    },
+    {
+      "id": "swe.web-development.sessions-auth-cookies",
+      "name": "Sessions, Cookies & Web Authentication",
+      "description": "Maintain user state across stateless HTTP using cookies, server sessions, and tokens, and implement login, registration, and access control — deferring cryptographic and attack-mitigation depth to the Security domain.",
+      "level": "advanced",
+      "prerequisites": ["swe.web-development.server-side-node-express"],
+      "readings": ["node-express-book", "stanford-cs142", "fullstack-open"]
+    },
+    {
+      "id": "swe.web-development.fullstack-integration-deployment",
+      "name": "Full-Stack Integration & Deployment",
+      "description": "Wire a frontend, backend, and persistence layer into one working application, then build, bundle, and deploy it — managing environment configuration, static-asset serving, and production performance.",
+      "level": "advanced",
+      "prerequisites": ["swe.web-development.client-state-management", "swe.web-development.sessions-auth-cookies", "swe.dev-tooling-vcs"],
+      "readings": ["fullstack-open", "node-express-book", "stanford-cs142"]
+    }
+  ]
+}

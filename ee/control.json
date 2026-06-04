@@ -1,0 +1,140 @@
+{
+  "id": "ee.control",
+  "name": "Control Systems",
+  "description": "Feedback control of dynamic systems: transfer functions and state-space models, stability, root-locus and frequency-response (Bode/Nyquist) design, PID and lead-lag compensation, and an introduction to digital and modern/optimal control.",
+  "sources": [
+    {
+      "slug": "franklin-feedback-control",
+      "title": "Feedback Control of Dynamic Systems",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/feedback-control-of-dynamic-systems/P200000003329",
+      "authors": "Gene F. Franklin, J. David Powell & Abbas Emami-Naeini"
+    },
+    {
+      "slug": "ogata-modern-control",
+      "title": "Modern Control Engineering",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/modern-control-engineering/P200000003322",
+      "authors": "Katsuhiko Ogata"
+    },
+    {
+      "slug": "astrom-murray-feedback",
+      "title": "Feedback Systems: An Introduction for Scientists and Engineers",
+      "type": "book",
+      "url": "https://fbsbook.org/",
+      "authors": "Karl Johan Aström & Richard M. Murray"
+    },
+    {
+      "slug": "mit-6302-feedback-systems",
+      "title": "MIT 6.302 Feedback Systems (OpenCourseWare)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/",
+      "authors": "MIT OpenCourseWare"
+    },
+    {
+      "slug": "franklin-digital-control",
+      "title": "Digital Control of Dynamic Systems",
+      "type": "book",
+      "url": "https://www.ellispub.com/digital-control-of-dynamic-systems/",
+      "authors": "Gene F. Franklin, J. David Powell & Michael L. Workman"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.control.system-modeling",
+      "name": "Dynamic System Modeling & Linearization",
+      "description": "Derive ordinary-differential-equation models of mechanical, electrical, electromechanical, and thermal/fluid systems from physical laws, and linearize nonlinear models about an operating point to obtain a linear time-invariant description suitable for control design.",
+      "level": "foundational",
+      "prerequisites": ["ee.circuit-analysis.elements-laws"],
+      "readings": ["franklin-feedback-control", "ogata-modern-control", "astrom-murray-feedback"]
+    },
+    {
+      "id": "ee.control.transfer-functions-state-space",
+      "name": "Transfer-Function & State-Space Representations",
+      "description": "Convert linear models among differential-equation, transfer-function, block-diagram, and state-space forms; reduce interconnections via block-diagram algebra and signal-flow graphs; and interpret poles, zeros, and the relationship between the two representations.",
+      "level": "foundational",
+      "prerequisites": ["ee.control.system-modeling", "ee.signals-systems.laplace-transform"],
+      "readings": ["franklin-feedback-control", "ogata-modern-control"]
+    },
+    {
+      "id": "ee.control.dynamic-response",
+      "name": "Time-Domain Dynamic Response & Performance Specs",
+      "description": "Compute and characterize the transient and steady-state response of first- and second-order systems, mapping pole locations to rise time, overshoot, settling time, and damping, and translate performance requirements into pole-placement targets.",
+      "level": "foundational",
+      "prerequisites": ["ee.control.transfer-functions-state-space"],
+      "readings": ["franklin-feedback-control", "ogata-modern-control"]
+    },
+    {
+      "id": "ee.control.feedback-fundamentals",
+      "name": "Feedback Fundamentals: Sensitivity & Steady-State Error",
+      "description": "Analyze the closed-loop benefits of feedback — disturbance rejection, sensitivity reduction, and reference tracking — and compute steady-state errors and system type from open-loop gain and integrators.",
+      "level": "intermediate",
+      "prerequisites": ["ee.control.dynamic-response"],
+      "readings": ["franklin-feedback-control", "astrom-murray-feedback", "mit-6302-feedback-systems"]
+    },
+    {
+      "id": "ee.control.stability-analysis",
+      "name": "Stability & the Routh-Hurwitz Criterion",
+      "description": "Determine the stability of a linear system from its characteristic equation, apply the Routh-Hurwitz criterion to find stability margins and gain ranges, and reason about pole locations in the s-plane without solving for roots explicitly.",
+      "level": "intermediate",
+      "prerequisites": ["ee.control.feedback-fundamentals"],
+      "readings": ["franklin-feedback-control", "ogata-modern-control"]
+    },
+    {
+      "id": "ee.control.root-locus",
+      "name": "Root-Locus Analysis & Design",
+      "description": "Construct root-locus plots to visualize how closed-loop poles migrate with a varying parameter, and use the method to design compensators that place dominant poles to meet transient-response and stability specifications.",
+      "level": "intermediate",
+      "prerequisites": ["ee.control.stability-analysis"],
+      "readings": ["franklin-feedback-control", "ogata-modern-control", "mit-6302-feedback-systems"]
+    },
+    {
+      "id": "ee.control.frequency-response",
+      "name": "Frequency-Response Design (Bode & Nyquist)",
+      "description": "Sketch and interpret Bode and Nyquist plots, apply the Nyquist stability criterion, and read gain and phase margins to assess robustness and relative stability of feedback loops in the frequency domain.",
+      "level": "intermediate",
+      "prerequisites": ["ee.control.stability-analysis", "ee.signals-systems.fourier-transform-ct"],
+      "readings": ["franklin-feedback-control", "ogata-modern-control", "astrom-murray-feedback"]
+    },
+    {
+      "id": "ee.control.pid-lead-lag-compensation",
+      "name": "PID, Lead & Lag Compensator Design",
+      "description": "Design and tune PID controllers and lead/lag compensators using both root-locus and frequency-response methods, address integrator windup and derivative-noise issues, and apply tuning rules to meet bandwidth and margin targets.",
+      "level": "intermediate",
+      "prerequisites": ["ee.control.root-locus", "ee.control.frequency-response"],
+      "readings": ["franklin-feedback-control", "ogata-modern-control", "astrom-murray-feedback"]
+    },
+    {
+      "id": "ee.control.state-feedback-observers",
+      "name": "State-Space Design: Pole Placement & Observers",
+      "description": "Assess controllability and observability, design full-state-feedback gains by pole placement, build state observers (estimators), and combine them into observer-based compensators with reference tracking and integral action.",
+      "level": "advanced",
+      "prerequisites": ["ee.control.transfer-functions-state-space", "ee.control.dynamic-response"],
+      "readings": ["franklin-feedback-control", "ogata-modern-control", "astrom-murray-feedback"]
+    },
+    {
+      "id": "ee.control.optimal-control",
+      "name": "Optimal & Modern Control (LQR/LQG)",
+      "description": "Formulate and solve the linear-quadratic regulator for optimal state-feedback gains, design Kalman-filter estimators for noisy systems, and combine them into LQG controllers, with an awareness of robustness limitations.",
+      "level": "advanced",
+      "prerequisites": ["ee.control.state-feedback-observers"],
+      "readings": ["ogata-modern-control", "astrom-murray-feedback", "franklin-feedback-control"]
+    },
+    {
+      "id": "ee.control.digital-control",
+      "name": "Digital & Sampled-Data Control",
+      "description": "Design discrete-time controllers using the z-transform, discretize continuous designs, account for sampling and zero-order-hold effects on stability and performance, and implement difference-equation controllers on microcontrollers and DSPs.",
+      "level": "advanced",
+      "prerequisites": ["ee.control.pid-lead-lag-compensation", "ee.dsp.z-transform"],
+      "readings": ["franklin-digital-control", "franklin-feedback-control", "ogata-modern-control"]
+    },
+    {
+      "id": "ee.control.robust-nonlinear-control",
+      "name": "Robust & Nonlinear Control",
+      "description": "Quantify model uncertainty and design for robust stability and performance using sensitivity and loop-shaping concepts, and analyze nonlinear feedback systems with describing functions, Lyapunov stability, and phase-plane methods.",
+      "level": "expert",
+      "prerequisites": ["ee.control.frequency-response", "ee.control.optimal-control"],
+      "readings": ["astrom-murray-feedback", "franklin-feedback-control", "ogata-modern-control"]
+    }
+  ]
+}

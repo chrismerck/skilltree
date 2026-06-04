@@ -1,0 +1,140 @@
+{
+  "id": "swe.software-construction",
+  "name": "Software Construction & Reliability",
+  "description": "Writing code that is safe from bugs, easy to understand, and ready for change: specifications and invariants, abstract data types, immutability, defensive programming, and code review, as taught in MIT 6.031.",
+  "sources": [
+    {
+      "slug": "mit-6031",
+      "title": "MIT 6.031: Software Construction (reading notes)",
+      "type": "course",
+      "url": "https://web.mit.edu/6.031/www/",
+      "authors": "MIT EECS"
+    },
+    {
+      "slug": "code-complete",
+      "title": "Code Complete (2nd ed.)",
+      "type": "book",
+      "url": "https://www.microsoftpressstore.com/store/code-complete-9780735619678",
+      "authors": "Steve McConnell"
+    },
+    {
+      "slug": "pragmatic-programmer",
+      "title": "The Pragmatic Programmer (20th Anniversary ed.)",
+      "type": "book",
+      "url": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/",
+      "authors": "David Thomas, Andrew Hunt"
+    },
+    {
+      "slug": "liskov-program-development",
+      "title": "Program Development in Java: Abstraction, Specification, and Object-Oriented Design",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/program-development-in-java-abstraction-specification-and-object-oriented-design/P200000000632/",
+      "authors": "Barbara Liskov, John Guttag"
+    },
+    {
+      "slug": "meyer-ocsc",
+      "title": "Object-Oriented Software Construction (2nd ed.)",
+      "type": "book",
+      "url": "https://www.eiffel.org/doc/eiffel/Object-Oriented_Software_Construction%2C_2nd_Edition",
+      "authors": "Bertrand Meyer"
+    }
+  ],
+  "skills": [
+    {
+      "id": "swe.software-construction.three-properties-static-checking",
+      "name": "The Three Properties & Static Checking",
+      "description": "Frame every construction decision around making code safe from bugs, easy to understand, and ready for change, and exploit static typing and compiler/linter checks to catch whole classes of errors before the program ever runs.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["mit-6031", "code-complete"]
+    },
+    {
+      "id": "swe.software-construction.readable-self-documenting-code",
+      "name": "Readable & Self-Documenting Code",
+      "description": "Write code optimized for human readers: choose intention-revealing names, keep routines small and single-purpose, use layout and comments that explain why rather than what, and apply DRY to eliminate duplication.",
+      "level": "foundational",
+      "prerequisites": ["swe.software-construction.three-properties-static-checking"],
+      "readings": ["code-complete", "pragmatic-programmer", "mit-6031"]
+    },
+    {
+      "id": "swe.software-construction.specifications",
+      "name": "Writing Specifications",
+      "description": "State a function's contract precisely as preconditions and postconditions, distinguishing the specified behavior from the implementation, so that clients and implementers can reason independently against the same agreed boundary.",
+      "level": "intermediate",
+      "prerequisites": ["swe.software-construction.readable-self-documenting-code"],
+      "readings": ["mit-6031", "liskov-program-development"]
+    },
+    {
+      "id": "swe.software-construction.designing-good-specifications",
+      "name": "Designing Good Specifications",
+      "description": "Evaluate and design specs along the axes of deterministic vs. underdetermined, declarative vs. operational, and weak vs. strong; choose contracts that are coherent, appropriately general, and leave room for the implementation to change.",
+      "level": "intermediate",
+      "prerequisites": ["swe.software-construction.specifications"],
+      "readings": ["mit-6031", "liskov-program-development"]
+    },
+    {
+      "id": "swe.software-construction.mutability-immutability",
+      "name": "Mutability & Immutability",
+      "description": "Reason about aliasing and shared mutable state, recognize the bug-risk of exposed mutable representations, and prefer immutable types and snapshot/defensive copying to make code safer and easier to reason about.",
+      "level": "intermediate",
+      "prerequisites": ["swe.software-construction.designing-good-specifications"],
+      "readings": ["mit-6031", "pragmatic-programmer"]
+    },
+    {
+      "id": "swe.software-construction.abstract-data-types",
+      "name": "Abstract Data Types",
+      "description": "Design an abstract data type from its operations rather than its representation, classifying creators/producers/observers/mutators, and achieve representation independence so the internal implementation can change without breaking clients.",
+      "level": "intermediate",
+      "prerequisites": ["swe.software-construction.mutability-immutability"],
+      "readings": ["mit-6031", "liskov-program-development"]
+    },
+    {
+      "id": "swe.software-construction.abstraction-functions-rep-invariants",
+      "name": "Abstraction Functions & Rep Invariants",
+      "description": "Document the representation invariant that every valid object must satisfy and the abstraction function mapping representation to abstract value, then enforce the invariant with a checkRep and guard it from representation exposure.",
+      "level": "advanced",
+      "prerequisites": ["swe.software-construction.abstract-data-types"],
+      "readings": ["mit-6031", "liskov-program-development"]
+    },
+    {
+      "id": "swe.software-construction.equality",
+      "name": "Equality for Abstract Types",
+      "description": "Define a meaningful, reflexive/symmetric/transitive notion of equality grounded in the abstraction function, distinguish observational from behavioral equality, and respect the equals/hashCode contract so types work correctly in collections.",
+      "level": "advanced",
+      "prerequisites": ["swe.software-construction.abstraction-functions-rep-invariants"],
+      "readings": ["mit-6031", "liskov-program-development"]
+    },
+    {
+      "id": "swe.software-construction.recursive-data-types",
+      "name": "Recursive Data Types",
+      "description": "Model data with recursive, immutable variant types (sums of products), implement operations as functions defined by structural recursion over each variant, and keep these recursive ADTs safe with rep invariants and an abstraction function. Functional-programming theory and general data-structure internals live in cs.data-structures.",
+      "level": "advanced",
+      "prerequisites": ["swe.software-construction.abstraction-functions-rep-invariants"],
+      "readings": ["mit-6031", "liskov-program-development"]
+    },
+    {
+      "id": "swe.software-construction.avoiding-debugging",
+      "name": "Avoiding Bugs & Localizing Faults",
+      "description": "Apply first-defense (impossible-to-get-wrong design), second-defense (localizing bugs via assertions, modularity, and fast failure), and disciplined systematic debugging to find faults quickly when they do occur.",
+      "level": "intermediate",
+      "prerequisites": ["swe.software-construction.specifications"],
+      "readings": ["mit-6031", "pragmatic-programmer", "code-complete"]
+    },
+    {
+      "id": "swe.software-construction.defensive-programming-contracts",
+      "name": "Defensive Programming & Design by Contract",
+      "description": "Protect routines from invalid inputs with assertions, validate at trust boundaries, fail fast when a contract is violated, and choose deliberately between checked exceptions, unchecked exceptions, and error returns for expected vs. unexpected conditions. Owns construction-time contracts and assertions; testing-quality should not separately re-own assertions.",
+      "level": "intermediate",
+      "prerequisites": ["swe.software-construction.specifications", "swe.software-construction.avoiding-debugging"],
+      "readings": ["code-complete", "meyer-ocsc", "pragmatic-programmer", "mit-6031"]
+    },
+    {
+      "id": "swe.software-construction.code-review-practice",
+      "name": "Code Review for Quality",
+      "description": "Read others' code critically and give actionable feedback against the three properties and team conventions, using review as a construction-time defense that catches defects, spreads knowledge, and keeps the codebase ready for change. Owns critical reading for quality, not pull-request tooling/workflow (swe.dev-tooling-vcs) or review as a QA gate (swe.testing-quality).",
+      "level": "intermediate",
+      "prerequisites": ["swe.software-construction.readable-self-documenting-code", "swe.software-construction.specifications"],
+      "readings": ["mit-6031", "code-complete", "pragmatic-programmer"]
+    }
+  ]
+}

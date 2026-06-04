@@ -1,0 +1,155 @@
+{
+  "id": "sys.operating-systems",
+  "name": "Operating Systems",
+  "description": "The kernel's core abstractions: processes and threads, CPU scheduling, virtual memory and paging, file systems, interrupts, and the system-call boundary between user and kernel space.",
+  "sources": [
+    {
+      "slug": "ostep",
+      "title": "Operating Systems: Three Easy Pieces",
+      "type": "book",
+      "authors": "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau",
+      "url": "https://ostep.org/"
+    },
+    {
+      "slug": "tanenbaum-mos",
+      "title": "Modern Operating Systems (4th ed.)",
+      "type": "book",
+      "authors": "Andrew S. Tanenbaum, Herbert Bos",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/modern-operating-systems/P200000003311"
+    },
+    {
+      "slug": "osc-dinosaur",
+      "title": "Operating System Concepts (10th ed.)",
+      "type": "book",
+      "authors": "Abraham Silberschatz, Peter B. Galvin, Greg Gagne",
+      "url": "https://www.os-book.com/OS10/"
+    },
+    {
+      "slug": "mit-6-1810",
+      "title": "MIT 6.1810: Operating System Engineering (xv6)",
+      "type": "course",
+      "authors": "MIT EECS",
+      "url": "https://pdos.csail.mit.edu/6.1810/"
+    },
+    {
+      "slug": "ucb-cs162",
+      "title": "UC Berkeley CS 162: Operating Systems and System Programming",
+      "type": "course",
+      "authors": "John Kubiatowicz et al., UC Berkeley",
+      "url": "https://cs162.org/"
+    },
+    {
+      "slug": "wisc-cs537",
+      "title": "Wisconsin CS 537: Introduction to Operating Systems",
+      "type": "course",
+      "authors": "University of Wisconsin-Madison",
+      "url": "https://pages.cs.wisc.edu/~remzi/Classes/537/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.operating-systems.role-and-structure",
+      "name": "Role & Structure of an Operating System",
+      "description": "Explain what an OS does — resource manager, hardware abstraction layer, and protected referee for sharing the CPU, memory, and devices — and distinguish kernel architectures (monolithic, microkernel, hybrid) and the user/kernel privilege split. The learner can locate where a given OS responsibility lives and reason about the abstractions an OS provides.",
+      "level": "foundational",
+      "prerequisites": ["sys.systems-programming"],
+      "readings": ["ostep", "tanenbaum-mos", "osc-dinosaur"]
+    },
+    {
+      "id": "sys.operating-systems.processes-and-process-api",
+      "name": "Processes & the Process API",
+      "description": "Describe the process abstraction — address space, register state, and open-file context — and how the kernel implements fork/exec/wait/exit: allocating a process structure, duplicating the address space, and reaping exited children. The learner can reason from the kernel side about what is and is not inherited across a fork and how a process is created, replaced, and torn down, complementing the user-programmer view in sys.systems-programming.",
+      "level": "foundational",
+      "prerequisites": ["sys.operating-systems.role-and-structure"],
+      "readings": ["ostep", "osc-dinosaur", "mit-6-1810"]
+    },
+    {
+      "id": "sys.operating-systems.dual-mode-syscalls-interrupts",
+      "name": "Dual-Mode Execution, System Calls & Interrupts",
+      "description": "Explain limited direct execution from the kernel-implementer's side: how privilege modes enforce the user/kernel boundary, how the trap mechanism is wired through the trap/interrupt vector table, what the hardware and kernel save and restore on a trap, and how syscalls, exceptions, and device interrupts are dispatched and returned from. The learner can trace a system call from the library wrapper through the trap into kernel code and back, and reason about how the boundary is built rather than merely invoked.",
+      "level": "intermediate",
+      "prerequisites": ["sys.operating-systems.processes-and-process-api"],
+      "readings": ["ostep", "mit-6-1810", "tanenbaum-mos"]
+    },
+    {
+      "id": "sys.operating-systems.context-switching-threads",
+      "name": "Context Switching & Kernel Threads",
+      "description": "Explain how the kernel saves and restores execution context to time-share the CPU, the mechanics of a context switch on a timer interrupt, and the distinction between processes, kernel threads, and user-level threads. The learner can reason about the cost and correctness of switching execution contexts and the threading model an OS exposes.",
+      "level": "intermediate",
+      "prerequisites": ["sys.operating-systems.dual-mode-syscalls-interrupts"],
+      "readings": ["ostep", "osc-dinosaur", "mit-6-1810"]
+    },
+    {
+      "id": "sys.operating-systems.cpu-scheduling",
+      "name": "CPU Scheduling",
+      "description": "Compare scheduling policies — FIFO, SJF/STCF, round-robin, priority, multi-level feedback queues, and proportional-share/lottery/CFS-style schedulers — against the turnaround-time and response-time metrics they optimize, and analyze starvation, fairness, and priority inversion. The learner can select and justify a scheduling discipline for a given workload.",
+      "level": "intermediate",
+      "prerequisites": ["sys.operating-systems.context-switching-threads"],
+      "readings": ["ostep", "osc-dinosaur", "wisc-cs537", "ucb-cs162"]
+    },
+    {
+      "id": "sys.operating-systems.address-translation-segmentation",
+      "name": "Address Spaces & Address Translation",
+      "description": "Explain the virtual address space abstraction and the hardware/software mechanisms that translate virtual to physical addresses — base-and-bound, segmentation, and the role of the MMU — along with the free-space management needed to back them. The learner can reason about memory isolation and how a virtual address is resolved to a physical location.",
+      "level": "intermediate",
+      "prerequisites": ["sys.operating-systems.role-and-structure"],
+      "readings": ["ostep", "osc-dinosaur", "tanenbaum-mos", "ucb-cs162"]
+    },
+    {
+      "id": "sys.operating-systems.paging-and-tlbs",
+      "name": "Paging, Page Tables & TLBs",
+      "description": "Explain paged virtual memory: page-table structures (linear and multi-level), the page-table walk, and how the TLB caches translations to make paging fast, including TLB miss handling and context-switch flushing. The learner can analyze the memory and time cost of address translation and trace a faulting access through the paging hardware.",
+      "level": "advanced",
+      "prerequisites": ["sys.operating-systems.address-translation-segmentation"],
+      "readings": ["ostep", "tanenbaum-mos", "mit-6-1810"]
+    },
+    {
+      "id": "sys.operating-systems.virtual-memory-paging-policies",
+      "name": "Demand Paging & Page-Replacement Policies",
+      "description": "Explain swapping and demand paging — page faults, the present bit, and backing store — and evaluate page-replacement policies (OPT, FIFO, LRU and its approximations, clock) against working-set behavior and thrashing. The learner can diagnose page-fault-driven slowdowns and reason about which pages a policy will evict.",
+      "level": "advanced",
+      "prerequisites": ["sys.operating-systems.paging-and-tlbs"],
+      "readings": ["ostep", "osc-dinosaur", "wisc-cs537"]
+    },
+    {
+      "id": "sys.operating-systems.inter-process-communication",
+      "name": "Inter-Process Communication",
+      "description": "Use the kernel's IPC mechanisms — pipes and FIFOs, signals, shared memory, message queues, and Unix-domain sockets — to coordinate cooperating processes, and explain how each maps onto kernel buffers, the file-descriptor table, and the synchronization needed to use them safely. The learner can choose an IPC mechanism appropriate to a given coupling, data volume, and latency need and reason about its delivery and ordering semantics.",
+      "level": "advanced",
+      "prerequisites": ["sys.operating-systems.processes-and-process-api", "sys.concurrency-parallelism"],
+      "readings": ["osc-dinosaur", "tanenbaum-mos", "mit-6-1810"]
+    },
+    {
+      "id": "sys.operating-systems.io-devices-and-drivers",
+      "name": "I/O Devices, Interrupts & Device Drivers",
+      "description": "Explain how the OS communicates with devices via memory-mapped registers and ports, the trade-off between polling, interrupts, and DMA, and the role of a device driver as the hardware-specific layer beneath a uniform device interface. The learner can reason about I/O performance and where driver code sits in the kernel.",
+      "level": "advanced",
+      "prerequisites": ["sys.operating-systems.dual-mode-syscalls-interrupts"],
+      "readings": ["ostep", "osc-dinosaur", "tanenbaum-mos"]
+    },
+    {
+      "id": "sys.operating-systems.file-system-interface",
+      "name": "File-System Interface & Storage Devices",
+      "description": "Use the file and directory abstraction from user space — open/read/write/close, file descriptors, links, permissions, and mounting — and explain the characteristics of the underlying storage (hard-disk geometry and seek/rotation costs, SSD/flash behavior, and disk scheduling). The learner can write programs that manipulate files and reason about the cost of storage access.",
+      "level": "intermediate",
+      "prerequisites": ["sys.operating-systems.processes-and-process-api"],
+      "readings": ["ostep", "osc-dinosaur", "mit-6-1810"]
+    },
+    {
+      "id": "sys.operating-systems.file-system-implementation",
+      "name": "File-System Implementation",
+      "description": "Explain how a file system lays out data on a block device — inodes, data blocks, directories, free-block bitmaps, and the superblock — and how design choices such as the Fast File System's locality optimizations affect performance. The learner can trace a path lookup and a read/write down to disk blocks and reason about on-disk layout trade-offs.",
+      "level": "advanced",
+      "prerequisites": ["sys.operating-systems.file-system-interface", "sys.operating-systems.io-devices-and-drivers"],
+      "readings": ["ostep", "tanenbaum-mos", "mit-6-1810"]
+    },
+    {
+      "id": "sys.operating-systems.crash-consistency-journaling",
+      "name": "Crash Consistency & Journaling",
+      "description": "Explain why a crash mid-update can corrupt a file system, and compare recovery strategies — fsck, write-ahead journaling (ordered vs. data journaling), copy-on-write, and log-structured file systems — by the consistency guarantees and write cost they impose. The learner can reason about what state survives a crash and choose an appropriate durability mechanism.",
+      "level": "advanced",
+      "prerequisites": ["sys.operating-systems.file-system-implementation"],
+      "readings": ["ostep", "wisc-cs537", "tanenbaum-mos"]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "sec.systems-security",
+  "name": "OS, Hardware & Platform Security",
+  "description": "Security mechanisms in operating systems and hardware: access control and capabilities, privilege separation, sandboxing, isolation, trusted execution environments (TPM, SGX, secure boot), and side-channel and microarchitectural attacks (Spectre/Meltdown).",
+  "sources": [
+    {
+      "slug": "mit-6858-os",
+      "title": "6.858 Computer Systems Security (OS security, capabilities, sandboxing)",
+      "type": "course",
+      "url": "https://css.csail.mit.edu/6.858/",
+      "authors": "MIT CSAIL"
+    },
+    {
+      "slug": "stallings-compsec",
+      "title": "Computer Security: Principles and Practice (4th ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/computer-security-principles-and-practice/P200000003493/9780134794105",
+      "authors": "William Stallings, Lawrie Brown"
+    },
+    {
+      "slug": "spectre-paper",
+      "title": "Spectre Attacks: Exploiting Speculative Execution",
+      "type": "paper",
+      "url": "https://spectreattack.com/spectre.pdf",
+      "authors": "Kocher et al."
+    },
+    {
+      "slug": "saltzer-schroeder",
+      "title": "The Protection of Information in Computer Systems",
+      "type": "paper",
+      "url": "https://www.cs.virginia.edu/~evans/cs551/saltzer/",
+      "authors": "Jerome H. Saltzer, Michael D. Schroeder"
+    },
+    {
+      "slug": "anderson-os-security",
+      "title": "Operating System Security (Synthesis Lectures on Information Security)",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-3-031-02333-0",
+      "authors": "Trent Jaeger"
+    },
+    {
+      "slug": "stanford-cs155-tcg-sgx",
+      "title": "CS155: Trusted Computing and SGX (lecture notes)",
+      "type": "lectures",
+      "url": "https://crypto.stanford.edu/cs155old/cs155-spring16/lectures/16-TCG+SGX.pdf",
+      "authors": "Dan Boneh"
+    },
+    {
+      "slug": "intel-sgx-explained",
+      "title": "Intel SGX Explained",
+      "type": "paper",
+      "url": "https://eprint.iacr.org/2016/086.pdf",
+      "authors": "Victor Costan, Srinivas Devadas"
+    },
+    {
+      "slug": "meltdown-paper",
+      "title": "Meltdown: Reading Kernel Memory from User Space",
+      "type": "paper",
+      "url": "https://meltdownattack.com/meltdown.pdf",
+      "authors": "Lipp, Schwarz, Gruss, et al."
+    },
+    {
+      "slug": "nist-sp800-193",
+      "title": "NIST SP 800-193: Platform Firmware Resiliency Guidelines",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/193/final",
+      "authors": "NIST"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.systems-security.reference-monitor-tcb",
+      "name": "Reference Monitor, TCB and Design Principles",
+      "description": "Identify the trusted computing base of a system and evaluate a protection mechanism against the reference-monitor properties (tamperproof, non-bypassable, verifiable) and the Saltzer-Schroeder principles (least privilege, complete mediation, economy of mechanism). Lets the learner judge whether an OS or platform actually enforces its security policy.",
+      "level": "foundational",
+      "prerequisites": ["sec.foundations"],
+      "readings": ["saltzer-schroeder", "anderson-os-security", "stallings-compsec"]
+    },
+    {
+      "id": "sec.systems-security.access-control-models",
+      "name": "Access Control Models and the Access Matrix",
+      "description": "Express a protection state as an access matrix and implement it as access-control lists or capabilities, distinguishing discretionary (DAC), mandatory (MAC), and role-based (RBAC) policies. Enables reasoning about who may do what to which objects and the safety problem of how rights propagate.",
+      "level": "foundational",
+      "prerequisites": ["sec.systems-security.reference-monitor-tcb"],
+      "readings": ["stallings-compsec", "anderson-os-security"]
+    },
+    {
+      "id": "sec.systems-security.hardware-isolation-rings",
+      "name": "Hardware Isolation: Rings, MMU and Address Spaces",
+      "description": "Explain how privilege rings (user vs. kernel mode), the MMU, and paging create isolated process address spaces and mediate the user/kernel boundary through system calls. Provides the hardware substrate every higher-level OS protection mechanism depends on.",
+      "level": "foundational",
+      "prerequisites": ["sec.systems-security.reference-monitor-tcb"],
+      "readings": ["mit-6858-os", "anderson-os-security"]
+    },
+    {
+      "id": "sec.systems-security.privilege-separation",
+      "name": "Privilege Separation and Least-Privilege Design",
+      "description": "Decompose a privileged program into a small trusted component and unprivileged workers (as in OpenSSH or qmail), dropping privileges and minimizing the attack surface that runs with elevated rights. Lets the learner architect daemons and services so a single compromise does not yield full control.",
+      "level": "intermediate",
+      "prerequisites": ["sec.systems-security.access-control-models", "sec.systems-security.hardware-isolation-rings"],
+      "readings": ["mit-6858-os", "saltzer-schroeder"]
+    },
+    {
+      "id": "sec.systems-security.capabilities-confinement",
+      "name": "Capability Systems and Confinement",
+      "description": "Use capability-based protection (object capabilities, Capsicum, seccomp, file descriptors as capabilities) to grant authority by unforgeable token rather than ambient identity, and reason about the confinement problem of preventing a program from leaking data. Equips the learner to build least-authority components that cannot name resources they were not given.",
+      "level": "intermediate",
+      "prerequisites": ["sec.systems-security.privilege-separation"],
+      "readings": ["mit-6858-os", "anderson-os-security"]
+    },
+    {
+      "id": "sec.systems-security.mandatory-access-control",
+      "name": "Mandatory Access Control and Information Flow",
+      "description": "Apply mandatory access control and multilevel-security models (Bell-LaPadula, Biba) and configure type-enforcement systems such as SELinux or AppArmor to confine processes regardless of user discretion. Enables enforcing organization-wide policy and information-flow constraints the user cannot override.",
+      "level": "intermediate",
+      "prerequisites": ["sec.systems-security.access-control-models"],
+      "readings": ["stallings-compsec", "anderson-os-security"]
+    },
+    {
+      "id": "sec.systems-security.sandboxing-containers-vms",
+      "name": "Sandboxing, Containers and Virtualization",
+      "description": "Build and evaluate isolation using OS sandboxes (seccomp-bpf, namespaces, cgroups), software-fault isolation, containers, and hypervisors, and reason about each layer's escape surface. Lets the learner choose and harden the right isolation boundary for untrusted code and multi-tenant workloads.",
+      "level": "advanced",
+      "prerequisites": ["sec.systems-security.capabilities-confinement", "sec.systems-security.mandatory-access-control"],
+      "readings": ["mit-6858-os", "anderson-os-security"]
+    },
+    {
+      "id": "sec.systems-security.secure-boot-tpm",
+      "name": "Secure Boot, Measured Boot and the TPM",
+      "description": "Establish a hardware root of trust through secure and measured boot, using a TPM for PCR-based measurement, remote attestation, and sealed storage of keys. Enables the learner to verify platform integrity and bind secrets to a known-good firmware and OS state.",
+      "level": "advanced",
+      "prerequisites": ["sec.systems-security.hardware-isolation-rings"],
+      "readings": ["stanford-cs155-tcg-sgx", "nist-sp800-193", "stallings-compsec"]
+    },
+    {
+      "id": "sec.systems-security.trusted-execution-environments",
+      "name": "Trusted Execution Environments and Enclaves",
+      "description": "Explain the threat model and architecture of trusted execution environments (Intel SGX, Arm TrustZone, AMD SEV) that protect code and data from privileged software, and use enclave attestation and memory encryption. Lets the learner design confidential-computing workloads that resist a malicious OS or hypervisor.",
+      "level": "advanced",
+      "prerequisites": ["sec.systems-security.secure-boot-tpm", "sec.systems-security.sandboxing-containers-vms"],
+      "readings": ["intel-sgx-explained", "stanford-cs155-tcg-sgx"]
+    },
+    {
+      "id": "sec.systems-security.side-covert-channels",
+      "name": "Side Channels and Covert Channels",
+      "description": "Analyze how timing, power, cache state, and shared microarchitectural resources leak secrets across isolation boundaries, and apply techniques like Flush+Reload and Prime+Probe along with constant-time and partitioning defenses. Equips the learner to recognize and close leakage that bypasses logical access control entirely.",
+      "level": "advanced",
+      "prerequisites": ["sec.systems-security.hardware-isolation-rings"],
+      "readings": ["meltdown-paper", "spectre-paper"]
+    },
+    {
+      "id": "sec.systems-security.microarchitectural-attacks",
+      "name": "Microarchitectural and Speculative-Execution Attacks",
+      "description": "Dissect transient-execution attacks (Spectre, Meltdown, and successors) that exploit speculation and out-of-order execution to read memory across privilege and isolation boundaries, and assess defenses such as KPTI, retpolines, and microcode. Lets the learner evaluate the residual risk these attacks pose to enclaves, kernels, and multi-tenant hardware.",
+      "level": "expert",
+      "prerequisites": ["sec.systems-security.side-covert-channels", "sec.systems-security.trusted-execution-environments"],
+      "readings": ["spectre-paper", "meltdown-paper", "intel-sgx-explained"]
+    }
+  ]
+}

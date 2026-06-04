@@ -1,0 +1,257 @@
+{
+  "id": "sys.distributed-systems",
+  "name": "Distributed Systems",
+  "description": "Building systems that span many machines: RPC, time and clocks, consensus (Paxos, Raft), replication, consistency models, and fault tolerance in the presence of partial failure.",
+  "sources": [
+    {
+      "slug": "ddia",
+      "title": "Designing Data-Intensive Applications",
+      "authors": "Martin Kleppmann",
+      "type": "book",
+      "url": "https://dataintensive.net/"
+    },
+    {
+      "slug": "vankesteren-ds",
+      "title": "Distributed Systems (3rd ed.)",
+      "authors": "Maarten van Steen, Andrew S. Tanenbaum",
+      "type": "book",
+      "url": "https://www.distributed-systems.net/index.php/books/ds3/"
+    },
+    {
+      "slug": "mit-6-824",
+      "title": "MIT 6.5840 (6.824): Distributed Systems",
+      "authors": "MIT PDOS",
+      "type": "course",
+      "url": "https://pdos.csail.mit.edu/6.824/"
+    },
+    {
+      "slug": "raft-paper",
+      "title": "In Search of an Understandable Consensus Algorithm (Raft)",
+      "authors": "Diego Ongaro, John Ousterhout",
+      "type": "paper",
+      "url": "https://raft.github.io/raft.pdf"
+    },
+    {
+      "slug": "cambridge-cds",
+      "title": "Concurrent and Distributed Systems (Distributed Systems notes)",
+      "authors": "Martin Kleppmann, University of Cambridge",
+      "type": "lectures",
+      "url": "https://www.cl.cam.ac.uk/teaching/2526/ConcDisSys/dist-sys-notes.pdf"
+    },
+    {
+      "slug": "lamport-clocks",
+      "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+      "authors": "Leslie Lamport",
+      "type": "paper",
+      "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf"
+    },
+    {
+      "slug": "flp-paper",
+      "title": "Impossibility of Distributed Consensus with One Faulty Process (FLP)",
+      "authors": "Michael J. Fischer, Nancy A. Lynch, Michael S. Paterson",
+      "type": "paper",
+      "url": "https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf"
+    },
+    {
+      "slug": "gfs-paper",
+      "title": "The Google File System",
+      "authors": "Sanjay Ghemawat, Howard Gobioff, Shun-Tak Leung",
+      "type": "paper",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf"
+    },
+    {
+      "slug": "spanner-paper",
+      "title": "Spanner: Google's Globally-Distributed Database",
+      "authors": "James C. Corbett et al.",
+      "type": "paper",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf"
+    },
+    {
+      "slug": "dynamo-paper",
+      "title": "Dynamo: Amazon's Highly Available Key-value Store",
+      "authors": "Giuseppe DeCandia et al.",
+      "type": "paper",
+      "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    },
+    {
+      "slug": "swim-paper",
+      "title": "SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol",
+      "authors": "Abhinandan Das, Indranil Gupta, Ashish Motivala",
+      "type": "paper",
+      "url": "https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.distributed-systems.foundations-and-fault-models",
+      "name": "Distributed System Foundations & Fault Models",
+      "description": "Articulate why distributed systems are fundamentally different from single machines: partial failure, unbounded message delay, and the absence of shared state. Distinguish synchronous vs. asynchronous network models and crash, omission, and Byzantine fault types, and reason about the two-generals impossibility.",
+      "level": "foundational",
+      "prerequisites": [
+        "sys.computer-networking"
+      ],
+      "readings": [
+        "vankesteren-ds",
+        "cambridge-cds",
+        "ddia"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.rpc-and-messaging",
+      "name": "RPC, Messaging & Interface Definition",
+      "description": "Build communication between processes using remote procedure calls and message passing: marshalling/serialization, interface definition languages, at-most-once vs. at-least-once semantics, idempotency, and handling timeouts and retries over unreliable networks.",
+      "level": "foundational",
+      "prerequisites": [
+        "sys.distributed-systems.foundations-and-fault-models",
+        "sys.concurrency-parallelism"
+      ],
+      "readings": [
+        "mit-6-824",
+        "vankesteren-ds",
+        "cambridge-cds"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.time-clocks-and-ordering",
+      "name": "Time, Clocks & Event Ordering",
+      "description": "Reason about ordering of events without a global clock: physical clock synchronization (NTP), the happens-before relation, Lamport logical clocks, and vector clocks for detecting causality and concurrency.",
+      "level": "intermediate",
+      "prerequisites": [
+        "sys.distributed-systems.foundations-and-fault-models"
+      ],
+      "readings": [
+        "lamport-clocks",
+        "cambridge-cds",
+        "ddia"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.broadcast-and-multicast-ordering",
+      "name": "Reliable Broadcast & Ordered Multicast",
+      "description": "Implement group communication primitives with defined delivery guarantees: reliable broadcast, and FIFO, causal, and total-order broadcast. Understand the equivalence between total-order broadcast and consensus.",
+      "level": "intermediate",
+      "prerequisites": [
+        "sys.distributed-systems.time-clocks-and-ordering",
+        "sys.distributed-systems.rpc-and-messaging"
+      ],
+      "readings": [
+        "cambridge-cds",
+        "vankesteren-ds"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.replication-strategies",
+      "name": "Replication Strategies",
+      "description": "Apply the core replication protocols and mechanisms that keep copies of data consistent: leader-follower (primary-backup), multi-leader, leaderless, and chain replication, plus read/write quorums (R+W>N), replication lag, and conflict resolution. (Owns the protocol layer; the operational big-data substrate — sharded NoSQL replication and rebalancing at scale — lives in data-intensive-systems.)",
+      "level": "intermediate",
+      "prerequisites": [
+        "sys.distributed-systems.broadcast-and-multicast-ordering"
+      ],
+      "readings": [
+        "ddia",
+        "dynamo-paper",
+        "vankesteren-ds"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.consensus-paxos-raft",
+      "name": "Consensus: Paxos & Raft",
+      "description": "Achieve agreement among replicas despite failures using state-machine replication. Understand the FLP impossibility result, leader election, log replication, and safety/liveness; implement or reason through the Raft protocol in detail.",
+      "level": "advanced",
+      "prerequisites": [
+        "sys.distributed-systems.replication-strategies"
+      ],
+      "readings": [
+        "raft-paper",
+        "flp-paper",
+        "mit-6-824",
+        "cambridge-cds"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.consistency-models",
+      "name": "Consistency Models & CAP",
+      "description": "Classify and choose consistency guarantees: linearizability, sequential and causal consistency, read-your-writes and monotonic reads, and eventual consistency. Reason precisely about the CAP theorem and the PACELC latency/consistency trade-off.",
+      "level": "advanced",
+      "prerequisites": [
+        "sys.distributed-systems.consensus-paxos-raft"
+      ],
+      "readings": [
+        "ddia",
+        "cambridge-cds",
+        "mit-6-824"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.distributed-transactions",
+      "name": "Distributed Transactions & Atomic Commit",
+      "description": "Coordinate atomic operations across multiple nodes: two-phase commit (2PC) and three-phase commit, the coordinator-failure blocking problem, distributed isolation levels, and how atomic commit relates to and differs from consensus. Contrast 2PC with saga / compensating-transaction patterns for long-lived workflows.",
+      "level": "advanced",
+      "prerequisites": [
+        "sys.distributed-systems.consensus-paxos-raft"
+      ],
+      "readings": [
+        "ddia",
+        "cambridge-cds",
+        "vankesteren-ds"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.coordination-services",
+      "name": "Coordination, Membership & Failure Detection",
+      "description": "Use consensus-backed coordination systems (ZooKeeper, etcd) for leader election, distributed locks, configuration, and group membership, applying fencing tokens and understanding the dangers of lease-based locking. Detect node liveness with timeout-based and phi-accrual failure detectors, and propagate membership with gossip / SWIM-style anti-entropy.",
+      "level": "advanced",
+      "prerequisites": [
+        "sys.distributed-systems.consensus-paxos-raft"
+      ],
+      "readings": [
+        "mit-6-824",
+        "ddia",
+        "swim-paper"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.fault-tolerant-storage-systems",
+      "name": "Fault-Tolerant Storage & Sharding",
+      "description": "Architect large-scale storage that survives node failure by composing replication, consistency, and partitioning: a replicated distributed file system (GFS) as a case study, sharding for horizontal scale, rebalancing, and request routing. (Treats GFS as a composition case study at the mechanism level; the big-data file-system substrate, GFS/HDFS operations, is owned by data-intensive-systems.)",
+      "level": "advanced",
+      "prerequisites": [
+        "sys.distributed-systems.replication-strategies",
+        "sys.distributed-systems.consistency-models"
+      ],
+      "readings": [
+        "gfs-paper",
+        "mit-6-824",
+        "ddia"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.globally-distributed-databases",
+      "name": "Globally-Distributed Databases & TrueTime",
+      "description": "Reason about geo-distributed databases that provide external consistency at scale: Spanner's TrueTime and bounded-clock-uncertainty commit-wait, paxos-replicated shards, and the engineering behind globally consistent transactions.",
+      "level": "expert",
+      "prerequisites": [
+        "sys.distributed-systems.distributed-transactions",
+        "sys.distributed-systems.fault-tolerant-storage-systems"
+      ],
+      "readings": [
+        "spanner-paper",
+        "cambridge-cds",
+        "ddia"
+      ]
+    },
+    {
+      "id": "sys.distributed-systems.byzantine-fault-tolerance",
+      "name": "Byzantine Fault Tolerance",
+      "description": "Reach agreement when nodes may behave arbitrarily or maliciously: the Byzantine generals problem, 3f+1 quorums, PBFT, and the relationship to permissionless consensus (Nakamoto/proof-of-work).",
+      "level": "expert",
+      "prerequisites": [
+        "sys.distributed-systems.consensus-paxos-raft"
+      ],
+      "readings": [
+        "mit-6-824",
+        "vankesteren-ds"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "id": "sys.systems-programming",
+  "name": "Systems Programming",
+  "description": "Programming close to the machine: the C memory model, pointers, the process address space, system calls, linking and loading, and how programs map onto hardware. The foundation on which operating systems and infrastructure are built.",
+  "sources": [
+    {
+      "slug": "csapp",
+      "title": "Computer Systems: A Programmer's Perspective (3rd ed.)",
+      "type": "book",
+      "authors": "Randal E. Bryant, David R. O'Hallaron",
+      "url": "https://csapp.cs.cmu.edu/"
+    },
+    {
+      "slug": "k-and-r",
+      "title": "The C Programming Language (2nd ed.)",
+      "type": "book",
+      "authors": "Brian W. Kernighan, Dennis M. Ritchie",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/c-programming-language/P200000000368"
+    },
+    {
+      "slug": "apue",
+      "title": "Advanced Programming in the UNIX Environment (3rd ed.)",
+      "type": "book",
+      "authors": "W. Richard Stevens, Stephen A. Rago",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/advanced-programming-in-the-unix-environment/P200000009381"
+    },
+    {
+      "slug": "cmu-15213",
+      "title": "15-213/18-213: Introduction to Computer Systems (course site, lectures & labs)",
+      "type": "course",
+      "authors": "Carnegie Mellon University",
+      "url": "https://www.cs.cmu.edu/~213/"
+    },
+    {
+      "slug": "linkers-and-loaders",
+      "title": "Linkers and Loaders",
+      "type": "book",
+      "authors": "John R. Levine",
+      "url": "https://www.routledge.com/Linkers-and-Loaders/Levine/p/book/9781558604964"
+    },
+    {
+      "slug": "expert-c",
+      "title": "Expert C Programming: Deep C Secrets",
+      "type": "book",
+      "authors": "Peter van der Linden",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/expert-c-programming-deep-c-secrets/P200000009470"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.systems-programming.data-representation",
+      "name": "Machine Data Representation",
+      "description": "Reason about how bits, bytes, words, endianness, two's-complement integers, and IEEE-754 floating point actually encode values in memory, including overflow, sign extension, truncation, and the consequences of fixed-width arithmetic. The learner can predict the bit-level behavior of integer and floating-point operations a C program emits.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["csapp", "cmu-15213"]
+    },
+    {
+      "id": "sys.systems-programming.c-language-core",
+      "name": "C Language Core",
+      "description": "Write, compile, and run correct C programs using the type system, operators, control flow, functions, arrays, structs, unions, enums, the preprocessor, and the standard library, working within the conventions and idioms of idiomatic C. The learner can build and reason about non-trivial procedural programs in C.",
+      "level": "foundational",
+      "prerequisites": ["sys.systems-programming.data-representation"],
+      "readings": ["k-and-r", "csapp", "expert-c"]
+    },
+    {
+      "id": "sys.systems-programming.pointers-and-memory-model",
+      "name": "Pointers & the C Memory Model",
+      "description": "Use pointers, pointer arithmetic, addresses, arrays-vs-pointers, multi-level indirection, function pointers, const-correctness, and casting to manipulate memory directly, while understanding object lifetime, aliasing, and undefined behavior. The learner can manage and reason about raw memory access safely and deliberately.",
+      "level": "intermediate",
+      "prerequisites": ["sys.systems-programming.c-language-core"],
+      "readings": ["k-and-r", "csapp", "expert-c"]
+    },
+    {
+      "id": "sys.systems-programming.machine-level-programming",
+      "name": "Machine-Level Programming & Assembly",
+      "description": "Read x86-64 (or comparable) assembly, map C constructs — arithmetic, conditionals, loops, arrays, and structs — to instructions and addressing modes, and understand registers, the condition codes, and how compilers translate and optimize code. The learner can disassemble a binary and trace what the machine actually does.",
+      "level": "intermediate",
+      "prerequisites": ["sys.systems-programming.pointers-and-memory-model"],
+      "readings": ["csapp", "cmu-15213"]
+    },
+    {
+      "id": "sys.systems-programming.stack-and-calling-conventions",
+      "name": "The Stack & Calling Conventions",
+      "description": "Trace procedure calls through stack frames, argument passing, return addresses, register save/restore, and the platform ABI / calling convention, and explain recursion, local-variable layout, and stack-based buffer overflows at the machine level. The learner can debug call-stack behavior and reason about low-level function linkage.",
+      "level": "intermediate",
+      "prerequisites": ["sys.systems-programming.machine-level-programming"],
+      "readings": ["csapp", "cmu-15213"]
+    },
+    {
+      "id": "sys.systems-programming.memory-hierarchy-locality",
+      "name": "Memory Hierarchy & Locality",
+      "description": "Explain the memory hierarchy (registers, SRAM caches, DRAM, disk) and cache organization — lines, sets, associativity, hits and misses — and exploit temporal and spatial locality to write cache-friendly code by choosing data layouts and access patterns that the hierarchy rewards. The learner can predict the cache behavior of a loop and restructure code to reduce misses; microarchitectural profiling, NUMA, and vectorization are deferred to sys.performance-capacity.",
+      "level": "intermediate",
+      "prerequisites": ["sys.systems-programming.pointers-and-memory-model"],
+      "readings": ["csapp", "cmu-15213"]
+    },
+    {
+      "id": "sys.systems-programming.compilation-linking-loading",
+      "name": "Compilation, Linking & Loading",
+      "description": "Drive the full build toolchain — preprocessing, compilation, assembly, and linking — and explain object files (ELF), symbol resolution, relocation, static vs. dynamic libraries, symbol interposition, and how a loader maps an executable into a process at run time. The learner can diagnose link errors and control how programs are assembled from translation units and libraries.",
+      "level": "advanced",
+      "prerequisites": ["sys.systems-programming.stack-and-calling-conventions"],
+      "readings": ["csapp", "linkers-and-loaders", "cmu-15213"]
+    },
+    {
+      "id": "sys.systems-programming.process-address-space",
+      "name": "The Process Address Space & mmap",
+      "description": "Describe the layout a running program sees — the text, data, BSS, heap, stack, and memory-mapped regions of its virtual address space — and use the programmer-visible mmap/munmap/mprotect API to map files and anonymous memory and set region permissions. The learner can reason about where program objects live and why a given access lands in a valid region; the kernel-side paging, page-table, and TLB mechanism that backs the address space is owned by sys.operating-systems.",
+      "level": "advanced",
+      "prerequisites": ["sys.systems-programming.compilation-linking-loading"],
+      "readings": ["csapp", "apue", "cmu-15213"]
+    },
+    {
+      "id": "sys.systems-programming.dynamic-memory-allocation",
+      "name": "Dynamic Memory Allocation",
+      "description": "Use malloc/free correctly and implement an allocator over the heap with free lists, splitting/coalescing, alignment, and placement policies, while avoiding leaks, double-frees, use-after-free, and fragmentation. The learner can both consume and build a heap allocator and debug memory-corruption bugs.",
+      "level": "advanced",
+      "prerequisites": ["sys.systems-programming.process-address-space"],
+      "readings": ["csapp", "k-and-r", "cmu-15213"]
+    },
+    {
+      "id": "sys.systems-programming.system-call-interface",
+      "name": "The System-Call Interface (User-Space View)",
+      "description": "Invoke the kernel from user space through the libc wrapper layer, distinguishing true syscalls from library functions, handling failures via the errno contract, and reading a POSIX call's man-page specification for its arguments, return values, and error set. The learner can correctly call into the OS and handle errors from privileged operations; the kernel-side trap/privilege-mode mechanism that implements the boundary is owned by sys.operating-systems.",
+      "level": "advanced",
+      "prerequisites": ["sys.systems-programming.process-address-space"],
+      "readings": ["apue", "csapp"]
+    },
+    {
+      "id": "sys.systems-programming.processes-and-control-flow",
+      "name": "Process Creation & Exceptional Control Flow",
+      "description": "Use the fork/exec/wait/exit POSIX API from user code to spawn, replace, coordinate, and reap child processes — handling process IDs, the parent/child relationship, exit statuses, and zombies and orphans — and recognize where exceptional control flow (the OS-delivered exceptions, interrupts, and traps that divert the program) enters from outside. The learner can write programs that correctly create and reap other processes; the kernel scheduler and trap-dispatch mechanism is owned by sys.operating-systems.",
+      "level": "advanced",
+      "prerequisites": ["sys.systems-programming.system-call-interface"],
+      "readings": ["csapp", "apue", "cmu-15213"]
+    },
+    {
+      "id": "sys.systems-programming.signals-and-ipc",
+      "name": "Signals & Basic IPC (Programmer's API)",
+      "description": "Handle asynchronous events with the signal API — installing handlers via sigaction, masking with signal sets, writing only async-signal-safe handlers, and avoiding reentrancy hazards — and connect single-threaded processes with pipes and FIFOs and wire descriptors with dup2. The learner can build robust event- and IPC-driven programs; thread/signal-mask interaction belongs to sys.concurrency-parallelism and the kernel IPC implementation to sys.operating-systems.",
+      "level": "advanced",
+      "prerequisites": ["sys.systems-programming.processes-and-control-flow"],
+      "readings": ["apue", "csapp"]
+    },
+    {
+      "id": "sys.systems-programming.system-level-io",
+      "name": "System-Level I/O",
+      "description": "Perform I/O through Unix file descriptors with open, read, write, close, lseek, and dup; understand the relationship between descriptors, the open-file table, and inodes; manage buffering and short counts; and contrast raw syscalls with buffered stdio. The learner can do correct, robust low-level file and device I/O.",
+      "level": "advanced",
+      "prerequisites": ["sys.systems-programming.system-call-interface"],
+      "readings": ["apue", "csapp", "cmu-15213"]
+    },
+    {
+      "id": "sys.systems-programming.debugging-and-tooling",
+      "name": "Low-Level Debugging & Tooling",
+      "description": "Diagnose crashes and memory errors at the machine level using gdb, core dumps, sanitizers (ASan/UBSan), Valgrind, strace/ltrace, objdump, and nm, and read disassembly and symbol tables to localize undefined behavior and corruption. The learner can systematically root-cause segfaults, leaks, and miscompilations in native code.",
+      "level": "advanced",
+      "prerequisites": ["sys.systems-programming.dynamic-memory-allocation", "sys.systems-programming.system-call-interface"],
+      "readings": ["csapp", "expert-c", "cmu-15213"]
+    }
+  ]
+}

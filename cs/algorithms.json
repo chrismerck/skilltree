@@ -1,0 +1,154 @@
+{
+  "id": "cs.algorithms",
+  "name": "Algorithm Design & Analysis",
+  "description": "Systematic techniques for designing efficient algorithms — divide and conquer, greedy methods, dynamic programming, graph algorithms, and randomized algorithms — and the asymptotic analysis used to reason about their running time and correctness (Stanford CS161, MIT 6.046, CMU 15-210/451).",
+  "sources": [
+    {
+      "slug": "clrs",
+      "title": "Introduction to Algorithms (4th ed.)",
+      "type": "book",
+      "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+      "authors": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein"
+    },
+    {
+      "slug": "kleinberg-tardos",
+      "title": "Algorithm Design",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+      "authors": "Jon Kleinberg, Éva Tardos"
+    },
+    {
+      "slug": "dasgupta-algorithms",
+      "title": "Algorithms",
+      "type": "book",
+      "url": "https://people.eecs.berkeley.edu/~vazirani/algorithms/all.pdf",
+      "authors": "Sanjoy Dasgupta, Christos Papadimitriou, Umesh Vazirani"
+    },
+    {
+      "slug": "mit-6006-lectures",
+      "title": "MIT 6.006 Introduction to Algorithms (OCW)",
+      "type": "lectures",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+      "authors": "Erik Demaine, Jason Ku, Justin Solomon"
+    },
+    {
+      "slug": "mit-6046-lectures",
+      "title": "MIT 6.046J Design and Analysis of Algorithms (OCW)",
+      "type": "lectures",
+      "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+      "authors": "Erik Demaine, Srinivas Devadas, Nancy Lynch"
+    },
+    {
+      "slug": "stanford-cs161",
+      "title": "Stanford CS161: Design and Analysis of Algorithms",
+      "type": "course",
+      "url": "https://stanford-cs161.github.io/winter2022/",
+      "authors": "Mary Wootters, Aviad Rubinstein"
+    },
+    {
+      "slug": "motwani-raghavan",
+      "title": "Randomized Algorithms",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/randomized-algorithms/CDB0E10D5E91140412D11B97DD26EE1B",
+      "authors": "Rajeev Motwani, Prabhakar Raghavan"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.algorithms.asymptotic-analysis",
+      "name": "Asymptotic Analysis & Recurrences for Algorithms",
+      "description": "Characterize the running time and space of an algorithm with Big-O, Big-Theta, and Big-Omega notation, and solve divide-and-conquer recurrences using the master theorem, recursion trees, and substitution — applying growth-rate reasoning specifically to bounding algorithm running time rather than to growth rates in the abstract.",
+      "level": "foundational",
+      "prerequisites": ["cs.discrete-foundations.asymptotics-recurrences"],
+      "readings": ["clrs", "dasgupta-algorithms", "mit-6006-lectures"]
+    },
+    {
+      "id": "cs.algorithms.correctness-proofs",
+      "name": "Algorithm Correctness & Loop Invariants",
+      "description": "Prove that an algorithm is correct using loop invariants, induction over recursive structure, and exchange or cut-and-paste arguments, distinguishing partial correctness from termination. Establishes the proof discipline that justifies every later design technique.",
+      "level": "foundational",
+      "prerequisites": ["cs.algorithms.asymptotic-analysis", "cs.discrete-foundations.proof-techniques"],
+      "readings": ["clrs", "kleinberg-tardos"]
+    },
+    {
+      "id": "cs.algorithms.divide-and-conquer",
+      "name": "Divide & Conquer",
+      "description": "Design algorithms that recursively split a problem, solve subproblems, and combine results — including mergesort, binary search, fast integer/matrix multiplication (Karatsuba, Strassen), closest-pair, and the FFT — and analyze them via their recurrences.",
+      "level": "intermediate",
+      "prerequisites": ["cs.algorithms.asymptotic-analysis", "cs.algorithms.correctness-proofs"],
+      "readings": ["clrs", "dasgupta-algorithms", "mit-6046-lectures"]
+    },
+    {
+      "id": "cs.algorithms.sorting-selection",
+      "name": "Sorting & Order Statistics",
+      "description": "Implement and analyze the canonical comparison sorts (heapsort, quicksort, mergesort), prove the Ω(n log n) comparison lower bound, apply linear-time sorts (counting, radix, bucket), and find medians and order statistics in linear time.",
+      "level": "intermediate",
+      "prerequisites": ["cs.algorithms.divide-and-conquer", "cs.data-structures.priority-queues-heaps"],
+      "readings": ["clrs", "stanford-cs161", "mit-6006-lectures"]
+    },
+    {
+      "id": "cs.algorithms.randomized-algorithms",
+      "name": "Randomized Algorithms & Probabilistic Analysis",
+      "description": "Analyze randomized algorithms using expectation, indicator random variables, and tail bounds; design and reason about randomized quicksort, randomized selection, and hashing with high-probability guarantees, distinguishing Monte Carlo from Las Vegas algorithms.",
+      "level": "intermediate",
+      "prerequisites": ["cs.algorithms.sorting-selection", "cs.discrete-foundations.discrete-probability"],
+      "readings": ["clrs", "motwani-raghavan", "mit-6046-lectures"]
+    },
+    {
+      "id": "cs.algorithms.greedy-algorithms",
+      "name": "Greedy Algorithms",
+      "description": "Design greedy algorithms for problems such as interval scheduling, Huffman coding, and fractional knapsack, and prove their optimality with greedy-stays-ahead and exchange arguments, recognizing when greed fails.",
+      "level": "intermediate",
+      "prerequisites": ["cs.algorithms.correctness-proofs", "cs.algorithms.sorting-selection"],
+      "readings": ["clrs", "kleinberg-tardos", "dasgupta-algorithms"]
+    },
+    {
+      "id": "cs.algorithms.dynamic-programming",
+      "name": "Dynamic Programming",
+      "description": "Recognize optimal substructure and overlapping subproblems, formulate recurrences, and implement memoized and bottom-up solutions for classic problems — longest common subsequence, edit distance, knapsack, matrix-chain ordering, and interval/sequence DPs — and reconstruct optimal solutions.",
+      "level": "intermediate",
+      "prerequisites": ["cs.algorithms.divide-and-conquer", "cs.algorithms.correctness-proofs"],
+      "readings": ["clrs", "kleinberg-tardos", "mit-6006-lectures"]
+    },
+    {
+      "id": "cs.algorithms.graph-traversal",
+      "name": "Graph Search & Traversal",
+      "description": "Represent graphs with adjacency lists and matrices and apply breadth-first and depth-first search to compute connectivity, topological orderings, strongly connected components, and bipartiteness, reasoning about their linear-time complexity.",
+      "level": "intermediate",
+      "prerequisites": ["cs.algorithms.correctness-proofs", "cs.data-structures.arrays-and-linked-lists"],
+      "readings": ["clrs", "dasgupta-algorithms", "mit-6006-lectures"]
+    },
+    {
+      "id": "cs.algorithms.shortest-paths-mst",
+      "name": "Shortest Paths & Minimum Spanning Trees",
+      "description": "Compute single-source and all-pairs shortest paths (Dijkstra, Bellman–Ford, Floyd–Warshall, Johnson) and minimum spanning trees (Prim, Kruskal), and justify their correctness via relaxation, the cut property, and the cycle property.",
+      "level": "intermediate",
+      "prerequisites": ["cs.algorithms.graph-traversal", "cs.algorithms.greedy-algorithms", "cs.algorithms.dynamic-programming"],
+      "readings": ["clrs", "kleinberg-tardos", "stanford-cs161"]
+    },
+    {
+      "id": "cs.algorithms.string-matching",
+      "name": "String Matching",
+      "description": "Solve the exact pattern-matching problem with the naive method, the Rabin–Karp rolling-hash algorithm, and the Knuth–Morris–Pratt automaton, and analyze each via failure-function and hashing arguments. Covers the matching algorithms themselves, distinct from the string indexing/storage structures owned by cs.data-structures.",
+      "level": "intermediate",
+      "prerequisites": ["cs.algorithms.correctness-proofs", "cs.algorithms.divide-and-conquer"],
+      "readings": ["clrs", "kleinberg-tardos"]
+    },
+    {
+      "id": "cs.algorithms.network-flow",
+      "name": "Network Flow (Introductory)",
+      "description": "Model problems as maximum flow, apply Ford–Fulkerson and Edmonds–Karp augmenting-path methods, invoke the max-flow min-cut theorem, and reduce basic bipartite matching to flow. Introductory treatment only — Dinic/push–relabel and general matching are covered by cs.graphs-combinatorial-optimization.",
+      "level": "advanced",
+      "prerequisites": ["cs.algorithms.shortest-paths-mst"],
+      "readings": ["clrs", "kleinberg-tardos", "mit-6046-lectures"]
+    },
+    {
+      "id": "cs.algorithms.intractability-approximation",
+      "name": "Coping with NP-Hardness",
+      "description": "Within an algorithm-design course, recognize when a problem is likely NP-hard and choose a coping strategy — simple approximation algorithms with provable ratios (e.g. 2-approximation for vertex cover, greedy set cover), heuristics, and branch-and-bound or exponential exact methods — and reason about runtime/quality tradeoffs. Formal reduction theory is deferred to cs.complexity, and advanced approximation, LP-rounding, and hardness-of-approximation to cs.graphs-combinatorial-optimization.",
+      "level": "expert",
+      "prerequisites": ["cs.algorithms.dynamic-programming", "cs.algorithms.network-flow", "cs.complexity.reductions-np-completeness"],
+      "readings": ["kleinberg-tardos", "dasgupta-algorithms", "mit-6046-lectures"]
+    }
+  ]
+}

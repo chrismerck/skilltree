@@ -1,0 +1,147 @@
+{
+  "id": "ee.electromagnetics",
+  "name": "Electromagnetics & Fields",
+  "description": "Maxwell's equations and their engineering consequences: electrostatics and magnetostatics, plane-wave propagation, reflection and refraction, transmission-line theory, and waveguides — the field-theory foundation for RF, photonics, and high-speed interconnect.",
+  "sources": [
+    {
+      "slug": "ulaby-applied-em",
+      "title": "Fundamentals of Applied Electromagnetics",
+      "authors": "Fawwaz T. Ulaby & Umberto Ravaioli",
+      "type": "book",
+      "url": "https://em8e.eecs.umich.edu/"
+    },
+    {
+      "slug": "griffiths-electrodynamics",
+      "title": "Introduction to Electrodynamics",
+      "authors": "David J. Griffiths",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/introduction-to-electrodynamics/9781108420419"
+    },
+    {
+      "slug": "hayt-engineering-em",
+      "title": "Engineering Electromagnetics",
+      "authors": "William H. Hayt & John A. Buck",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/engineering-electromagnetics-hayt-buck/M9780078028151.html"
+    },
+    {
+      "slug": "pozar-microwave-engineering",
+      "title": "Microwave Engineering",
+      "authors": "David M. Pozar",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Microwave+Engineering%2C+4th+Edition-p-9780470631553"
+    },
+    {
+      "slug": "balanis-advanced-em",
+      "title": "Advanced Engineering Electromagnetics",
+      "authors": "Constantine A. Balanis",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Advanced+Engineering+Electromagnetics%2C+2nd+Edition-p-9780470589489"
+    },
+    {
+      "slug": "mit-ocw-6013",
+      "title": "MIT 6.013 Electromagnetics and Applications (OpenCourseWare)",
+      "authors": "MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ee.electromagnetics.vector-calculus-for-fields",
+      "name": "Vector Calculus & Field Operators",
+      "description": "Manipulate scalar and vector fields in Cartesian, cylindrical, and spherical coordinates, and apply gradient, divergence, curl, the Laplacian, line/surface/volume integrals, and the divergence and Stokes' theorems. This is the mathematical language in which all of electromagnetics is written.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["griffiths-electrodynamics", "hayt-engineering-em", "ulaby-applied-em"]
+    },
+    {
+      "id": "ee.electromagnetics.electrostatics",
+      "name": "Electrostatics",
+      "description": "Compute electric fields, potentials, and forces using Coulomb's and Gauss's laws, solve Poisson's and Laplace's equations with boundary conditions, and analyze capacitance, conductors, and dielectric polarization. The learner can evaluate static charge configurations and parallel-plate, coaxial, and image-charge problems.",
+      "level": "foundational",
+      "prerequisites": ["ee.electromagnetics.vector-calculus-for-fields"],
+      "readings": ["griffiths-electrodynamics", "hayt-engineering-em", "ulaby-applied-em"]
+    },
+    {
+      "id": "ee.electromagnetics.magnetostatics",
+      "name": "Magnetostatics",
+      "description": "Determine magnetic fields from steady currents using the Biot-Savart and Ampere's circuital laws, work with the vector potential, and analyze inductance, magnetic materials, and boundary conditions. The learner can compute B and H for wires, solenoids, and toroids and model magnetic media.",
+      "level": "foundational",
+      "prerequisites": ["ee.electromagnetics.vector-calculus-for-fields"],
+      "readings": ["griffiths-electrodynamics", "hayt-engineering-em", "ulaby-applied-em"]
+    },
+    {
+      "id": "ee.electromagnetics.maxwell-equations",
+      "name": "Maxwell's Equations & Time-Varying Fields",
+      "description": "Assemble Faraday's law, the Ampere-Maxwell law (including displacement current), and the continuity equation into Maxwell's equations in differential and integral form, and apply electromagnetic boundary conditions at material interfaces. The learner can express the equations in phasor/time-harmonic form and derive the wave equation.",
+      "level": "intermediate",
+      "prerequisites": ["ee.electromagnetics.electrostatics", "ee.electromagnetics.magnetostatics"],
+      "readings": ["griffiths-electrodynamics", "ulaby-applied-em", "hayt-engineering-em"]
+    },
+    {
+      "id": "ee.electromagnetics.energy-poynting",
+      "name": "Energy, Power & the Poynting Vector",
+      "description": "Account for stored electric and magnetic energy, compute power flow with the (complex) Poynting vector, and apply Poynting's theorem to derive electromagnetic energy conservation. The learner can quantify time-average power transported by fields and waves.",
+      "level": "intermediate",
+      "prerequisites": ["ee.electromagnetics.maxwell-equations"],
+      "readings": ["ulaby-applied-em", "griffiths-electrodynamics", "hayt-engineering-em"]
+    },
+    {
+      "id": "ee.electromagnetics.plane-wave-propagation",
+      "name": "Uniform Plane-Wave Propagation",
+      "description": "Solve the wave equation for uniform plane waves in lossless and lossy media, characterizing propagation constant, intrinsic impedance, phase and group velocity, attenuation, skin depth, and polarization. The learner can describe how waves travel through dielectrics, conductors, and dispersive media.",
+      "level": "intermediate",
+      "prerequisites": ["ee.electromagnetics.maxwell-equations", "ee.electromagnetics.energy-poynting"],
+      "readings": ["ulaby-applied-em", "hayt-engineering-em", "griffiths-electrodynamics"]
+    },
+    {
+      "id": "ee.electromagnetics.reflection-transmission",
+      "name": "Wave Reflection & Transmission at Boundaries",
+      "description": "Apply boundary conditions to plane waves at planar interfaces to obtain reflection and transmission coefficients, Snell's laws, Brewster and critical angles, and total internal reflection for normal and oblique incidence. The learner can analyze multilayer interfaces, standing waves, and the basis for antireflection coatings.",
+      "level": "intermediate",
+      "prerequisites": ["ee.electromagnetics.plane-wave-propagation"],
+      "readings": ["ulaby-applied-em", "hayt-engineering-em", "griffiths-electrodynamics"]
+    },
+    {
+      "id": "ee.electromagnetics.transmission-line-theory",
+      "name": "Transmission-Line Theory",
+      "description": "Model TEM transmission lines with the distributed (telegrapher's) equations, computing characteristic impedance, propagation constant, reflection coefficient, VSWR, and input impedance for terminated lines, and analyze both sinusoidal-steady-state and transient (pulse) behavior. The learner connects field theory to the lumped/distributed circuit models used in high-speed interconnect.",
+      "level": "intermediate",
+      "prerequisites": ["ee.electromagnetics.plane-wave-propagation", "ee.signals-systems"],
+      "readings": ["ulaby-applied-em", "pozar-microwave-engineering", "hayt-engineering-em"]
+    },
+    {
+      "id": "ee.electromagnetics.smith-chart-matching",
+      "name": "Smith Chart & Impedance Matching",
+      "description": "Use the Smith chart to navigate normalized impedance and admittance, read reflection coefficient and VSWR graphically, and design quarter-wave, single-stub, and lumped-element matching networks. The learner can match a load to a line to eliminate reflections and maximize power transfer.",
+      "level": "advanced",
+      "prerequisites": ["ee.electromagnetics.transmission-line-theory"],
+      "readings": ["pozar-microwave-engineering", "ulaby-applied-em", "hayt-engineering-em"]
+    },
+    {
+      "id": "ee.electromagnetics.waveguides-resonators",
+      "name": "Waveguides & Resonant Cavities",
+      "description": "Derive TE, TM, and TEM modes for parallel-plate, rectangular, and circular waveguides, determine cutoff frequencies, dispersion, and evanescent fields, and analyze power, attenuation, and cavity resonator modes and Q. The learner can select and design guided-wave structures for microwave and millimeter-wave systems.",
+      "level": "advanced",
+      "prerequisites": ["ee.electromagnetics.reflection-transmission", "ee.electromagnetics.transmission-line-theory"],
+      "readings": ["pozar-microwave-engineering", "ulaby-applied-em", "balanis-advanced-em"]
+    },
+    {
+      "id": "ee.electromagnetics.radiation-antennas",
+      "name": "Radiation & Antenna Fundamentals",
+      "description": "Compute radiated fields from current sources via the retarded vector potential, characterize the Hertzian and half-wave dipoles, and quantify radiation pattern, directivity, gain, radiation resistance, and the Friis transmission relation. The learner can analyze near/far fields and basic wire and aperture antennas as field-theory radiating structures.",
+      "level": "advanced",
+      "prerequisites": ["ee.electromagnetics.maxwell-equations", "ee.electromagnetics.plane-wave-propagation"],
+      "readings": ["balanis-advanced-em", "ulaby-applied-em", "hayt-engineering-em"]
+    },
+    {
+      "id": "ee.electromagnetics.numerical-methods-em",
+      "name": "Computational Electromagnetics",
+      "description": "Apply numerical field-solver methods — finite-difference time-domain (FDTD), the finite-element method (FEM), and the method of moments (MoM) — to electromagnetic problems with no closed-form solution, and reason about meshing, boundary/absorbing conditions, convergence, and solver selection. The learner can set up and interpret full-wave simulations for interconnect, antennas, and microwave structures.",
+      "level": "expert",
+      "prerequisites": ["ee.electromagnetics.waveguides-resonators", "ee.electromagnetics.radiation-antennas"],
+      "readings": ["balanis-advanced-em", "pozar-microwave-engineering", "mit-ocw-6013"]
+    }
+  ]
+}

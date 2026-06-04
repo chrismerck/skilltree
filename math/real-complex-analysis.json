@@ -1,0 +1,147 @@
+{
+  "id": "math.real-complex-analysis",
+  "name": "Real & Complex Analysis",
+  "description": "Rigorous analysis of the real and complex numbers: limits, continuity, differentiation and Riemann/Lebesgue integration, metric spaces, sequences of functions, measure theory, and the theory of holomorphic functions. The rigorous successor to calculus.",
+  "sources": [
+    {
+      "slug": "rudin-pma",
+      "title": "Principles of Mathematical Analysis",
+      "type": "book",
+      "authors": "Walter Rudin",
+      "url": "https://www.mheducation.com/highered/product/principles-mathematical-analysis-rudin.html"
+    },
+    {
+      "slug": "ahlfors-complex",
+      "title": "Complex Analysis",
+      "type": "book",
+      "authors": "Lars V. Ahlfors",
+      "url": "https://www.mheducation.com/highered/product/complex-analysis-ahlfors.html"
+    },
+    {
+      "slug": "stein-shakarchi-real",
+      "title": "Real Analysis: Measure Theory, Integration, and Hilbert Spaces",
+      "type": "book",
+      "authors": "Elias M. Stein, Rami Shakarchi",
+      "url": "https://press.princeton.edu/books/hardcover/9780691113869/real-analysis"
+    },
+    {
+      "slug": "folland-real",
+      "title": "Real Analysis: Modern Techniques and Their Applications",
+      "type": "book",
+      "authors": "Gerald B. Folland",
+      "url": "https://www.wiley.com/en-us/Real+Analysis%3A+Modern+Techniques+and+Their+Applications%2C+2nd+Edition-p-9780471317166"
+    },
+    {
+      "slug": "stein-shakarchi-complex",
+      "title": "Complex Analysis (Princeton Lectures in Analysis II)",
+      "type": "book",
+      "authors": "Elias M. Stein, Rami Shakarchi",
+      "url": "https://press.princeton.edu/books/hardcover/9780691113859/complex-analysis"
+    },
+    {
+      "slug": "mit-18100a",
+      "title": "MIT 18.100A Real Analysis (OpenCourseWare)",
+      "type": "course",
+      "authors": "MIT Mathematics",
+      "url": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.real-complex-analysis.real-number-system",
+      "name": "The Real Number System & Completeness",
+      "description": "Construct or characterize the real numbers as a complete ordered field, and use the least-upper-bound (completeness) axiom, the Archimedean property, and density of the rationals to justify why limits behave as expected. Distinguishes the reals from the rationals as the foundation of rigorous analysis.",
+      "level": "foundational",
+      "prerequisites": ["math.foundations-proof"],
+      "readings": ["rudin-pma", "mit-18100a"]
+    },
+    {
+      "id": "math.real-complex-analysis.metric-topology",
+      "name": "Metric Spaces & Point-Set Topology",
+      "description": "Reason about open, closed, and compact sets, convergence, and continuity in general metric spaces, and prove core results such as the Heine-Borel and Bolzano-Weierstrass theorems and the equivalence of compactness notions. Provides the topological language used throughout analysis.",
+      "level": "foundational",
+      "prerequisites": ["math.real-complex-analysis.real-number-system"],
+      "readings": ["rudin-pma", "mit-18100a"]
+    },
+    {
+      "id": "math.real-complex-analysis.sequences-series",
+      "name": "Sequences & Series of Numbers",
+      "description": "Determine convergence of sequences and infinite series using the Cauchy criterion, comparison, ratio, root, and integral tests, and handle limit superior/inferior, absolute versus conditional convergence, and rearrangements. The computational core of single-variable analysis.",
+      "level": "foundational",
+      "prerequisites": ["math.real-complex-analysis.metric-topology"],
+      "readings": ["rudin-pma", "mit-18100a"]
+    },
+    {
+      "id": "math.real-complex-analysis.continuity-differentiation",
+      "name": "Continuity & Differentiation",
+      "description": "Prove epsilon-delta and topological characterizations of continuity, exploit uniform continuity and the extreme/intermediate value theorems on compact and connected sets, and rigorously establish the mean value theorem, Taylor's theorem, and L'Hopital's rule. Replaces calculus intuition with proof.",
+      "level": "intermediate",
+      "prerequisites": ["math.real-complex-analysis.sequences-series"],
+      "readings": ["rudin-pma", "mit-18100a"]
+    },
+    {
+      "id": "math.real-complex-analysis.riemann-integration",
+      "name": "Riemann-Stieltjes Integration",
+      "description": "Define the Riemann (and Riemann-Stieltjes) integral via upper and lower sums, characterize integrability, and prove the fundamental theorem of calculus, integration by parts, and change of variables. Exposes the limitations of Riemann integration that motivate measure theory.",
+      "level": "intermediate",
+      "prerequisites": ["math.real-complex-analysis.continuity-differentiation"],
+      "readings": ["rudin-pma", "mit-18100a"]
+    },
+    {
+      "id": "math.real-complex-analysis.sequences-of-functions",
+      "name": "Sequences & Series of Functions",
+      "description": "Distinguish pointwise from uniform convergence, apply the Weierstrass M-test, and justify interchanging limits with differentiation and integration, leading to power series, the Stone-Weierstrass theorem, and equicontinuity (Arzela-Ascoli). The key to controlling limit operations.",
+      "level": "intermediate",
+      "prerequisites": ["math.real-complex-analysis.riemann-integration"],
+      "readings": ["rudin-pma", "mit-18100a"]
+    },
+    {
+      "id": "math.real-complex-analysis.lebesgue-measure-integration",
+      "name": "Lebesgue Measure & Integration",
+      "description": "Construct Lebesgue measure via outer measure and measurable sets, build the Lebesgue integral for measurable functions, and apply the monotone convergence, Fatou, and dominated convergence theorems together with Fubini-Tonelli. The modern integral that fixes the defects of Riemann's.",
+      "level": "advanced",
+      "prerequisites": ["math.real-complex-analysis.sequences-of-functions"],
+      "readings": ["stein-shakarchi-real", "folland-real"]
+    },
+    {
+      "id": "math.real-complex-analysis.differentiation-measure",
+      "name": "Differentiation & the Structure of Lebesgue Integrals",
+      "description": "Apply the Lebesgue differentiation theorem and Hardy-Littlewood maximal inequality, and characterize functions of bounded variation and absolutely continuous functions to recover a measure-theoretic fundamental theorem of calculus. Connects integration back to differentiation.",
+      "level": "advanced",
+      "prerequisites": ["math.real-complex-analysis.lebesgue-measure-integration"],
+      "readings": ["stein-shakarchi-real", "folland-real"]
+    },
+    {
+      "id": "math.real-complex-analysis.lp-hilbert-spaces",
+      "name": "Lp Spaces & Hilbert Spaces",
+      "description": "Work in Lp function spaces using the Holder and Minkowski inequalities and completeness (Riesz-Fischer), and exploit Hilbert-space structure: orthogonality, projection, orthonormal bases, and the Riesz representation theorem. The bridge from measure theory to functional analysis and Fourier theory.",
+      "level": "advanced",
+      "prerequisites": ["math.real-complex-analysis.lebesgue-measure-integration", "math.linear-algebra"],
+      "readings": ["stein-shakarchi-real", "folland-real"]
+    },
+    {
+      "id": "math.real-complex-analysis.abstract-measure-radon-nikodym",
+      "name": "Abstract Measure Theory & Radon-Nikodym",
+      "description": "Develop measure theory on abstract spaces via Caratheodory's extension theorem, signed and complex measures, the Hahn-Jordan decomposition, and the Radon-Nikodym theorem with absolute continuity. The general framework underpinning probability theory and ergodic theory.",
+      "level": "expert",
+      "prerequisites": ["math.real-complex-analysis.lp-hilbert-spaces"],
+      "readings": ["folland-real", "stein-shakarchi-real"]
+    },
+    {
+      "id": "math.real-complex-analysis.holomorphic-functions",
+      "name": "Holomorphic Functions & the Cauchy Theory",
+      "description": "Characterize complex differentiability via the Cauchy-Riemann equations, manipulate power series and elementary holomorphic functions, and prove Cauchy's integral theorem and formula, leading to analyticity, Liouville's theorem, and the maximum modulus principle. The heart of complex analysis.",
+      "level": "advanced",
+      "prerequisites": ["math.real-complex-analysis.sequences-of-functions"],
+      "readings": ["ahlfors-complex", "stein-shakarchi-complex"]
+    },
+    {
+      "id": "math.real-complex-analysis.residues-conformal-mapping",
+      "name": "Residue Calculus & Conformal Mapping",
+      "description": "Classify singularities via Laurent series, evaluate real and complex integrals with the residue theorem and argument principle, and construct conformal maps (Mobius transformations, the Riemann mapping theorem) between plane regions. The applied payoff of complex analysis for integrals, PDEs, and signal processing.",
+      "level": "expert",
+      "prerequisites": ["math.real-complex-analysis.holomorphic-functions"],
+      "readings": ["ahlfors-complex", "stein-shakarchi-complex"]
+    }
+  ]
+}

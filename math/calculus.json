@@ -1,0 +1,140 @@
+{
+  "id": "math.calculus",
+  "name": "Calculus & Multivariable Calculus",
+  "description": "Single- and multivariable differential and integral calculus, sequences and series, vector calculus, and the fundamental theorems (Green, Stokes, divergence). The computational foundation underlying analysis, physics, and engineering.",
+  "sources": [
+    {
+      "slug": "stewart-calculus",
+      "title": "Calculus: Early Transcendentals",
+      "authors": "James Stewart",
+      "type": "book",
+      "url": "https://www.cengage.com/c/calculus-early-transcendentals-9e-stewart/"
+    },
+    {
+      "slug": "spivak-calculus",
+      "title": "Calculus",
+      "authors": "Michael Spivak",
+      "type": "book",
+      "url": "https://www.cambridge.org/9780521867443"
+    },
+    {
+      "slug": "mit-1801-ocw",
+      "title": "MIT 18.01 Single Variable Calculus (OCW)",
+      "authors": "MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+    },
+    {
+      "slug": "mit-1802-ocw",
+      "title": "MIT 18.02 Multivariable Calculus (OCW)",
+      "authors": "MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+    },
+    {
+      "slug": "apostol-calculus",
+      "title": "Calculus, Vol. 1 & 2",
+      "authors": "Tom M. Apostol",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Calculus%2C+Volume+1%3A+One-Variable+Calculus%2C+with+an+Introduction+to+Linear+Algebra%2C+2nd+Edition-p-9780471000051"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.calculus.limits-continuity",
+      "name": "Limits & Continuity",
+      "description": "Compute limits of functions (including one-sided, infinite, and limits at infinity) and apply the precise epsilon-delta definition; determine continuity and apply the Intermediate Value Theorem.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["stewart-calculus", "mit-1801-ocw", "spivak-calculus"]
+    },
+    {
+      "id": "math.calculus.derivatives-rules",
+      "name": "Derivatives & Differentiation Rules",
+      "description": "Define the derivative as a limit and master the differentiation toolkit: product, quotient, and chain rules; implicit and logarithmic differentiation; and derivatives of trigonometric, exponential, and inverse functions.",
+      "level": "foundational",
+      "prerequisites": ["math.calculus.limits-continuity"],
+      "readings": ["stewart-calculus", "mit-1801-ocw", "spivak-calculus"]
+    },
+    {
+      "id": "math.calculus.applications-differentiation",
+      "name": "Applications of Differentiation",
+      "description": "Use derivatives to solve real problems: linear approximation and differentials, related rates, curve sketching, optimization, the Mean Value Theorem, L'Hopital's rule, and Newton's method.",
+      "level": "foundational",
+      "prerequisites": ["math.calculus.derivatives-rules"],
+      "readings": ["stewart-calculus", "mit-1801-ocw"]
+    },
+    {
+      "id": "math.calculus.integration",
+      "name": "The Definite Integral & Fundamental Theorem",
+      "description": "Construct the definite integral as a limit of Riemann sums, evaluate antiderivatives, and apply both parts of the Fundamental Theorem of Calculus to connect differentiation and integration.",
+      "level": "foundational",
+      "prerequisites": ["math.calculus.applications-differentiation"],
+      "readings": ["stewart-calculus", "mit-1801-ocw", "spivak-calculus"]
+    },
+    {
+      "id": "math.calculus.techniques-integration",
+      "name": "Techniques of Integration",
+      "description": "Evaluate integrals using substitution, integration by parts, trigonometric integrals and substitutions, and partial fractions, and handle improper integrals over infinite intervals or unbounded integrands.",
+      "level": "intermediate",
+      "prerequisites": ["math.calculus.integration"],
+      "readings": ["stewart-calculus", "mit-1801-ocw"]
+    },
+    {
+      "id": "math.calculus.applications-integration",
+      "name": "Applications of Integration",
+      "description": "Apply integration to compute areas between curves, volumes of solids of revolution, arc length, surface area, average value, and physical quantities such as work and center of mass.",
+      "level": "intermediate",
+      "prerequisites": ["math.calculus.techniques-integration"],
+      "readings": ["stewart-calculus", "mit-1801-ocw"]
+    },
+    {
+      "id": "math.calculus.sequences-series",
+      "name": "Sequences, Series & Power Series",
+      "description": "Determine convergence of sequences and infinite series using standard tests, and represent functions as power and Taylor/Maclaurin series, analyzing radius and interval of convergence.",
+      "level": "intermediate",
+      "prerequisites": ["math.calculus.techniques-integration"],
+      "readings": ["stewart-calculus", "mit-1801-ocw", "spivak-calculus"]
+    },
+    {
+      "id": "math.calculus.parametric-polar",
+      "name": "Parametric Curves & Polar Coordinates",
+      "description": "Describe curves parametrically and in polar coordinates, compute their derivatives, tangents, arc length, and enclosed area, and convert fluently between coordinate representations.",
+      "level": "intermediate",
+      "prerequisites": ["math.calculus.applications-integration"],
+      "readings": ["stewart-calculus", "mit-1801-ocw"]
+    },
+    {
+      "id": "math.calculus.vectors-space",
+      "name": "Vectors & the Geometry of Space",
+      "description": "Work with vectors in 2D and 3D using dot and cross products, and describe lines, planes, and quadric surfaces, along with vector-valued functions and the calculus of space curves.",
+      "level": "intermediate",
+      "prerequisites": ["math.calculus.parametric-polar", "math.linear-algebra"],
+      "readings": ["stewart-calculus", "mit-1802-ocw"]
+    },
+    {
+      "id": "math.calculus.partial-derivatives",
+      "name": "Partial Derivatives & Gradients",
+      "description": "Differentiate functions of several variables using partial derivatives, the multivariable chain rule, gradient, and directional derivatives, and solve unconstrained and Lagrange-multiplier optimization problems.",
+      "level": "advanced",
+      "prerequisites": ["math.calculus.vectors-space"],
+      "readings": ["stewart-calculus", "mit-1802-ocw"]
+    },
+    {
+      "id": "math.calculus.multiple-integrals",
+      "name": "Multiple Integrals",
+      "description": "Set up and evaluate double and triple integrals over general regions, change to polar, cylindrical, and spherical coordinates, and apply change-of-variables with the Jacobian to compute areas, volumes, and masses.",
+      "level": "advanced",
+      "prerequisites": ["math.calculus.partial-derivatives"],
+      "readings": ["stewart-calculus", "mit-1802-ocw"]
+    },
+    {
+      "id": "math.calculus.vector-calculus-theorems",
+      "name": "Vector Calculus & the Fundamental Theorems",
+      "description": "Compute line and surface integrals over vector fields, classify conservative fields, and apply Green's, Stokes', and the Divergence theorems to relate integrals over regions to integrals over their boundaries.",
+      "level": "advanced",
+      "prerequisites": ["math.calculus.multiple-integrals"],
+      "readings": ["stewart-calculus", "mit-1802-ocw", "apostol-calculus"]
+    }
+  ]
+}

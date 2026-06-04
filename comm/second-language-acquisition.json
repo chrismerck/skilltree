@@ -1,0 +1,153 @@
+{
+  "id": "comm.second-language-acquisition",
+  "name": "Second-Language Acquisition & Foreign Languages",
+  "description": "Learning and teaching additional human languages: the theory of how people acquire a second language, the role of first-language transfer, and practical methods and habits for reaching working fluency in a foreign language.",
+  "sources": [
+    {
+      "slug": "lightbown-spada",
+      "title": "How Languages Are Learned (4th ed.)",
+      "type": "book",
+      "url": "https://elt.oup.com/catalogue/items/global/teacher_development/oxford_handbooks_for_language_teachers/9780194541268",
+      "authors": "Patsy M. Lightbown, Nina Spada"
+    },
+    {
+      "slug": "ortega-understanding-sla",
+      "title": "Understanding Second Language Acquisition",
+      "type": "book",
+      "url": "https://www.routledge.com/Understanding-Second-Language-Acquisition/Ortega/p/book/9780340905593",
+      "authors": "Lourdes Ortega"
+    },
+    {
+      "slug": "krashen-input-hypothesis",
+      "title": "The Input Hypothesis: Issues and Implications",
+      "type": "book",
+      "url": "https://www.sdkrashen.com/content/books/the_input_hypothesis.pdf",
+      "authors": "Stephen D. Krashen"
+    },
+    {
+      "slug": "actfl-proficiency",
+      "title": "ACTFL Proficiency Guidelines",
+      "type": "docs",
+      "url": "https://www.actfl.org/educator-resources/actfl-proficiency-guidelines",
+      "authors": "American Council on the Teaching of Foreign Languages"
+    },
+    {
+      "slug": "cefr",
+      "title": "Common European Framework of Reference for Languages: Learning, Teaching, Assessment (Companion Volume)",
+      "type": "docs",
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages",
+      "authors": "Council of Europe"
+    },
+    {
+      "slug": "swain-output-hypothesis",
+      "title": "The Output Hypothesis and Beyond: Mediating Acquisition through Collaborative Dialogue",
+      "type": "paper",
+      "url": "https://psycnet.apa.org/record/2000-16341-005",
+      "authors": "Merrill Swain"
+    },
+    {
+      "slug": "doughty-long-handbook",
+      "title": "The Handbook of Second Language Acquisition",
+      "type": "book",
+      "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470756492",
+      "authors": "Catherine J. Doughty, Michael H. Long (eds.)"
+    },
+    {
+      "slug": "nation-learning-vocabulary",
+      "title": "Learning Vocabulary in Another Language (2nd ed.)",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/learning-vocabulary-in-another-language/",
+      "authors": "I. S. P. Nation"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.second-language-acquisition.first-vs-second-acquisition",
+      "name": "First- vs. Second-Language Acquisition",
+      "description": "Explain how children acquire a first language and contrast that with how older learners acquire additional languages, distinguishing acquisition from learning and naturalistic from instructed settings. Frames why adult SLA differs from the effortless first-language case.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["lightbown-spada", "ortega-understanding-sla"]
+    },
+    {
+      "id": "comm.second-language-acquisition.sla-theories",
+      "name": "Theories of Second-Language Acquisition",
+      "description": "Survey the major theoretical accounts of SLA — behaviourism, Universal Grammar/innatism, cognitive information-processing and skill-acquisition theory, connectionism/emergentism, and sociocultural theory — and identify what each predicts and explains. Provides the conceptual map for interpreting any method or research claim.",
+      "level": "foundational",
+      "prerequisites": ["comm.second-language-acquisition.first-vs-second-acquisition"],
+      "readings": ["ortega-understanding-sla", "lightbown-spada", "doughty-long-handbook"]
+    },
+    {
+      "id": "comm.second-language-acquisition.crosslinguistic-influence-transfer",
+      "name": "Cross-Linguistic Influence & L1 Transfer",
+      "description": "Analyze how a learner's first language shapes second-language production and comprehension — positive transfer, negative transfer (interference), avoidance, and the limits of contrastive analysis — and anticipate predictable error patterns for a given L1–L2 pair.",
+      "level": "intermediate",
+      "prerequisites": ["comm.second-language-acquisition.sla-theories"],
+      "readings": ["ortega-understanding-sla", "lightbown-spada"]
+    },
+    {
+      "id": "comm.second-language-acquisition.interlanguage-development",
+      "name": "Interlanguage & Developmental Sequences",
+      "description": "Describe interlanguage as a learner's evolving rule-governed system, and recognize the systematic developmental sequences and stages (e.g., negation, question formation, morpheme order) through which learners pass regardless of instruction. Explains why some errors persist and why teaching order does not equal learning order.",
+      "level": "intermediate",
+      "prerequisites": ["comm.second-language-acquisition.crosslinguistic-influence-transfer"],
+      "readings": ["ortega-understanding-sla", "lightbown-spada", "doughty-long-handbook"]
+    },
+    {
+      "id": "comm.second-language-acquisition.input-interaction-output",
+      "name": "Input, Interaction & Output",
+      "description": "Apply the input, interaction, and output hypotheses: the role of comprehensible input (i+1) and a low affective filter, of negotiated meaning and feedback in interaction, and of pushed output in driving learners to notice gaps and restructure their interlanguage.",
+      "level": "intermediate",
+      "prerequisites": ["comm.second-language-acquisition.interlanguage-development"],
+      "readings": ["krashen-input-hypothesis", "swain-output-hypothesis", "lightbown-spada"]
+    },
+    {
+      "id": "comm.second-language-acquisition.cognition-memory-attention",
+      "name": "Cognition: Memory, Attention & Automatization",
+      "description": "Explain SLA through cognitive mechanisms — working and long-term memory, attention and noticing, declarative-to-procedural skill acquisition, and the automatization of language through practice. Connects how repeated, attended practice turns conscious knowledge into fluent performance.",
+      "level": "advanced",
+      "prerequisites": ["comm.second-language-acquisition.input-interaction-output"],
+      "readings": ["ortega-understanding-sla", "doughty-long-handbook"]
+    },
+    {
+      "id": "comm.second-language-acquisition.individual-differences",
+      "name": "Individual Differences: Age, Aptitude & Motivation",
+      "description": "Account for why learners differ: the critical/sensitive period and age effects, language-learning aptitude, motivation and attitudes, learner beliefs, anxiety, and learning strategies. Lets a learner set realistic goals and choose strategies suited to their profile.",
+      "level": "advanced",
+      "prerequisites": ["comm.second-language-acquisition.sla-theories"],
+      "readings": ["lightbown-spada", "ortega-understanding-sla"]
+    },
+    {
+      "id": "comm.second-language-acquisition.vocabulary-acquisition",
+      "name": "Vocabulary Acquisition & Spaced Repetition",
+      "description": "Build and retain a large working lexicon: distinguish high-frequency from low-frequency vocabulary, balance incidental learning through extensive input with deliberate study, and use spaced-repetition systems and lexical chunks to move words into durable long-term memory.",
+      "level": "intermediate",
+      "prerequisites": ["comm.second-language-acquisition.input-interaction-output"],
+      "readings": ["nation-learning-vocabulary", "krashen-input-hypothesis"]
+    },
+    {
+      "id": "comm.second-language-acquisition.proficiency-frameworks-assessment",
+      "name": "Proficiency Frameworks & Self-Assessment",
+      "description": "Use the ACTFL Proficiency Guidelines and the CEFR to describe what a learner can do across speaking, listening, reading, and writing, place oneself on the scales, and translate between the two frameworks to set concrete, level-appropriate goals.",
+      "level": "intermediate",
+      "prerequisites": ["comm.second-language-acquisition.first-vs-second-acquisition"],
+      "readings": ["actfl-proficiency", "cefr"]
+    },
+    {
+      "id": "comm.second-language-acquisition.practical-fluency-methods",
+      "name": "Practical Methods for Working Fluency",
+      "description": "Design and run a personal learning regimen grounded in the research: large doses of comprehensible and compelling input (graded readers, extensive listening), regular speaking practice and pushed output, spaced review, and conversation exchange or tutoring to reach working professional fluency.",
+      "level": "advanced",
+      "prerequisites": ["comm.second-language-acquisition.input-interaction-output", "comm.second-language-acquisition.vocabulary-acquisition", "comm.second-language-acquisition.proficiency-frameworks-assessment"],
+      "readings": ["krashen-input-hypothesis", "nation-learning-vocabulary", "actfl-proficiency"]
+    },
+    {
+      "id": "comm.second-language-acquisition.instructed-sla-feedback",
+      "name": "Instructed SLA, Form-Focus & Corrective Feedback",
+      "description": "Evaluate how instruction affects acquisition: explicit vs. implicit teaching, focus on form within meaningful communication, task-based and communicative approaches, and the types and timing of corrective feedback (recasts, prompts) that help without disrupting communication.",
+      "level": "advanced",
+      "prerequisites": ["comm.second-language-acquisition.cognition-memory-attention", "comm.second-language-acquisition.individual-differences"],
+      "readings": ["lightbown-spada", "doughty-long-handbook", "ortega-understanding-sla"]
+    }
+  ]
+}

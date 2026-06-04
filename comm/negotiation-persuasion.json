@@ -1,0 +1,260 @@
+{
+  "id": "comm.negotiation-persuasion",
+  "name": "Rhetoric, Persuasion & Negotiation",
+  "description": "Argumentation and influence: the principles of rhetoric, persuasive reasoning, principled negotiation, and the psychology of getting to agreement. The art of moving an audience or counterpart toward a position.",
+  "sources": [
+    {
+      "slug": "fisher-getting-to-yes",
+      "title": "Getting to Yes: Negotiating Agreement Without Giving In (3rd ed.)",
+      "type": "book",
+      "url": "https://www.pon.harvard.edu/shop/getting-to-yes-negotiating-agreement-without-giving-in/",
+      "authors": "Roger Fisher, William Ury, Bruce Patton"
+    },
+    {
+      "slug": "cialdini-influence",
+      "title": "Influence: The Psychology of Persuasion (new and expanded ed.)",
+      "type": "book",
+      "url": "https://www.influenceatwork.com/principles-of-persuasion/",
+      "authors": "Robert B. Cialdini"
+    },
+    {
+      "slug": "aristotle-rhetoric",
+      "title": "Rhetoric",
+      "type": "book",
+      "url": "https://classics.mit.edu/Aristotle/rhetoric.html",
+      "authors": "Aristotle (trans. W. Rhys Roberts)"
+    },
+    {
+      "slug": "minto-pyramid",
+      "title": "The Minto Pyramid Principle: Logic in Writing, Thinking and Problem Solving",
+      "type": "book",
+      "url": "https://www.barbaraminto.com/",
+      "authors": "Barbara Minto"
+    },
+    {
+      "slug": "shell-bargaining-for-advantage",
+      "title": "Bargaining for Advantage: Negotiation Strategies for Reasonable People (2nd ed.)",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/294547/bargaining-for-advantage-by-g-richard-shell/",
+      "authors": "G. Richard Shell"
+    },
+    {
+      "slug": "ury-getting-past-no",
+      "title": "Getting Past No: Negotiating in Difficult Situations",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/167258/getting-past-no-by-william-ury/",
+      "authors": "William Ury"
+    },
+    {
+      "slug": "thompson-mind-and-heart",
+      "title": "The Mind and Heart of the Negotiator (7th ed.)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/mind-and-heart-of-the-negotiator-the/P200000005846/",
+      "authors": "Leigh L. Thompson"
+    },
+    {
+      "slug": "lax-sebenius-3d-negotiation",
+      "title": "3-D Negotiation: Powerful Tools to Change the Game in Your Most Important Deals",
+      "type": "book",
+      "url": "https://store.hbr.org/product/3-d-negotiation-powerful-tools-to-change-the-game-in-your-most-important-deals/2640",
+      "authors": "David A. Lax, James K. Sebenius"
+    },
+    {
+      "slug": "heath-made-to-stick",
+      "title": "Made to Stick: Why Some Ideas Survive and Others Die",
+      "type": "book",
+      "url": "https://heathbrothers.com/books/made-to-stick/",
+      "authors": "Chip Heath, Dan Heath"
+    },
+    {
+      "slug": "sep-aristotle-rhetoric",
+      "title": "Aristotle's Rhetoric (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/aristotle-rhetoric/",
+      "authors": "Christof Rapp"
+    },
+    {
+      "slug": "bazerman-negotiating-rationally",
+      "title": "Negotiating Rationally",
+      "type": "book",
+      "url": "https://www.simonandschuster.com/books/Negotiating-Rationally/Max-H-Bazerman/9780029019863",
+      "authors": "Max H. Bazerman, Margaret A. Neale"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.negotiation-persuasion.classical-rhetoric-appeals",
+      "name": "Classical Rhetoric & the Three Appeals",
+      "description": "Analyze and construct persuasive messages using Aristotle's three modes of proof — ethos (credibility), pathos (emotion), and logos (reason) — read the rhetorical situation of audience, purpose, and occasion, and reason persuasively via the enthymeme (rhetorical syllogism), example, and the common topoi.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": [
+        "aristotle-rhetoric",
+        "sep-aristotle-rhetoric"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.persuasion-psychology",
+      "name": "The Psychology of Persuasion",
+      "description": "Apply the empirically grounded principles of influence — reciprocity, commitment and consistency, social proof, authority, liking, scarcity, and unity — to ethically increase compliance, and recognize when these levers are being used on you.",
+      "level": "foundational",
+      "prerequisites": [
+        "comm.negotiation-persuasion.classical-rhetoric-appeals"
+      ],
+      "readings": [
+        "cialdini-influence"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.structuring-persuasive-message",
+      "name": "Structuring a Persuasive Case",
+      "description": "Organize an argument so it lands: lead with the conclusion using the Minto pyramid (a governing thought supported by MECE groupings), make ideas memorable with concrete, credible, emotional, story-driven framing, and adapt structure to executive and skeptical audiences.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.negotiation-persuasion.classical-rhetoric-appeals",
+        "comm.writing-fundamentals"
+      ],
+      "readings": [
+        "minto-pyramid",
+        "heath-made-to-stick"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.negotiation-foundations-interests",
+      "name": "Principled Negotiation: Interests over Positions",
+      "description": "Apply the four tenets of principled negotiation — separate the people from the problem, focus on interests not positions, invent options for mutual gain, and insist on objective criteria — to reach wise agreements efficiently and amicably.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.negotiation-persuasion.persuasion-psychology"
+      ],
+      "readings": [
+        "fisher-getting-to-yes",
+        "thompson-mind-and-heart"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.batna-reservation-zopa",
+      "name": "BATNA, Reservation Value & the ZOPA",
+      "description": "Determine your Best Alternative to a Negotiated Agreement, set a reservation value, estimate the counterpart's BATNA, and locate the Zone of Possible Agreement to know when to make a deal and when to walk away.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.negotiation-persuasion.negotiation-foundations-interests"
+      ],
+      "readings": [
+        "fisher-getting-to-yes",
+        "shell-bargaining-for-advantage",
+        "thompson-mind-and-heart"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.negotiator-cognition-biases",
+      "name": "Negotiator Cognition & Biases",
+      "description": "Recognize and correct the systematic judgment errors that distort negotiator rationality — anchoring, framing effects, the mythical fixed-pie bias, overconfidence, reactive devaluation, and escalation of commitment — to bargain more rationally and to exploit the predictable irrationality of others.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.negotiation-persuasion.batna-reservation-zopa"
+      ],
+      "readings": [
+        "bazerman-negotiating-rationally",
+        "thompson-mind-and-heart"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.preparation-planning",
+      "name": "Negotiation Preparation & Planning",
+      "description": "Run a systematic pre-negotiation workup: map parties and interests, gather information, set targets and limits, anchor and frame the opening, plan concessions, and choose a strategy matched to the relationship and stakes.",
+      "level": "intermediate",
+      "prerequisites": [
+        "comm.negotiation-persuasion.negotiator-cognition-biases"
+      ],
+      "readings": [
+        "shell-bargaining-for-advantage",
+        "thompson-mind-and-heart"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.distributive-integrative-bargaining",
+      "name": "Distributive & Integrative Bargaining",
+      "description": "Both claim and create value: use anchoring, concession patterns, and information control to win in distributive (single-issue) bargaining, and trade across differently valued issues, log-roll, and expand the pie in integrative (multi-issue) negotiation.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.negotiation-persuasion.preparation-planning"
+      ],
+      "readings": [
+        "thompson-mind-and-heart",
+        "shell-bargaining-for-advantage",
+        "lax-sebenius-3d-negotiation"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.emotion-at-the-table",
+      "name": "Managing Emotion at the Bargaining Table",
+      "description": "Keep a deal on the merits when feelings run hot: go to the balcony instead of reacting to provocations, step to the counterpart's side and reframe positional attacks toward interests, and defuse the other party's anger so bargaining can continue.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.negotiation-persuasion.negotiation-foundations-interests",
+        "comm.interpersonal-collaboration"
+      ],
+      "readings": [
+        "ury-getting-past-no",
+        "fisher-getting-to-yes"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.hardball-tactics-defenses",
+      "name": "Hardball Tactics & Defenses",
+      "description": "Recognize and neutralize coercive tactics and dirty tricks — extreme anchors, good-cop/bad-cop, deliberate deception, and take-it-or-leave-it ultimatums — and steer a positional attack back toward objective standards and the underlying interests.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.negotiation-persuasion.distributive-integrative-bargaining"
+      ],
+      "readings": [
+        "ury-getting-past-no",
+        "fisher-getting-to-yes",
+        "shell-bargaining-for-advantage"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.closing-commitment-implementation",
+      "name": "Closing, Commitment & Implementation",
+      "description": "Bind an agreement-in-principle into a durable deal: bridge the final gap, draft clear terms and contingent agreements, build commitment so the deal sticks, and design for implementation and follow-through after the parties leave the table.",
+      "level": "advanced",
+      "prerequisites": [
+        "comm.negotiation-persuasion.hardball-tactics-defenses"
+      ],
+      "readings": [
+        "lax-sebenius-3d-negotiation",
+        "thompson-mind-and-heart",
+        "shell-bargaining-for-advantage"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.multiparty-coalitions-mediation",
+      "name": "Multiparty Negotiation, Coalitions & Mediation",
+      "description": "Manage complexity beyond two parties: build and block coalitions, design consensus-building and voting procedures, run team negotiations, and act as a third-party mediator to help disputants reach agreement.",
+      "level": "expert",
+      "prerequisites": [
+        "comm.negotiation-persuasion.closing-commitment-implementation",
+        "comm.negotiation-persuasion.emotion-at-the-table"
+      ],
+      "readings": [
+        "lax-sebenius-3d-negotiation",
+        "thompson-mind-and-heart"
+      ]
+    },
+    {
+      "id": "comm.negotiation-persuasion.ethics-cross-cultural-negotiation",
+      "name": "Ethics & Cross-Cultural Negotiation",
+      "description": "Navigate the moral and cultural dimensions of bargaining: distinguish legitimate persuasion from manipulation and fraud, choose an ethical stance on bluffing and disclosure, and adapt strategy across cultures with differing norms of trust, time, and directness.",
+      "level": "expert",
+      "prerequisites": [
+        "comm.negotiation-persuasion.hardball-tactics-defenses"
+      ],
+      "readings": [
+        "shell-bargaining-for-advantage",
+        "thompson-mind-and-heart",
+        "cialdini-influence"
+      ]
+    }
+  ]
+}

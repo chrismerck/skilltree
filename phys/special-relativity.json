@@ -1,0 +1,140 @@
+{
+  "id": "phys.special-relativity",
+  "name": "Special Relativity",
+  "description": "Lorentz transformations, spacetime and four-vectors, relativistic kinematics and dynamics, and mass-energy equivalence; the kinematic framework underlying high-energy and electromagnetic phenomena.",
+  "sources": [
+    {
+      "slug": "morin-relativity",
+      "title": "Special Relativity: For the Enthusiastic Beginner",
+      "type": "book",
+      "url": "https://scholar.harvard.edu/david-morin/special-relativity",
+      "authors": "David Morin"
+    },
+    {
+      "slug": "taylor-wheeler-spacetime",
+      "title": "Spacetime Physics (2nd ed.)",
+      "type": "book",
+      "url": "https://www.eftaylor.com/spacetimephysics/",
+      "authors": "Edwin F. Taylor, John Archibald Wheeler"
+    },
+    {
+      "slug": "mit-803-relativity",
+      "title": "8.033 Introduction to Relativity and Spacetime Physics (OCW)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/8-033-introduction-to-relativity-and-spacetime-physics-fall-2024/",
+      "authors": "MIT OpenCourseWare"
+    },
+    {
+      "slug": "griffiths-em",
+      "title": "Introduction to Electrodynamics (4th ed.), Ch. 12: Electrodynamics and Relativity",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/introduction-to-electrodynamics/F8C9F6B1B9E5E9E1F8C9F6B1B9E5E9E1",
+      "authors": "David J. Griffiths"
+    },
+    {
+      "slug": "french-relativity",
+      "title": "Special Relativity (M.I.T. Introductory Physics Series)",
+      "type": "book",
+      "url": "https://www.routledge.com/Special-Relativity/French/p/book/9780748764228",
+      "authors": "A. P. French"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phys.special-relativity.postulates-and-motivation",
+      "name": "Einstein's Postulates & the Failure of Galilean Relativity",
+      "description": "Explain why the Galilean transformation conflicts with the constancy of the speed of light in Maxwell's equations and the Michelson-Morley result, and state Einstein's two postulates as the foundation of special relativity.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["morin-relativity", "taylor-wheeler-spacetime", "mit-803-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.fundamental-effects",
+      "name": "Relativity of Simultaneity, Time Dilation & Length Contraction",
+      "description": "Derive and apply the three fundamental kinematic effects, computing time dilation, length contraction, and the loss of simultaneity for events as seen by observers in relative motion, including proper time and proper length.",
+      "level": "foundational",
+      "prerequisites": ["phys.special-relativity.postulates-and-motivation"],
+      "readings": ["morin-relativity", "taylor-wheeler-spacetime", "french-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.lorentz-transformation",
+      "name": "The Lorentz Transformation",
+      "description": "Derive the Lorentz transformation of coordinates between inertial frames, express it in terms of the boost factor and rapidity, and use it to relate the space-time coordinates of events across frames.",
+      "level": "foundational",
+      "prerequisites": ["phys.special-relativity.fundamental-effects"],
+      "readings": ["morin-relativity", "taylor-wheeler-spacetime", "mit-803-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.velocity-addition-and-aberration",
+      "name": "Relativistic Velocity Addition & Aberration",
+      "description": "Apply the relativistic longitudinal and transverse velocity-addition formulas to transform velocities between frames consistently with the speed-of-light limit, and account for the aberration of light directions seen by moving observers.",
+      "level": "intermediate",
+      "prerequisites": ["phys.special-relativity.lorentz-transformation"],
+      "readings": ["morin-relativity", "french-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.spacetime-interval-and-minkowski-diagrams",
+      "name": "The Invariant Interval & Minkowski Diagrams",
+      "description": "Compute the frame-invariant spacetime interval and proper time, classify event separations as timelike, spacelike, or lightlike, and read off relativistic effects geometrically from Minkowski (spacetime) diagrams and the light cone.",
+      "level": "intermediate",
+      "prerequisites": ["phys.special-relativity.lorentz-transformation"],
+      "readings": ["taylor-wheeler-spacetime", "morin-relativity", "mit-803-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.paradoxes",
+      "name": "Resolving the Classic Paradoxes",
+      "description": "Diagnose and resolve the twin paradox, the ladder-and-barn (pole-in-barn) paradox, and related apparent contradictions by careful accounting of simultaneity, proper time, and frame-dependent reasoning.",
+      "level": "intermediate",
+      "prerequisites": ["phys.special-relativity.spacetime-interval-and-minkowski-diagrams", "phys.special-relativity.velocity-addition-and-aberration"],
+      "readings": ["morin-relativity", "taylor-wheeler-spacetime", "french-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.relativistic-doppler-effect",
+      "name": "The Relativistic Doppler Effect",
+      "description": "Derive and apply the relativistic Doppler shift for light from time dilation and the Lorentz transformation, including the longitudinal and the purely relativistic transverse cases, to relate emitted and observed frequencies for sources in relative motion.",
+      "level": "intermediate",
+      "prerequisites": ["phys.special-relativity.spacetime-interval-and-minkowski-diagrams"],
+      "readings": ["morin-relativity", "french-relativity", "mit-803-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.four-vectors",
+      "name": "Four-Vectors & Minkowski Spacetime",
+      "description": "Work with four-vectors (position, velocity) in Minkowski spacetime using the metric and index notation, forming Lorentz-invariant scalar products and transforming four-vector components between frames so that covariant quantities transform automatically.",
+      "level": "advanced",
+      "prerequisites": ["phys.special-relativity.spacetime-interval-and-minkowski-diagrams"],
+      "readings": ["morin-relativity", "taylor-wheeler-spacetime", "mit-803-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.relativistic-energy-momentum",
+      "name": "Four-Momentum, Energy & Mass-Energy Equivalence",
+      "description": "Build the energy-momentum four-vector, relate relativistic energy and momentum to the invariant mass via E^2 = (pc)^2 + (mc^2)^2, and interpret rest energy and mass-energy equivalence (E = mc^2), recovering Newtonian kinetic energy at low speeds.",
+      "level": "advanced",
+      "prerequisites": ["phys.special-relativity.four-vectors"],
+      "readings": ["morin-relativity", "taylor-wheeler-spacetime", "french-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.relativistic-collisions-and-decays",
+      "name": "Relativistic Collisions & Decays (Kinematics Technique)",
+      "description": "Apply four-momentum conservation, invariant mass, and center-of-momentum analysis as a general two-body kinematics technique for elastic and inelastic collisions, decays, energy thresholds, and Compton-type photon scattering. The particle-physics and collider applications are owned by phys.modern-frontier-physics.relativistic-kinematics-particles.",
+      "level": "advanced",
+      "prerequisites": ["phys.special-relativity.relativistic-energy-momentum", "phys.special-relativity.relativistic-doppler-effect"],
+      "readings": ["morin-relativity", "taylor-wheeler-spacetime", "mit-803-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.relativistic-dynamics-and-force",
+      "name": "Relativistic Dynamics, Force & Accelerated Motion",
+      "description": "Express the relativistic equation of motion via four-force and four-acceleration, transform three-force and acceleration between frames, solve constant-proper-acceleration (hyperbolic) motion, and survey Thomas precession as the kinematic effect of successive non-collinear boosts.",
+      "level": "advanced",
+      "prerequisites": ["phys.special-relativity.relativistic-energy-momentum"],
+      "readings": ["morin-relativity", "mit-803-relativity", "french-relativity"]
+    },
+    {
+      "id": "phys.special-relativity.four-current-and-field-transformations",
+      "name": "Four-Current & the Transformation of E and B Fields",
+      "description": "As a capstone of the four-vector formalism, assemble charge and current densities into the four-current and show how electric and magnetic fields transform between inertial frames, so that magnetism emerges as a relativistic consequence of electrostatics. The full field-strength tensor and Maxwell's equations in manifestly covariant form are developed in phys.electromagnetism.relativistic-electrodynamics.",
+      "level": "advanced",
+      "prerequisites": ["phys.special-relativity.four-vectors"],
+      "readings": ["griffiths-em", "morin-relativity", "taylor-wheeler-spacetime"]
+    }
+  ]
+}

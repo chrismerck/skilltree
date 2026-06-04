@@ -1,0 +1,238 @@
+{
+  "id": "ai.ai-safety-alignment",
+  "name": "AI Safety & Alignment",
+  "description": "A single consolidated home for technical and societal AI safety: alignment and RLHF/Constitutional AI, scalable oversight, mechanistic interpretability, dangerous-capability evaluation and red-teaming, and frontier/existential risk.",
+  "sources": [
+    {
+      "slug": "bostrom-superintelligence",
+      "title": "Superintelligence: Paths, Dangers, Strategies",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/superintelligence-9780199678112",
+      "authors": "Nick Bostrom"
+    },
+    {
+      "slug": "amodei-concrete-problems",
+      "title": "Concrete Problems in AI Safety",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1606.06565",
+      "authors": "Amodei, Olah, Steinhardt, Christiano, Schulman & Mané"
+    },
+    {
+      "slug": "bai-constitutional-ai",
+      "title": "Constitutional AI: Harmlessness from AI Feedback",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2212.08073",
+      "authors": "Bai et al. (Anthropic)"
+    },
+    {
+      "slug": "anthropic-core-views",
+      "title": "Core Views on AI Safety: When, Why, What, and How",
+      "type": "docs",
+      "url": "https://www.anthropic.com/news/core-views-on-ai-safety",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "elhage-mech-interp",
+      "title": "A Mathematical Framework for Transformer Circuits",
+      "type": "paper",
+      "url": "https://transformer-circuits.pub/2021/framework/index.html",
+      "authors": "Elhage et al. (Anthropic)"
+    },
+    {
+      "slug": "bluedot-alignment-course",
+      "title": "AI Alignment Course (AGI Safety Fundamentals)",
+      "type": "course",
+      "url": "https://bluedot.org/courses/alignment",
+      "authors": "BlueDot Impact"
+    },
+    {
+      "slug": "christiano-rlhf",
+      "title": "Deep Reinforcement Learning from Human Preferences",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1706.03741",
+      "authors": "Christiano, Leike, Brown, Martic, Legg & Amodei"
+    },
+    {
+      "slug": "ouyang-instructgpt",
+      "title": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "authors": "Ouyang et al. (OpenAI)"
+    },
+    {
+      "slug": "irving-debate",
+      "title": "AI Safety via Debate",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1805.00899",
+      "authors": "Irving, Christiano & Amodei"
+    },
+    {
+      "slug": "bowman-scalable-oversight",
+      "title": "Measuring Progress on Scalable Oversight for Large Language Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2211.03540",
+      "authors": "Bowman et al. (Anthropic)"
+    },
+    {
+      "slug": "olah-zoom-in",
+      "title": "Zoom In: An Introduction to Circuits",
+      "type": "paper",
+      "url": "https://distill.pub/2020/circuits/zoom-in/",
+      "authors": "Olah, Cammarata, Schubert, Goh, Petrov & Carter"
+    },
+    {
+      "slug": "templeton-scaling-monosemanticity",
+      "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet",
+      "type": "paper",
+      "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html",
+      "authors": "Templeton et al. (Anthropic)"
+    },
+    {
+      "slug": "perez-red-teaming",
+      "title": "Red Teaming Language Models with Language Models",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2202.03286",
+      "authors": "Perez et al."
+    },
+    {
+      "slug": "shevlane-model-evals",
+      "title": "Model Evaluation for Extreme Risks",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2305.15324",
+      "authors": "Shevlane et al. (Google DeepMind)"
+    },
+    {
+      "slug": "greenblatt-ai-control",
+      "title": "AI Control: Improving Safety Despite Intentional Subversion",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2312.06942",
+      "authors": "Greenblatt, Shlegeris, Sachan & Roger (Redwood Research)"
+    },
+    {
+      "slug": "anthropic-rsp",
+      "title": "Anthropic's Responsible Scaling Policy",
+      "type": "docs",
+      "url": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy",
+      "authors": "Anthropic"
+    },
+    {
+      "slug": "hendrycks-unsolved-problems",
+      "title": "Unsolved Problems in ML Safety",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2109.13916",
+      "authors": "Hendrycks, Carlini, Schulman & Steinhardt"
+    },
+    {
+      "slug": "ngo-deep-learning-perspective",
+      "title": "The Alignment Problem from a Deep Learning Perspective",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/2209.00626",
+      "authors": "Ngo, Chan & Mindermann"
+    },
+    {
+      "slug": "hubinger-learned-optimization",
+      "title": "Risks from Learned Optimization in Advanced Machine Learning Systems",
+      "type": "paper",
+      "url": "https://arxiv.org/abs/1906.01820",
+      "authors": "Hubinger, van Merwijk, Mikulik, Skalse & Garrabrant"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai.ai-safety-alignment.the-alignment-problem",
+      "name": "The Alignment Problem",
+      "description": "Articulate what it means for an AI system to be aligned with human intent, and distinguish outer alignment (specifying the right objective) from inner alignment (the learned policy actually pursuing it). Explain why reward misspecification, specification gaming, goal misgeneralization, and mesa-optimization / deceptive alignment make this hard.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["amodei-concrete-problems", "ngo-deep-learning-perspective", "hubinger-learned-optimization", "bluedot-alignment-course"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.concrete-problems-and-failure-modes",
+      "name": "Concrete Problems & Failure Modes",
+      "description": "Enumerate the canonical technical failure modes of ML systems — negative side effects, reward hacking, scalable supervision, safe exploration, distributional shift, robustness, and emergent power-seeking — and recognize them in real systems. Use this taxonomy to scope safety work on a concrete project.",
+      "level": "foundational",
+      "prerequisites": ["ai.ai-safety-alignment.the-alignment-problem"],
+      "readings": ["amodei-concrete-problems", "hendrycks-unsolved-problems"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.ai-risk-landscape",
+      "name": "AI Risk Landscape & Threat Models",
+      "description": "Map the spectrum of AI harms — misuse, accidents, structural/systemic risk, and loss-of-control — and the arguments for catastrophic and existential risk from advanced AI, including instrumental convergence, the orthogonality thesis, and deceptive alignment as a load-bearing threat model. Reason about why a lab adopts an explicitly safety-focused mission and theory of change.",
+      "level": "foundational",
+      "prerequisites": ["ai.ai-safety-alignment.the-alignment-problem"],
+      "readings": ["bostrom-superintelligence", "anthropic-core-views", "ngo-deep-learning-perspective", "hubinger-learned-optimization"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.preference-learning-limits",
+      "name": "Limits of Human Feedback & Reward Overoptimization",
+      "description": "Reason about the safety-specific failure modes of learning from human preferences — reward-model overoptimization (Goodharting), sycophancy, deceptive or hard-to-evaluate outputs, and the scalability ceiling when humans can no longer judge model behavior — to motivate why feedback-based alignment alone is insufficient. The mechanics of reward modeling, PPO-based RLHF, and DPO are owned by the reinforcement-learning and large-language-models siblings; this skill treats those as given and focuses on where they break as an alignment method.",
+      "level": "intermediate",
+      "prerequisites": ["ai.ai-safety-alignment.concrete-problems-and-failure-modes", "ai.reinforcement-learning", "ai.large-language-models"],
+      "readings": ["christiano-rlhf", "ouyang-instructgpt", "amodei-concrete-problems"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.constitutional-ai-and-rlaif",
+      "name": "Constitutional AI & RLAIF",
+      "description": "Replace much of the human feedback loop with AI feedback governed by an explicit written constitution, using a critique-and-revision stage for harmlessness plus RL from AI feedback (RLAIF). Weigh the scalability and transparency benefits against the risk of encoding the wrong principles.",
+      "level": "intermediate",
+      "prerequisites": ["ai.ai-safety-alignment.preference-learning-limits"],
+      "readings": ["bai-constitutional-ai"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.scalable-oversight",
+      "name": "Scalable Oversight",
+      "description": "Design training and evaluation signals for tasks too hard for unaided humans to judge, using debate, iterated amplification/task decomposition, and weak-to-strong generalization. Empirically measure whether oversight assistance lets non-experts supervise more capable models.",
+      "level": "advanced",
+      "prerequisites": ["ai.ai-safety-alignment.constitutional-ai-and-rlaif"],
+      "readings": ["irving-debate", "bowman-scalable-oversight", "bluedot-alignment-course"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.mechanistic-interpretability-foundations",
+      "name": "Mechanistic Interpretability Foundations",
+      "description": "Reverse-engineer transformer internals using the residual-stream and circuits framework: read/write subspaces, attention-head composition, induction heads, and the linear representation and superposition hypotheses. Run activation-patching and ablation experiments to localize a behavior to specific components.",
+      "level": "advanced",
+      "prerequisites": ["ai.ai-safety-alignment.concrete-problems-and-failure-modes", "ai.sequence-models-transformers"],
+      "readings": ["elhage-mech-interp", "olah-zoom-in"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.interpretability-at-scale-sae",
+      "name": "Interpretability at Scale: Features & SAEs",
+      "description": "Use sparse autoencoders (and related dictionary-learning methods) to decompose model activations into monosemantic, human-interpretable features, and scale this to production-size models. Inspect, name, and causally steer with discovered features to study and validate model behavior.",
+      "level": "expert",
+      "prerequisites": ["ai.ai-safety-alignment.mechanistic-interpretability-foundations", "ai.math-of-intelligence"],
+      "readings": ["templeton-scaling-monosemanticity", "elhage-mech-interp"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.dangerous-capability-evaluations",
+      "name": "Dangerous-Capability Evaluations & Red-Teaming",
+      "description": "Design evaluations and adversarial red-teaming (manual and automated/model-generated) to elicit dangerous capabilities — cyber, bio/CBRN uplift, deception, autonomy — and alignment failures before deployment. Report results in a way that supports go/no-go release decisions.",
+      "level": "intermediate",
+      "prerequisites": ["ai.ai-safety-alignment.concrete-problems-and-failure-modes", "ai.data-and-evaluation"],
+      "readings": ["perez-red-teaming", "shevlane-model-evals"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.ai-control-and-robustness",
+      "name": "AI Control, Adversarial Robustness & Unlearning",
+      "description": "Build deployment-time safeguards that bound risk even from an intentionally subversive model: trusted monitoring of untrusted models, resampling, and auditing budgets, alongside adversarial robustness against jailbreaks and adversarial examples plus targeted unlearning of dangerous knowledge. Construct a control protocol and stress-test it with a red-team policy.",
+      "level": "advanced",
+      "prerequisites": ["ai.ai-safety-alignment.dangerous-capability-evaluations", "ai.ai-safety-alignment.scalable-oversight"],
+      "readings": ["greenblatt-ai-control", "hendrycks-unsolved-problems"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.responsible-scaling-and-governance",
+      "name": "Responsible Scaling & Technical Governance",
+      "description": "Apply a responsible scaling policy: define capability thresholds (AI Safety Levels), required safeguards, and if-then commitments that gate further scaling on demonstrated safety. Connect technical evaluations to deployment decisions and external governance mechanisms.",
+      "level": "advanced",
+      "prerequisites": ["ai.ai-safety-alignment.dangerous-capability-evaluations", "ai.ai-safety-alignment.ai-risk-landscape"],
+      "readings": ["anthropic-rsp", "shevlane-model-evals", "anthropic-core-views"]
+    },
+    {
+      "id": "ai.ai-safety-alignment.frontier-safety-strategy",
+      "name": "Frontier & Existential Safety Strategy",
+      "description": "Synthesize technical and societal safety into a coherent portfolio for frontier systems: reason about timelines and takeoff dynamics, prioritize among alignment bets under deep uncertainty, and evaluate how a research agenda reduces catastrophic and existential risk.",
+      "level": "advanced",
+      "prerequisites": ["ai.ai-safety-alignment.ai-control-and-robustness", "ai.ai-safety-alignment.interpretability-at-scale-sae", "ai.ai-safety-alignment.responsible-scaling-and-governance"],
+      "readings": ["bostrom-superintelligence", "anthropic-core-views", "ngo-deep-learning-perspective"]
+    }
+  ]
+}

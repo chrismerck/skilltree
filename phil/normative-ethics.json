@@ -1,0 +1,182 @@
+{
+  "id": "phil.normative-ethics",
+  "name": "Normative Ethics",
+  "description": "The major theories of how one ought to act — consequentialism/utilitarianism, deontology, virtue ethics, and contractualism — and the structure of moral reasoning and applied moral judgment. Corresponds to the core 'Value' and ethics requirements at MIT, Stanford, and Cambridge.",
+  "sources": [
+    {
+      "slug": "elements-of-moral-philosophy",
+      "title": "The Elements of Moral Philosophy",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/elements-moral-philosophy-rachels-rachels.html",
+      "authors": "James Rachels & Stuart Rachels"
+    },
+    {
+      "slug": "groundwork-metaphysics-morals",
+      "title": "Groundwork of the Metaphysics of Morals",
+      "type": "book",
+      "url": "https://www.cambridge.org/core/books/kant-groundwork-of-the-metaphysics-of-morals/8E59B6D89D2E1EE10F2B6BA6BD68D78A",
+      "authors": "Immanuel Kant"
+    },
+    {
+      "slug": "utilitarianism-mill",
+      "title": "Utilitarianism",
+      "type": "book",
+      "url": "https://www.gutenberg.org/ebooks/11224",
+      "authors": "John Stuart Mill"
+    },
+    {
+      "slug": "after-virtue",
+      "title": "After Virtue: A Study in Moral Theory",
+      "type": "book",
+      "url": "https://www.bloomsbury.com/us/after-virtue-9781780936253/",
+      "authors": "Alasdair MacIntyre"
+    },
+    {
+      "slug": "nicomachean-ethics",
+      "title": "Nicomachean Ethics",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/the-nicomachean-ethics-9780199213610",
+      "authors": "Aristotle (trans. David Ross, rev. Brown)"
+    },
+    {
+      "slug": "what-we-owe-to-each-other",
+      "title": "What We Owe to Each Other",
+      "type": "book",
+      "url": "https://www.hup.harvard.edu/books/9780674004238",
+      "authors": "T. M. Scanlon"
+    },
+    {
+      "slug": "consequentialism-sep",
+      "title": "Consequentialism (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/consequentialism/",
+      "authors": "Walter Sinnott-Armstrong"
+    },
+    {
+      "slug": "deontological-ethics-sep",
+      "title": "Deontological Ethics (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/ethics-deontological/",
+      "authors": "Larry Alexander & Michael Moore"
+    },
+    {
+      "slug": "virtue-ethics-sep",
+      "title": "Virtue Ethics (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/ethics-virtue/",
+      "authors": "Rosalind Hursthouse & Glen Pettigrove"
+    },
+    {
+      "slug": "contractualism-sep",
+      "title": "Contractualism (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/contractualism/",
+      "authors": "Elizabeth Ashford & Tim Mulgan"
+    },
+    {
+      "slug": "reasons-and-persons",
+      "title": "Reasons and Persons",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/reasons-and-persons-9780198249085",
+      "authors": "Derek Parfit"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.normative-ethics.what-is-normative-ethics",
+      "name": "What Normative Ethics Is",
+      "description": "Locate normative ethics relative to metaethics and applied ethics, distinguish questions about which acts are right from questions about the nature of moral facts, and frame a moral theory as a systematic account of right action, the good, and virtue. The orientation that organizes everything that follows.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["elements-of-moral-philosophy", "consequentialism-sep"]
+    },
+    {
+      "id": "phil.normative-ethics.minimum-conception-moral-reasoning",
+      "name": "The Minimum Conception & Structure of Moral Reasoning",
+      "description": "Apply the minimum conception of morality — guidance by reason, weighing facts impartially, and giving equal consideration to those affected — and reconstruct a moral position as reasons in support of a conclusion that can be assessed for consistency and adequacy. The shared baseline every theory must meet.",
+      "level": "foundational",
+      "prerequisites": ["phil.normative-ethics.what-is-normative-ethics"],
+      "readings": ["elements-of-moral-philosophy"]
+    },
+    {
+      "id": "phil.normative-ethics.relativism-subjectivism-egoism",
+      "name": "Challenges: Relativism, Subjectivism & Egoism",
+      "description": "Evaluate cultural relativism, ethical subjectivism, and psychological and ethical egoism as rivals to objective normative theorizing, reconstruct their arguments, and identify the standard objections (the cultural-differences argument's gap, self-defeating egoism). Clears the ground that motivates substantive moral theories.",
+      "level": "foundational",
+      "prerequisites": ["phil.normative-ethics.minimum-conception-moral-reasoning"],
+      "readings": ["elements-of-moral-philosophy"]
+    },
+    {
+      "id": "phil.normative-ethics.consequentialism-utilitarianism",
+      "name": "Consequentialism & Classical Utilitarianism",
+      "description": "Articulate the consequentialist thesis that rightness depends solely on outcomes and the classical utilitarian principle of maximizing aggregate well-being, distinguishing act from rule utilitarianism and hedonic from preference theories of the good. The canonical outcome-based theory.",
+      "level": "intermediate",
+      "prerequisites": ["phil.normative-ethics.minimum-conception-moral-reasoning"],
+      "readings": ["utilitarianism-mill", "consequentialism-sep", "elements-of-moral-philosophy"]
+    },
+    {
+      "id": "phil.normative-ethics.debate-over-utilitarianism",
+      "name": "The Debate Over Utilitarianism",
+      "description": "Press and assess the major objections to utilitarianism — its conflicts with justice, individual rights, promises, and personal integrity, the demandingness of impartial maximization, and the separateness of persons — and weigh the utilitarian replies. Trains rigorous case-driven theory evaluation.",
+      "level": "intermediate",
+      "prerequisites": ["phil.normative-ethics.consequentialism-utilitarianism"],
+      "readings": ["utilitarianism-mill", "consequentialism-sep", "reasons-and-persons", "elements-of-moral-philosophy"]
+    },
+    {
+      "id": "phil.normative-ethics.kantian-deontology",
+      "name": "Kantian Deontology: The Categorical Imperative",
+      "description": "Explain Kant's grounding of morality in the good will and rational duty, apply the Formula of Universal Law and the Formula of Humanity (treat persons as ends, never merely as means), and contrast categorical with hypothetical imperatives. The paradigm of duty- and rights-based ethics.",
+      "level": "intermediate",
+      "prerequisites": ["phil.normative-ethics.minimum-conception-moral-reasoning"],
+      "readings": ["groundwork-metaphysics-morals", "deontological-ethics-sep", "elements-of-moral-philosophy"]
+    },
+    {
+      "id": "phil.normative-ethics.deontology-rules-rights-duties",
+      "name": "Deontology: Absolute Rules, Rights & Duties",
+      "description": "Work through whether there are exceptionless moral rules, handle conflicts of duty and the doctrine of double effect, and situate agent-relative constraints and options against the consequentialist challenge. Extends Kantian foundations into the broader landscape of duty-based theory.",
+      "level": "advanced",
+      "prerequisites": ["phil.normative-ethics.kantian-deontology", "phil.normative-ethics.debate-over-utilitarianism"],
+      "readings": ["deontological-ethics-sep", "elements-of-moral-philosophy"]
+    },
+    {
+      "id": "phil.normative-ethics.virtue-ethics",
+      "name": "Virtue Ethics & the Ethics of Character",
+      "description": "Reframe ethics around character rather than acts or outcomes using the Aristotelian account of virtues, eudaimonia, the doctrine of the mean, and practical wisdom, and apply MacIntyre's critique of modern moral theory. The third major rival to consequentialism and deontology.",
+      "level": "advanced",
+      "prerequisites": ["phil.normative-ethics.debate-over-utilitarianism", "phil.normative-ethics.kantian-deontology"],
+      "readings": ["nicomachean-ethics", "after-virtue", "virtue-ethics-sep", "elements-of-moral-philosophy"]
+    },
+    {
+      "id": "phil.normative-ethics.contractualism-social-contract",
+      "name": "Contractualism & Social-Contract Ethics",
+      "description": "Reconstruct morality as principles no one could reasonably reject (Scanlon) and the social-contract tradition's account of moral rules as mutually agreed terms, and use the framework to explain duties to others and the authority of moral demands. Connects normative ethics to political and contractarian theory.",
+      "level": "advanced",
+      "prerequisites": ["phil.normative-ethics.kantian-deontology", "phil.normative-ethics.debate-over-utilitarianism"],
+      "readings": ["what-we-owe-to-each-other", "contractualism-sep", "elements-of-moral-philosophy"]
+    },
+    {
+      "id": "phil.normative-ethics.feminist-ethics-care",
+      "name": "Feminist Ethics & the Ethics of Care",
+      "description": "Articulate the care ethics critique of impartial rule-based theories, centering relationships, dependency, and the moral significance of partiality, and assess how care complements or challenges justice-based approaches. A major contemporary alternative emphasizing relational moral life.",
+      "level": "advanced",
+      "prerequisites": ["phil.normative-ethics.virtue-ethics", "phil.normative-ethics.deontology-rules-rights-duties"],
+      "readings": ["elements-of-moral-philosophy", "virtue-ethics-sep"]
+    },
+    {
+      "id": "phil.normative-ethics.applied-moral-judgment-cases",
+      "name": "Applied Moral Judgment & Case Analysis",
+      "description": "Bring competing theories to bear on concrete moral problems — trolley cases, promises and lies, obligations to the global poor, treatment of animals — and reason via thought experiments, reflective equilibrium, and intuition-testing toward a defensible verdict. The practical payoff of theory for real decisions.",
+      "level": "advanced",
+      "prerequisites": ["phil.normative-ethics.debate-over-utilitarianism", "phil.normative-ethics.deontology-rules-rights-duties", "phil.normative-ethics.virtue-ethics", "phil.normative-ethics.contractualism-social-contract"],
+      "readings": ["reasons-and-persons", "elements-of-moral-philosophy"]
+    },
+    {
+      "id": "phil.normative-ethics.satisfactory-moral-theory",
+      "name": "Evaluating & Synthesizing Moral Theories",
+      "description": "Compare the major theories against shared desiderata — impartiality, action-guidance, fit with considered judgments, and a plausible account of motivation — and argue for a multi-strand or pluralist view of what a satisfactory moral theory would be. Capstone judgment over the whole subdomain.",
+      "level": "expert",
+      "prerequisites": ["phil.normative-ethics.feminist-ethics-care", "phil.normative-ethics.contractualism-social-contract", "phil.normative-ethics.applied-moral-judgment-cases"],
+      "readings": ["elements-of-moral-philosophy", "reasons-and-persons", "consequentialism-sep", "deontological-ethics-sep", "virtue-ethics-sep"]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "comm.intercultural-communication",
+  "name": "Intercultural & Global Communication",
+  "description": "Communicating across cultures and borders: cultural dimensions, high- vs low-context styles, and adapting writing, speech, and negotiation for international and distributed teams. Essential for global, multicultural tech organizations.",
+  "sources": [
+    {
+      "slug": "meyer-culture-map",
+      "title": "The Culture Map: Breaking Through the Invisible Boundaries of Global Business",
+      "authors": "Erin Meyer",
+      "type": "book",
+      "url": "https://erinmeyer.com/books/the-culture-map/"
+    },
+    {
+      "slug": "hofstede-cultures-organizations",
+      "title": "Cultures and Organizations: Software of the Mind",
+      "authors": "Geert Hofstede, Gert Jan Hofstede, Michael Minkov",
+      "type": "book",
+      "url": "https://geerthofstede.com/culture-geert-hofstede-gert-jan-hofstede/"
+    },
+    {
+      "slug": "hall-beyond-culture",
+      "title": "Beyond Culture",
+      "authors": "Edward T. Hall",
+      "type": "book",
+      "url": "https://www.penguinrandomhouse.com/books/159419/beyond-culture-by-edward-t-hall/"
+    },
+    {
+      "slug": "ting-toomey-communicating-across-cultures",
+      "title": "Communicating Across Cultures",
+      "authors": "Stella Ting-Toomey, Tenzin Dorjee",
+      "type": "book",
+      "url": "https://www.guilford.com/books/Communicating-Across-Cultures/Ting-Toomey-Dorjee/9781462533473"
+    },
+    {
+      "slug": "bennett-basic-concepts",
+      "title": "Basic Concepts of Intercultural Communication: Paradigms, Principles, and Practices",
+      "authors": "Milton J. Bennett",
+      "type": "book",
+      "url": "https://www.idrinstitute.org/dmis/"
+    },
+    {
+      "slug": "trompenaars-riding-waves",
+      "title": "Riding the Waves of Culture: Understanding Diversity in Global Business",
+      "authors": "Fons Trompenaars, Charles Hampden-Turner",
+      "type": "book",
+      "url": "https://www.mhprofessional.com/riding-the-waves-of-culture-fourth-edition-9781260468649-usa"
+    },
+    {
+      "slug": "house-globe-study",
+      "title": "Culture, Leadership, and Organizations: The GLOBE Study of 62 Societies",
+      "authors": "Robert J. House, Paul J. Hanges, Mansour Javidan, Peter W. Dorfman, Vipin Gupta (eds.)",
+      "type": "book",
+      "url": "https://globeproject.com/study_2004_2007"
+    },
+    {
+      "slug": "suu-global-comm-culture",
+      "title": "COMM 2150: Global Communication & Culture (Syllabus)",
+      "authors": "Southern Utah University, Department of Communication",
+      "type": "course",
+      "url": "https://my.suu.edu/syllabus/202610/COMM-2150-01/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "comm.intercultural-communication.foundations-of-culture",
+      "name": "Foundations of Culture & Intercultural Communication",
+      "description": "Define culture as shared, learned values and norms that shape perception and behavior, distinguish surface practices from underlying assumptions, and recognize co-cultures and in-group/out-group identities. Name the biases that derail contact across difference — ethnocentrism, stereotyping, and intergroup prejudice — and frame intercultural communication as a learnable competence rather than instinct.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["hall-beyond-culture", "ting-toomey-communicating-across-cultures", "suu-global-comm-culture"]
+    },
+    {
+      "id": "comm.intercultural-communication.context-time-space",
+      "name": "High- vs Low-Context, Time & Space",
+      "description": "Apply Edward Hall's frameworks to read a culture's communication style: high-context cultures where meaning lives in shared context and nonverbal cues versus low-context cultures where meaning is stated explicitly, and monochronic versus polychronic orientations to time and personal space. Diagnose misunderstandings that arise when these implicit styles collide.",
+      "level": "foundational",
+      "prerequisites": ["comm.intercultural-communication.foundations-of-culture"],
+      "readings": ["hall-beyond-culture", "meyer-culture-map", "suu-global-comm-culture"]
+    },
+    {
+      "id": "comm.intercultural-communication.cultural-dimensions",
+      "name": "Cultural Dimensions Frameworks",
+      "description": "Use validated dimensional models to compare societies along measurable axes: Hofstede's power distance, individualism-collectivism, uncertainty avoidance, motivation toward achievement, long-term orientation, and indulgence, cross-checked against Trompenaars's value dilemmas and the GLOBE study. Apply and critique these scores while avoiding the trap of treating national averages as predictions about individuals.",
+      "level": "intermediate",
+      "prerequisites": ["comm.intercultural-communication.context-time-space"],
+      "readings": ["hofstede-cultures-organizations", "trompenaars-riding-waves", "house-globe-study"]
+    },
+    {
+      "id": "comm.intercultural-communication.culture-map-scales",
+      "name": "Mapping Cultures with the Eight Scales",
+      "description": "Position cultures and individuals on Erin Meyer's eight behavioral scales (communicating, evaluating, persuading, leading, deciding, trusting, disagreeing, scheduling) and interpret what matters most: relative distance between two cultures rather than absolute position. Build a practical culture map for a specific team or business relationship to anticipate friction points.",
+      "level": "intermediate",
+      "prerequisites": ["comm.intercultural-communication.cultural-dimensions"],
+      "readings": ["meyer-culture-map", "ting-toomey-communicating-across-cultures"]
+    },
+    {
+      "id": "comm.intercultural-communication.intercultural-competence",
+      "name": "Developing Intercultural Competence",
+      "description": "Locate yourself and others on Bennett's developmental model of intercultural sensitivity, moving from ethnocentric stages (denial, defense, minimization) toward ethnorelative ones (acceptance, adaptation), and grow cultural intelligence through awareness, knowledge, and behavioral flexibility. Set deliberate practices for code-switching and perspective-taking without losing your own identity.",
+      "level": "intermediate",
+      "prerequisites": ["comm.intercultural-communication.culture-map-scales"],
+      "readings": ["bennett-basic-concepts", "ting-toomey-communicating-across-cultures"]
+    },
+    {
+      "id": "comm.intercultural-communication.adapting-written-communication",
+      "name": "Adapting Written Communication Across Cultures",
+      "description": "Adjust emails, documents, and chat for international readers: calibrate directness and explicitness for high- versus low-context audiences, choose plain English for non-native speakers, manage formality and titles, and avoid idioms, humor, and culture-bound references that fail to translate. Write so that intent survives across languages and contexts.",
+      "level": "intermediate",
+      "prerequisites": ["comm.intercultural-communication.culture-map-scales"],
+      "readings": ["meyer-culture-map", "ting-toomey-communicating-across-cultures"]
+    },
+    {
+      "id": "comm.intercultural-communication.adapting-speech-feedback",
+      "name": "Adapting Speech, Meetings & Feedback",
+      "description": "Flex spoken interaction across cultures: read nonverbal cues, silence, and turn-taking, run meetings that surface input from both consensus-oriented and top-down cultures, and give negative feedback appropriately on the direct-to-indirect spectrum using upgraders and downgraders. Recognize how persuasion shifts between principles-first and applications-first reasoning styles.",
+      "level": "intermediate",
+      "prerequisites": ["comm.intercultural-communication.adapting-written-communication", "comm.intercultural-communication.intercultural-competence"],
+      "readings": ["meyer-culture-map", "ting-toomey-communicating-across-cultures"]
+    },
+    {
+      "id": "comm.intercultural-communication.conflict-negotiation",
+      "name": "Cross-Cultural Conflict & Negotiation",
+      "description": "Manage disagreement and negotiation across cultures using face-negotiation theory: understand how concerns for self-face and other-face drive avoiding, accommodating, or confronting styles, and how building affective versus cognitive trust precedes deal-making in different societies. Adapt confrontation, concession, and relationship-building tactics to the counterpart's cultural expectations.",
+      "level": "advanced",
+      "prerequisites": ["comm.intercultural-communication.adapting-speech-feedback", "comm.negotiation-persuasion"],
+      "readings": ["ting-toomey-communicating-across-cultures", "meyer-culture-map"]
+    },
+    {
+      "id": "comm.intercultural-communication.global-virtual-teams",
+      "name": "Leading Global & Distributed Teams",
+      "description": "Coordinate multicultural, multi-timezone teams in a tech organization: establish explicit communication norms and a team charter, default to documentation and asynchronous work, rotate meeting times fairly, and bridge differing expectations around hierarchy, deadlines, and decision-making. Design processes that make implicit cultural assumptions explicit so distributed collaboration scales.",
+      "level": "advanced",
+      "prerequisites": ["comm.intercultural-communication.conflict-negotiation", "comm.interpersonal-collaboration"],
+      "readings": ["meyer-culture-map", "ting-toomey-communicating-across-cultures"]
+    },
+    {
+      "id": "comm.intercultural-communication.inclusive-global-organization",
+      "name": "Building an Inclusive Global Organization",
+      "description": "Shape culture at the organizational level: blend a deliberate company culture with the national cultures of a global workforce, build psychological safety across power-distance differences, design hiring, feedback, and promotion practices that are fair across cultures, and coach teams through intercultural friction. Lead so that diversity becomes a source of innovation rather than persistent misunderstanding.",
+      "level": "expert",
+      "prerequisites": ["comm.intercultural-communication.global-virtual-teams", "comm.interpersonal-collaboration"],
+      "readings": ["meyer-culture-map", "hofstede-cultures-organizations", "house-globe-study"]
+    }
+  ]
+}

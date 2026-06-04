@@ -1,0 +1,222 @@
+{
+  "id": "bus.marketing-sales",
+  "name": "Marketing & Sales",
+  "description": "Customer segmentation, targeting and positioning, the marketing mix (product, price, place, promotion), branding, go-to-market, and sales/distribution strategy. How a firm understands customers and brings offerings to market.",
+  "sources": [
+    {
+      "slug": "kotler-keller-marketing-mgmt",
+      "title": "Marketing Management (Philip Kotler, Kevin Lane Keller, Alexander Chernev)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/marketing-management/P200000005860",
+      "authors": "Philip Kotler, Kevin Lane Keller, Alexander Chernev"
+    },
+    {
+      "slug": "moore-crossing-the-chasm",
+      "title": "Crossing the Chasm: Marketing and Selling Disruptive Products to Mainstream Customers (Geoffrey A. Moore)",
+      "type": "book",
+      "url": "https://www.harpercollins.com/products/crossing-the-chasm-3rd-edition-geoffrey-a-moore",
+      "authors": "Geoffrey A. Moore"
+    },
+    {
+      "slug": "keller-strategic-brand",
+      "title": "Strategic Brand Management (Kevin Lane Keller, Vanitha Swaminathan)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/strategic-brand-management/P200000005862",
+      "authors": "Kevin Lane Keller, Vanitha Swaminathan"
+    },
+    {
+      "slug": "nagle-strategy-tactics-pricing",
+      "title": "The Strategy and Tactics of Pricing: A Guide to Growing More Profitably (Thomas Nagle, Georg Müller)",
+      "type": "book",
+      "url": "https://www.routledge.com/The-Strategy-and-Tactics-of-Pricing-A-Guide-to-Growing-More-Profitably/Nagle-Muller/p/book/9780367343828",
+      "authors": "Thomas T. Nagle, Georg Müller"
+    },
+    {
+      "slug": "johnston-marshall-sales-force-mgmt",
+      "title": "Sales Force Management: Leadership, Innovation, Technology (Mark W. Johnston, Greg W. Marshall)",
+      "type": "book",
+      "url": "https://www.routledge.com/Sales-Force-Management-Leadership-Innovation-Technology/Johnston-Marshall/p/book/9781032855356",
+      "authors": "Mark W. Johnston, Greg W. Marshall"
+    },
+    {
+      "slug": "wharton-intro-marketing",
+      "title": "Introduction to Marketing (Wharton / Coursera — Kahn, Bell, Berger)",
+      "type": "course",
+      "url": "https://www.coursera.org/learn/wharton-marketing",
+      "authors": "Barbara E. Kahn, David Bell, Jonah Berger (The Wharton School)"
+    },
+    {
+      "slug": "winer-dhar-marketing-mgmt",
+      "title": "Marketing Management (Russell S. Winer, Ravi Dhar)",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/marketing-management/P200000005879",
+      "authors": "Russell S. Winer, Ravi Dhar"
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.marketing-sales.marketing-strategy-customer-value",
+      "name": "Marketing Strategy & the Customer-Value Concept",
+      "description": "Frame marketing as the discipline of creating, communicating, and capturing customer value, and connect a firm's marketing objectives to its overall strategy through the value proposition, the marketing-mix framework, and the marketing-plan structure.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": [
+        "kotler-keller-marketing-mgmt",
+        "wharton-intro-marketing"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.market-research-demand-analysis",
+      "name": "Market Research & Demand Analysis",
+      "description": "Design and run marketing research — surveys, focus groups, experiments, and secondary data — to size markets and forecast demand, and interpret the results to inform marketing decisions while avoiding common sampling and inference pitfalls.",
+      "level": "foundational",
+      "prerequisites": [
+        "bus.marketing-sales.marketing-strategy-customer-value",
+        "bus.business-analytics"
+      ],
+      "readings": [
+        "kotler-keller-marketing-mgmt",
+        "winer-dhar-marketing-mgmt"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.consumer-buyer-behavior",
+      "name": "Consumer & Business Buyer Behavior",
+      "description": "Analyze how consumers and organizational buyers move through the decision journey — needs recognition, search, evaluation, purchase, and post-purchase — drawing on perception, motivation, and reference-group effects to predict buying behavior in both B2C and B2B markets.",
+      "level": "foundational",
+      "prerequisites": [
+        "bus.marketing-sales.marketing-strategy-customer-value"
+      ],
+      "readings": [
+        "kotler-keller-marketing-mgmt",
+        "wharton-intro-marketing"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.segmentation-targeting-positioning",
+      "name": "Segmentation, Targeting & Positioning (STP)",
+      "description": "Partition a market into segments on behavioral, demographic, and needs-based bases, evaluate and select target segments, and craft a differentiated positioning and value proposition expressed through a positioning statement and perceptual map.",
+      "level": "intermediate",
+      "prerequisites": [
+        "bus.marketing-sales.consumer-buyer-behavior",
+        "bus.marketing-sales.market-research-demand-analysis"
+      ],
+      "readings": [
+        "kotler-keller-marketing-mgmt",
+        "wharton-intro-marketing"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.product-strategy-new-product-dev",
+      "name": "Product Strategy & New-Product Development",
+      "description": "Manage offerings across the product life cycle and product/line architecture, and run the new-product development funnel — idea generation, concept testing, and launch — including the adoption-and-diffusion dynamics that govern how new products spread.",
+      "level": "intermediate",
+      "prerequisites": [
+        "bus.marketing-sales.segmentation-targeting-positioning"
+      ],
+      "readings": [
+        "kotler-keller-marketing-mgmt",
+        "winer-dhar-marketing-mgmt"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.brand-management-equity",
+      "name": "Brand Management & Brand Equity",
+      "description": "Build, measure, and grow brand equity using customer-based brand-equity models, manage brand identity, architecture, and extensions, and design brand elements and positioning that create durable preference and pricing power.",
+      "level": "intermediate",
+      "prerequisites": [
+        "bus.marketing-sales.segmentation-targeting-positioning"
+      ],
+      "readings": [
+        "keller-strategic-brand",
+        "kotler-keller-marketing-mgmt"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.pricing-strategy",
+      "name": "Pricing Strategy & Tactics",
+      "description": "Set and manage prices using value-based, cost-plus, and competitive methods, design price structures such as tiering, bundling, and segmented/dynamic pricing, and quantify the profit impact of price changes given costs, willingness-to-pay, and price elasticity.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.marketing-sales.segmentation-targeting-positioning",
+        "bus.managerial-economics"
+      ],
+      "readings": [
+        "nagle-strategy-tactics-pricing",
+        "kotler-keller-marketing-mgmt"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.distribution-channels-place",
+      "name": "Distribution Channels & Place Strategy",
+      "description": "Design and manage marketing channels — direct, retail, distributor, and platform/marketplace — balancing channel reach, margin, and control, and manage channel relationships, conflict, and the make-vs-buy and disintermediation decisions that shape go-to-market reach.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.marketing-sales.product-strategy-new-product-dev",
+        "bus.marketing-sales.pricing-strategy"
+      ],
+      "readings": [
+        "kotler-keller-marketing-mgmt",
+        "winer-dhar-marketing-mgmt"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.integrated-marketing-communications",
+      "name": "Integrated Marketing Communications & Promotion",
+      "description": "Plan an integrated communications mix — advertising, PR, content, events, sales promotion, and direct/digital channels — set objectives and budgets, and craft message and media strategy so that all promotional touchpoints reinforce a single positioning.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.marketing-sales.brand-management-equity",
+        "bus.marketing-sales.segmentation-targeting-positioning"
+      ],
+      "readings": [
+        "kotler-keller-marketing-mgmt",
+        "keller-strategic-brand"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.personal-selling-sales-force-mgmt",
+      "name": "Personal Selling & Sales-Force Management",
+      "description": "Run the B2B sales process — prospecting, qualification, discovery, value presentation, and closing — and manage a sales organization: territory and quota design, pipeline and CRM management, compensation and incentives, and sales-team coaching.",
+      "level": "advanced",
+      "prerequisites": [
+        "bus.marketing-sales.consumer-buyer-behavior",
+        "bus.marketing-sales.distribution-channels-place"
+      ],
+      "readings": [
+        "johnston-marshall-sales-force-mgmt",
+        "kotler-keller-marketing-mgmt"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.go-to-market-tech-products",
+      "name": "Go-to-Market for Technology Products",
+      "description": "Own the sales-and-marketing motion for a new or disruptive technology product: select beachhead segments, sequence the technology-adoption life cycle, and cross the chasm from early adopters to the mainstream, choosing the right model (PLG, inside sales, enterprise, channel). This skill owns the chasm-crossing GTM motion; product-launch execution lives in bus.product-management and the founder/growth-engine framing in bus.entrepreneurship-venture.",
+      "level": "expert",
+      "prerequisites": [
+        "bus.marketing-sales.distribution-channels-place",
+        "bus.marketing-sales.personal-selling-sales-force-mgmt",
+        "bus.marketing-sales.pricing-strategy"
+      ],
+      "readings": [
+        "moore-crossing-the-chasm",
+        "kotler-keller-marketing-mgmt"
+      ]
+    },
+    {
+      "id": "bus.marketing-sales.digital-marketing-analytics",
+      "name": "Digital Marketing & Marketing Analytics",
+      "description": "Run and measure digital acquisition and retention across search, social, content, and email, and use marketing analytics — funnel and cohort metrics, attribution, customer acquisition cost, and customer lifetime value — to allocate spend and prove marketing ROI, applying A/B experimentation (see bus.business-analytics) to marketing spend rather than re-teaching the method.",
+      "level": "expert",
+      "prerequisites": [
+        "bus.marketing-sales.integrated-marketing-communications",
+        "bus.marketing-sales.go-to-market-tech-products",
+        "bus.business-analytics"
+      ],
+      "readings": [
+        "kotler-keller-marketing-mgmt",
+        "winer-dhar-marketing-mgmt"
+      ]
+    }
+  ]
+}

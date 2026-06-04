@@ -1,0 +1,162 @@
+{
+  "id": "hw.microcontrollers-firmware",
+  "name": "Microcontrollers & Firmware",
+  "description": "Bare-metal programming of microcontrollers: ARM Cortex-M architecture, assembly and C, memory maps, registers, interrupts, startup code, and bootloaders. The hands-on firmware layer that drives embedded hardware (CMU 18-349, ARM/STM32 ecosystems).",
+  "sources": [
+    {
+      "slug": "yiu-cortex-m",
+      "title": "The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors",
+      "type": "book",
+      "authors": "Joseph Yiu",
+      "url": "https://www.elsevier.com/books/the-definitive-guide-to-arm-cortex-m3-and-cortex-m4-processors/yiu/978-0-12-408082-9"
+    },
+    {
+      "slug": "arm-armv7m-arm",
+      "title": "ARMv7-M Architecture Reference Manual",
+      "type": "docs",
+      "authors": "Arm Ltd.",
+      "url": "https://developer.arm.com/documentation/ddi0403/latest/"
+    },
+    {
+      "slug": "cmu-18349",
+      "title": "CMU 18-349: Introduction to Embedded Systems",
+      "type": "course",
+      "authors": "Carnegie Mellon ECE",
+      "url": "https://courses.ece.cmu.edu/18349"
+    },
+    {
+      "slug": "arm-cortexm4-gug",
+      "title": "Arm Cortex-M4 Devices Generic User Guide",
+      "type": "docs",
+      "authors": "Arm Ltd.",
+      "url": "https://developer.arm.com/documentation/dui0553/latest/"
+    },
+    {
+      "slug": "white-making-embedded",
+      "title": "Making Embedded Systems: Design Patterns for Great Software",
+      "type": "book",
+      "authors": "Elecia White",
+      "url": "https://www.oreilly.com/library/view/making-embedded-systems/9781098151539/"
+    },
+    {
+      "slug": "arm-cmsis",
+      "title": "CMSIS: Common Microcontroller Software Interface Standard",
+      "type": "docs",
+      "authors": "Arm Ltd.",
+      "url": "https://arm-software.github.io/CMSIS_6/latest/General/index.html"
+    },
+    {
+      "slug": "st-rm0090",
+      "title": "STM32F4 Reference Manual (RM0090) — DMA Controller",
+      "type": "docs",
+      "authors": "STMicroelectronics",
+      "url": "https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.microcontrollers-firmware.embedded-toolchain-workflow",
+      "name": "Embedded Toolchain & Build Workflow",
+      "description": "Set up and use a cross-compilation toolchain (arm-none-eabi GCC, make/CMake) to compile, assemble, and link firmware for a microcontroller, producing and inspecting ELF/HEX/BIN images and flashing them to a target board.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["yiu-cortex-m", "white-making-embedded", "cmu-18349"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.cortex-m-architecture",
+      "name": "Cortex-M Architecture & Programmer's Model",
+      "description": "Describe the ARM Cortex-M processor model: the register set (R0-R15, PSR, SP/LR/PC), Thumb/Thumb-2 instruction set basics, operating modes (Thread/Handler) and privilege levels, and the stack model — the foundation for all bare-metal work on the platform.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["yiu-cortex-m", "arm-armv7m-arm", "arm-cortexm4-gug", "cmu-18349"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.arm-assembly",
+      "name": "ARM Thumb Assembly Programming",
+      "description": "Read and write ARMv7-M Thumb assembly: data-processing, load/store, branch and conditional-execution instructions; the AAPCS procedure-call standard and stack frames; and how C constructs map down to machine instructions.",
+      "level": "foundational",
+      "prerequisites": ["hw.microcontrollers-firmware.cortex-m-architecture"],
+      "readings": ["yiu-cortex-m", "arm-armv7m-arm", "cmu-18349"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.embedded-c",
+      "name": "Embedded C for Bare-Metal",
+      "description": "Write resource-constrained C for microcontrollers: fixed-width integer types, volatile and bit-field access to hardware, pointers and memory layout, the C runtime model without an OS, and avoiding dynamic allocation. Reason about what the compiler emits for a given construct.",
+      "level": "foundational",
+      "prerequisites": ["hw.microcontrollers-firmware.cortex-m-architecture", "hw.microcontrollers-firmware.embedded-toolchain-workflow"],
+      "readings": ["white-making-embedded", "yiu-cortex-m", "cmu-18349"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.memory-map-mmio",
+      "name": "Memory Map & Memory-Mapped I/O",
+      "description": "Navigate the Cortex-M memory map (code, SRAM, peripheral, system regions) and control peripherals through memory-mapped registers, using bit-banding, register access widths, and the bus model. Read a device reference manual and translate register descriptions into correct C accesses.",
+      "level": "intermediate",
+      "prerequisites": ["hw.microcontrollers-firmware.embedded-c", "hw.microcontrollers-firmware.cortex-m-architecture"],
+      "readings": ["yiu-cortex-m", "arm-armv7m-arm", "cmu-18349"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.startup-linker-boot",
+      "name": "Startup Code, Linker Scripts & Boot Process",
+      "description": "Author the code and configuration that runs before main(): the vector table with initial stack pointer and reset vector, a startup routine that copies .data and zeroes .bss, the linker script that places sections in flash and RAM, and clock/system initialization.",
+      "level": "intermediate",
+      "prerequisites": ["hw.microcontrollers-firmware.memory-map-mmio", "hw.microcontrollers-firmware.arm-assembly"],
+      "readings": ["yiu-cortex-m", "arm-cmsis", "white-making-embedded"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.interrupts-nvic",
+      "name": "Interrupts, Exceptions & the NVIC",
+      "description": "Configure and service interrupts on Cortex-M: the exception/interrupt model, the Nested Vectored Interrupt Controller (priorities, preemption, pending/active state, tail-chaining), writing interrupt service routines, and the automatic stacking of context on exception entry/exit. Scoped to the NVIC and exception-entry mechanism — per-peripheral interrupt wiring and ISR-to-task hand-off are owned by sibling subdomains.",
+      "level": "intermediate",
+      "prerequisites": ["hw.microcontrollers-firmware.memory-map-mmio", "hw.microcontrollers-firmware.startup-linker-boot"],
+      "readings": ["yiu-cortex-m", "arm-armv7m-arm", "arm-cortexm4-gug", "cmu-18349"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.dma-transfers",
+      "name": "DMA Controllers & Bulk Data Transfer",
+      "description": "Program the on-chip DMA engine to move data without CPU involvement: configure controllers, streams/channels, and request mappings for peripheral-to-memory, memory-to-peripheral, and memory-to-memory transfers; set up circular and double-buffering for continuous streaming; and handle transfer-complete and transfer-error interrupts. This subdomain owns the DMA controller mechanism itself; per-bus DMA usage lives in peripheral-interfacing.",
+      "level": "intermediate",
+      "prerequisites": ["hw.microcontrollers-firmware.interrupts-nvic", "hw.microcontrollers-firmware.memory-map-mmio"],
+      "readings": ["st-rm0090", "white-making-embedded", "cmu-18349"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.cmsis-hal",
+      "name": "CMSIS & Hardware Abstraction Layers",
+      "description": "Use CMSIS-Core and vendor HAL/peripheral libraries (e.g. STM32 HAL/LL) effectively: standardized core access functions and intrinsics, device header register definitions, and the tradeoffs between HAL convenience and direct register control. Build clean, portable driver abstractions over raw peripherals.",
+      "level": "intermediate",
+      "prerequisites": ["hw.microcontrollers-firmware.interrupts-nvic", "hw.microcontrollers-firmware.embedded-c"],
+      "readings": ["arm-cmsis", "white-making-embedded", "yiu-cortex-m"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.debugging-trace",
+      "name": "Debugging, SWD/JTAG & Trace",
+      "description": "Debug firmware on real hardware using SWD/JTAG probes and GDB/OpenOCD: breakpoints, watchpoints, single-stepping, register and memory inspection, and trace facilities (ITM/SWO, DWT) for instrumentation, profiling, and non-intrusive observation.",
+      "level": "advanced",
+      "prerequisites": ["hw.microcontrollers-firmware.startup-linker-boot", "hw.microcontrollers-firmware.interrupts-nvic"],
+      "readings": ["yiu-cortex-m", "white-making-embedded", "cmu-18349"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.fault-handling",
+      "name": "Fault Handling & Robustness",
+      "description": "Diagnose and harden firmware against faults: the HardFault/MemManage/BusFault/UsageFault exceptions, decoding fault status registers and the stacked context to find the offending instruction, and defensive techniques (assertions, watchdogs, stack-overflow detection, and Memory-Protection-Unit regions for privilege separation and stack/peripheral isolation).",
+      "level": "advanced",
+      "prerequisites": ["hw.microcontrollers-firmware.interrupts-nvic", "hw.microcontrollers-firmware.debugging-trace"],
+      "readings": ["yiu-cortex-m", "arm-armv7m-arm", "arm-cortexm4-gug"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.low-power-clocks",
+      "name": "Low-Power Modes & Clock Management",
+      "description": "Manage power and clocking on a microcontroller: configure clock trees, PLLs, and gating; use sleep/stop/standby modes, WFI/WFE, and the SysTick/wake-up sources; and design firmware to minimize energy consumption while meeting timing and responsiveness requirements. Covers clock sources and power states; timer/PWM peripheral programming is owned by peripheral-interfacing.",
+      "level": "advanced",
+      "prerequisites": ["hw.microcontrollers-firmware.interrupts-nvic", "hw.microcontrollers-firmware.cmsis-hal"],
+      "readings": ["yiu-cortex-m", "arm-cortexm4-gug", "white-making-embedded"]
+    },
+    {
+      "id": "hw.microcontrollers-firmware.bootloaders-firmware-update",
+      "name": "Bootloaders & Firmware Update",
+      "description": "Design and implement a bootloader and field-update mechanism: flash memory programming and erase, memory partitioning and the application-jump/vector-table relocation (VTOR), in-system/over-the-air update protocols, image validation, and fail-safe A/B or rollback strategies.",
+      "level": "expert",
+      "prerequisites": ["hw.microcontrollers-firmware.startup-linker-boot", "hw.microcontrollers-firmware.fault-handling"],
+      "readings": ["yiu-cortex-m", "arm-armv7m-arm", "white-making-embedded"]
+    }
+  ]
+}

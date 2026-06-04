@@ -1,0 +1,155 @@
+{
+  "id": "cs.compilers",
+  "name": "Compilers",
+  "description": "Translating high-level languages into executable form — lexical analysis, parsing, semantic analysis, intermediate representations, code generation, and optimization (the Dragon Book; Appel; Stanford CS143, CMU 15-411).",
+  "sources": [
+    {
+      "slug": "dragon-book",
+      "title": "Compilers: Principles, Techniques, and Tools (2nd ed.)",
+      "type": "book",
+      "url": "https://suif.stanford.edu/dragonbook/",
+      "authors": "Alfred V. Aho, Monica S. Lam, Ravi Sethi, Jeffrey D. Ullman"
+    },
+    {
+      "slug": "appel-modern-compiler",
+      "title": "Modern Compiler Implementation in ML",
+      "type": "book",
+      "url": "https://www.cs.princeton.edu/~appel/modern/ml/",
+      "authors": "Andrew W. Appel"
+    },
+    {
+      "slug": "cooper-torczon",
+      "title": "Engineering a Compiler (2nd ed.)",
+      "type": "book",
+      "url": "https://www.elsevier.com/books/engineering-a-compiler/cooper/978-0-12-088478-0",
+      "authors": "Keith D. Cooper, Linda Torczon"
+    },
+    {
+      "slug": "muchnick-acdi",
+      "title": "Advanced Compiler Design and Implementation",
+      "type": "book",
+      "url": "https://www.elsevier.com/books/advanced-compiler-design-and-implementation/muchnick/978-1-55860-320-2",
+      "authors": "Steven S. Muchnick"
+    },
+    {
+      "slug": "stanford-cs143",
+      "title": "Stanford CS143: Compilers",
+      "type": "course",
+      "url": "https://web.stanford.edu/class/cs143/",
+      "authors": "Fredrik Kjolstad, Stanford University"
+    },
+    {
+      "slug": "cmu-15411",
+      "title": "CMU 15-411/611: Compiler Design",
+      "type": "course",
+      "url": "https://www.cs.cmu.edu/~janh/courses/411/17/",
+      "authors": "Jan Hoffmann, Frank Pfenning, Carnegie Mellon University"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.compilers.compiler-architecture",
+      "name": "Compiler Architecture & Phases",
+      "description": "Explain the structure of a compiler as a pipeline of phases — the analysis/synthesis split, the front end, optimizer, and back end — and the role of intermediate representations, symbol tables, and the runtime, distinguishing compilers from interpreters and JITs.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["dragon-book", "cooper-torczon", "stanford-cs143"]
+    },
+    {
+      "id": "cs.compilers.lexical-analysis",
+      "name": "Lexical Analysis",
+      "description": "Specify a language's tokens with regular expressions, build the corresponding NFA/DFA via Thompson construction and subset construction, and implement a scanner (by hand or with a generator such as lex/flex) that turns a character stream into a token stream.",
+      "level": "foundational",
+      "prerequisites": ["cs.compilers.compiler-architecture", "cs.theory-of-computation"],
+      "readings": ["dragon-book", "cooper-torczon", "appel-modern-compiler"]
+    },
+    {
+      "id": "cs.compilers.parsing",
+      "name": "Parsing & Syntax Analysis",
+      "description": "Specify language syntax with context-free grammars and build parsers — top-down recursive-descent and LL(1) parsers, and bottom-up LR/LALR parsers (yacc/bison) — handling ambiguity, precedence, and error recovery to produce a parse tree or AST.",
+      "level": "intermediate",
+      "prerequisites": ["cs.compilers.lexical-analysis", "cs.theory-of-computation"],
+      "readings": ["dragon-book", "cooper-torczon", "appel-modern-compiler"]
+    },
+    {
+      "id": "cs.compilers.syntax-directed-translation",
+      "name": "Syntax-Directed Translation & ASTs",
+      "description": "Attach semantic actions and attributes to grammar productions using syntax-directed definitions and translation schemes, distinguishing synthesized from inherited attributes, to build abstract syntax trees and drive translation during parsing.",
+      "level": "intermediate",
+      "prerequisites": ["cs.compilers.parsing"],
+      "readings": ["dragon-book", "appel-modern-compiler", "cooper-torczon"]
+    },
+    {
+      "id": "cs.compilers.semantic-analysis",
+      "name": "Semantic Analysis & Type Checking",
+      "description": "Implement scope resolution and symbol tables, and a type checker that enforces a language's static semantics — name binding, type rules, and (where applicable) type inference — reporting semantic errors that parsing cannot catch.",
+      "level": "intermediate",
+      "prerequisites": ["cs.compilers.syntax-directed-translation", "cs.programming-languages"],
+      "readings": ["dragon-book", "appel-modern-compiler", "cooper-torczon"]
+    },
+    {
+      "id": "cs.compilers.intermediate-representations",
+      "name": "Intermediate Representations",
+      "description": "Design and lower programs into intermediate representations — abstract syntax trees, three-address code, control-flow graphs, and stack/register IRs — choosing graphical vs. linear forms appropriate to the optimizations and targets the compiler must support.",
+      "level": "intermediate",
+      "prerequisites": ["cs.compilers.semantic-analysis"],
+      "readings": ["cooper-torczon", "appel-modern-compiler", "dragon-book"]
+    },
+    {
+      "id": "cs.compilers.runtime-environments",
+      "name": "Runtime Environments & Activation Records",
+      "description": "Lay out runtime storage for a language — the stack of activation records, calling conventions, parameter passing, access to non-local names and closures, and the heap — establishing the runtime model that code generation must target.",
+      "level": "intermediate",
+      "prerequisites": ["cs.compilers.intermediate-representations"],
+      "readings": ["dragon-book", "appel-modern-compiler", "cooper-torczon"]
+    },
+    {
+      "id": "cs.compilers.code-generation",
+      "name": "Code Generation & Instruction Selection",
+      "description": "Translate intermediate code into target assembly or machine code, performing instruction selection (e.g. tree pattern matching / maximal munch) and instruction scheduling while respecting the target ISA and calling conventions.",
+      "level": "advanced",
+      "prerequisites": ["cs.compilers.intermediate-representations", "cs.compilers.runtime-environments"],
+      "readings": ["dragon-book", "appel-modern-compiler", "cooper-torczon"]
+    },
+    {
+      "id": "cs.compilers.register-allocation",
+      "name": "Register Allocation",
+      "description": "Allocate a finite set of machine registers to an unbounded set of program values using liveness analysis and graph-coloring (or linear-scan) allocation, inserting spill code when register pressure exceeds capacity.",
+      "level": "advanced",
+      "prerequisites": ["cs.compilers.code-generation"],
+      "readings": ["appel-modern-compiler", "cooper-torczon", "muchnick-acdi"]
+    },
+    {
+      "id": "cs.compilers.dataflow-ssa",
+      "name": "Dataflow Analysis & SSA Form",
+      "description": "Formulate and solve dataflow problems (reaching definitions, liveness, available expressions) as fixed points over a lattice, and construct and reason about static single-assignment (SSA) form with phi-functions as the basis for modern optimization.",
+      "level": "advanced",
+      "prerequisites": ["cs.compilers.intermediate-representations", "cs.algorithms", "cs.logic"],
+      "readings": ["cooper-torczon", "muchnick-acdi", "appel-modern-compiler"]
+    },
+    {
+      "id": "cs.compilers.optimization",
+      "name": "Machine-Independent Optimization",
+      "description": "Apply scalar and loop optimizations driven by dataflow/SSA analysis — constant propagation and folding, common-subexpression elimination, dead-code elimination, copy propagation, and loop-invariant code motion — preserving program semantics while improving performance.",
+      "level": "advanced",
+      "prerequisites": ["cs.compilers.dataflow-ssa"],
+      "readings": ["dragon-book", "muchnick-acdi", "cooper-torczon"]
+    },
+    {
+      "id": "cs.compilers.memory-management-codegen",
+      "name": "Automatic Memory Management & Garbage Collection",
+      "description": "Implement and reason about runtime memory management generated by the compiler — allocation, and garbage-collection strategies such as mark-and-sweep, copying, reference counting, and generational collection — and the compiler/runtime cooperation they require.",
+      "level": "advanced",
+      "prerequisites": ["cs.compilers.runtime-environments"],
+      "readings": ["appel-modern-compiler", "dragon-book", "cmu-15411"]
+    },
+    {
+      "id": "cs.compilers.capstone-compiler",
+      "name": "Building an End-to-End Compiler",
+      "description": "Integrate every phase — lexer, parser, type checker, IR, optimizer, register allocator, and code generator — into a working compiler that translates a real source language to executable target code, as in the CS143 COOL and CMU 15-411 L1–L4 project sequences.",
+      "level": "expert",
+      "prerequisites": ["cs.compilers.register-allocation", "cs.compilers.optimization", "cs.compilers.memory-management-codegen"],
+      "readings": ["appel-modern-compiler", "cmu-15411", "stanford-cs143"]
+    }
+  ]
+}

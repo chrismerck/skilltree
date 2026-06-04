@@ -1,0 +1,139 @@
+{
+  "id": "math.abstract-algebra",
+  "name": "Abstract Algebra",
+  "description": "The structures of modern algebra: groups, rings, fields, modules, and Galois theory, with their homomorphisms and representations. Provides the language of symmetry used throughout mathematics, physics, and cryptography.",
+  "sources": [
+    {
+      "slug": "dummit-foote",
+      "title": "Abstract Algebra",
+      "authors": "David S. Dummit, Richard M. Foote",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Abstract+Algebra%2C+3rd+Edition-p-9780471433347"
+    },
+    {
+      "slug": "artin-algebra",
+      "title": "Algebra",
+      "authors": "Michael Artin",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/algebra/P200000006098"
+    },
+    {
+      "slug": "lang-algebra",
+      "title": "Algebra",
+      "authors": "Serge Lang",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-1-4613-0041-0"
+    },
+    {
+      "slug": "mit-18701-ocw",
+      "title": "MIT 18.701 Algebra I (OCW)",
+      "authors": "MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/18-701-algebra-i-fall-2010/"
+    },
+    {
+      "slug": "mit-18702-ocw",
+      "title": "MIT 18.702 Algebra II (OCW)",
+      "authors": "MIT OpenCourseWare",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/18-702-algebra-ii-spring-2011/"
+    },
+    {
+      "slug": "conrad-blurbs",
+      "title": "Expository Notes on Algebra (group theory, ring theory, Galois theory)",
+      "authors": "Keith Conrad",
+      "type": "docs",
+      "url": "https://kconrad.math.uconn.edu/blurbs/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.abstract-algebra.groups-fundamentals",
+      "name": "Groups, Subgroups & Cyclic Structure",
+      "description": "State and apply the group axioms, recognize the standard examples (cyclic, dihedral, symmetric, matrix, and quaternion groups), and reason about subgroups, orders of elements, cosets, and Lagrange's theorem. The learner can decide whether a given set with an operation is a group and compute basic structural invariants.",
+      "level": "foundational",
+      "prerequisites": ["math.foundations-proof", "math.linear-algebra"],
+      "readings": ["dummit-foote", "artin-algebra", "mit-18701-ocw"]
+    },
+    {
+      "id": "math.abstract-algebra.homomorphisms-quotients",
+      "name": "Homomorphisms, Normal Subgroups & Quotient Groups",
+      "description": "Work with group homomorphisms and isomorphisms, identify kernels and normal subgroups, form quotient groups, and apply the first, second, and third isomorphism theorems together with the correspondence theorem. The learner can decompose and compare groups via structure-preserving maps.",
+      "level": "foundational",
+      "prerequisites": ["math.abstract-algebra.groups-fundamentals"],
+      "readings": ["dummit-foote", "artin-algebra", "conrad-blurbs"]
+    },
+    {
+      "id": "math.abstract-algebra.group-actions",
+      "name": "Group Actions, Orbits & the Class Equation",
+      "description": "Define group actions, compute orbits and stabilizers, apply the orbit-stabilizer theorem and Burnside's counting lemma, and use the class equation and conjugacy classes to analyze group structure. The learner can model symmetry problems as group actions and extract combinatorial and structural consequences.",
+      "level": "intermediate",
+      "prerequisites": ["math.abstract-algebra.homomorphisms-quotients"],
+      "readings": ["dummit-foote", "artin-algebra", "mit-18701-ocw"]
+    },
+    {
+      "id": "math.abstract-algebra.sylow-finite-groups",
+      "name": "Sylow Theorems & Structure of Finite Groups",
+      "description": "Prove and apply the three Sylow theorems, count and locate Sylow p-subgroups, and use them to constrain or classify finite groups of small order and establish simplicity or non-simplicity. The learner can determine the structure of many finite groups from their order alone.",
+      "level": "intermediate",
+      "prerequisites": ["math.abstract-algebra.group-actions"],
+      "readings": ["dummit-foote", "artin-algebra", "conrad-blurbs"]
+    },
+    {
+      "id": "math.abstract-algebra.products-abelian-solvable",
+      "name": "Direct/Semidirect Products, Abelian & Solvable Groups",
+      "description": "Build groups via direct and semidirect products, classify finitely generated abelian groups by invariant factors and elementary divisors, and characterize solvable and nilpotent groups through derived and central series. The learner can reconstruct and classify groups from their building blocks and recognize solvability.",
+      "level": "intermediate",
+      "prerequisites": ["math.abstract-algebra.sylow-finite-groups"],
+      "readings": ["dummit-foote", "lang-algebra"]
+    },
+    {
+      "id": "math.abstract-algebra.rings-ideals",
+      "name": "Rings, Ideals & Quotient Rings",
+      "description": "Work with rings, subrings, and ring homomorphisms; manipulate ideals (prime, maximal, principal); form quotient rings; and apply the ring isomorphism theorems and the Chinese remainder theorem. The learner can analyze the ideal structure of commutative rings and relate quotients to prime/maximal ideals.",
+      "level": "intermediate",
+      "prerequisites": ["math.abstract-algebra.homomorphisms-quotients"],
+      "readings": ["dummit-foote", "artin-algebra", "mit-18702-ocw"]
+    },
+    {
+      "id": "math.abstract-algebra.factorization-domains",
+      "name": "Factorization: Euclidean, PID & UFD",
+      "description": "Distinguish integral domains, Euclidean domains, principal ideal domains, and unique factorization domains; prove the containments among them; and reason about irreducibility and factorization in polynomial rings (Gauss's lemma, Eisenstein's criterion) and quadratic integer rings. The learner can determine when and how factorization is unique in a given ring.",
+      "level": "intermediate",
+      "prerequisites": ["math.abstract-algebra.rings-ideals"],
+      "readings": ["dummit-foote", "artin-algebra", "mit-18702-ocw"]
+    },
+    {
+      "id": "math.abstract-algebra.modules-pid-structure",
+      "name": "Modules & the Structure Theorem over a PID",
+      "description": "Generalize vector spaces to modules over a ring, work with submodules, quotients, free modules, and direct sums, and apply the structure theorem for finitely generated modules over a PID, recovering the classification of abelian groups and the rational and Jordan canonical forms. The learner can decompose modules and derive canonical forms of linear operators.",
+      "level": "advanced",
+      "prerequisites": ["math.abstract-algebra.factorization-domains", "math.linear-algebra"],
+      "readings": ["dummit-foote", "lang-algebra"]
+    },
+    {
+      "id": "math.abstract-algebra.field-extensions",
+      "name": "Fields & Algebraic Field Extensions",
+      "description": "Construct fields and field extensions, compute degrees via the tower law, distinguish algebraic from transcendental elements, build splitting fields and finite fields, and apply straightedge-and-compass impossibility results. The learner can determine minimal polynomials, extension degrees, and the structure of finite fields.",
+      "level": "advanced",
+      "prerequisites": ["math.abstract-algebra.factorization-domains"],
+      "readings": ["dummit-foote", "artin-algebra", "mit-18702-ocw"]
+    },
+    {
+      "id": "math.abstract-algebra.galois-theory",
+      "name": "Galois Theory",
+      "description": "Establish the Galois correspondence between intermediate fields and subgroups of the Galois group of a normal, separable extension, compute Galois groups of explicit polynomials, and apply the theory to prove the insolvability of the general quintic and to constructibility questions. The learner can translate field-theoretic problems into group theory and back.",
+      "level": "advanced",
+      "prerequisites": ["math.abstract-algebra.field-extensions", "math.abstract-algebra.products-abelian-solvable"],
+      "readings": ["dummit-foote", "artin-algebra", "lang-algebra", "mit-18702-ocw"]
+    },
+    {
+      "id": "math.abstract-algebra.representation-character-theory",
+      "name": "Representation & Character Theory of Finite Groups",
+      "description": "Represent finite groups as linear operators, decompose representations into irreducibles via Maschke's theorem and Schur's lemma, build and use character tables with the orthogonality relations, and apply these tools to group-structure and physical-symmetry problems. The learner can compute irreducible characters and exploit them to analyze a group.",
+      "level": "expert",
+      "prerequisites": ["math.abstract-algebra.products-abelian-solvable", "math.abstract-algebra.modules-pid-structure", "math.linear-algebra"],
+      "readings": ["dummit-foote", "artin-algebra", "lang-algebra", "mit-18702-ocw"]
+    }
+  ]
+}

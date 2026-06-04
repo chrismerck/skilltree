@@ -1,0 +1,183 @@
+{
+  "id": "sec.offensive-security",
+  "name": "Offensive Security & Penetration Testing",
+  "description": "Adversary emulation: reconnaissance, exploitation, post-exploitation, privilege escalation, lateral movement, and red-team operations, conducted ethically within rules of engagement. Synthesizes the vulnerability subdomains into end-to-end attack campaigns.",
+  "sources": [
+    {
+      "slug": "ptes",
+      "title": "Penetration Testing Execution Standard (PTES)",
+      "type": "docs",
+      "url": "http://www.pentest-standard.org/",
+      "authors": "PTES"
+    },
+    {
+      "slug": "weidman-pentest",
+      "title": "Penetration Testing: A Hands-On Introduction to Hacking",
+      "type": "book",
+      "url": "https://nostarch.com/pentesting",
+      "authors": "Georgia Weidman"
+    },
+    {
+      "slug": "mitre-attack",
+      "title": "MITRE ATT&CK Knowledge Base",
+      "type": "docs",
+      "url": "https://attack.mitre.org/",
+      "authors": "MITRE"
+    },
+    {
+      "slug": "pen200",
+      "title": "PEN-200: Penetration Testing with Kali Linux (OSCP) Syllabus",
+      "type": "course",
+      "url": "https://www.offsec.com/courses/pen-200/",
+      "authors": "OffSec"
+    },
+    {
+      "slug": "osint-handbook",
+      "title": "Open Source Intelligence Techniques",
+      "type": "book",
+      "url": "https://inteltechniques.com/book1.html",
+      "authors": "Michael Bazzell"
+    },
+    {
+      "slug": "nmap-book",
+      "title": "Nmap Network Scanning: The Official Nmap Project Guide",
+      "type": "book",
+      "url": "https://nmap.org/book/",
+      "authors": "Gordon \"Fyodor\" Lyon"
+    },
+    {
+      "slug": "metasploit-book",
+      "title": "Metasploit: The Penetration Tester's Guide (2nd ed.)",
+      "type": "book",
+      "url": "https://nostarch.com/metasploit-2nd-edition",
+      "authors": "Kennedy, O'Gorman, Kearns, Aharoni, Heinrich"
+    },
+    {
+      "slug": "redteam-field-manual",
+      "title": "Red Team Development and Operations: A Practical Guide",
+      "type": "book",
+      "url": "https://redteam.guide/",
+      "authors": "Joe Vest, James Tubberville"
+    },
+    {
+      "slug": "nist-sp800-115",
+      "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
+      "type": "docs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+      "authors": "NIST"
+    },
+    {
+      "slug": "adsecurity",
+      "title": "ADSecurity: Active Directory Attack & Defense Resources",
+      "type": "docs",
+      "url": "https://adsecurity.org/",
+      "authors": "Sean Metcalf"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.offensive-security.engagement-methodology-roe",
+      "name": "Engagement Methodology, Scoping & Rules of Engagement",
+      "description": "Plan an authorized engagement following a standard methodology (PTES, NIST SP 800-115): define scope and objectives, negotiate rules of engagement, obtain written authorization, and operate ethically and legally within those bounds. The learner can run pre-engagement so every later action is sanctioned and accountable.",
+      "level": "foundational",
+      "prerequisites": ["sec.foundations"],
+      "readings": ["ptes", "nist-sp800-115", "weidman-pentest"]
+    },
+    {
+      "id": "sec.offensive-security.recon-osint",
+      "name": "Reconnaissance & Open-Source Intelligence",
+      "description": "Map a target's attack surface using passive and active reconnaissance: WHOIS and DNS enumeration, subdomain discovery, certificate transparency, search-engine and metadata harvesting, and OSINT on people and infrastructure. The learner can build a target profile and seed-list of hosts, services, and identities without yet touching the target intrusively.",
+      "level": "foundational",
+      "prerequisites": ["sec.offensive-security.engagement-methodology-roe"],
+      "readings": ["ptes", "osint-handbook", "weidman-pentest"]
+    },
+    {
+      "id": "sec.offensive-security.scanning-enumeration",
+      "name": "Network Scanning & Service Enumeration",
+      "description": "Discover live hosts, open ports, and running services with Nmap and related tools, fingerprint OS and service versions, and enumerate exposed protocols (SMB, SNMP, LDAP, HTTP, SMTP) for usernames, shares, and configuration. The learner can turn a target's address space into a detailed inventory of reachable services and their versions.",
+      "level": "foundational",
+      "prerequisites": ["sec.offensive-security.recon-osint", "sec.network-security"],
+      "readings": ["nmap-book", "weidman-pentest", "ptes"]
+    },
+    {
+      "id": "sec.offensive-security.vulnerability-analysis",
+      "name": "Vulnerability Analysis & Mapping",
+      "description": "Correlate enumerated services with known vulnerabilities using scanners (Nessus, OpenVAS), CVE/NVD and exploit databases, and manual verification, distinguishing true findings from false positives. The learner can prioritize a list of candidate attack paths and select exploits worth attempting.",
+      "level": "intermediate",
+      "prerequisites": ["sec.offensive-security.scanning-enumeration"],
+      "readings": ["ptes", "weidman-pentest", "nist-sp800-115"]
+    },
+    {
+      "id": "sec.offensive-security.exploitation-frameworks",
+      "name": "Exploitation & the Metasploit Framework",
+      "description": "Gain initial access by launching and tuning exploits, selecting and configuring payloads (including Meterpreter), and handling listeners and shells, primarily through the Metasploit Framework but also with standalone public exploits. The learner can convert an identified vulnerability into a working foothold on a target.",
+      "level": "intermediate",
+      "prerequisites": ["sec.offensive-security.vulnerability-analysis", "sec.software-security"],
+      "readings": ["metasploit-book", "weidman-pentest", "ptes"]
+    },
+    {
+      "id": "sec.offensive-security.password-credential-attacks",
+      "name": "Password & Credential Attacks",
+      "description": "Recover authentication material through online brute-forcing and password spraying (Hydra), offline hash cracking (Hashcat, John the Ripper) of dumped hashes, and harvesting of stored, captured, or default credentials. This skill is about obtaining valid credentials; using them to traverse a network is covered in pivoting-lateral-movement, and the defensive side of credential storage, hashing, and MFA is owned by sec.authn-identity.",
+      "level": "intermediate",
+      "prerequisites": ["sec.offensive-security.exploitation-frameworks", "sec.authn-identity"],
+      "readings": ["weidman-pentest", "pen200"]
+    },
+    {
+      "id": "sec.offensive-security.client-side-social-engineering",
+      "name": "Client-Side Exploitation & Social Engineering",
+      "description": "Compromise users rather than servers via malicious documents, browser and application exploits, and phishing or pretexting campaigns that deliver payloads, working within engagement rules. The learner can craft and deliver a believable lure that yields code execution from a human target.",
+      "level": "intermediate",
+      "prerequisites": ["sec.offensive-security.exploitation-frameworks", "sec.web-security"],
+      "readings": ["weidman-pentest", "pen200", "ptes"]
+    },
+    {
+      "id": "sec.offensive-security.av-defense-evasion",
+      "name": "Antivirus & Defense Evasion",
+      "description": "Bypass endpoint defenses by encoding, packing, obfuscating, and custom-developing payloads to evade signature and behavioral detection, and by understanding AMSI, EDR telemetry, and application allow-listing. This is the offensive application of those mechanics: the binary-analysis and packer/crypter internals are owned by sec.reverse-engineering, and the detection and EDR-telemetry side is owned by sec.defensive-security. The learner can deliver payloads that survive contact with modern endpoint protection during an authorized test.",
+      "level": "advanced",
+      "prerequisites": ["sec.offensive-security.client-side-social-engineering"],
+      "readings": ["weidman-pentest", "pen200", "mitre-attack"]
+    },
+    {
+      "id": "sec.offensive-security.post-exploitation-privesc",
+      "name": "Post-Exploitation & Privilege Escalation",
+      "description": "After a foothold, enumerate the compromised host and escalate from a low-privilege account to administrator/root on Windows and Linux by abusing misconfigurations, kernel and service flaws, weak permissions, and stored credentials, then establish persistence. The learner can deepen control of a single host and quantify the access an attacker would gain.",
+      "level": "advanced",
+      "prerequisites": ["sec.offensive-security.exploitation-frameworks", "sec.systems-security"],
+      "readings": ["pen200", "weidman-pentest", "mitre-attack"]
+    },
+    {
+      "id": "sec.offensive-security.pivoting-lateral-movement",
+      "name": "Pivoting, Tunneling & Lateral Movement",
+      "description": "Use a compromised host as a foothold to reach internal networks via port forwarding, SSH tunneling, SOCKS proxies, and pivoting, then move laterally by applying already-recovered credential material (from password-credential-attacks) through pass-the-hash and remote-execution techniques such as PsExec, WMI, and WinRM. Where credential recovery is the prior skill, this skill is credential use for movement: the learner can traverse a segmented network and expand compromise from one host to many.",
+      "level": "advanced",
+      "prerequisites": ["sec.offensive-security.post-exploitation-privesc", "sec.offensive-security.password-credential-attacks"],
+      "readings": ["pen200", "mitre-attack", "ptes"]
+    },
+    {
+      "id": "sec.offensive-security.active-directory-attacks",
+      "name": "Active Directory Attacks",
+      "description": "Enumerate and attack Active Directory environments: domain reconnaissance (BloodHound), Kerberos abuses (Kerberoasting, AS-REP roasting), delegation and ACL attacks, credential theft, and paths to Domain Admin and domain compromise. The learner can take an AD foothold to full domain control, the central objective of most enterprise red-team operations.",
+      "level": "expert",
+      "prerequisites": ["sec.offensive-security.pivoting-lateral-movement"],
+      "readings": ["pen200", "adsecurity", "mitre-attack"]
+    },
+    {
+      "id": "sec.offensive-security.adversary-emulation-red-team",
+      "name": "Adversary Emulation & Red-Team Operations",
+      "description": "Plan and run end-to-end red-team campaigns that emulate a specific threat actor's TTPs using the MITRE ATT&CK framework, including C2 infrastructure, opsec, objective-based operations, and purple-team collaboration with defenders. The learner can design and execute a goal-driven, stealthy campaign that tests detection and response, not just exploitability.",
+      "level": "expert",
+      "prerequisites": ["sec.offensive-security.active-directory-attacks", "sec.offensive-security.av-defense-evasion"],
+      "readings": ["mitre-attack", "redteam-field-manual", "ptes"]
+    },
+    {
+      "id": "sec.offensive-security.reporting-remediation",
+      "name": "Reporting, Risk Rating & Remediation Guidance",
+      "description": "Document an engagement for both executive and technical audiences: narrate attack paths with evidence, rate findings by business risk (CVSS and impact), and give actionable, prioritized remediation. Reporting is the standard terminal phase of every engagement (PTES, NIST SP 800-115), not a red-team-only capstone — so once a learner can compromise and post-exploit a host they have findings worth writing up. The deliverable that gives an engagement its value: turning a test into a report that drives real defensive change.",
+      "level": "advanced",
+      "prerequisites": ["sec.offensive-security.post-exploitation-privesc"],
+      "readings": ["ptes", "nist-sp800-115", "weidman-pentest"]
+    }
+  ]
+}

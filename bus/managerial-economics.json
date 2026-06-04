@@ -1,0 +1,133 @@
+{
+  "id": "bus.managerial-economics",
+  "name": "Managerial Economics",
+  "description": "Microeconomic reasoning applied to business decisions: supply and demand, pricing, market structure, game theory, and the economics of competitive strategy. The analytical economics foundation underlying every other business subdomain.",
+  "sources": [
+    {
+      "slug": "besanko-econ-strategy",
+      "title": "Economics of Strategy",
+      "authors": "David Besanko, David Dranove, Mark Shanley, Scott Schaefer",
+      "type": "book",
+      "url": "https://www.wiley.com/en-us/Economics+of+Strategy,+7th+Edition-p-9781119042310"
+    },
+    {
+      "slug": "pindyck-rubinfeld-micro",
+      "title": "Microeconomics",
+      "authors": "Robert Pindyck, Daniel Rubinfeld",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/microeconomics/P200000005893"
+    },
+    {
+      "slug": "varian-intermediate-micro",
+      "title": "Intermediate Microeconomics: A Modern Approach",
+      "authors": "Hal R. Varian",
+      "type": "book",
+      "url": "https://wwnorton.com/books/9780393689860"
+    },
+    {
+      "slug": "froeb-managerial-econ",
+      "title": "Managerial Economics: A Problem Solving Approach",
+      "authors": "Luke M. Froeb, Brian T. McCann, Michael R. Ward, Mike Shor",
+      "type": "book",
+      "url": "https://www.cengage.com/c/managerial-economics-a-problem-solving-approach-6e-froeb"
+    }
+  ],
+  "skills": [
+    {
+      "id": "bus.managerial-economics.supply-demand-equilibrium",
+      "name": "Supply, Demand, and Market Equilibrium",
+      "description": "Model how prices and quantities are set by the interaction of supply and demand, predict how shifts in either curve move the equilibrium, and reason about the effects of taxes, subsidies, and price controls on a market.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["pindyck-rubinfeld-micro", "varian-intermediate-micro"]
+    },
+    {
+      "id": "bus.managerial-economics.elasticity-demand-estimation",
+      "name": "Elasticity and Demand Estimation",
+      "description": "Compute and interpret price, cross-price, and income elasticities of demand, and use regression-based demand estimation to forecast how a change in price or a competitor's action will move quantity and revenue.",
+      "level": "foundational",
+      "prerequisites": ["bus.managerial-economics.supply-demand-equilibrium"],
+      "readings": ["pindyck-rubinfeld-micro", "froeb-managerial-econ"]
+    },
+    {
+      "id": "bus.managerial-economics.consumer-theory-demand",
+      "name": "Consumer Theory and Market Demand",
+      "description": "Derive individual and market demand from preferences, utility, and the budget constraint, decompose price changes into substitution and income effects, and use consumer surplus to value benefits to buyers.",
+      "level": "intermediate",
+      "prerequisites": ["bus.managerial-economics.elasticity-demand-estimation"],
+      "readings": ["varian-intermediate-micro", "pindyck-rubinfeld-micro"]
+    },
+    {
+      "id": "bus.managerial-economics.production-cost-analysis",
+      "name": "Production and Cost Analysis",
+      "description": "Use production functions and the distinction between fixed, variable, marginal, and average cost (and short run vs. long run) to make production decisions, and recognize the role of sunk costs and opportunity cost in managerial choices.",
+      "level": "intermediate",
+      "prerequisites": ["bus.managerial-economics.supply-demand-equilibrium"],
+      "readings": ["pindyck-rubinfeld-micro", "froeb-managerial-econ"]
+    },
+    {
+      "id": "bus.managerial-economics.competitive-markets-profit-max",
+      "name": "Competitive Markets and Profit Maximization",
+      "description": "Apply the marginal-revenue-equals-marginal-cost rule to choose output, derive a firm's supply curve, and analyze how perfectly competitive markets reach long-run equilibrium where economic profit is driven to zero.",
+      "level": "intermediate",
+      "prerequisites": ["bus.managerial-economics.production-cost-analysis", "bus.managerial-economics.elasticity-demand-estimation"],
+      "readings": ["pindyck-rubinfeld-micro", "varian-intermediate-micro"]
+    },
+    {
+      "id": "bus.managerial-economics.market-power-monopoly-pricing",
+      "name": "Market Power and Pricing with Monopoly",
+      "description": "Analyze how a firm with market power chooses price and quantity, quantify the deadweight loss and markup using the Lerner index, and reason about the sources and durability of monopoly power.",
+      "level": "intermediate",
+      "prerequisites": ["bus.managerial-economics.competitive-markets-profit-max", "bus.managerial-economics.consumer-theory-demand"],
+      "readings": ["pindyck-rubinfeld-micro", "varian-intermediate-micro"]
+    },
+    {
+      "id": "bus.managerial-economics.price-discrimination-pricing-strategy",
+      "name": "Price Discrimination and Advanced Pricing",
+      "description": "Design pricing strategies that capture more consumer surplus, including first/second/third-degree price discrimination, two-part tariffs, bundling, versioning, and peak-load pricing, and judge when each is feasible and legal.",
+      "level": "advanced",
+      "prerequisites": ["bus.managerial-economics.market-power-monopoly-pricing"],
+      "readings": ["pindyck-rubinfeld-micro", "froeb-managerial-econ"]
+    },
+    {
+      "id": "bus.managerial-economics.game-theory-strategic-behavior",
+      "name": "Game Theory and Strategic Behavior",
+      "description": "Model strategic interaction among firms using normal- and extensive-form games, find Nash and subgame-perfect equilibria, and reason about commitment, credible threats, and repeated games (including cartel stability and tit-for-tat).",
+      "level": "advanced",
+      "prerequisites": ["bus.managerial-economics.market-power-monopoly-pricing"],
+      "readings": ["varian-intermediate-micro", "pindyck-rubinfeld-micro"]
+    },
+    {
+      "id": "bus.managerial-economics.oligopoly-competition",
+      "name": "Oligopoly and Imperfect Competition",
+      "description": "Apply the Cournot, Bertrand, and Stackelberg models and monopolistic competition to predict prices and quantities in concentrated markets, and analyze how product differentiation and capacity shape competitive outcomes.",
+      "level": "advanced",
+      "prerequisites": ["bus.managerial-economics.game-theory-strategic-behavior"],
+      "readings": ["pindyck-rubinfeld-micro", "varian-intermediate-micro"]
+    },
+    {
+      "id": "bus.managerial-economics.asymmetric-information-incentives",
+      "name": "Asymmetric Information and Incentives",
+      "description": "Diagnose adverse selection, moral hazard, and the principal-agent problem, and design contracts, signaling, screening, and incentive mechanisms that mitigate them in markets and inside firms.",
+      "level": "advanced",
+      "prerequisites": ["bus.managerial-economics.game-theory-strategic-behavior", "bus.managerial-economics.consumer-theory-demand"],
+      "readings": ["varian-intermediate-micro", "pindyck-rubinfeld-micro", "besanko-econ-strategy"]
+    },
+    {
+      "id": "bus.managerial-economics.economics-of-competitive-strategy",
+      "name": "Economics of Competitive Strategy",
+      "description": "Use microeconomic foundations to explain firm boundaries, economies of scale and scope, entry and exit dynamics, network effects, and the sources of sustainable competitive advantage, bridging price theory to strategy.",
+      "level": "expert",
+      "prerequisites": ["bus.managerial-economics.oligopoly-competition", "bus.managerial-economics.asymmetric-information-incentives"],
+      "readings": ["besanko-econ-strategy"]
+    },
+    {
+      "id": "bus.managerial-economics.market-failure-externalities-regulation",
+      "name": "Market Failure, Externalities, and Regulation",
+      "description": "Identify when markets fail through externalities, public goods, or market power, and evaluate corrective tools such as Pigouvian taxes, tradable permits, antitrust enforcement, and regulation, anticipating their effect on the firm.",
+      "level": "expert",
+      "prerequisites": ["bus.managerial-economics.economics-of-competitive-strategy"],
+      "readings": ["pindyck-rubinfeld-micro", "varian-intermediate-micro"]
+    }
+  ]
+}

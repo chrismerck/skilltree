@@ -1,0 +1,148 @@
+{
+  "id": "hw.rtos-embedded-software",
+  "name": "Real-Time & Embedded Software",
+  "description": "Building reliable embedded software: real-time operating systems, tasks and scheduling, concurrency and synchronization, interrupt-driven I/O, and timing/latency guarantees. The systems layer above bare-metal firmware (CMU 18-349 real-time content).",
+  "sources": [
+    {
+      "slug": "liu-rt-systems",
+      "title": "Real-Time Systems",
+      "authors": "Jane W. S. Liu",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/real-time-systems/P200000003436"
+    },
+    {
+      "slug": "buttazzo-hard-rt",
+      "title": "Hard Real-Time Computing Systems: Predictable Scheduling Algorithms and Applications",
+      "authors": "Giorgio C. Buttazzo",
+      "type": "book",
+      "url": "https://link.springer.com/book/10.1007/978-1-4614-0676-1"
+    },
+    {
+      "slug": "freertos-docs",
+      "title": "Mastering the FreeRTOS Real-Time Kernel",
+      "authors": "Richard Barry / Amazon Web Services",
+      "type": "docs",
+      "url": "https://www.freertos.org/Documentation/RTOS_book.html"
+    },
+    {
+      "slug": "cmu-18349",
+      "title": "CMU 18-349 Introduction to Embedded Systems (Embedded Real-Time Systems)",
+      "authors": "Carnegie Mellon University, Dept. of Electrical & Computer Engineering",
+      "type": "course",
+      "url": "https://courses.ece.cmu.edu/18349"
+    },
+    {
+      "slug": "burns-wellings-rt",
+      "title": "Real-Time Systems and Programming Languages",
+      "authors": "Alan Burns & Andy Wellings",
+      "type": "book",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/real-time-systems-and-programming-languages-ada-real-time-java-and-cc/P200000003433"
+    }
+  ],
+  "skills": [
+    {
+      "id": "hw.rtos-embedded-software.real-time-concepts-task-model",
+      "name": "Real-Time Concepts & the Task Model",
+      "description": "Define hard, firm, and soft real-time constraints, and characterize a workload as a set of tasks with release times, deadlines, periods, execution times, and jitter. Distinguish timeliness from raw throughput as the correctness criterion of an embedded system.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["liu-rt-systems", "buttazzo-hard-rt", "cmu-18349"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.rtos-architecture-kernel",
+      "name": "RTOS Architecture & Kernel Services",
+      "description": "Explain what a real-time kernel provides over bare-metal firmware — tasks, the ready/blocked/running state model, the scheduler, the tick interrupt, and context switching — and choose between a bare super-loop and a preemptive multitasking kernel. Set up and configure a small RTOS such as FreeRTOS on a microcontroller.",
+      "level": "foundational",
+      "prerequisites": ["hw.rtos-embedded-software.real-time-concepts-task-model", "hw.microcontrollers-firmware"],
+      "readings": ["freertos-docs", "cmu-18349", "burns-wellings-rt"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.tasks-context-switching",
+      "name": "Tasks, Multitasking & Context Switching",
+      "description": "Create and manage concurrent tasks, assign priorities, and reason about how the kernel saves and restores register/stack context to switch between them. Implement cooperative and preemptive multitasking and size per-task stacks correctly.",
+      "level": "intermediate",
+      "prerequisites": ["hw.rtos-embedded-software.rtos-architecture-kernel"],
+      "readings": ["freertos-docs", "cmu-18349", "burns-wellings-rt"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.interrupts-deferred-processing",
+      "name": "Interrupt-Driven I/O & Deferred Processing",
+      "description": "Write interrupt service routines that interact safely with the kernel, manage interrupt priorities and nesting, and split work between the ISR and a task using deferred processing (bottom halves, task notifications) to keep ISRs short. The bridge between hardware events and the task layer.",
+      "level": "intermediate",
+      "prerequisites": ["hw.rtos-embedded-software.tasks-context-switching", "hw.microcontrollers-firmware"],
+      "readings": ["freertos-docs", "cmu-18349", "liu-rt-systems"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.synchronization-mutual-exclusion",
+      "name": "Synchronization & Mutual Exclusion",
+      "description": "Protect shared state across tasks and ISRs using critical sections, disabling interrupts, semaphores, and mutexes, and recognize race conditions, deadlock, and the conditions that cause them. The foundation of correct concurrent embedded software.",
+      "level": "intermediate",
+      "prerequisites": ["hw.rtos-embedded-software.interrupts-deferred-processing"],
+      "readings": ["freertos-docs", "burns-wellings-rt", "buttazzo-hard-rt"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.inter-task-communication",
+      "name": "Inter-Task Communication",
+      "description": "Pass data between tasks and from ISRs to tasks using queues, message mailboxes, event groups/flags, and direct task notifications, and choose the right primitive for a producer/consumer or signaling pattern. The structured alternative to shared global variables.",
+      "level": "intermediate",
+      "prerequisites": ["hw.rtos-embedded-software.synchronization-mutual-exclusion"],
+      "readings": ["freertos-docs", "burns-wellings-rt", "cmu-18349"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.fixed-priority-scheduling",
+      "name": "Fixed-Priority & Rate-Monotonic Scheduling",
+      "description": "Schedule periodic tasks with static priorities, apply rate-monotonic priority assignment, and prove schedulability using utilization-bound and response-time analysis. The dominant scheduling model in commercial RTOSes.",
+      "level": "advanced",
+      "prerequisites": ["hw.rtos-embedded-software.tasks-context-switching", "hw.rtos-embedded-software.real-time-concepts-task-model"],
+      "readings": ["liu-rt-systems", "buttazzo-hard-rt", "burns-wellings-rt"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.dynamic-priority-scheduling",
+      "name": "Dynamic-Priority Scheduling (EDF)",
+      "description": "Schedule tasks by absolute deadline using Earliest-Deadline-First, test feasibility with the utilization and processor-demand bounds, and compare its optimality against fixed-priority approaches. The deadline-driven alternative for high-utilization systems.",
+      "level": "advanced",
+      "prerequisites": ["hw.rtos-embedded-software.fixed-priority-scheduling"],
+      "readings": ["liu-rt-systems", "buttazzo-hard-rt"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.aperiodic-sporadic-servers",
+      "name": "Aperiodic & Sporadic Task Handling",
+      "description": "Schedule mixed workloads of periodic and event-triggered tasks, bounding the response time of aperiodic and sporadic requests with bandwidth-preserving servers (polling, deferrable, sporadic, and constant-bandwidth servers) without jeopardizing hard-deadline tasks. The first-class treatment of irregular, event-driven work in a hard real-time system.",
+      "level": "advanced",
+      "prerequisites": ["hw.rtos-embedded-software.fixed-priority-scheduling", "hw.rtos-embedded-software.dynamic-priority-scheduling"],
+      "readings": ["buttazzo-hard-rt", "liu-rt-systems"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.priority-inversion-resource-protocols",
+      "name": "Priority Inversion & Resource-Access Protocols",
+      "description": "Diagnose unbounded priority inversion when tasks share resources, and apply priority-inheritance and priority-ceiling protocols to bound blocking time and prevent deadlock. The protocols that keep shared-resource real-time systems schedulable (and the Mars Pathfinder lesson).",
+      "level": "advanced",
+      "prerequisites": ["hw.rtos-embedded-software.synchronization-mutual-exclusion", "hw.rtos-embedded-software.fixed-priority-scheduling"],
+      "readings": ["buttazzo-hard-rt", "liu-rt-systems", "burns-wellings-rt"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.interrupt-latency-overhead-budgeting",
+      "name": "Interrupt-Latency & Kernel-Overhead Budgeting",
+      "description": "Measure and budget the timing overheads a running kernel imposes — interrupt latency, context-switch time, scheduler and tick costs, and interrupt-lockout/critical-section durations — and fold these into response-time validation on real hardware. Owns the practical, kernel-bound measurement side of timing; the static cache/pipeline WCET modeling is held by hw.embedded-cyber-physical.",
+      "level": "advanced",
+      "prerequisites": ["hw.rtos-embedded-software.priority-inversion-resource-protocols", "hw.rtos-embedded-software.interrupts-deferred-processing"],
+      "readings": ["buttazzo-hard-rt", "cmu-18349", "freertos-docs"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.memory-management-embedded",
+      "name": "Embedded Memory Management",
+      "description": "Manage memory without a general-purpose heap: static allocation, fixed-block and pool allocators, stack-overflow detection, and the deterministic allocation schemes RTOSes provide. Avoids fragmentation and nondeterminism in long-running embedded systems.",
+      "level": "advanced",
+      "prerequisites": ["hw.rtos-embedded-software.tasks-context-switching"],
+      "readings": ["freertos-docs", "cmu-18349"]
+    },
+    {
+      "id": "hw.rtos-embedded-software.reliability-testing-certification",
+      "name": "Reliability, Debugging & Certification",
+      "description": "Build dependable embedded software using watchdog timers, fault detection and recovery, RTOS-aware tracing and debugging, and stress testing, and understand the demands of safety-critical standards (DO-178C, IEC 61508, MISRA). The discipline that ships avionics, automotive, and medical firmware.",
+      "level": "expert",
+      "prerequisites": ["hw.rtos-embedded-software.interrupt-latency-overhead-budgeting", "hw.rtos-embedded-software.priority-inversion-resource-protocols", "hw.rtos-embedded-software.memory-management-embedded"],
+      "readings": ["liu-rt-systems", "burns-wellings-rt", "freertos-docs"]
+    }
+  ]
+}

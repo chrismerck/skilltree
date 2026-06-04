@@ -1,0 +1,242 @@
+{
+  "id": "phil.philosophy-language-math",
+  "name": "Philosophy of Language & Mathematics",
+  "description": "Theories of meaning, reference, truth, and speech acts (sense/reference, descriptions, the meaning of meaning), together with foundational questions about the nature of mathematical objects, logicism, formalism, and Platonism. Covers the Cambridge 'Meaning' and 'Philosophy of Mathematics' material.",
+  "sources": [
+    {
+      "slug": "philosophy-of-language-lycan",
+      "title": "Philosophy of Language: A Contemporary Introduction",
+      "type": "book",
+      "url": "https://www.routledge.com/Philosophy-of-Language-A-Contemporary-Introduction/Lycan/p/book/9781138504585",
+      "authors": "William G. Lycan"
+    },
+    {
+      "slug": "on-sense-and-reference",
+      "title": "On Sense and Reference (Über Sinn und Bedeutung)",
+      "type": "paper",
+      "url": "https://www.scu.edu.tw/philos/98class/Peng/05.pdf",
+      "authors": "Gottlob Frege"
+    },
+    {
+      "slug": "naming-and-necessity",
+      "title": "Naming and Necessity",
+      "type": "book",
+      "url": "https://www.hup.harvard.edu/books/9780674598461",
+      "authors": "Saul Kripke"
+    },
+    {
+      "slug": "phil-of-math-shapiro",
+      "title": "Thinking about Mathematics: The Philosophy of Mathematics",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/thinking-about-mathematics-9780192893062",
+      "authors": "Stewart Shapiro"
+    },
+    {
+      "slug": "russell-on-denoting",
+      "title": "On Denoting",
+      "type": "paper",
+      "url": "https://www.uvm.edu/~lderosse/courses/lang/Russell_OD.pdf",
+      "authors": "Bertrand Russell"
+    },
+    {
+      "slug": "putnam-meaning-of-meaning",
+      "title": "The Meaning of 'Meaning'",
+      "type": "paper",
+      "url": "https://conservancy.umn.edu/server/api/core/bitstreams/c992bb2d-1048-46c9-91d8-fa45af3e6b3c/content",
+      "authors": "Hilary Putnam"
+    },
+    {
+      "slug": "grice-logic-and-conversation",
+      "title": "Logic and Conversation",
+      "type": "paper",
+      "url": "https://www.ucl.ac.uk/ls/studypacks/Grice-Logic.pdf",
+      "authors": "H. P. Grice"
+    },
+    {
+      "slug": "austin-how-to-do-things",
+      "title": "How to Do Things with Words",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/how-to-do-things-with-words-9780198245537",
+      "authors": "J. L. Austin"
+    },
+    {
+      "slug": "davidson-truth-and-meaning",
+      "title": "Truth and Meaning",
+      "type": "paper",
+      "url": "https://link.springer.com/article/10.1007/BF00485035",
+      "authors": "Donald Davidson"
+    },
+    {
+      "slug": "benacerraf-what-numbers",
+      "title": "What Numbers Could Not Be",
+      "type": "paper",
+      "url": "https://www.jstor.org/stable/2183530",
+      "authors": "Paul Benacerraf"
+    },
+    {
+      "slug": "phil-of-math-sep",
+      "title": "Philosophy of Mathematics (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/philosophy-mathematics/",
+      "authors": "Leon Horsten"
+    },
+    {
+      "slug": "reference-sep",
+      "title": "Reference (Stanford Encyclopedia of Philosophy)",
+      "type": "docs",
+      "url": "https://plato.stanford.edu/entries/reference/",
+      "authors": "Marga Reimer, Eliot Michaelson"
+    },
+    {
+      "slug": "kripke-rules-private-language",
+      "title": "Wittgenstein on Rules and Private Language",
+      "type": "book",
+      "url": "https://www.hup.harvard.edu/books/9780674954014",
+      "authors": "Saul Kripke"
+    },
+    {
+      "slug": "field-science-without-numbers",
+      "title": "Science Without Numbers: A Defence of Nominalism",
+      "type": "book",
+      "url": "https://global.oup.com/academic/product/science-without-numbers-9780198777922",
+      "authors": "Hartry Field"
+    }
+  ],
+  "skills": [
+    {
+      "id": "phil.philosophy-language-math.sense-and-reference",
+      "name": "Sense and Reference: Frege's Semantics",
+      "description": "Explain Frege's distinction between the sense (Sinn) and the reference (Bedeutung) of an expression, and use it to resolve the puzzles of identity statements, informative co-reference (the morning-star/evening-star problem), and substitution failure in propositional-attitude contexts. Can state how sense determines reference.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["on-sense-and-reference", "philosophy-of-language-lycan", "reference-sep"]
+    },
+    {
+      "id": "phil.philosophy-language-math.theory-of-descriptions",
+      "name": "Russell's Theory of Descriptions",
+      "description": "Analyze definite and indefinite descriptions using Russell's quantificational paraphrase, and deploy it to dissolve the puzzles of empty/non-referring terms, negative existentials, and scope ambiguity. Can contrast Russell's eliminativist account with the Fregean treatment of descriptions.",
+      "level": "foundational",
+      "prerequisites": ["phil.philosophy-language-math.sense-and-reference"],
+      "readings": ["russell-on-denoting", "philosophy-of-language-lycan"]
+    },
+    {
+      "id": "phil.philosophy-language-math.theories-of-meaning",
+      "name": "Theories of Linguistic Meaning",
+      "description": "Compare the major competing accounts of what linguistic meaning is — the referential, ideational, verificationist, and use (Wittgensteinian) theories — and assess their characteristic strengths and liabilities, including the problems each faces with non-declarative and theoretical vocabulary.",
+      "level": "intermediate",
+      "prerequisites": ["phil.philosophy-language-math.sense-and-reference"],
+      "readings": ["philosophy-of-language-lycan"]
+    },
+    {
+      "id": "phil.philosophy-language-math.reference-of-names",
+      "name": "Reference of Proper Names: Description vs. Causal Theory",
+      "description": "Lay out the descriptivist theories of proper-name reference (the Frege-Russell description theory and Searle's cluster theory) and Kripke's modal, epistemic, and semantic arguments against them, motivating the causal-historical (direct-reference) account of how a name's reference is fixed and transmitted. Stays on the semantics of reference; the modal-metaphysical consequences are owned by phil.metaphysics-mind.modality-possible-worlds.",
+      "level": "intermediate",
+      "prerequisites": ["phil.philosophy-language-math.theory-of-descriptions"],
+      "readings": ["naming-and-necessity", "philosophy-of-language-lycan", "reference-sep"]
+    },
+    {
+      "id": "phil.philosophy-language-math.rigid-designation-natural-kinds",
+      "name": "Rigid Designation & Natural-Kind Term Semantics",
+      "description": "Define rigid designation as a semantic property of an expression, and apply Putnam's account to the reference of natural-kind terms ('water', 'gold'), the linguistic division of labour, and why kind-term reference is fixed by the world rather than by a speaker's descriptions. Defers the modal-metaphysical payoff (necessary a posteriori, necessity of identity) to phil.metaphysics-mind.modality-possible-worlds and the philosophy-of-mind externalism about mental content to phil.metaphysics-mind.intentionality-mental-content.",
+      "level": "advanced",
+      "prerequisites": [
+        "phil.philosophy-language-math.reference-of-names",
+        "phil.metaphysics-mind.modality-possible-worlds"
+      ],
+      "readings": ["naming-and-necessity", "putnam-meaning-of-meaning", "reference-sep"]
+    },
+    {
+      "id": "phil.philosophy-language-math.rule-following-meaning-skepticism",
+      "name": "Rule-Following & Meaning Skepticism",
+      "description": "Reconstruct the Wittgenstein/Kripke ('Kripkenstein') skeptical paradox about meaning — that no fact about a speaker fixes what a word means or what counts as correctly going on — and assess the dispositional response and the 'skeptical solution' appealing to communal assertibility conditions.",
+      "level": "advanced",
+      "prerequisites": ["phil.philosophy-language-math.theories-of-meaning"],
+      "readings": ["kripke-rules-private-language", "philosophy-of-language-lycan"]
+    },
+    {
+      "id": "phil.philosophy-language-math.truth-conditional-semantics",
+      "name": "Truth-Conditional Semantics, Compositionality & Davidson",
+      "description": "Explain the truth-conditional conception of meaning and Davidson's proposal to give the meaning of a language via a finite, recursive, compositional Tarski-style theory of truth, including the role of radical interpretation. Can articulate why a productive, learnable language requires compositional structure and why the project ties meaning to truth conditions.",
+      "level": "advanced",
+      "prerequisites": [
+        "phil.philosophy-language-math.theories-of-meaning",
+        "phil.formal-logic.fol-syntax-semantics"
+      ],
+      "readings": ["davidson-truth-and-meaning", "philosophy-of-language-lycan"]
+    },
+    {
+      "id": "phil.philosophy-language-math.pragmatics-speech-acts",
+      "name": "Pragmatics, Implicature & Speech Acts",
+      "description": "Separate what a sentence literally means from what a speaker conveys, using Grice's theory of conversational implicature (the cooperative principle and maxims) and Austin/Searle's speech-act theory (locutionary, illocutionary, and perlocutionary force, performatives, and felicity conditions). Can analyze indirect speech acts and locate the semantics/pragmatics boundary.",
+      "level": "advanced",
+      "prerequisites": ["phil.philosophy-language-math.theories-of-meaning"],
+      "readings": ["grice-logic-and-conversation", "austin-how-to-do-things", "philosophy-of-language-lycan"]
+    },
+    {
+      "id": "phil.philosophy-language-math.epistemology-of-mathematics",
+      "name": "The Distinctive Epistemology of Mathematics",
+      "description": "Frame the problem specific to mathematical knowledge — how mathematics can be at once necessary, certain, and seemingly about abstract objects — by contrasting the rationalist (Plato, Kant on synthetic a priori intuition) and empiricist (Mill on mathematics as empirical generalization) accounts of mathematical truth. Builds on the general a priori/a posteriori distinction owned by phil.epistemology.sources-of-knowledge.",
+      "level": "foundational",
+      "prerequisites": ["phil.epistemology.sources-of-knowledge"],
+      "readings": ["phil-of-math-shapiro", "phil-of-math-sep"]
+    },
+    {
+      "id": "phil.philosophy-language-math.logicism",
+      "name": "Logicism: Mathematics as Logic",
+      "description": "Reconstruct the logicist thesis that arithmetic reduces to logic — Frege's definition of number and the Frege-Russell derivation of arithmetic — together with the collapse caused by Russell's paradox, the type-theoretic repair, and the standing of neo-logicism and Hume's Principle.",
+      "level": "intermediate",
+      "prerequisites": [
+        "phil.philosophy-language-math.epistemology-of-mathematics",
+        "phil.formal-logic.fol-syntax-semantics"
+      ],
+      "readings": ["phil-of-math-shapiro", "phil-of-math-sep"]
+    },
+    {
+      "id": "phil.philosophy-language-math.formalism",
+      "name": "Formalism, Hilbert's Programme & Gödel",
+      "description": "Distinguish game- and term-formalism from Hilbert's finitistic programme of securing infinitary mathematics by finitary consistency proofs, and explain how Gödel's incompleteness theorems undermined that programme. Can state what formalism claims mathematical statements are 'about'.",
+      "level": "advanced",
+      "prerequisites": ["phil.philosophy-language-math.logicism"],
+      "readings": ["phil-of-math-shapiro", "phil-of-math-sep"]
+    },
+    {
+      "id": "phil.philosophy-language-math.intuitionism",
+      "name": "Intuitionism & the Constructivist Philosophy of Mathematics",
+      "description": "Present the philosophical motivation for intuitionism — Brouwer's view that mathematical objects are mental constructions and Heyting's reading of truth as provability — and explain why this conception leads constructivists to reject non-constructive existence proofs. The revisionary logical machinery itself (Heyting semantics, intuitionistic proof systems, the formal status of excluded middle) is owned by phil.formal-logic.many-valued-relevance.",
+      "level": "advanced",
+      "prerequisites": [
+        "phil.philosophy-language-math.epistemology-of-mathematics",
+        "phil.formal-logic.many-valued-relevance"
+      ],
+      "readings": ["phil-of-math-shapiro", "phil-of-math-sep"]
+    },
+    {
+      "id": "phil.philosophy-language-math.platonism-indispensability",
+      "name": "Mathematical Platonism & the Indispensability Argument",
+      "description": "State the case for the existence of abstract mathematical objects — Platonist realism in ontology and the Quine-Putnam indispensability argument that we are committed to mathematical entities by their ineliminable role in our best science — and lay out Benacerraf's epistemological access problem as the central challenge to Platonism.",
+      "level": "advanced",
+      "prerequisites": ["phil.philosophy-language-math.epistemology-of-mathematics"],
+      "readings": ["benacerraf-what-numbers", "phil-of-math-shapiro", "phil-of-math-sep"]
+    },
+    {
+      "id": "phil.philosophy-language-math.nominalism-fictionalism",
+      "name": "Nominalism, Fictionalism & Indispensability Denied",
+      "description": "Evaluate the anti-Platonist programmes that deny abstract objects — Field's nominalist project of showing science can be done without numbers and the fictionalist view that mathematical claims are useful but literally false — and assess how each tries to escape the indispensability argument.",
+      "level": "advanced",
+      "prerequisites": ["phil.philosophy-language-math.platonism-indispensability"],
+      "readings": ["field-science-without-numbers", "phil-of-math-shapiro", "phil-of-math-sep"]
+    },
+    {
+      "id": "phil.philosophy-language-math.structuralism",
+      "name": "Mathematical Structuralism & the Benacerraf Identification Problem",
+      "description": "Articulate the structuralist thesis that mathematics is the science of structures rather than of particular objects, distinguishing ante rem (realist) from in re and eliminative versions, and show how structuralism responds to Benacerraf's non-uniqueness problem about which set-theoretic objects 'the numbers' really are.",
+      "level": "expert",
+      "prerequisites": [
+        "phil.philosophy-language-math.platonism-indispensability",
+        "phil.philosophy-language-math.nominalism-fictionalism"
+      ],
+      "readings": ["benacerraf-what-numbers", "phil-of-math-shapiro", "phil-of-math-sep"]
+    }
+  ]
+}

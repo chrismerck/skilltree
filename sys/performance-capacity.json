@@ -1,0 +1,175 @@
+{
+  "id": "sys.performance-capacity",
+  "name": "Performance Engineering & Capacity",
+  "description": "Measuring and improving systems performance: profiling, benchmarking, latency and throughput analysis, queueing theory, capacity planning, and systematic bottleneck diagnosis across the stack.",
+  "sources": [
+    {
+      "slug": "gregg-systems-performance",
+      "title": "Systems Performance: Enterprise and the Cloud (2nd ed.)",
+      "authors": "Brendan Gregg",
+      "type": "book",
+      "url": "https://www.brendangregg.com/systems-performance-2nd-edition-book.html"
+    },
+    {
+      "slug": "gregg-bpf",
+      "title": "BPF Performance Tools",
+      "authors": "Brendan Gregg",
+      "type": "book",
+      "url": "https://www.brendangregg.com/bpf-performance-tools-book.html"
+    },
+    {
+      "slug": "art-capacity-planning",
+      "title": "The Art of Capacity Planning (2nd ed.)",
+      "authors": "Arun Kejariwal, John Allspaw",
+      "type": "book",
+      "url": "https://www.oreilly.com/library/view/the-art-of/9781491939055/"
+    },
+    {
+      "slug": "mit-6172",
+      "title": "MIT 6.172: Performance Engineering of Software Systems",
+      "authors": "Charles E. Leiserson, Julian Shun (MIT OpenCourseWare)",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/"
+    },
+    {
+      "slug": "gregg-use-method",
+      "title": "The USE Method",
+      "authors": "Brendan Gregg",
+      "type": "docs",
+      "url": "https://www.brendangregg.com/usemethod.html"
+    },
+    {
+      "slug": "gregg-flame-graphs",
+      "title": "Flame Graphs",
+      "authors": "Brendan Gregg",
+      "type": "docs",
+      "url": "https://www.brendangregg.com/flamegraphs.html"
+    },
+    {
+      "slug": "gunther-guerrilla",
+      "title": "Guerrilla Capacity Planning",
+      "authors": "Neil J. Gunther",
+      "type": "book",
+      "url": "https://www.perfdynamics.com/iBook/gcap.html"
+    },
+    {
+      "slug": "schwartz-usl",
+      "title": "Practical Scalability Analysis with the Universal Scalability Law",
+      "authors": "Baron Schwartz",
+      "type": "book",
+      "url": "https://www.vividcortex.com/resources/universal-scalability-law/"
+    },
+    {
+      "slug": "harchol-balter-pmsc",
+      "title": "Performance Modeling and Design of Computer Systems: Queueing Theory in Action",
+      "authors": "Mor Harchol-Balter",
+      "type": "book",
+      "url": "https://www.cs.cmu.edu/~harchol/PerformanceModeling/book.html"
+    },
+    {
+      "slug": "google-sre-book",
+      "title": "Site Reliability Engineering (Chapter on Software Engineering in SRE / Load Balancing & Overload)",
+      "authors": "Beyer, Jones, Petoff, Murphy (eds.), Google",
+      "type": "book",
+      "url": "https://sre.google/sre-book/table-of-contents/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sys.performance-capacity.performance-fundamentals",
+      "name": "Performance Fundamentals: Latency, Throughput & Utilization",
+      "description": "Define and reason about the core performance metrics — latency, throughput, IOPS, utilization, saturation, and response-time percentiles — and articulate how they trade off against one another. The learner can frame a performance goal in measurable terms.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["gregg-systems-performance"]
+    },
+    {
+      "id": "sys.performance-capacity.measurement-statistics",
+      "name": "Measurement, Timing & Performance Statistics",
+      "description": "Take accurate timing measurements (wall clock vs. CPU time, high-resolution timers, measurement overhead) and summarize noisy results with sound statistics: means vs. medians, percentiles and tail latency, variance, outliers, and the perils of averaging. The learner can produce trustworthy, reproducible measurements.",
+      "level": "foundational",
+      "prerequisites": ["sys.performance-capacity.performance-fundamentals"],
+      "readings": ["mit-6172", "gregg-systems-performance"]
+    },
+    {
+      "id": "sys.performance-capacity.performance-methodologies",
+      "name": "Performance Analysis Methodologies",
+      "description": "Apply structured methodologies instead of guesswork: the USE method (utilization, saturation, errors), workload characterization, drill-down analysis, and anti-methods to avoid. The learner can drive an investigation from a symptom to a root-cause resource bottleneck systematically.",
+      "level": "intermediate",
+      "prerequisites": ["sys.performance-capacity.performance-fundamentals", "sys.performance-capacity.measurement-statistics"],
+      "readings": ["gregg-use-method", "gregg-systems-performance"]
+    },
+    {
+      "id": "sys.performance-capacity.profiling-flame-graphs",
+      "name": "Profiling & Flame Graphs",
+      "description": "Use sampling and instrumentation profilers (perf, on-CPU and off-CPU profiling) and read flame graphs to attribute CPU time and blocking time to functions and call stacks. The learner can locate the hot path in a real application.",
+      "level": "intermediate",
+      "prerequisites": ["sys.performance-capacity.performance-methodologies"],
+      "readings": ["gregg-flame-graphs", "gregg-systems-performance", "mit-6172"]
+    },
+    {
+      "id": "sys.performance-capacity.observability-tracing-bpf",
+      "name": "Dynamic Tracing & Observability with BPF",
+      "description": "Instrument a running production system with low-overhead dynamic tracing — perf, ftrace, kprobes/uprobes, and BPF tools (bcc, bpftrace) — to answer custom performance questions without restarting or recompiling. The learner can write ad hoc tracing one-liners to expose latency and event distributions.",
+      "level": "advanced",
+      "prerequisites": ["sys.performance-capacity.profiling-flame-graphs"],
+      "readings": ["gregg-bpf", "gregg-systems-performance"]
+    },
+    {
+      "id": "sys.performance-capacity.benchmarking",
+      "name": "Benchmarking & Load Testing",
+      "description": "Design, run, and interpret micro- and macro-benchmarks and load tests, while avoiding the common benchmarking sins (misleading workloads, warmup and JIT effects, ignoring variance, active benchmarking). The learner can produce defensible benchmark results that predict production behavior.",
+      "level": "intermediate",
+      "prerequisites": ["sys.performance-capacity.measurement-statistics", "sys.performance-capacity.performance-methodologies"],
+      "readings": ["gregg-systems-performance"]
+    },
+    {
+      "id": "sys.performance-capacity.cpu-memory-performance",
+      "name": "CPU & Memory-Hierarchy Performance",
+      "description": "Diagnose and improve CPU- and memory-bound code: instructions-per-cycle, cache misses, branch mispredicts, NUMA effects, cache-efficient and cache-oblivious data layout, and vectorization. The learner can reason about why code is slow at the microarchitectural level and restructure it for the memory hierarchy.",
+      "level": "advanced",
+      "prerequisites": ["sys.performance-capacity.profiling-flame-graphs"],
+      "readings": ["mit-6172", "gregg-systems-performance"]
+    },
+    {
+      "id": "sys.performance-capacity.io-storage-network-performance",
+      "name": "I/O, Storage & Network Performance",
+      "description": "Analyze the performance of the I/O subsystems — disk and file-system latency, block I/O queueing, throughput vs. IOPS, and network latency, bandwidth, and TCP behavior — and identify when a workload is I/O-bound rather than CPU-bound. The learner can tune the storage and network paths of a service.",
+      "level": "advanced",
+      "prerequisites": ["sys.performance-capacity.performance-methodologies", "sys.performance-capacity.observability-tracing-bpf"],
+      "readings": ["gregg-systems-performance"]
+    },
+    {
+      "id": "sys.performance-capacity.queueing-theory",
+      "name": "Queueing Theory & Performance Modeling",
+      "description": "Model systems as queues to predict performance: Little's Law, utilization-driven response-time curves, M/M/1 and multi-server queues, open vs. closed models, and the hockey-stick blowup of latency near saturation. The learner can predict how latency degrades as load rises rather than only measuring after the fact.",
+      "level": "advanced",
+      "prerequisites": ["sys.performance-capacity.performance-fundamentals", "sys.performance-capacity.measurement-statistics"],
+      "readings": ["harchol-balter-pmsc", "gregg-systems-performance"]
+    },
+    {
+      "id": "sys.performance-capacity.scalability-analysis",
+      "name": "Scalability Analysis & Bottleneck Diagnosis",
+      "description": "Quantify how a system scales using Amdahl's Law and Gunther's Universal Scalability Law to separate the costs of contention and crosstalk/coherency, and fit scalability models to measured data to find the point of diminishing or negative returns. The learner can predict the speedup ceiling of a system and locate the dominant scaling bottleneck.",
+      "level": "expert",
+      "prerequisites": ["sys.performance-capacity.queueing-theory", "sys.performance-capacity.benchmarking"],
+      "readings": ["gunther-guerrilla", "schwartz-usl"]
+    },
+    {
+      "id": "sys.performance-capacity.capacity-planning",
+      "name": "Capacity Planning & Forecasting",
+      "description": "Plan capacity for production services: establish ceilings from load tests, forecast demand growth from historical data, plan headroom for failures and traffic spikes, and right-size fleets to balance cost against reliability. The learner can answer 'how much hardware do we need, and when?' with data.",
+      "level": "expert",
+      "prerequisites": ["sys.performance-capacity.benchmarking", "sys.performance-capacity.queueing-theory", "sys.performance-capacity.scalability-analysis"],
+      "readings": ["art-capacity-planning", "google-sre-book"]
+    },
+    {
+      "id": "sys.performance-capacity.full-stack-performance-tuning",
+      "name": "Full-Stack Performance Tuning in Production",
+      "description": "Drive an end-to-end performance investigation across the whole stack — application, runtime, kernel, hardware, and the network/distributed path — combining methodology, tracing, and modeling to deliver and validate measurable improvements in a live system. The learner can own a service's performance from symptom to verified fix.",
+      "level": "expert",
+      "prerequisites": ["sys.performance-capacity.observability-tracing-bpf", "sys.performance-capacity.cpu-memory-performance", "sys.performance-capacity.io-storage-network-performance", "sys.performance-capacity.scalability-analysis"],
+      "readings": ["gregg-systems-performance", "gregg-bpf", "google-sre-book"]
+    }
+  ]
+}

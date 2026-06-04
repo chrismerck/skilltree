@@ -1,0 +1,132 @@
+{
+  "id": "cs.discrete-foundations",
+  "name": "Discrete Mathematics for Computer Science",
+  "description": "The mathematical bedrock of computing — proofs and induction, sets, relations and functions, combinatorics, discrete probability, and the formal-reasoning style used throughout CS. The on-ramp course (MIT 6.042, Stanford CS103, CMU 15-251) that grounds every later subdomain.",
+  "sources": [
+    {
+      "slug": "lehman-mcs",
+      "title": "Mathematics for Computer Science (MIT 6.042J Course Notes)",
+      "authors": "Eric Lehman, F. Thomson Leighton, Albert R. Meyer",
+      "type": "book",
+      "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf"
+    },
+    {
+      "slug": "rosen-discrete",
+      "title": "Discrete Mathematics and Its Applications",
+      "authors": "Kenneth H. Rosen",
+      "type": "book",
+      "url": "https://www.mheducation.com/highered/product/discrete-mathematics-its-applications-rosen.html"
+    },
+    {
+      "slug": "velleman-howtoprove",
+      "title": "How to Prove It: A Structured Approach",
+      "authors": "Daniel J. Velleman",
+      "type": "book",
+      "url": "https://www.cambridge.org/highereducation/books/how-to-prove-it/4D54AB6602E60B98DB78B091B8A6E8B0"
+    },
+    {
+      "slug": "mit-6042-ocw",
+      "title": "MIT 6.042J Mathematics for Computer Science (OpenCourseWare)",
+      "authors": "Albert R. Meyer et al.",
+      "type": "course",
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+    },
+    {
+      "slug": "stanford-cs103",
+      "title": "Stanford CS103: Mathematical Foundations of Computing",
+      "authors": "Keith Schwarz et al.",
+      "type": "course",
+      "url": "https://web.stanford.edu/class/cs103/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cs.discrete-foundations.propositional-predicate-logic",
+      "name": "Propositional & Predicate Logic",
+      "description": "Translate informal statements into propositional and first-order logic, manipulate them with logical equivalences, and reason about quantifiers (including nested and negated quantifiers). Read and write formal specifications precisely enough to drive proofs and program correctness arguments.",
+      "level": "foundational",
+      "prerequisites": [],
+      "readings": ["lehman-mcs", "rosen-discrete", "velleman-howtoprove"]
+    },
+    {
+      "id": "cs.discrete-foundations.proof-techniques",
+      "name": "Proof Techniques & Mathematical Writing",
+      "description": "Construct rigorous proofs using direct argument, proof by contrapositive, proof by contradiction, case analysis, and constructive vs. nonconstructive existence arguments, and write them in clear, conventional mathematical prose. Distinguish a valid proof from a plausible-sounding fallacy.",
+      "level": "foundational",
+      "prerequisites": ["cs.discrete-foundations.propositional-predicate-logic"],
+      "readings": ["velleman-howtoprove", "lehman-mcs", "rosen-discrete"]
+    },
+    {
+      "id": "cs.discrete-foundations.sets-functions",
+      "name": "Sets, Functions & Sequences",
+      "description": "Work fluently with sets and their operations, ordered tuples and Cartesian products, and functions as injections, surjections, and bijections, and reason about sequences, sums, and products. Use this vocabulary as the universal notation underlying data structures, types, and specifications.",
+      "level": "foundational",
+      "prerequisites": ["cs.discrete-foundations.proof-techniques"],
+      "readings": ["lehman-mcs", "rosen-discrete", "velleman-howtoprove"]
+    },
+    {
+      "id": "cs.discrete-foundations.induction-recursion",
+      "name": "Induction, Well-Ordering & Recursion",
+      "description": "Prove statements by ordinary, strong, and structural induction, justify them via the well-ordering principle, and define objects by recursion over the naturals or over recursively defined data. Connect inductive proof to recursive algorithms and to reasoning about loops and recursive data structures.",
+      "level": "intermediate",
+      "prerequisites": ["cs.discrete-foundations.proof-techniques", "cs.discrete-foundations.sets-functions"],
+      "readings": ["lehman-mcs", "rosen-discrete", "velleman-howtoprove"]
+    },
+    {
+      "id": "cs.discrete-foundations.relations-orders",
+      "name": "Relations, Equivalences & Partial Orders",
+      "description": "Analyze binary relations and their reflexive, symmetric, transitive, and antisymmetric properties; build equivalence relations and their partition into classes; and reason about partial and total orders, including topological sorting and Hasse diagrams. Apply equivalence and order structures to modeling state, dependencies, and scheduling.",
+      "level": "intermediate",
+      "prerequisites": ["cs.discrete-foundations.sets-functions", "cs.discrete-foundations.induction-recursion"],
+      "readings": ["lehman-mcs", "rosen-discrete"]
+    },
+    {
+      "id": "cs.discrete-foundations.number-theory-modular",
+      "name": "Number Theory & Modular Arithmetic",
+      "description": "Reason about divisibility, primes, the GCD and the Euclidean algorithm, and congruences and arithmetic modulo n, including modular inverses and the Chinese Remainder Theorem. Build the algebraic foundation that underpins hashing, error checking, and public-key cryptography.",
+      "level": "intermediate",
+      "prerequisites": ["cs.discrete-foundations.induction-recursion"],
+      "readings": ["lehman-mcs", "rosen-discrete"]
+    },
+    {
+      "id": "cs.discrete-foundations.counting-combinatorics",
+      "name": "Counting & Combinatorics",
+      "description": "Count finite structures using the sum and product rules, permutations and combinations, the binomial theorem, inclusion-exclusion, and the pigeonhole principle, and recognize bijective and double-counting arguments. Estimate the sizes of state spaces, sample spaces, and search spaces that arise in algorithm analysis.",
+      "level": "intermediate",
+      "prerequisites": ["cs.discrete-foundations.sets-functions", "cs.discrete-foundations.proof-techniques"],
+      "readings": ["lehman-mcs", "rosen-discrete"]
+    },
+    {
+      "id": "cs.discrete-foundations.graph-theory-basics",
+      "name": "Graph Theory Fundamentals",
+      "description": "Model relationships with graphs and digraphs, reason about paths, connectivity, trees, cycles, bipartiteness, matchings, colorings, and planarity, and prove basic graph-theoretic theorems. Use graphs as the lingua franca for networks, dependencies, and the structures that algorithms traverse.",
+      "level": "intermediate",
+      "prerequisites": ["cs.discrete-foundations.relations-orders", "cs.discrete-foundations.counting-combinatorics"],
+      "readings": ["lehman-mcs", "rosen-discrete"]
+    },
+    {
+      "id": "cs.discrete-foundations.discrete-probability",
+      "name": "Discrete Probability",
+      "description": "Define discrete sample spaces and events, compute probabilities with conditional probability, Bayes' theorem, and independence, and avoid classic probabilistic fallacies. Build the framework needed to analyze randomized algorithms and reason about uncertain outcomes.",
+      "level": "intermediate",
+      "prerequisites": ["cs.discrete-foundations.counting-combinatorics"],
+      "readings": ["lehman-mcs", "rosen-discrete"]
+    },
+    {
+      "id": "cs.discrete-foundations.random-variables-expectation",
+      "name": "Random Variables, Expectation & Deviation",
+      "description": "Work with discrete random variables and standard distributions (Bernoulli, binomial, geometric), compute expectation and variance via linearity and independence, and bound deviations using Markov, Chebyshev, and Chernoff-style arguments. Apply these tools to expected-runtime analysis and to high-probability guarantees for randomized algorithms.",
+      "level": "advanced",
+      "prerequisites": ["cs.discrete-foundations.discrete-probability"],
+      "readings": ["lehman-mcs", "rosen-discrete"]
+    },
+    {
+      "id": "cs.discrete-foundations.asymptotics-recurrences",
+      "name": "Asymptotic Growth, Sums & Recurrences",
+      "description": "Manipulate finite and infinite sums, derive asymptotic estimates, and characterize growth with big-O, big-Omega, and big-Theta notation, then solve linear and divide-and-conquer recurrences (including via generating functions). Supply the quantitative machinery that algorithm analysis depends on.",
+      "level": "advanced",
+      "prerequisites": ["cs.discrete-foundations.induction-recursion", "cs.discrete-foundations.counting-combinatorics"],
+      "readings": ["lehman-mcs", "rosen-discrete"]
+    }
+  ]
+}

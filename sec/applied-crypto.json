@@ -1,0 +1,174 @@
+{
+  "id": "sec.applied-crypto",
+  "name": "Applied Cryptography & Protocols",
+  "description": "Putting cryptography to work correctly: TLS, key exchange and PKI, authenticated encryption in practice, key management, and protocols such as Signal, password hashing, and certificate ecosystems. Covers the common implementation pitfalls that break otherwise-sound primitives.",
+  "sources": [
+    {
+      "slug": "aumasson-serious",
+      "title": "Serious Cryptography: A Practical Introduction to Modern Encryption (2nd ed.)",
+      "type": "book",
+      "authors": "Jean-Philippe Aumasson",
+      "url": "https://nostarch.com/serious-cryptography-2nd-edition"
+    },
+    {
+      "slug": "ferguson-cryptoeng",
+      "title": "Cryptography Engineering: Design Principles and Practical Applications",
+      "type": "book",
+      "authors": "Niels Ferguson, Bruce Schneier, Tadayoshi Kohno",
+      "url": "https://www.schneier.com/books/cryptography-engineering/"
+    },
+    {
+      "slug": "rfc8446-tls13",
+      "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+      "type": "docs",
+      "authors": "E. Rescorla (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446"
+    },
+    {
+      "slug": "rfc5116-aead",
+      "title": "RFC 5116: An Interface and Algorithms for Authenticated Encryption",
+      "type": "docs",
+      "authors": "D. McGrew (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc5116"
+    },
+    {
+      "slug": "rfc5869-hkdf",
+      "title": "RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+      "type": "docs",
+      "authors": "H. Krawczyk, P. Eronen (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc5869"
+    },
+    {
+      "slug": "nist-800-57",
+      "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management",
+      "type": "docs",
+      "authors": "Elaine Barker (NIST)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+    },
+    {
+      "slug": "rfc5280-pkix",
+      "title": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
+      "type": "docs",
+      "authors": "D. Cooper et al. (IETF)",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280"
+    },
+    {
+      "slug": "signal-doubleratchet",
+      "title": "The Double Ratchet Algorithm (Signal specification)",
+      "type": "docs",
+      "authors": "Trevor Perrin, Moxie Marlinspike (Signal)",
+      "url": "https://signal.org/docs/specifications/doubleratchet/"
+    },
+    {
+      "slug": "signal-x3dh",
+      "title": "The X3DH Key Agreement Protocol (Signal specification)",
+      "type": "docs",
+      "authors": "Moxie Marlinspike, Trevor Perrin (Signal)",
+      "url": "https://signal.org/docs/specifications/x3dh/"
+    },
+    {
+      "slug": "owasp-password-storage",
+      "title": "OWASP Password Storage Cheat Sheet",
+      "type": "docs",
+      "authors": "OWASP Foundation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    },
+    {
+      "slug": "owasp-key-management",
+      "title": "OWASP Key Management & Cryptographic Storage Cheat Sheets",
+      "type": "docs",
+      "authors": "OWASP Foundation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html"
+    }
+  ],
+  "skills": [
+    {
+      "id": "sec.applied-crypto.choosing-primitives",
+      "name": "Selecting & Using Cryptographic Primitives Correctly",
+      "description": "Choose appropriate, modern, standardized primitives (e.g., AES-GCM/ChaCha20-Poly1305, SHA-256/SHA-3, HMAC, X25519, Ed25519) for a given task and reject deprecated or misused ones (ECB, MD5, raw RSA, custom crypto). The learner can specify a sound primitive selection and avoid the 'don't roll your own crypto' failure mode by relying on vetted libraries.",
+      "level": "foundational",
+      "prerequisites": ["sec.cryptography", "sec.foundations"],
+      "readings": ["aumasson-serious", "ferguson-cryptoeng"]
+    },
+    {
+      "id": "sec.applied-crypto.authenticated-encryption",
+      "name": "Authenticated Encryption in Practice (AEAD)",
+      "description": "Apply AEAD constructions such as AES-GCM, ChaCha20-Poly1305, and AES-GCM-SIV correctly, managing nonces and associated data and understanding the catastrophic consequences of nonce reuse. The learner can encrypt-then-MAC by default, bind context via associated data, and avoid unauthenticated or pad-then-encrypt designs.",
+      "level": "foundational",
+      "prerequisites": ["sec.applied-crypto.choosing-primitives"],
+      "readings": ["aumasson-serious", "rfc5116-aead", "ferguson-cryptoeng"]
+    },
+    {
+      "id": "sec.applied-crypto.randomness-nonces",
+      "name": "Secure Randomness, Nonces & IV Management",
+      "description": "Source cryptographically secure random values from a CSPRNG, distinguish counters from random nonces, and manage IV/nonce uniqueness and sizing per primitive to prevent reuse, predictability, and bias. The learner can correctly generate keys, salts, and nonces and recognize entropy failures that have broken real systems.",
+      "level": "foundational",
+      "prerequisites": ["sec.applied-crypto.authenticated-encryption"],
+      "readings": ["aumasson-serious", "ferguson-cryptoeng"]
+    },
+    {
+      "id": "sec.applied-crypto.kdf-key-derivation",
+      "name": "Key Derivation Functions (HKDF) & Key Separation",
+      "description": "Derive multiple independent keys from a single high-entropy secret using extract-and-expand KDFs like HKDF, applying context/info binding and the principle of one-key-per-purpose. The learner can turn a shared secret (e.g., a DH output) into a set of purpose-bound keys without weakening security through key reuse.",
+      "level": "intermediate",
+      "prerequisites": ["sec.applied-crypto.randomness-nonces"],
+      "readings": ["rfc5869-hkdf", "aumasson-serious"]
+    },
+    {
+      "id": "sec.applied-crypto.password-hashing",
+      "name": "Password Hashing & Password-Based Key Derivation",
+      "description": "Store credentials safely with memory-hard password hashes (Argon2id, scrypt, bcrypt) and PBKDF2, choosing salts, peppers, and cost parameters to resist GPU/ASIC cracking, and derive keys from passwords. The learner can implement a credential store and parameter-tuning policy that follows current OWASP/NIST guidance.",
+      "level": "intermediate",
+      "prerequisites": ["sec.applied-crypto.kdf-key-derivation"],
+      "readings": ["owasp-password-storage", "aumasson-serious", "ferguson-cryptoeng"]
+    },
+    {
+      "id": "sec.applied-crypto.key-exchange-forward-secrecy",
+      "name": "Key Exchange & Forward Secrecy",
+      "description": "Establish shared session keys with (elliptic-curve) Diffie-Hellman, authenticate the exchange to defeat man-in-the-middle, and provide forward secrecy through ephemeral keys. The learner can design an authenticated key-agreement step and reason about what compromise of long-term keys does and does not reveal.",
+      "level": "intermediate",
+      "prerequisites": ["sec.applied-crypto.kdf-key-derivation", "sec.cryptography"],
+      "readings": ["aumasson-serious", "ferguson-cryptoeng"]
+    },
+    {
+      "id": "sec.applied-crypto.tls-protocol",
+      "name": "TLS 1.3 Protocol: Handshake, Records & Deployment",
+      "description": "Explain and configure the TLS 1.3 handshake (key shares, server/client authentication, key schedule, 0-RTT) and record protection, and deploy hardened cipher suites while avoiding downgrade and legacy-protocol pitfalls. The learner can stand up and audit a correct TLS endpoint and read the wire-level handshake.",
+      "level": "advanced",
+      "prerequisites": ["sec.applied-crypto.key-exchange-forward-secrecy", "sec.applied-crypto.authenticated-encryption"],
+      "readings": ["rfc8446-tls13", "aumasson-serious", "ferguson-cryptoeng"]
+    },
+    {
+      "id": "sec.applied-crypto.pki-certificates",
+      "name": "PKI, X.509 Certificates & Trust Ecosystems",
+      "description": "Validate X.509 certificate chains (path building, name constraints, key usage, expiry) and understand the CA trust model, revocation (CRL/OCSP), Certificate Transparency, and ACME-based issuance. The learner can diagnose certificate-validation failures and reason about the web's trust roots and their failure modes.",
+      "level": "advanced",
+      "prerequisites": ["sec.applied-crypto.tls-protocol"],
+      "readings": ["rfc5280-pkix", "ferguson-cryptoeng", "aumasson-serious"]
+    },
+    {
+      "id": "sec.applied-crypto.key-management-lifecycle",
+      "name": "Key Management, Rotation & Secret Storage",
+      "description": "Manage cryptographic keys across their lifecycle — generation, distribution, storage, rotation, escrow, and destruction — using KMS/HSM, envelope encryption, and cryptoperiods, and protect secrets in applications. The learner can design a key-management scheme and secrets-handling policy aligned with NIST SP 800-57.",
+      "level": "advanced",
+      "prerequisites": ["sec.applied-crypto.pki-certificates", "sec.applied-crypto.password-hashing"],
+      "readings": ["nist-800-57", "owasp-key-management", "ferguson-cryptoeng"]
+    },
+    {
+      "id": "sec.applied-crypto.secure-messaging-signal",
+      "name": "Secure Messaging Protocols: X3DH & the Double Ratchet",
+      "description": "Trace how the Signal protocol bootstraps a session with X3DH and then evolves keys per message via the Double Ratchet to obtain forward secrecy and post-compromise security in asynchronous end-to-end messaging. The learner can explain the ratchet's symmetric and DH steps and the security properties they provide.",
+      "level": "expert",
+      "prerequisites": ["sec.applied-crypto.key-exchange-forward-secrecy", "sec.applied-crypto.kdf-key-derivation"],
+      "readings": ["signal-x3dh", "signal-doubleratchet", "aumasson-serious"]
+    },
+    {
+      "id": "sec.applied-crypto.implementation-pitfalls",
+      "name": "Implementation Pitfalls: Side Channels & Crypto Misuse",
+      "description": "Recognize and prevent the implementation flaws that break sound primitives — timing/padding oracles, non-constant-time comparisons, weak randomness, nonce reuse, and unauthenticated decryption — and apply constant-time and misuse-resistant techniques. The learner can audit cryptographic code for the bugs that cause real-world breaks.",
+      "level": "expert",
+      "prerequisites": ["sec.applied-crypto.tls-protocol", "sec.applied-crypto.authenticated-encryption", "sec.applied-crypto.randomness-nonces"],
+      "readings": ["aumasson-serious", "ferguson-cryptoeng"]
+    }
+  ]
+}
