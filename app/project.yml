@@ -1,0 +1,53 @@
+name: Interviewer
+options:
+  bundleIdPrefix: com.zolibrabond
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Interviewer:
+    type: application
+    platform: macOS
+    sources:
+      - path: Interviewer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zolibrabond.interviewer
+        GENERATE_INFOPLIST_FILE: "NO"
+        INFOPLIST_FILE: Interviewer/Info.plist
+      configs:
+        # The App Sandbox prevents XCTest from injecting into / launching the
+        # host app, so the Debug (test) build uses a sandbox-free entitlements
+        # file. Release ships the full sandbox entitlements.
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Interviewer/Interviewer-Debug.entitlements
+        Release:
+          CODE_SIGN_ENTITLEMENTS: Interviewer/Interviewer.entitlements
+  InterviewerTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: InterviewerTests
+    dependencies:
+      - target: Interviewer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zolibrabond.interviewer.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Interviewer.app/Contents/MacOS/Interviewer"
+schemes:
+  Interviewer:
+    build:
+      targets:
+        Interviewer: all
+    test:
+      targets:
+        - InterviewerTests
