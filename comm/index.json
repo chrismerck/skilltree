@@ -2,6 +2,27 @@
   "id": "comm",
   "name": "Communication & Languages",
   "description": "Natural/human languages, technical writing, presentation, and collaboration.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "comm.writing-fundamentals",
+    "comm.technical-writing",
+    "comm.documentation",
+    "comm.scientific-research-writing",
+    "comm.visual-communication",
+    "comm.presentation-public-speaking",
+    "comm.interpersonal-collaboration",
+    "comm.negotiation-persuasion",
+    "comm.linguistics",
+    "comm.second-language-acquisition",
+    "comm.intercultural-communication"
+  ],
+  "_sources": [
+    "https://ocw.mit.edu/courses/comparative-media-studies-writing/21w-732-5-introduction-to-technical-communication-explorations-in-scientific-and-technical-writing-fall-2006/syllabus/",
+    "https://engineering.stanford.edu/students-academics/technical-communication-program",
+    "https://undergrad.stanford.edu/programs/oral-communication-program/oral-communication-courses",
+    "https://www.cmu.edu/dietrich/english/academic-programs/technical-writing/index.html",
+    "https://catalog.ufl.edu/UGRD/colleges-schools/UGLAS/LIN_BA/",
+    "https://linguistics.washington.edu/course-catalog-and-topics",
+    "https://www.writethedocs.org/guide/index.html",
+    "https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/"
+  ]
 }

@@ -2,6 +2,25 @@
   "id": "ee",
   "name": "Electrical Engineering",
   "description": "Circuits, signals and systems, control, electromagnetics, RF, power, and analog/digital design.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "ee.circuits",
+    "ee.electronics",
+    "ee.signals-systems",
+    "ee.electromagnetics",
+    "ee.control",
+    "ee.communications",
+    "ee.rf-wireless",
+    "ee.amateur-radio",
+    "ee.power",
+    "ee.devices",
+    "ee.instrumentation"
+  ],
+  "_sources": [
+    "https://catalog.mit.edu/degree-charts/eecs-subject-groupings/",
+    "https://www.eecs.mit.edu/academics/undergraduate-programs/curriculum/",
+    "https://eecs.berkeley.edu/book/requirements/spc/",
+    "https://eecs.berkeley.edu/resources/grads/meng/requirements/peic",
+    "https://bulletin.stanford.edu/programs/EE-BS",
+    "https://www2.eecs.berkeley.edu/Courses/EE/"
+  ]
 }

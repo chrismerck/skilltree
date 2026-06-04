@@ -2,6 +2,28 @@
   "id": "phys",
   "name": "Physics",
   "description": "Classical and modern physics — mechanics, electromagnetism, thermodynamics, quantum mechanics, and the physics underlying devices.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "phys.classical-mechanics",
+    "phys.oscillations-waves-optics",
+    "phys.electromagnetism",
+    "phys.thermo-stat-mech",
+    "phys.special-relativity",
+    "phys.quantum-mechanics",
+    "phys.condensed-matter",
+    "phys.semiconductor-device-physics",
+    "phys.atomic-optical-quantum-tech",
+    "phys.computational-physics",
+    "phys.experimental-methods",
+    "phys.modern-frontier-physics"
+  ],
+  "_sources": [
+    "https://catalog.mit.edu/degree-charts/physics-course-8/",
+    "https://physics.mit.edu/academic-programs/subjects/",
+    "https://www.natsci.tripos.cam.ac.uk/course-structure/year-two-part-ib",
+    "https://www.natsci.tripos.cam.ac.uk/subject-information/part2/etp",
+    "https://bulletin.stanford.edu/programs/PHYS-BS",
+    "https://physics.stanford.edu/undergraduate/undergraduate-courses",
+    "https://slc.berkeley.edu/physics-7a-7b-7c",
+    "https://physics.berkeley.edu/academics/courses"
+  ]
 }

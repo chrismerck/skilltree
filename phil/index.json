@@ -2,6 +2,28 @@
   "id": "phil",
   "name": "Philosophy, Reasoning & Ethics",
   "description": "Logic, epistemology, philosophy of science, and ethics including technology ethics.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "phil.critical-reasoning",
+    "phil.formal-logic",
+    "phil.epistemology",
+    "phil.metaphysics-mind",
+    "phil.philosophy-of-science",
+    "phil.philosophy-language-math",
+    "phil.normative-ethics",
+    "phil.metaethics-moral-psych",
+    "phil.political-social",
+    "phil.technology-ethics",
+    "phil.history-of-philosophy"
+  ],
+  "_sources": [
+    "https://philosophy.mit.edu/24-1/",
+    "https://philosophy.mit.edu/undergraduate",
+    "https://philosophy.stanford.edu/academics/undergraduate-program-philosophy/major-philosophy",
+    "https://bulletin.stanford.edu/programs/PHILO-BA",
+    "https://www.phil.cam.ac.uk/files/gtc_2025-26_-_final_2025_07.pdf",
+    "https://www.phil.cam.ac.uk/curr-students/II/II-reading-lists",
+    "https://philosophy.berkeley.edu/undergraduate",
+    "https://guide.berkeley.edu/undergraduate/degree-programs/philosophy/",
+    "https://www.scu.edu/ethics/focus-areas/technology-ethics/resources/embedding-ethics-into-computing-curricula-resources-and-suggestions/teaching-a-course-on-ai-ethics-as-part-of-engineeringcs-curricula/"
+  ]
 }

@@ -1,0 +1,190 @@
+[
+  {
+    "findings": [
+      {
+        "severity": "error",
+        "domain": "ee / hw",
+        "issue": "Severe semiconductor-device overlap: ee.devices ('Semiconductor Devices & Microelectronics: semiconductors, pn junctions, the MOSFET and BJT, device fabrication, device-level view of ICs') and hw.asic-vlsi ('CMOS logic, standard cells, synthesis-to-GDSII') and phys.semiconductor-device-physics ('carrier statistics, doping, transport, p-n junctions, diodes, transistors') form a near-identical triple, with ee.devices anchor sources (sze-physics-devices, neamen-devices, pierret-devices) duplicating phys.semiconductor-device-physics sources (sze-semiconductor, pierret-semiconductor, neamen-semiconductor). ee.devices is almost wholly redundant with the physics subdomain, differing only in degree.",
+        "suggestion": "Remove ee.devices as a standalone subdomain. Fold its analog/IC-design-relevant content into ee.electronics (already covers BJT/MOSFET device behavior for design) and let the device physics live in phys.semiconductor-device-physics. This frees an EE slot and sharpens the physics-vs-engineering boundary. If a device subdomain is kept, rename/rescope it to 'IC fabrication & process' to remove the physics overlap."
+      },
+      {
+        "severity": "warn",
+        "domain": "ee",
+        "issue": "ee.amateur-radio is a first-class subdomain peer to ee.rf-wireless and ee.communications. No reputable EE undergraduate curriculum treats ham radio as a top-level subdomain; it is a hobbyist/licensing track. It also overlaps heavily with ee.rf-wireless (antennas, transmission lines, transceivers) and shares the arrl-antenna-book / pozar-style sources. This is intentional per the EE hint, but as a structural peer it distorts curriculum fidelity and the RF area is now split across three subdomains (communications, rf-wireless, amateur-radio).",
+        "suggestion": "Keep the ham-radio content (it satisfies the seed hint) but demote it: merge ee.amateur-radio INTO ee.rf-wireless as a cluster of skills (licensing, band plans, operating practice, station/antenna build, RFI). This satisfies the 'concrete practical path into RF' hint without an unusual top-level subdomain, and recovers an EE slot for the ee.devices issue."
+      },
+      {
+        "severity": "warn",
+        "domain": "math",
+        "issue": "No dedicated Statistics / statistical inference subdomain. math.probability is explicitly scoped 'theory only; modeling lives in AI', and bus.business-analytics and phys.experimental-methods each carry their own statistics fragments. Classical mathematical statistics (estimation, hypothesis testing, regression, confidence intervals, Bayesian inference) is a core pillar of every math/applied-math program and currently has no clean home — it is scattered or implicitly delegated to AI, which is a poor fit for the rigorous statistical foundations.",
+        "suggestion": "Add math.statistics (Mathematical Statistics & Inference): estimation theory, hypothesis testing, regression, Bayesian inference, resampling. Sources e.g. casella-berger-statistical-inference, wasserman-all-of-statistics. This is the cleanest home for inference theory that AI/business analytics then apply."
+      },
+      {
+        "severity": "warn",
+        "domain": "swe / cs",
+        "issue": "Data-structures/algorithms content is split three ways with real overlap: cs.data-structures + cs.algorithms (theory) vs swe.data-structures-programming ('lists, trees, hash tables, graphs ... advanced programming'). The swe subdomain's description and sources (skiena-adm, sedgewick-algs) overlap cs.data-structures/cs.algorithms substantially, and swe.programming-practice + swe.data-structures-programming both cover 'data structures / advanced programming' with shared SICP citation.",
+        "suggestion": "Rescope swe.data-structures-programming to be purely the practical-programming-craft angle (generics, interfaces, encapsulation, idiomatic use of library containers) and rename to swe.advanced-programming, explicitly deferring algorithmic theory to cs.*. Alternatively merge it into swe.programming-practice to recover a SWE slot. Tighten descriptions so the cs/swe boundary is theory-vs-idiomatic-use, not duplicated catalogs."
+      },
+      {
+        "severity": "warn",
+        "domain": "swe",
+        "issue": "No Human-Computer Interaction / UX / interaction-design subdomain anywhere in the tree. For a product-building tech company this is a notable coverage gap: web-development and mobile-development cover implementation, bus.product-management covers discovery, but front-end/interaction design, usability, and accessibility have no home. comm.visual-communication covers data viz, not interface design.",
+        "suggestion": "Add swe.frontend-ux (UI/UX & Interaction Design): interaction design principles, usability, accessibility (WCAG), design systems, front-end engineering. Sources e.g. norman-design-of-everyday-things, nielsen-usability, wcag-docs. Alternatively house it in bus if framed as product design, but engineering-side front-end craft fits swe better."
+      },
+      {
+        "severity": "warn",
+        "domain": "ai",
+        "issue": "No standalone Natural Language Processing or Computer Vision subdomain; both are folded implicitly into ai.sequence-models-and-transformers and ai.deep-learning. Given the AI hint to 'cover the complete AI system stack' and ground in SLP3, classical NLP tasks (tokenization beyond ai.data-for-ml, parsing, NER, evaluation of NLP) and CV (detection, segmentation) are thin. Also note ai has 12 subdomains already, so additions trade against balance.",
+        "suggestion": "Acceptable to leave as-is given the transformer-centric, stack-oriented framing and the 12-subdomain ceiling — log as info. If expanded later, prefer adding ai.applications-nlp-vision (modality-specific tasks) over splitting the architecture subdomain. No change required now; flag for the completeness critic."
+      },
+      {
+        "severity": "warn",
+        "domain": "ai / aai / sec",
+        "issue": "Three-way AI-safety/governance boundary risk: ai.alignment-and-technical-safety + ai.safety-society-and-frontier-research (technical + societal safety), aai.governance-security ('securing agentic systems against prompt injection and tool abuse, AI usage policy, NIST AI RMF, OWASP LLM'), and phil.technology-ethics (AI value alignment, algorithmic fairness) all claim adjacent ground. Risk of duplicated 'AI governance / RMF / fairness' skills across ai, aai, and phil.",
+        "suggestion": "No structural change, but sharpen descriptions to enforce the split: ai.* = the science of alignment/safety (interpretability, RLHF, oversight, x-risk research); aai.governance-security = operational org-level deployment controls (policy, prompt-injection defense, accountability); phil.technology-ethics = normative/ethical theory. Add an explicit 'see also' note so the completeness critic checks for cross-domain duplication of fairness/RMF skills."
+      },
+      {
+        "severity": "info",
+        "domain": "ai",
+        "issue": "Naming hygiene: the AI domain uses verbose multi-word -and- ids (ai.sequence-models-and-transformers, ai.generative-and-foundation-models, ai.optimization-and-training, ai.systems-scaling-and-inference, ai.alignment-and-technical-safety, ai.safety-society-and-frontier-research) that diverge from the terser kebab convention used elsewhere (math.real-analysis, sys.databases). They read as compound clauses rather than slugs and are the longest ids in the tree.",
+        "suggestion": "Tighten to single-concept slugs where possible: ai.transformers (or ai.sequence-models), ai.generative-models, ai.training-dynamics, ai.systems-and-inference, ai.alignment, ai.ai-safety-society. Cosmetic only, but do it now before any prerequisite arrows reference these ids (the spec forbids id changes after authoring)."
+      },
+      {
+        "severity": "info",
+        "domain": "phys / ee",
+        "issue": "Expected-but-real electromagnetism duplication: phys.electromagnetism and ee.electromagnetics both cover Maxwell's equations, electrostatics/magnetostatics, EM waves; ee adds transmission lines/waveguides/antennas. This is the standard physics-theory vs engineering-application split and both cite Griffiths, so it is defensible, but the overlap is the largest cross-domain redundancy after the semiconductor triple.",
+        "suggestion": "Keep both but ensure descriptions make the split explicit (phys = field theory and relativistic formulation for physical understanding; ee = transmission lines, waveguides, antennas, guided/radiated waves for engineering). No structural change; this is acceptable curriculum-grounded redundancy. Logged for the completeness critic to watch for duplicated Maxwell-equations skills."
+      },
+      {
+        "severity": "info",
+        "domain": "all",
+        "issue": "Balance is slightly top-heavy: every domain has 11-12 subdomains, none at the ~10 target and none below 11. Within the 8-13 range so not a failure, but the distribution clusters at the high end, suggesting a mild systematic tendency to over-split. Several flagged merges (ee.devices, ee.amateur-radio, swe.data-structures-programming) would pull EE/SWE toward 10.",
+        "suggestion": "Treat ~10 as the real target: apply the EE merges (devices into electronics/physics, amateur-radio into rf-wireless) to bring EE to ~9-10, and the SWE data-structures merge to bring SWE to 11. No global action needed, but resist adding subdomains in the gap-fill findings above without a compensating merge."
+      },
+      {
+        "severity": "info",
+        "domain": "sys / ai",
+        "issue": "Data-engineering vs ML-data adjacency: sys.data-intensive-systems (batch/stream, Spark/Kafka, warehouses, pipelines) and ai.data-for-ml (corpus collection, dedup, filtering, tokenization, datasheets) are correctly separated (infra vs ML-corpus), but general analytics/data-engineering for non-ML use also touches bus.business-analytics. The boundary is fine; just confirming no gap.",
+        "suggestion": "No change. Boundaries are sensible (sys = the engine, ai = the ML corpus, bus = decision modeling). Note for the completeness critic that 'data pipeline' skills must not be duplicated across sys.data-intensive-systems and ai.data-for-ml."
+      },
+      {
+        "severity": "info",
+        "domain": "hw",
+        "issue": "Anchor text housing verified sound: lee-seshia-embedded is correctly housed in hw.embedded-cyber-physical (its exact subject). hw is well-partitioned along the standard MIT 6.004 / Berkeley EECS151 / CMU 18-349 progression with no internal redundancy beyond the intended digital-logic -> arch -> FPGA/ASIC ladder.",
+        "suggestion": "No change. Note for completeness: phys.semiconductor-device-physics and ee.devices both already cover device physics that hw.asic-vlsi presumes — covered under the ee/hw error finding above; hw itself is clean."
+      },
+      {
+        "severity": "info",
+        "domain": "comm",
+        "issue": "comm.linguistics and comm.second-language-acquisition are housed in the Communication domain alongside writing/presentation. This is a defensible 'natural/human languages' reading of the domain scope, but linguistics overlaps ai.sequence-models (computational language) and is academically a science, not a communication skill. Anchor-source-wise it is self-contained (fromkin, yule).",
+        "suggestion": "Keep in comm per the seed scope ('natural/human languages'), but tighten comm.linguistics description to the structural-foundations framing and explicitly defer computational language modeling to ai.*, so the sister-discipline boundary is clear. No structural move."
+      }
+    ]
+  },
+  {
+    "findings": [
+      {
+        "severity": "error",
+        "domain": "phys",
+        "issue": "Hard duplication with EE and HW device tracks. phys.semiconductor-device-physics ('p-n junctions, diodes, transistors, optoelectronic devices') and phys.condensed-matter ('band theory, free-electron model') almost entirely overlap ee.devices ('Semiconductor Devices & Microelectronics: pn junctions, MOSFET, BJT, fabrication') and the physics seeded in hw. Three subdomains across three domains teach pn-junction/transistor physics. The seed scopes phys as 'the physics underlying devices' (singular, contextual), not a full device-engineering track that competes with ee.devices.",
+        "suggestion": "Move device-engineering content to ee.devices (the natural owner) and keep phys.condensed-matter as the single physics home for solid-state fundamentals (band theory, phonons, carrier statistics). Remove or fold phys.semiconductor-device-physics into phys.condensed-matter, freeing a slot; have ee.devices cite phys.condensed-matter as a prerequisite rather than re-teaching the physics."
+      },
+      {
+        "severity": "error",
+        "domain": "ee",
+        "issue": "ee.communications and ee.rf-wireless overlap heavily with each other and with sys.computer-networking / sec for the digital-comms layer. ee.communications covers 'modulation, signal-space, channel capacity, coding' while ee.rf-wireless covers 'modulation in practice'; channel capacity and coding also duplicate cs.information-coding-theory ('channel capacity, error-correcting codes'). Three subdomains touch coding/capacity.",
+        "suggestion": "Make cs.information-coding-theory the single theoretical owner of entropy/capacity/ECC; have ee.communications cite it and focus on the comms-system view (detection, matched filter, link budget). Sharpen ee.rf-wireless to RF front-ends and propagation only (no re-teaching modulation theory), removing the 'modulation in practice' overlap with ee.communications."
+      },
+      {
+        "severity": "error",
+        "domain": "ee",
+        "issue": "ee has TWO RF subdomains (ee.rf-wireless + ee.amateur-radio) plus ee.communications and ee.electromagnetics — four radio-adjacent subdomains, crowding out core EE. Meanwhile ee.devices (a full semiconductor track) duplicates phys and hw. The seed hint asked for 'an amateur-radio track' but as a track *within* RF, not necessarily a co-equal subdomain. This is the most unbalanced domain thematically: ~40% of EE is radio/EM, and a whole subdomain duplicates physics.",
+        "suggestion": "Consider merging ee.amateur-radio into ee.rf-wireless as a practical-operating skill cluster (the seed hint is satisfied by a strong ham/SDR skill group, not a standalone subdomain), and reclaiming the freed slot for an underrepresented EE area such as digital/embedded-adjacent design or mixed-signal IC design. If kept separate, explicitly scope ee.amateur-radio to licensing/operating-practice only (it currently re-lists 'antennas, transmission lines' owned by ee.rf-wireless and ee.electromagnetics)."
+      },
+      {
+        "severity": "warn",
+        "domain": "phys",
+        "issue": "phys.electromagnetism and ee.electromagnetics are near-identical in scope (both: 'Maxwell's equations, electrostatics/magnetostatics, EM waves'); ee.electromagnetics even cites griffiths-electrodynamics, the same Griffiths text phys.electromagnetism uses. This is expected curriculum overlap (physics teaches the science, EE the engineering application: transmission lines, waveguides, antennas), but the descriptions don't draw the boundary, so leaf authors will likely duplicate the field-theory core.",
+        "suggestion": "Tighten descriptions to mark the boundary: phys.electromagnetism owns the relativistic field theory and radiation physics (Jackson-level); ee.electromagnetics owns the engineering application (transmission lines, waveguides, antennas, microwave) and should declare phys.electromagnetism (or math) as a prerequisite rather than re-deriving Maxwell. No structural change needed; a scoping note prevents leaf duplication."
+      },
+      {
+        "severity": "warn",
+        "domain": "cs",
+        "issue": "cs.data-structures + cs.algorithms (CS) overlap swe.data-structures-programming + swe.programming-practice (SWE). Both pairs cite sedgewick-algs/CLRS. The intended split (CS = theory/analysis, SWE = engineering practice) is defensible, but cs.discrete-foundations also duplicates math.foundations-proof and math.discrete-combinatorics (all three: proofs, induction, combinatorics, discrete probability), and cs.discrete-foundations even cites rosen-discrete which math.discrete-combinatorics also cites.",
+        "suggestion": "Keep the CS-vs-math split (CS framing of discrete math for computing is a real standalone course, e.g. MIT 6.042), but tighten cs.discrete-foundations to the CS-specific framing and have it cite math.foundations-proof / math.discrete-combinatorics as prerequisites instead of re-teaching set theory and counting. Add an explicit scope note so leaf authors don't re-derive induction in three places."
+      },
+      {
+        "severity": "warn",
+        "domain": "ai",
+        "issue": "ai has split safety/alignment across THREE subdomains: ai.alignment-and-technical-safety, ai.safety-society-and-frontier-research, and overlap with aai.governance-security. The two ai.* safety subdomains together (~20% of the AI domain) are heavy relative to peers, while 'classical AI' topics (search, planning, knowledge representation, CSPs — the AIMA/Russell-Norvig core) have no home at all in either ai or aai.",
+        "suggestion": "Consider merging the two ai safety subdomains into one ('AI Safety, Alignment & Society') to free a slot, and use it to add a classical-AI / search-and-planning subdomain (or fold search/planning into an existing one). At minimum verify AIMA-style symbolic AI (search, logic-based agents, planning) is covered somewhere; right now the ai domain jumps straight from ML math to deep learning with no classical-AI home."
+      },
+      {
+        "severity": "warn",
+        "domain": "comm",
+        "issue": "comm.linguistics and comm.second-language-acquisition sit oddly inside a 'Communication & Languages' domain and overlap ai.sequence-models-and-transformers' linguistic substrate (the seed even calls linguistics 'a sister discipline to computational language work'). Two of eleven comm subdomains are academic linguistics/SLA, which is a stretch from the tech-company professional-development purpose and reads more like a humanities sister-domain than core comm.",
+        "suggestion": "This is a judgment call, not a defect — flagging for the human gate. If the goal is professional-development relevance, consider merging comm.second-language-acquisition into comm.intercultural-communication (foreign-language fluency as a practical global-team skill) and keeping comm.linguistics only if it genuinely serves NLP-adjacent staff; the freed slot could strengthen an underweight area. If kept, add a scope note that comm.linguistics is the descriptive-science view, distinct from ai's computational view."
+      },
+      {
+        "severity": "warn",
+        "domain": "swe",
+        "issue": "swe.programming-practice + swe.data-structures-programming overlap each other and CS. swe.programming-practice cites sicp and k-and-r (also in cs.programming-abstraction and sys.systems-programming respectively); swe.data-structures-programming cites sedgewick-algs (also cs.data-structures). The SWE 'in practice' framing is valid, but two adjacent SWE subdomains on languages+data-structures, both overlapping CS, is redundant within a 12-subdomain domain that could use the slot for something like security-in-SDLC or developer-productivity.",
+        "suggestion": "Consider merging swe.programming-practice and swe.data-structures-programming into one 'Practical Programming & Data Structures' subdomain (the distinction between 'languages in practice' and 'data structures in practice' is thin), freeing a slot. Use it for an underrepresented engineering concern (e.g. secure coding / SDLC, which currently lives only in sec) or accessibility/i18n. Add scope notes that these cite CS theory as prerequisites rather than re-teaching it."
+      },
+      {
+        "severity": "warn",
+        "domain": "sys",
+        "issue": "sys.data-intensive-systems and sys.databases overlap (both cover NoSQL/distributed stores; ddia is split as ddia/ddia-data across both), and sys.virtualization-cloud + sys.infrastructure-devops + sys.reliability-observability form a three-way operational cluster with porous boundaries (CI/CD appears in both sys.infrastructure-devops and swe.build-tooling-cicd; accelerate + continuous-delivery are cited in both domains).",
+        "suggestion": "Tighten boundaries rather than restructure: make swe.build-tooling-cicd own the developer-facing CI/CD pipeline and sys.infrastructure-devops own production infra/IaC/config-management, with a cross-reference instead of duplicate accelerate/continuous-delivery citations. Confirm sys.databases owns relational+single-node internals while sys.data-intensive-systems owns distributed/streaming, and note that boundary in descriptions so leaf authors don't both author NoSQL stores."
+      },
+      {
+        "severity": "warn",
+        "domain": "aai",
+        "issue": "aai.governance-security overlaps both ai.safety-society-and-frontier-research and ai.alignment-and-technical-safety (prompt-injection/misuse appears in ai.alignment 'robustness against misuse' and aai.governance-security 'securing agentic systems against prompt injection'), and aai.mcp-tooling vs aai.agentic-systems split tool-use across two subdomains (tool use is listed in both). The aai/ai boundary (research vs application) is the right cut, but the security topic is duplicated rather than partitioned.",
+        "suggestion": "Partition explicitly: ai.* owns the *research* on robustness/misuse (model-level), aai.governance-security owns *organizational deployment* security (policy, data handling, securing agent runtimes). State this in descriptions. For aai.mcp-tooling vs aai.agentic-systems, scope mcp-tooling to the protocol/integration layer and agentic-systems to the orchestration/reasoning layer so tool-use isn't authored twice."
+      },
+      {
+        "severity": "info",
+        "domain": "hw",
+        "issue": "hw has strong coverage but three RTL/silicon subdomains (hw.hdl-rtl-design, hw.fpga-reconfigurable, hw.asic-vlsi) plus hw.digital-logic and hw.computer-architecture — five of eleven on the digital-design/silicon path — while the embedded-software side (hw.microcontrollers-firmware, hw.rtos-embedded-software, hw.embedded-cyber-physical) is also three. This is defensible for a hardware company but heavily weights silicon design; verify against the seed's intent (the seed lists 'firmware, FPGA, embedded' as peers, not a silicon-design specialization).",
+        "suggestion": "No structural change required — balance is within range. Optionally confirm with the human whether full ASIC/VLSI tape-out depth (hw.asic-vlsi) matches the target company profile; if not, it could merge with hw.fpga-reconfigurable into one 'Reconfigurable & Custom Silicon' subdomain, freeing a slot for a systems-integration or hardware-test/bring-up subdomain."
+      },
+      {
+        "severity": "info",
+        "domain": "math",
+        "issue": "math.numerical-optimization bundles two distinct areas (numerical analysis AND optimization) into one subdomain, while phys.computational-physics and ai.math-of-ml separately re-cover numerical methods. Conversely math has no dedicated statistics subdomain — math.probability is explicitly 'theory only; modeling lives in AI', leaving classical statistical inference (hypothesis testing, regression as math) without a clear home (it surfaces only in phys.experimental-methods, bus.business-analytics, and ai).",
+        "suggestion": "Acceptable as-is, but consider whether statistics deserves first-class status: either split math.numerical-optimization (numerical-analysis | optimization) and add a math.statistics subdomain, or explicitly note in the probability description where mathematical statistics lives. The current 'modeling lives in AI' carve-out risks classical inferential statistics falling through the cracks between math and ai."
+      },
+      {
+        "severity": "info",
+        "domain": "phil",
+        "issue": "phil.formal-logic overlaps cs.logic (both: propositional/first-order logic, proof systems, model theory, modal logic) and math.foundations-proof. The three framings (philosophical, computational, foundational) are legitimately distinct, but forallx/language-proof-logic-style content will be authored three times unless boundaries are stated.",
+        "suggestion": "No restructure — the three logic homes are curriculum-faithful (philosophy, CS, math each teach logic differently). Add scope notes: phil.formal-logic owns interpretation/consequence/philosophical logics, cs.logic owns verification/specification use, math.foundations-proof owns logic-as-proof-foundation. This prevents leaf-level triplication of the shared propositional/FOL core."
+      },
+      {
+        "severity": "info",
+        "domain": "bus",
+        "issue": "bus is well-balanced and curriculum-faithful (maps cleanly to a core MBA), but bus.business-analytics overlaps ai.classical-ml and math.probability (regression, A/B testing) and bus.people-talent-management folds negotiation, which also appears in comm.negotiation-persuasion (both cite fisher getting-to-yes). Minor duplications, not structural.",
+        "suggestion": "No change needed. Optionally de-duplicate by having bus.people-talent-management cite comm.negotiation-persuasion for the negotiation craft and focus on the HR/personnel-economics application, and have bus.business-analytics cite math/ai for the statistical methods rather than re-teaching regression."
+      },
+      {
+        "severity": "info",
+        "domain": "hw",
+        "issue": "Id/naming hygiene is clean overall (all dotted lowercase kebab-case, parent-prefixed, unique). Two minor inconsistencies: ee.devices ('Semiconductor Devices & Microelectronics') and hw use full-word multi-segment slugs while ai uses verbose 'and'-joined slugs (ai.optimization-and-training, ai.sequence-models-and-transformers, ai.generative-and-foundation-models, ai.alignment-and-technical-safety, ai.safety-society-and-frontier-research) whereas every other domain uses hyphen-joined noun phrases without 'and' (e.g. math.discrete-combinatorics, sys.reliability-observability).",
+        "suggestion": "Normalize the ai subdomain slugs to drop 'and' for consistency with the rest of the tree: ai.optimization-training, ai.sequence-models-transformers, ai.generative-foundation-models, ai.alignment-safety, ai.safety-society-frontier (or similar). Cosmetic, but ids are stable forever once leaves cite them as prerequisites, so fix now before Pass 2."
+      },
+      {
+        "severity": "info",
+        "domain": "sec",
+        "issue": "sec is comprehensive and well-partitioned (12 subdomains mapping to a strong security curriculum). One coverage note: sec.cryptography + sec.applied-crypto duplicate the mathematical substrate in math.number-theory and math.abstract-algebra (RSA/DH rest on number theory), and there is no dedicated 'supply-chain / dependency security' or 'cloud security' subdomain despite sys.virtualization-cloud existing — modern security programs increasingly carve these out.",
+        "suggestion": "No restructure needed; coverage is strong. Optionally confirm cloud/container/supply-chain security has a home (likely fits in sec.systems-security or sec.governance-risk) and add it to those descriptions. Have sec.cryptography cite math.number-theory / math.abstract-algebra as prerequisites rather than re-teaching the algebra."
+      },
+      {
+        "severity": "info",
+        "domain": "all",
+        "issue": "Balance is healthy: subdomain counts are 11-12 per domain (math 12, phys 12, ee 11, hw 11, cs 11, swe 12, sys 11, sec 12, ai 12, aai 11, phil 11, comm 11, bus 11) — all within the 8-13 target, none thin or bloated. Anchor texts (horowitz-hill-aoe, arrl-handbook, lee-seshia-embedded, garey-johnson, tanenbaum-mos/networks, vaswani-attention, llama3, deepseek-r1, jurafsky-slp3, bostrom-superintelligence) all have a clearly correct destination subdomain in the skeleton (ee.electronics/amateur-radio, hw.embedded-cyber-physical, cs.complexity, sys.operating-systems/networking, ai.sequence-models-and-transformers, ai.generative-and-foundation-models, ai.reinforcement-learning, ai.safety-society-and-frontier-research).",
+        "suggestion": "No action. Confirmed: every seeded anchor text maps to a sensible subdomain home, and the seed must-cover hints (RF/ham for ee, end-to-end AI stack + seminal papers for ai, agentic/orchestration + lab-docs + release-tracking for aai) each have a clear subdomain. Verify at Pass 2 that bostrom-superintelligence lands in ai.safety-society-and-frontier-research and the four AI papers land in the architecture/generative/RL/research subdomains as intended."
+      }
+    ]
+  }
+]

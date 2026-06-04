@@ -2,6 +2,30 @@
   "id": "aai",
   "name": "Applied AI",
   "description": "Using AI in products, AI-driven engineering, agentic systems and workflows, organizational AI security/governance, fluency in major-lab product documentation, and tracking new model/feature releases.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "aai.foundations",
+    "aai.prompting",
+    "aai.major-lab-platforms",
+    "aai.rag",
+    "aai.agentic-systems",
+    "aai.mcp-tooling",
+    "aai.ai-driven-engineering",
+    "aai.evaluation-observability",
+    "aai.ai-product",
+    "aai.governance-security",
+    "aai.staying-current"
+  ],
+  "_sources": [
+    "https://rdi.berkeley.edu/llm-agents/f24",
+    "https://rdi.berkeley.edu/adv-llm-agents/sp25",
+    "https://cme295.stanford.edu/syllabus/",
+    "https://online.stanford.edu/courses/xapro210-mastering-generative-ai-product-innovation",
+    "https://www.cs.cmu.edu/~113/",
+    "https://professional.mit.edu/llm",
+    "https://github.com/chiphuyen/aie-book",
+    "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "https://platform.claude.com/docs/en/intro",
+    "https://platform.openai.com/docs/guides/prompt-engineering",
+    "https://www.nist.gov/itl/ai-risk-management-framework"
+  ]
 }

@@ -2,6 +2,27 @@
   "id": "hw",
   "name": "Hardware & Embedded",
   "description": "Digital logic, computer architecture, PCB design, firmware, FPGA, and embedded systems.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "hw.digital-logic",
+    "hw.hdl-rtl-design",
+    "hw.computer-architecture",
+    "hw.fpga-reconfigurable",
+    "hw.asic-vlsi",
+    "hw.microcontrollers-firmware",
+    "hw.rtos-embedded-software",
+    "hw.embedded-cyber-physical",
+    "hw.pcb-design",
+    "hw.signal-power-integrity",
+    "hw.peripheral-interfacing"
+  ],
+  "_sources": [
+    "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/syllabus/",
+    "http://coursecatalog.web.cmu.edu/schools-colleges/collegeofengineering/departmentofelectricalandcomputerengineering/courses/",
+    "https://courses.ece.cmu.edu/18349",
+    "https://www2.eecs.berkeley.edu/Courses/EECS151/",
+    "https://inst.eecs.berkeley.edu//~eecs151/sp18/",
+    "https://ptolemy.berkeley.edu/books/leeseshia/",
+    "https://shop.elsevier.com/books/digital-design-and-computer-architecture-risc-v-edition/harris/978-0-12-820064-3",
+    "https://shop.elsevier.com/books/computer-organization-and-design-risc-v-edition/patterson/978-0-12-820331-6"
+  ]
 }

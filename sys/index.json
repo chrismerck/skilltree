@@ -2,6 +2,32 @@
   "id": "sys",
   "name": "Systems & Infrastructure",
   "description": "Operating systems, networking, distributed systems, databases, cloud, and SRE/DevOps.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "sys.systems-programming",
+    "sys.operating-systems",
+    "sys.concurrency-parallelism",
+    "sys.computer-networking",
+    "sys.distributed-systems",
+    "sys.databases",
+    "sys.data-intensive-systems",
+    "sys.virtualization-cloud",
+    "sys.infrastructure-devops",
+    "sys.reliability-observability",
+    "sys.performance-capacity"
+  ],
+  "_sources": [
+    "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/syllabus/",
+    "https://ocw.mit.edu/courses/6-1810-operating-system-engineering-fall-2023/pages/syllabus/",
+    "https://pdos.csail.mit.edu/6.824/",
+    "https://csd.cmu.edu/course/15440/s25",
+    "https://csd.cmu.edu/course/15619/s24",
+    "https://cs162.org/",
+    "https://cs186berkeley.net/",
+    "https://fa24.cs168.io/",
+    "https://www.db-book.com/",
+    "https://pages.cs.wisc.edu/~dbbook/",
+    "https://ostep.org/",
+    "https://gaia.cs.umass.edu/kurose_ross/index.php",
+    "https://sre.google/sre-book/table-of-contents/"
+  ]
 }

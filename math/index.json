@@ -2,6 +2,30 @@
   "id": "math",
   "name": "Mathematics",
   "description": "Pure mathematical foundations spanning analysis, algebra, geometry, discrete mathematics, probability, logic, and optimization.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "math.foundations-proof",
+    "math.calculus",
+    "math.linear-algebra",
+    "math.real-analysis",
+    "math.complex-analysis",
+    "math.abstract-algebra",
+    "math.number-theory",
+    "math.discrete-combinatorics",
+    "math.geometry-topology",
+    "math.differential-equations",
+    "math.probability",
+    "math.numerical-optimization"
+  ],
+  "_sources": [
+    "https://catalog.mit.edu/degree-charts/mathematics-course-18/",
+    "https://math.mit.edu/academics/undergrad/subjects/",
+    "https://catalog.mit.edu/subjects/18/18.pdf",
+    "https://www.maths.cam.ac.uk/undergrad/course",
+    "https://www.maths.cam.ac.uk/undergrad/files/schedules.pdf",
+    "https://en.wikipedia.org/wiki/Mathematical_Tripos",
+    "https://mathematics.stanford.edu/academics/undergraduate-students/math-major",
+    "https://mathematics.stanford.edu/academics/courses",
+    "https://math.berkeley.edu/undergraduate/major/pure",
+    "https://math.berkeley.edu/undergraduate/major/applied"
+  ]
 }

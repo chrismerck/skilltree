@@ -2,6 +2,26 @@
   "id": "sec",
   "name": "Security & Cryptography",
   "description": "Cryptography, application and network security, reverse engineering, and defensive security.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "sec.foundations",
+    "sec.cryptography",
+    "sec.applied-crypto",
+    "sec.software-security",
+    "sec.web-security",
+    "sec.network-security",
+    "sec.systems-security",
+    "sec.authn-identity",
+    "sec.reverse-engineering",
+    "sec.offensive-security",
+    "sec.defensive-security",
+    "sec.governance-risk"
+  ],
+  "_sources": [
+    "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/pages/syllabus/",
+    "https://ocw.mit.edu/courses/6-857-network-and-computer-security-spring-2014/",
+    "https://cs155.stanford.edu/syllabus.html",
+    "https://users.ece.cmu.edu/~dbrumley/courses/18487-f15/",
+    "https://sp25.cs161.org/",
+    "https://www.cs.umd.edu/~jkatz/imc.html"
+  ]
 }

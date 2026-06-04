@@ -2,6 +2,26 @@
   "id": "cs",
   "name": "Computer Science",
   "description": "Theoretical foundations — algorithms, data structures, theory of computation, programming-language theory, and compilers.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "cs.discrete-foundations",
+    "cs.programming-abstraction",
+    "cs.data-structures",
+    "cs.algorithms",
+    "cs.theory-of-computation",
+    "cs.complexity",
+    "cs.logic",
+    "cs.programming-languages",
+    "cs.compilers",
+    "cs.graphs-combinatorial-optimization",
+    "cs.information-coding-theory"
+  ],
+  "_sources": [
+    "https://catalog.mit.edu/degree-charts/computer-science-engineering-course-6-3/",
+    "https://www.eecs.mit.edu/academics/undergraduate-programs/curriculum/6-3-computer-science-and-engineering/",
+    "http://coursecatalog.web.cmu.edu/schools-colleges/schoolofcomputerscience/undergraduatecomputerscience/",
+    "https://www.cs.cmu.edu/academics/undergraduate/programs",
+    "https://www.cs.stanford.edu/bs-core-requirements",
+    "https://bulletin.stanford.edu/programs/CS-BS",
+    "https://www.cl.cam.ac.uk/teaching/1920/cst/"
+  ]
 }

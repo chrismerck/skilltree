@@ -2,6 +2,25 @@
   "id": "bus",
   "name": "Business & Product",
   "description": "Product management, strategy, finance, operations, marketing/sales, and leadership/management.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "bus.managerial-economics",
+    "bus.accounting",
+    "bus.corporate-finance",
+    "bus.marketing-sales",
+    "bus.operations-supply-chain",
+    "bus.business-analytics",
+    "bus.strategy",
+    "bus.product-management",
+    "bus.entrepreneurship-venture",
+    "bus.leadership-organizational-behavior",
+    "bus.people-talent-management"
+  ],
+  "_sources": [
+    "https://mitsloan.mit.edu/mba/explore-program/mba-curriculum",
+    "https://www.gsb.stanford.edu/programs/mba/academic-experience/curriculum/first-year",
+    "https://www.hbs.edu/mba/academic-experience/curriculum",
+    "https://mba-inside.wharton.upenn.edu/core-curriculum/",
+    "https://leanlaunchpad.stanford.edu/course-info",
+    "https://www.svpg.com/product-management-start-here/"
+  ]
 }

@@ -2,6 +2,26 @@
   "id": "swe",
   "name": "Software Engineering",
   "description": "Programming languages in practice, software design and architecture, testing, tooling, and web/mobile development.",
-  "children": [],
-  "_sources": []
+  "children": [
+    "swe.programming-practice",
+    "swe.data-structures-programming",
+    "swe.software-construction",
+    "swe.ood-design-patterns",
+    "swe.software-architecture",
+    "swe.testing-quality",
+    "swe.version-control-collaboration",
+    "swe.build-tooling-cicd",
+    "swe.api-design-integration",
+    "swe.web-development",
+    "swe.mobile-development",
+    "swe.process-methodology"
+  ],
+  "_sources": [
+    "https://web.mit.edu/6.031/",
+    "https://csd.cmu.edu/15313-foundations-of-software-engineering",
+    "https://fa25.datastructur.es/",
+    "https://web.stanford.edu/class/cs142/",
+    "https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf",
+    "https://abseil.io/resources/swe-book"
+  ]
 }
