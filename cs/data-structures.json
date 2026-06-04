@@ -111,7 +111,7 @@
       "level": "intermediate",
       "prerequisites": [
         "cs.data-structures.stacks-queues-deques",
-        "cs.algorithms.asymptotic-analysis"
+        "cs.algorithms.amortized-analysis"
       ],
       "readings": [
         "clrs-ds",
@@ -180,7 +180,7 @@
       "level": "advanced",
       "prerequisites": [
         "cs.data-structures.arrays-and-linked-lists",
-        "cs.algorithms.asymptotic-analysis"
+        "cs.algorithms.amortized-analysis"
       ],
       "readings": [
         "clrs-ds",
@@ -194,7 +194,7 @@
       "level": "advanced",
       "prerequisites": [
         "cs.data-structures.priority-queues-heaps",
-        "cs.algorithms.asymptotic-analysis"
+        "cs.algorithms.amortized-analysis"
       ],
       "readings": [
         "clrs-fib-heaps",
