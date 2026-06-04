@@ -184,10 +184,16 @@ subtree. Initial hints:
 
 - **`ai`** — staying current with foundational research from major AI labs; reading and
   understanding Anthropic and OpenAI research output; the science behind frontier models
-  (scaling, alignment, interpretability).
-- **`aai`** (Applied AI) — **agentic workflows / orchestration**; deep fluency in **Anthropic
-  and OpenAI product documentation** (APIs, SDKs, tools, features); **tracking new model and
-  feature releases** from the major labs and folding them into products and engineering.
+  (scaling, alignment, interpretability). Cover the **complete AI system stack end-to-end —
+  from numerical foundations and backpropagation/autodiff, through architectures (transformers
+  et al.), training and optimization, to inference, serving, and evaluation** — so every moving
+  piece of a full AI system is understood. Ground skills in **seminal papers** (e.g. *Attention
+  Is All You Need*, GPT-3, Llama 3, DeepSeek-R1) and **key book chapters** (e.g. Jurafsky &
+  Martin, SLP3), not textbooks alone, since the field moves fast.
+- **`aai`** (Applied AI) — **agentic workflows / orchestration** and building/operating **agent
+  harnesses** (tool use, memory, planning loops, evals); deep fluency in **Anthropic and OpenAI
+  product documentation** (APIs, SDKs, tools, features); **tracking new model and feature
+  releases** from the major labs and folding them into products and engineering.
 - **`ee`** — go **fairly deep on RF & wireless**: lightly theoretical but **largely practical**
   (antennas, propagation, transmission lines, transceivers, modulation, SDR), and include an
   **amateur-radio / ham-licensing** track as a concrete practical path.
@@ -202,18 +208,25 @@ appear in the `sources` of whichever subdomain they belong to. The Pass 1 prompt
 foundational `sources` — creating that subdomain if your breakdown lacks one — using the given
 slug." They double as a signal that a matching subdomain should exist. Initial anchor texts:
 
-| domain | slug | work |
-|--------|------|------|
-| `hw` | `lee-seshia-embedded` | *Introduction to Embedded Systems: A Cyber-Physical Systems Approach* — Lee & Seshia |
-| `ai` | `bostrom-superintelligence` | *Superintelligence: Paths, Dangers, Strategies* — Nick Bostrom |
-| `ee` | `horowitz-hill-aoe` | *The Art of Electronics* — Horowitz & Hill |
-| `ee` | `arrl-handbook` | *The ARRL Handbook for Radio Communications* — ARRL |
-| `sys` | `tanenbaum-mos` | *Modern Operating Systems* — Andrew S. Tanenbaum |
-| `sys` | `tanenbaum-networks` | *Computer Networks* — Andrew S. Tanenbaum |
-| `cs` | `garey-johnson` | *Computers and Intractability: A Guide to the Theory of NP-Completeness* — Garey & Johnson |
+| domain | slug | type | work |
+|--------|------|------|------|
+| `hw` | `lee-seshia-embedded` | book | *Introduction to Embedded Systems: A Cyber-Physical Systems Approach* — Lee & Seshia |
+| `ai` | `bostrom-superintelligence` | book | *Superintelligence: Paths, Dangers, Strategies* — Nick Bostrom |
+| `ai` | `jurafsky-slp3` | book | *Speech and Language Processing* (SLP3), incl. the sequence-models chapter — Jurafsky & Martin — https://web.stanford.edu/~jurafsky/slp3/old_aug24/9.pdf |
+| `ai` | `vaswani-attention` | paper | *Attention Is All You Need* — Vaswani et al., 2017 |
+| `ai` | `llama3` | paper | *The Llama 3 Herd of Models* — Meta AI, 2024 |
+| `ai` | `deepseek-r1` | paper | *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL* — DeepSeek-AI, 2025 |
+| `ee` | `horowitz-hill-aoe` | book | *The Art of Electronics* — Horowitz & Hill |
+| `ee` | `arrl-handbook` | book | *The ARRL Handbook for Radio Communications* — ARRL |
+| `sys` | `tanenbaum-mos` | book | *Modern Operating Systems* — Andrew S. Tanenbaum |
+| `sys` | `tanenbaum-networks` | book | *Computer Networks* — Andrew S. Tanenbaum |
+| `cs` | `garey-johnson` | book | *Computers and Intractability: A Guide to the Theory of NP-Completeness* — Garey & Johnson |
 
-Pass 1 fills in each anchor text's `url` (all are `type: book`) and places it in the
-right subdomain; the list grows as other canonical works are identified.
+Anchor types vary (`book`, `paper`, …; book chapters use `book` with the chapter in the title).
+Pass 1 fills in each anchor's `url` where not given and places it in the right subdomain — the
+AI papers above especially should anchor the seminal-research and architecture subdomains, so
+the canon spans "from backprop to agent harnesses." The list grows as other canonical works
+are identified.
 
 ## 6. Authoring methodology — two passes
 
