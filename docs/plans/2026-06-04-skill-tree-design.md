@@ -57,7 +57,7 @@ through the tree.
 - Skill: `math.real-analysis.metric-spaces`
 
 Domain ids are terse academic/Usenet-style abbreviations — `math`, `phys`, `ee`, `hw`, `cs`,
-`swe`, `sys`, `sec`, `ai`, `aia`, `phil`, `comm`, `bus` (§5). Subdomain and skill segments stay
+`swe`, `sys`, `sec`, `ai`, `aai`, `phil`, `comm`, `bus` (§5). Subdomain and skill segments stay
 descriptive kebab-case (`real-analysis`, `metric-spaces`) so the full id reads as a path.
 
 The id encodes the tree path **and** is the stable target that `prerequisites` reference. Ids
@@ -68,7 +68,7 @@ must not change once authored, because prerequisite arrows resolve against them.
 **Root** (`index.json`):
 
 ```json
-{ "children": ["math", "phys", "ee", "hw", "cs", "swe", "sys", "sec", "ai", "aia", "phil", "comm", "bus"] }
+{ "children": ["math", "phys", "ee", "hw", "cs", "swe", "sys", "sec", "ai", "aai", "phil", "comm", "bus"] }
 ```
 
 `children` is the ordered list of domain ids (curriculum / foundational-first order).
@@ -169,7 +169,7 @@ The 13 domains:
 | 7 | `sys` | Systems & Infrastructure | Operating systems, networking, distributed systems, databases, cloud, SRE/DevOps. |
 | 8 | `sec` | Security & Cryptography | Cryptography, application & network security, reverse engineering, defensive security. |
 | 9 | `ai` | AI Fundamentals | Machine learning, deep learning, data, the math of intelligence, AI safety (technical + societal), and staying current with foundational research from major AI labs (Anthropic, OpenAI, et al.). |
-| 10 | `aia` | Applied AI | Using AI in products, AI-driven engineering, agentic systems and workflows, organizational AI security/governance, deep fluency in major-lab product documentation (Anthropic, OpenAI), and tracking new model/feature releases. |
+| 10 | `aai` | Applied AI | Using AI in products, AI-driven engineering, agentic systems and workflows, organizational AI security/governance, deep fluency in major-lab product documentation (Anthropic, OpenAI), and tracking new model/feature releases. |
 | 11 | `phil` | Philosophy, Reasoning & Ethics | Logic, epistemology, philosophy of science, ethics incl. technology ethics. |
 | 12 | `comm` | Communication & Languages | Natural/human languages, technical writing, presentation, collaboration. |
 | 13 | `bus` | Business & Product | Product management, strategy, finance, operations, marketing/sales, leadership/management. |
@@ -185,11 +185,35 @@ subtree. Initial hints:
 - **`ai`** — staying current with foundational research from major AI labs; reading and
   understanding Anthropic and OpenAI research output; the science behind frontier models
   (scaling, alignment, interpretability).
-- **`aia`** (Applied AI) — **agentic workflows / orchestration**; deep fluency in **Anthropic
+- **`aai`** (Applied AI) — **agentic workflows / orchestration**; deep fluency in **Anthropic
   and OpenAI product documentation** (APIs, SDKs, tools, features); **tracking new model and
   feature releases** from the major labs and folding them into products and engineering.
+- **`ee`** — go **fairly deep on RF & wireless**: lightly theoretical but **largely practical**
+  (antennas, propagation, transmission lines, transceivers, modulation, SDR), and include an
+  **amateur-radio / ham-licensing** track as a concrete practical path.
 
 Other domains may gain hints as needed; absence of hints means Pass 1 has full discretion.
+
+### 5.2 Anchor texts (must-cite sources)
+
+A seed domain may also carry an `anchorTexts` list — specific canonical works that **must**
+appear in the `sources` of whichever subdomain they belong to. The Pass 1 prompt injects them
+(§7.1, `{{DOMAIN_ANCHOR_TEXTS}}`) as "include each of these in the appropriate subdomain's
+foundational `sources` — creating that subdomain if your breakdown lacks one — using the given
+slug." They double as a signal that a matching subdomain should exist. Initial anchor texts:
+
+| domain | slug | work |
+|--------|------|------|
+| `hw` | `lee-seshia-embedded` | *Introduction to Embedded Systems: A Cyber-Physical Systems Approach* — Lee & Seshia |
+| `ai` | `bostrom-superintelligence` | *Superintelligence: Paths, Dangers, Strategies* — Nick Bostrom |
+| `ee` | `horowitz-hill-aoe` | *The Art of Electronics* — Horowitz & Hill |
+| `ee` | `arrl-handbook` | *The ARRL Handbook for Radio Communications* — ARRL |
+| `sys` | `tanenbaum-mos` | *Modern Operating Systems* — Andrew S. Tanenbaum |
+| `sys` | `tanenbaum-networks` | *Computer Networks* — Andrew S. Tanenbaum |
+| `cs` | `garey-johnson` | *Computers and Intractability: A Guide to the Theory of NP-Completeness* — Garey & Johnson |
+
+Pass 1 fills in each anchor text's `url` (all are `type: book`) and places it in the
+right subdomain; the list grows as other canonical works are identified.
 
 ## 6. Authoring methodology — two passes
 
@@ -198,7 +222,7 @@ curricula and emitting **schema-forced structured output**[^structured].
 
 - **Pass 1 — Domain → Subdomains.** One subagent per domain (13 calls). Input: project
   intent + all 13 domain stubs (great-uncle boundaries) + the target domain + its must-cover
-  hints. Output: the domain's ordered ~10 subdomains (id/name/description) and, **for each
+  hints and anchor texts. Output: the domain's ordered ~10 subdomains (id/name/description) and, **for each
   subdomain, a draft `sources` list** — the foundational/authoritative texts, slugged. Writes
   the domain `index.json` and creates each subdomain file with its header + draft `sources`
   (and empty `skills`).
@@ -252,6 +276,10 @@ YOUR TASK: Produce the SUBDOMAIN breakdown for the domain **{{TARGET_DOMAIN_NAME
 
 MUST-COVER (ensure your breakdown provides a clear home for each of these topics — as a
 dedicated subdomain or clearly within one): {{DOMAIN_HINTS}}
+
+ANCHOR TEXTS (canonical works that MUST appear in the appropriate subdomain's foundational
+`sources` — place each in the best-fitting subdomain, creating one if your breakdown lacks it,
+and reuse the given slug verbatim): {{DOMAIN_ANCHOR_TEXTS}}
 
 - Output about 10 subdomains (8–12 acceptable) that cleanly partition this domain, following
   how reputable university programs structure their undergraduate and early-graduate
