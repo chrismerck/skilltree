@@ -1,0 +1,7 @@
+{
+  "id": "sec",
+  "name": "Security & Cryptography",
+  "description": "Cryptography, application and network security, reverse engineering, and defensive security.",
+  "children": [],
+  "_sources": []
+}

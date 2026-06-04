@@ -1,0 +1,17 @@
+{
+  "children": [
+    "math",
+    "phys",
+    "ee",
+    "hw",
+    "cs",
+    "swe",
+    "sys",
+    "sec",
+    "ai",
+    "aai",
+    "phil",
+    "comm",
+    "bus"
+  ]
+}
