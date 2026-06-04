@@ -1,0 +1,62 @@
+{
+  "domains": [
+    { "id": "math", "name": "Mathematics",
+      "description": "Pure mathematical foundations spanning analysis, algebra, geometry, discrete mathematics, probability, logic, and optimization." },
+    { "id": "phys", "name": "Physics",
+      "description": "Classical and modern physics — mechanics, electromagnetism, thermodynamics, quantum mechanics, and the physics underlying devices." },
+    { "id": "ee", "name": "Electrical Engineering",
+      "description": "Circuits, signals and systems, control, electromagnetics, RF, power, and analog/digital design.",
+      "hints": ["Go fairly deep on RF & wireless: lightly theoretical but largely practical (antennas, propagation, transmission lines, transceivers, modulation, SDR), including an amateur-radio / ham-licensing track."],
+      "anchorTexts": [
+        { "slug": "horowitz-hill-aoe", "title": "The Art of Electronics", "authors": "Horowitz & Hill", "type": "book", "url": "" },
+        { "slug": "arrl-handbook", "title": "The ARRL Handbook for Radio Communications", "authors": "ARRL", "type": "book", "url": "" }
+      ] },
+    { "id": "hw", "name": "Hardware & Embedded",
+      "description": "Digital logic, computer architecture, PCB design, firmware, FPGA, and embedded systems.",
+      "anchorTexts": [
+        { "slug": "lee-seshia-embedded", "title": "Introduction to Embedded Systems: A Cyber-Physical Systems Approach", "authors": "Lee & Seshia", "type": "book", "url": "" }
+      ] },
+    { "id": "cs", "name": "Computer Science",
+      "description": "Theoretical foundations — algorithms, data structures, theory of computation, programming-language theory, and compilers.",
+      "anchorTexts": [
+        { "slug": "garey-johnson", "title": "Computers and Intractability: A Guide to the Theory of NP-Completeness", "authors": "Garey & Johnson", "type": "book", "url": "" }
+      ] },
+    { "id": "swe", "name": "Software Engineering",
+      "description": "Programming languages in practice, software design and architecture, testing, tooling, and web/mobile development." },
+    { "id": "sys", "name": "Systems & Infrastructure",
+      "description": "Operating systems, networking, distributed systems, databases, cloud, and SRE/DevOps.",
+      "anchorTexts": [
+        { "slug": "tanenbaum-mos", "title": "Modern Operating Systems", "authors": "Andrew S. Tanenbaum", "type": "book", "url": "" },
+        { "slug": "tanenbaum-networks", "title": "Computer Networks", "authors": "Andrew S. Tanenbaum", "type": "book", "url": "" }
+      ] },
+    { "id": "sec", "name": "Security & Cryptography",
+      "description": "Cryptography, application and network security, reverse engineering, and defensive security." },
+    { "id": "ai", "name": "AI Fundamentals",
+      "description": "Machine learning, deep learning, data, the math of intelligence, AI safety (technical and societal), and staying current with foundational research from major AI labs.",
+      "hints": [
+        "Cover the complete AI system stack end-to-end — numerical foundations and backpropagation/autodiff, architectures (transformers et al.), training and optimization, inference and serving, and evaluation — so every moving piece of a full AI system is understood.",
+        "Ground skills in seminal papers and key book chapters, not textbooks alone, since the field moves fast.",
+        "Stay current with foundational research from Anthropic, OpenAI, and other major labs (scaling, alignment, interpretability)."
+      ],
+      "anchorTexts": [
+        { "slug": "bostrom-superintelligence", "title": "Superintelligence: Paths, Dangers, Strategies", "authors": "Nick Bostrom", "type": "book", "url": "" },
+        { "slug": "jurafsky-slp3", "title": "Speech and Language Processing (SLP3), sequence-models chapter", "authors": "Jurafsky & Martin", "type": "book", "url": "https://web.stanford.edu/~jurafsky/slp3/old_aug24/9.pdf" },
+        { "slug": "vaswani-attention", "title": "Attention Is All You Need", "authors": "Vaswani et al.", "type": "paper", "url": "" },
+        { "slug": "llama3", "title": "The Llama 3 Herd of Models", "authors": "Meta AI", "type": "paper", "url": "" },
+        { "slug": "deepseek-r1", "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL", "authors": "DeepSeek-AI", "type": "paper", "url": "" }
+      ] },
+    { "id": "aai", "name": "Applied AI",
+      "description": "Using AI in products, AI-driven engineering, agentic systems and workflows, organizational AI security/governance, fluency in major-lab product documentation, and tracking new model/feature releases.",
+      "hints": [
+        "Cover agentic workflows / orchestration and building/operating agent harnesses (tool use, memory, planning loops, evals).",
+        "Deep fluency in Anthropic and OpenAI product documentation (APIs, SDKs, tools, features).",
+        "Track new model and feature releases from major labs and fold them into products and engineering."
+      ] },
+    { "id": "phil", "name": "Philosophy, Reasoning & Ethics",
+      "description": "Logic, epistemology, philosophy of science, and ethics including technology ethics." },
+    { "id": "comm", "name": "Communication & Languages",
+      "description": "Natural/human languages, technical writing, presentation, and collaboration." },
+    { "id": "bus", "name": "Business & Product",
+      "description": "Product management, strategy, finance, operations, marketing/sales, and leadership/management." }
+  ]
+}
