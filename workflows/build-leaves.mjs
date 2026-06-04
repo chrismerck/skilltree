@@ -7,7 +7,8 @@ export const meta = {
   ]
 }
 
-const { skeleton, templates, schemas } = args
+const data = typeof args === 'string' ? JSON.parse(args) : args
+const { skeleton, templates, schemas } = data
 const interpolate = (tpl, vars) =>
   Object.entries(vars).reduce((s, [k, v]) => s.split(`{{${k}}}`).join(v ?? ''), tpl)
 
