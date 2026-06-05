@@ -19,6 +19,11 @@ enum PacingReminder {
             ? "tier-1 interest set" : "tier-1 interest not yet set"
         let tier2 = artifact.interests.contains { $0.tier == 2 }
             ? "tier-2 interest set" : "tier-2 interest not yet set"
+        let domains = Set(
+            (artifact.assessments.map(\.slug) + artifact.interests.map(\.slug))
+                .compactMap { $0.split(separator: ".").first.map(String.init) }
+        )
+        let breadth = "\(domains.count) domains touched"
 
         let directive = wrapUp
             ? "WRAP UP NOW: give a brief spoken recap of what you captured and thank them."
@@ -27,7 +32,7 @@ enum PacingReminder {
         return """
         [TIME UPDATE — private pacing note, do not read aloud]
         Time: \(mmss(elapsed)) elapsed of \(mmss(total)) (\(mmss(remaining)) left).
-        Progress: \(background); \(competencies); \(leaf); \(tier1); \(tier2).
+        Progress: \(background); \(competencies); \(leaf); \(tier1); \(tier2); \(breadth).
         \(directive)
         """
     }

@@ -188,6 +188,13 @@ final class InterviewModel: ObservableObject {
 
     func artifactJSON() -> String { (try? artifact.toJSON()) ?? "{}" }
 
+    /// The full conversation as plain text, for the Copy transcript button.
+    func transcriptText() -> String {
+        transcript
+            .map { "\($0.role == .user ? "Interviewee" : "Interviewer"): \($0.text)" }
+            .joined(separator: "\n\n")
+    }
+
     // MARK: Test seams
     #if DEBUG
     func handleFunctionCallForTesting(name: String, argumentsJSON: String) -> String {

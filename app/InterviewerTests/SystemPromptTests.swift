@@ -12,6 +12,7 @@ final class SystemPromptTests: XCTestCase {
         XCTAssertTrue(prompt.contains("[TIME UPDATE]"))              // pacing-reminder contract
         XCTAssertTrue(prompt.contains("specific"))                   // demands concrete examples (depth)
         XCTAssertTrue(prompt.contains("Do not move on after a single answer")) // anti-shallow
+        XCTAssertTrue(prompt.contains("wide net"))                  // breadth across domains
     }
 
     func testToolSchemasCoverAllFourTools() {

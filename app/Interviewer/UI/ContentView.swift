@@ -24,6 +24,10 @@ struct ContentView: View {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(model.artifactJSON(), forType: .string)
                 }
+                Button("Copy transcript") {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(model.transcriptText(), forType: .string)
+                }
                 Button("Save…", action: save)
                 Button { showSettings = true } label: { Image(systemName: "gearshape") }
             }

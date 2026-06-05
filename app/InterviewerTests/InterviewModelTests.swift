@@ -24,4 +24,16 @@ final class InterviewModelTests: XCTestCase {
         XCTAssertEqual(model.transcript[0].role, .user)
         XCTAssertEqual(model.transcript[1].role, .assistant)
     }
+
+    func testTranscriptTextLabelsAndOrdersTurns() {
+        let model = InterviewModel()
+        model.appendUserTranscriptForTesting("hello")
+        model.appendAssistantTranscriptForTesting("hi there")
+        let text = model.transcriptText()
+        XCTAssertTrue(text.contains("Interviewee: hello"), text)
+        XCTAssertTrue(text.contains("Interviewer: hi there"), text)
+        // ordering preserved
+        XCTAssertLessThan(text.range(of: "Interviewee: hello")!.lowerBound,
+                          text.range(of: "Interviewer: hi there")!.lowerBound)
+    }
 }

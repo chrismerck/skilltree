@@ -28,6 +28,7 @@ final class PacingReminderTests: XCTestCase {
         XCTAssertTrue(s.contains("no leaf-level skills assessed"), s)
         XCTAssertTrue(s.contains("tier-1 interest not yet set"), s)
         XCTAssertTrue(s.contains("tier-2 interest not yet set"), s)
+        XCTAssertTrue(s.contains("0 domains touched"), s)
         XCTAssertTrue(s.contains("Do not wrap up yet"), s)
         XCTAssertFalse(s.contains("WRAP UP NOW"), s)
     }
@@ -44,6 +45,15 @@ final class PacingReminderTests: XCTestCase {
         XCTAssertFalse(s.contains("no leaf-level skills assessed"), s)
         XCTAssertTrue(s.contains("tier-1 interest set"), s)
         XCTAssertTrue(s.contains("tier-2 interest not yet set"), s)
+        XCTAssertTrue(s.contains("2 domains touched"), s)   // cs + ai
+    }
+
+    func testDomainBreadthCountsDistinctDomains() {
+        let a = artifact(name: "Ada",
+                         assessmentSlugs: ["cs.algorithms", "cs.complexity", "embedded.firmware"],
+                         interestTiers: [1])   // interest in domain "ai"
+        let s = PacingReminder.build(elapsed: 120, total: 600, artifact: a)
+        XCTAssertTrue(s.contains("3 domains touched"), s)   // cs, embedded, ai
     }
 
     func testLeafDetectionRequiresTwoDots() {
