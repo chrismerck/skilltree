@@ -6,8 +6,14 @@ import AVFoundation
 final class AudioEngine {
     private let engine = AVAudioEngine()
     private let player = AVAudioPlayerNode()
+    // Capture: mic is converted to 24 kHz mono PCM16 (interleaved) for the realtime API.
     private let targetFormat = AVAudioFormat(commonFormat: .pcmFormatInt16,
                                              sampleRate: 24_000, channels: 1, interleaved: true)!
+    // Playback: the engine graph runs in float32 — the mixer cannot accept an Int16 interleaved
+    // connection format (connecting the player with one hangs graph reconfiguration), so playback
+    // uses float32 and we convert incoming PCM16 deltas to float before scheduling.
+    private let playbackFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32,
+                                               sampleRate: 24_000, channels: 1, interleaved: false)!
     private var converter: AVAudioConverter?
 
     /// Called on a background thread with base64-encoded 24 kHz mono PCM16 mic frames.
@@ -24,7 +30,7 @@ final class AudioEngine {
         converter = AVAudioConverter(from: inputFormat, to: targetFormat)
 
         engine.attach(player)
-        engine.connect(player, to: engine.mainMixerNode, format: targetFormat)
+        engine.connect(player, to: engine.mainMixerNode, format: playbackFormat)
 
         input.installTap(onBus: 0, bufferSize: 2_048, format: inputFormat) { [weak self] buffer, _ in
             self?.handleMicBuffer(buffer)
@@ -52,8 +58,9 @@ final class AudioEngine {
     }
 
     func enqueuePlayback(pcm16: Data) {
-        guard let buffer = Self.buffer(from: pcm16, format: targetFormat) else { return }
+        guard let buffer = Self.floatBuffer(fromPCM16: pcm16, format: playbackFormat) else { return }
         onPlaybackActiveChanged?(true)
+        if !player.isPlaying { player.play() }
         player.scheduleBuffer(buffer) { [weak self] in
             // Approximate end-of-playback signal; fine for UI/barge-in purposes.
             self?.onPlaybackActiveChanged?(false)
@@ -84,14 +91,21 @@ final class AudioEngine {
         onAudioChunk?(data.base64EncodedString())
     }
 
-    private static func buffer(from pcm16: Data, format: AVAudioFormat) -> AVAudioPCMBuffer? {
-        let frameCount = AVAudioFrameCount(pcm16.count / MemoryLayout<Int16>.size)
-        guard frameCount > 0,
-              let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount),
-              let channel = buffer.int16ChannelData else { return nil }
-        buffer.frameLength = frameCount
+    /// Decode little-endian PCM16 bytes (as the realtime API sends them) into a float32 buffer
+    /// the mixer can play.
+    private static func floatBuffer(fromPCM16 pcm16: Data, format: AVAudioFormat) -> AVAudioPCMBuffer? {
+        let sampleCount = pcm16.count / MemoryLayout<Int16>.size
+        guard sampleCount > 0,
+              let buffer = AVAudioPCMBuffer(pcmFormat: format,
+                                            frameCapacity: AVAudioFrameCount(sampleCount)),
+              let channel = buffer.floatChannelData else { return nil }
+        buffer.frameLength = AVAudioFrameCount(sampleCount)
         pcm16.withUnsafeBytes { raw in
-            channel[0].update(from: raw.bindMemory(to: Int16.self).baseAddress!, count: Int(frameCount))
+            let src = raw.bindMemory(to: Int16.self)
+            let dst = channel[0]
+            for i in 0..<sampleCount {
+                dst[i] = Float(Int16(littleEndian: src[i])) / 32768.0
+            }
         }
         return buffer
     }
