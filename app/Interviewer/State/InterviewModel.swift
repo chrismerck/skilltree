@@ -19,9 +19,25 @@ final class InterviewModel: ObservableObject {
 
     var tree: SkillTree?
     private let keychain = KeychainStore()
+    private let defaults = UserDefaults.standard
     private var client: RealtimeClient?
     private let audio = AudioEngine()
-    private var voice = "marin"
+    private var pacingTask: Task<Void, Never>?
+
+    private static let voiceKey = "interview.voice"
+    private static let durationKey = "interview.durationMinutes"
+    /// How often the pacing reminder is injected into the live session.
+    private let pacingIntervalSeconds: UInt64 = 90
+
+    private var voice: String {
+        get { defaults.string(forKey: Self.voiceKey) ?? "marin" }
+        set { defaults.set(newValue, forKey: Self.voiceKey) }
+    }
+    /// Interview length in minutes; configurable in Settings, default 10. Persisted.
+    var durationMinutes: Int {
+        get { let v = defaults.integer(forKey: Self.durationKey); return v == 0 ? 10 : v }
+        set { defaults.set(newValue, forKey: Self.durationKey) }
+    }
 
     // MARK: API key
 
@@ -31,6 +47,7 @@ final class InterviewModel: ObservableObject {
     }
 
     func setVoice(_ v: String) { voice = v }
+    var currentVoice: String { voice }
 
     // MARK: Lifecycle
 
@@ -52,6 +69,7 @@ final class InterviewModel: ObservableObject {
     }
 
     func stop() {
+        stopPacing()
         audio.stop()
         client?.disconnect()
         client = nil
@@ -68,6 +86,7 @@ final class InterviewModel: ObservableObject {
         }
         client.onDisconnected = { [weak self] error in
             Task { @MainActor in
+                self?.stopPacing()
                 self?.connection = error == nil ? .idle : .error(error!.localizedDescription)
                 self?.audio.stop()
             }
@@ -89,6 +108,32 @@ final class InterviewModel: ObservableObject {
             connection = .error("Microphone unavailable: \(error.localizedDescription)"); return
         }
         connection = .live
+        startPacing()
+    }
+
+    // MARK: Pacing — periodically inject a [TIME UPDATE] note so the model runs a deep,
+    // time-aware interview instead of wrapping up early. Never forces a response (no interrupt).
+
+    private func startPacing() {
+        let total = TimeInterval(durationMinutes * 60)
+        let started = Date()
+        let interval = pacingIntervalSeconds * 1_000_000_000
+        pacingTask?.cancel()
+        pacingTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: interval)
+                guard !Task.isCancelled, let self else { return }
+                let elapsed = Date().timeIntervalSince(started)
+                let note = PacingReminder.build(elapsed: elapsed, total: total, artifact: self.artifact)
+                self.client?.send(OutgoingEvent.contextMessage(note))
+                if elapsed >= total { return }   // final wrap-up reminder sent; stop.
+            }
+        }
+    }
+
+    private func stopPacing() {
+        pacingTask?.cancel()
+        pacingTask = nil
     }
 
     // MARK: Event handling

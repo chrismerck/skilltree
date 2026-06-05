@@ -2,13 +2,16 @@ import XCTest
 @testable import Interviewer
 
 final class SystemPromptTests: XCTestCase {
-    func testPromptContainsSkeletonSectionsAndMap() {
+    func testPromptContainsSectionsMapAndPacingContract() {
         let prompt = SystemPrompt.build(map: "# Computer Science (cs)\n  - cs.algorithms — Algorithms")
-        for section in ["Role", "Personality", "Context", "Tools", "Conversation Flow"] {
+        for section in ["Role", "Personality", "Context", "Objectives", "Tools", "Pacing"] {
             XCTAssertTrue(prompt.contains(section), "missing section: \(section)")
         }
         XCTAssertTrue(prompt.contains("cs.algorithms — Algorithms")) // map injected
         XCTAssertTrue(prompt.contains("unintelligible"))             // noisy-audio fallback wording
+        XCTAssertTrue(prompt.contains("[TIME UPDATE]"))              // pacing-reminder contract
+        XCTAssertTrue(prompt.contains("specific"))                   // demands concrete examples (depth)
+        XCTAssertTrue(prompt.contains("Do not move on after a single answer")) // anti-shallow
     }
 
     func testToolSchemasCoverAllFourTools() {

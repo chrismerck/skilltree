@@ -6,11 +6,14 @@ struct ContentView: View {
     @State private var showSettings = false
 
     var body: some View {
-        HSplitView {
-            TranscriptView(turns: model.transcript)
-                .frame(minWidth: 380)
-            SkillMapView(artifact: model.artifact)
-                .frame(minWidth: 320)
+        VStack(spacing: 0) {
+            if let msg = errorMessage { errorBanner(msg) }
+            HSplitView {
+                TranscriptView(turns: model.transcript)
+                    .frame(minWidth: 380)
+                SkillMapView(artifact: model.artifact)
+                    .frame(minWidth: 320)
+            }
         }
         .toolbar {
             ToolbarItemGroup {
@@ -38,6 +41,28 @@ struct ContentView: View {
         case .live: Label("Live", systemImage: "circle.fill").foregroundStyle(.green)
         case .error(let m): Label(m, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red)
         }
+    }
+
+    private var errorMessage: String? {
+        if case .error(let m) = model.connection { return m }
+        return nil
+    }
+
+    @ViewBuilder private func errorBanner(_ msg: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "exclamationmark.triangle.fill")
+            Text(msg)
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer()
+            Button("Dismiss") { model.stop() }
+                .buttonStyle(.borderless)
+        }
+        .font(.callout)
+        .foregroundStyle(.white)
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.red)
     }
 
     private func toggle() { isLive ? model.stop() : model.start() }

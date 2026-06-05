@@ -62,4 +62,17 @@ final class RealtimeEventsTests: XCTestCase {
         XCTAssertEqual(item["type"] as? String, "function_call_output")
         XCTAssertEqual(item["call_id"] as? String, "c1")
     }
+
+    func testContextMessageBuildsSystemTextItem() throws {
+        let data = OutgoingEvent.contextMessage("[TIME UPDATE] keep going")
+        let o = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+        XCTAssertEqual(o["type"] as? String, "conversation.item.create")
+        let item = o["item"] as! [String: Any]
+        XCTAssertEqual(item["type"] as? String, "message")
+        XCTAssertEqual(item["role"] as? String, "system")
+        let content = item["content"] as! [[String: Any]]
+        XCTAssertEqual(content.count, 1)
+        XCTAssertEqual(content[0]["type"] as? String, "input_text")
+        XCTAssertEqual(content[0]["text"] as? String, "[TIME UPDATE] keep going")
+    }
 }

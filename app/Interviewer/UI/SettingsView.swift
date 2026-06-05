@@ -5,8 +5,10 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var key: String = ""
     @State private var voice: String = "marin"
+    @State private var durationMinutes: Int = 10
 
     private let voices = ["marin", "cedar", "alloy"]
+    private let durations = [5, 10, 20, 30]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -21,18 +23,26 @@ struct SettingsView: View {
             Picker("Voice", selection: $voice) {
                 ForEach(voices, id: \.self) { Text($0) }
             }
+            Picker("Interview length", selection: $durationMinutes) {
+                ForEach(durations, id: \.self) { Text("\($0) min") }
+            }
             HStack {
                 Spacer()
                 Button("Cancel") { dismiss() }
                 Button("Save") {
                     model.apiKey = key
                     model.setVoice(voice)
+                    model.durationMinutes = durationMinutes
                     dismiss()
                 }.keyboardShortcut(.defaultAction)
             }
         }
         .padding(24)
         .frame(width: 420)
-        .onAppear { key = model.apiKey }
+        .onAppear {
+            key = model.apiKey
+            voice = model.currentVoice
+            durationMinutes = model.durationMinutes
+        }
     }
 }

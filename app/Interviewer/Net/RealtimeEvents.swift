@@ -98,6 +98,20 @@ enum OutgoingEvent {
         encode(["type": "response.create"])
     }
 
+    /// Injects an out-of-band note (e.g. a pacing reminder) as a system message into the
+    /// conversation. Sent WITHOUT a following response.create, so it shapes the model's next
+    /// turn but does not interrupt the user.
+    static func contextMessage(_ text: String) -> Data {
+        encode([
+            "type": "conversation.item.create",
+            "item": [
+                "type": "message",
+                "role": "system",
+                "content": [["type": "input_text", "text": text]]
+            ]
+        ])
+    }
+
     private static func encode(_ dict: [String: Any]) -> Data {
         (try? JSONSerialization.data(withJSONObject: dict)) ?? Data()
     }
