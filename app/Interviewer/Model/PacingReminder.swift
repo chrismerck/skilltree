@@ -25,9 +25,16 @@ enum PacingReminder {
         )
         let breadth = "\(domains.count) domains touched"
 
-        let directive = wrapUp
-            ? "WRAP UP NOW: give a brief spoken recap of what you captured and thank them."
-            : "Keep going — dig deeper and work through the remaining objectives. Do not wrap up yet."
+        let directive: String
+        if wrapUp {
+            directive = "WRAP UP NOW: give a brief spoken recap of what you captured and thank them."
+        } else if domains.count < 4 {
+            directive = "Broaden first — you have only touched \(domains.count) domain(s). Survey "
+                + "more domain areas with a quick question each before drilling deep. Do not wrap up yet."
+        } else {
+            directive = "Keep going — dig deep where there is signal and keep moving to domains you "
+                + "have not touched yet. Do not wrap up yet."
+        }
 
         return """
         [TIME UPDATE — private pacing note, do not read aloud]

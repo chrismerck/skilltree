@@ -29,8 +29,18 @@ final class PacingReminderTests: XCTestCase {
         XCTAssertTrue(s.contains("tier-1 interest not yet set"), s)
         XCTAssertTrue(s.contains("tier-2 interest not yet set"), s)
         XCTAssertTrue(s.contains("0 domains touched"), s)
+        XCTAssertTrue(s.contains("Broaden first"), s)        // few domains → push breadth
         XCTAssertTrue(s.contains("Do not wrap up yet"), s)
         XCTAssertFalse(s.contains("WRAP UP NOW"), s)
+    }
+
+    func testEnoughBreadthShiftsToDepth() {
+        let a = artifact(name: "Ada",
+                         assessmentSlugs: ["cs.x", "math.y", "ai.z", "phys.w"]) // 4 domains
+        let s = PacingReminder.build(elapsed: 200, total: 600, artifact: a)
+        XCTAssertTrue(s.contains("4 domains touched"), s)
+        XCTAssertFalse(s.contains("Broaden first"), s)       // breadth satisfied
+        XCTAssertTrue(s.contains("Do not wrap up yet"), s)
     }
 
     func testCoverageReflectsArtifactAndLeafDepth() {

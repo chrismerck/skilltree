@@ -13,6 +13,8 @@ final class SystemPromptTests: XCTestCase {
         XCTAssertTrue(prompt.contains("specific"))                   // demands concrete examples (depth)
         XCTAssertTrue(prompt.contains("Do not move on after a single answer")) // anti-shallow
         XCTAssertTrue(prompt.contains("wide net"))                  // breadth across domains
+        XCTAssertTrue(prompt.contains("breadth-first"))             // survey before deep drilling
+        XCTAssertTrue(prompt.contains("Explore a domain before"))  // explore before you assess it
     }
 
     func testToolSchemasCoverAllFourTools() {
