@@ -35,14 +35,14 @@
       "slug": "cummings-nonblocking",
       "title": "Nonblocking Assignments in Verilog Synthesis, Coding Styles That Kill! (SNUG)",
       "type": "paper",
-      "url": "http://www.sunburst-design.com/papers/CummingsSNUG2000SJ_NBA.pdf",
+      "url": "https://csg.csail.mit.edu/6.375/6_375_2009_www/papers/cummings-nonblocking-snug99.pdf",
       "authors": "Clifford E. Cummings"
     },
     {
       "slug": "cummings-fsm",
       "title": "The Fundamentals of Efficient Synthesizable Finite State Machine Design using NC-Verilog and BuildGates (SNUG)",
       "type": "paper",
-      "url": "http://www.sunburst-design.com/papers/CummingsICU2002_FSMFundamentals.pdf",
+      "url": "https://www.dte.us.es/docencia/master/micr/dapa/bibliografia/CummingsICU2002_FSMFundamentals.pdf/at_download/file",
       "authors": "Clifford E. Cummings"
     },
     {

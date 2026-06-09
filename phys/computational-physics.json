@@ -8,14 +8,14 @@
       "title": "Computational Physics",
       "type": "book",
       "authors": "Mark Newman",
-      "url": "http://www-personal.umich.edu/~mejn/computational-physics/"
+      "url": "https://websites.umich.edu/~mejn/cp/"
     },
     {
       "slug": "landau-paez-computational",
       "title": "Computational Physics: Problem Solving with Python (3rd ed.)",
       "type": "book",
       "authors": "Rubin H. Landau, Manuel J. Páez, Cristian C. Bordeianu",
-      "url": "https://www.wiley.com/en-us/Computational+Physics%3A+Problem+Solving+with+Python%2C+3rd+Edition-p-9783527413157"
+      "url": "https://www.wiley.com/en-us/Computational+Physics:+Problem+Solving+with+Python,+3rd+Edition-p-9783527684694"
     },
     {
       "slug": "press-numerical-recipes",

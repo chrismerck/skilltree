@@ -22,7 +22,7 @@
       "title": "Advanced Programming in the UNIX Environment (3rd ed.)",
       "type": "book",
       "authors": "W. Richard Stevens, Stephen A. Rago",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/advanced-programming-in-the-unix-environment/P200000009381"
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/advanced-programming-in-the-unix-environment/P200000000628"
     },
     {
       "slug": "cmu-15213",
@@ -36,14 +36,14 @@
       "title": "Linkers and Loaders",
       "type": "book",
       "authors": "John R. Levine",
-      "url": "https://www.routledge.com/Linkers-and-Loaders/Levine/p/book/9781558604964"
+      "url": "https://shop.elsevier.com/books/linkers-and-loaders/levine/978-0-08-051031-6"
     },
     {
       "slug": "expert-c",
       "title": "Expert C Programming: Deep C Secrets",
       "type": "book",
       "authors": "Peter van der Linden",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/expert-c-programming-deep-c-secrets/P200000009470"
+      "url": "https://www.informit.com/store/expert-c-programming-deep-secrets-9780133522235"
     }
   ],
   "skills": [

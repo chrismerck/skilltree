@@ -7,7 +7,7 @@
       "slug": "taylor-error",
       "title": "An Introduction to Error Analysis (2nd ed.)",
       "type": "book",
-      "url": "https://uscibooks.aip.org/books/an-introduction-to-error-analysis-2nd-edition/",
+      "url": "https://mitpress.mit.edu/9780935702750/introduction-to-error-analysis/",
       "authors": "John R. Taylor"
     },
     {
@@ -35,7 +35,7 @@
       "slug": "gum-uncertainty",
       "title": "Evaluation of Measurement Data — Guide to the Expression of Uncertainty in Measurement (JCGM 100, GUM)",
       "type": "docs",
-      "url": "https://www.bipm.org/en/committees/jc/jcgm/publication/guide-evaluation-measurement-data-guide-expression-uncertainty-measurement",
+      "url": "https://doi.org/10.59161/JCGM100-2008E",
       "authors": "Joint Committee for Guides in Metrology (BIPM/JCGM)"
     },
     {

@@ -29,7 +29,7 @@
       "title": "Bayesian Data Analysis",
       "authors": "Gelman, Carlin, Stern, Dunson, Vehtari, Rubin",
       "type": "book",
-      "url": "http://www.stat.columbia.edu/~gelman/book/"
+      "url": "https://sites.stat.columbia.edu/gelman/book/"
     },
     {
       "slug": "efron-tibshirani-bootstrap",

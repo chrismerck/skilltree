@@ -25,13 +25,6 @@
       "url": "https://www.gutenberg.org/ebooks/34901"
     },
     {
-      "slug": "political-philosophy-sep",
-      "title": "Political Philosophy: Methodology (Stanford Encyclopedia of Philosophy)",
-      "authors": "Christian Schemmel",
-      "type": "docs",
-      "url": "https://plato.stanford.edu/entries/political-philosophy-methodology/"
-    },
-    {
       "slug": "kymlicka-contemporary",
       "title": "Contemporary Political Philosophy: An Introduction (2nd ed.)",
       "authors": "Will Kymlicka",
@@ -113,7 +106,7 @@
       "title": "Political Equality: An Essay in Democratic Theory",
       "authors": "Charles R. Beitz",
       "type": "book",
-      "url": "https://press.princeton.edu/books/paperback/9780691024363/political-equality"
+      "url": "https://press.princeton.edu/books/paperback/9780691022710/political-equality"
     },
     {
       "slug": "pogge-world-poverty",
@@ -137,7 +130,7 @@
       "description": "Distinguish the central questions of political philosophy (justice, authority, liberty, equality) from descriptive political science, and explain methodological tools such as reflective equilibrium, ideal vs. non-ideal theory, and normative justification. The learner can frame a political question as a normative argument and identify what kind of evidence and reasoning would settle it.",
       "level": "foundational",
       "prerequisites": ["phil.critical-reasoning"],
-      "readings": ["political-philosophy-sep", "kymlicka-contemporary"]
+      "readings": ["kymlicka-contemporary"]
     },
     {
       "id": "phil.political-social.social-contract-tradition",

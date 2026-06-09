@@ -7,7 +7,7 @@
       "slug": "tanenbaum-networks",
       "title": "Computer Networks",
       "type": "book",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/computer-networks/P200000003502",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/computer-networks/P200000003188/9780137523214",
       "authors": "Andrew S. Tanenbaum, Nick Feamster, David J. Wetherall"
     },
     {
@@ -21,7 +21,7 @@
       "slug": "tcpip-illustrated",
       "title": "TCP/IP Illustrated, Volume 1: The Protocols (2nd ed.)",
       "type": "book",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/tcpip-illustrated-volume-1-the-protocols/P200000009069",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/Fall-TCP-IP-Illustrated-Volume-1-The-Protocols-2nd-Edition/P200000000242",
       "authors": "Kevin R. Fall, W. Richard Stevens"
     },
     {
@@ -35,7 +35,7 @@
       "slug": "stevens-unix-network-programming",
       "title": "Unix Network Programming, Volume 1: The Sockets Networking API (3rd ed.)",
       "type": "book",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/unix-network-programming-volume-1-the-sockets-networking-api/P200000009491",
+      "url": "https://www.informit.com/store/unix-network-programming-volume-1-the-sockets-networking-9780131411555",
       "authors": "W. Richard Stevens, Bill Fenner, Andrew M. Rudoff"
     },
     {

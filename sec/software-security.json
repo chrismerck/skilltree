@@ -43,7 +43,7 @@
       "title": "Control-Flow Integrity: Principles, Implementations, and Applications",
       "type": "paper",
       "authors": "Abadi, Budiu, Erlingsson, Ligatti (ACM CCS 2005)",
-      "url": "https://research.microsoft.com/pubs/64250/ccs05.pdf"
+      "url": "https://doi.org/10.1145/1609956.1609960"
     },
     {
       "slug": "scut-format-strings",

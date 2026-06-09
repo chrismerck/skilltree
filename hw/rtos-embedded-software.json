@@ -8,7 +8,7 @@
       "title": "Real-Time Systems",
       "authors": "Jane W. S. Liu",
       "type": "book",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/real-time-systems/P200000003436"
+      "url": "https://books.google.com/books/about/Real_Time_Systems.html?id=855QAAAAMAAJ"
     },
     {
       "slug": "buttazzo-hard-rt",
@@ -36,7 +36,7 @@
       "title": "Real-Time Systems and Programming Languages",
       "authors": "Alan Burns & Andy Wellings",
       "type": "book",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/real-time-systems-and-programming-languages-ada-real-time-java-and-cc/P200000003433"
+      "url": "https://www.cs.york.ac.uk/rts/books/RTSBookFourthEdition.html"
     }
   ],
   "skills": [

@@ -29,7 +29,7 @@
       "title": "MIT 6.031 Software Construction: Concurrency, Thread Safety & Message-Passing readings",
       "authors": "MIT EECS (Rob Miller, Max Goldman)",
       "type": "course",
-      "url": "https://web.mit.edu/6.031/www/fa20/classes/19-concurrency/"
+      "url": "https://web.mit.edu/6.031/www/fa17/classes/19-concurrency/"
     },
     {
       "slug": "rust-book-concurrency",

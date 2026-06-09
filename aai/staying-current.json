@@ -8,14 +8,14 @@
       "title": "Claude Platform API Release Notes",
       "authors": "Anthropic",
       "type": "docs",
-      "url": "https://docs.anthropic.com/en/release-notes/api"
+      "url": "https://platform.claude.com/docs/en/release-notes/api"
     },
     {
       "slug": "openai-changelog",
       "title": "OpenAI API Changelog",
       "authors": "OpenAI",
       "type": "docs",
-      "url": "https://platform.openai.com/docs/changelog"
+      "url": "https://developers.openai.com/api/docs/changelog"
     },
     {
       "slug": "anthropic-news",

@@ -55,7 +55,7 @@
       "slug": "tor-design",
       "title": "Tor: The Second-Generation Onion Router",
       "type": "paper",
-      "url": "https://svn.torproject.org/svn/projects/design-paper/tor-design.pdf",
+      "url": "https://svn-archive.torproject.org/svn/projects/design-paper/tor-design.pdf",
       "authors": "Roger Dingledine, Nick Mathewson, Paul Syverson"
     }
   ],

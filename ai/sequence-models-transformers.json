@@ -7,14 +7,14 @@
       "slug": "jurafsky-slp3",
       "title": "Speech and Language Processing (SLP3), Deep Learning Architectures for Sequence Processing chapter",
       "type": "book",
-      "url": "https://web.stanford.edu/~jurafsky/slp3/old_aug24/9.pdf",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/old_dec21/9.pdf",
       "authors": "Jurafsky & Martin"
     },
     {
       "slug": "slp3-seq-labeling",
       "title": "Speech and Language Processing (SLP3), Sequence Labeling for Parts of Speech and Named Entities chapter",
       "type": "book",
-      "url": "https://web.stanford.edu/~jurafsky/slp3/8.pdf",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/17.pdf",
       "authors": "Jurafsky & Martin"
     },
     {

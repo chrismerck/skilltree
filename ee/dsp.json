@@ -15,7 +15,7 @@
       "title": "Digital Signal Processing: Principles, Algorithms, and Applications",
       "authors": "John G. Proakis & Dimitris G. Manolakis",
       "type": "book",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/digital-signal-processing/P200000003379"
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/digital-signal-processing-principles-algorithms-and-applications/P200000003415/9780137348657"
     },
     {
       "slug": "smith-dsp-guide",
@@ -29,14 +29,14 @@
       "title": "Understanding Digital Signal Processing",
       "authors": "Richard G. Lyons",
       "type": "book",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/understanding-digital-signal-processing/P200000009431"
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/Lyons-Understanding-Digital-Signal-Processing-3rd-Edition/P200000000443"
     },
     {
       "slug": "vaidyanathan-multirate",
       "title": "Multirate Systems and Filter Banks",
       "authors": "P. P. Vaidyanathan",
       "type": "book",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/multirate-systems-and-filter-banks/P200000003419"
+      "url": "https://www.pearson.com/store/p/multirate-systems-and-filter-banks/P100001366877/9780136057185"
     },
     {
       "slug": "mit-6341-dtsp",

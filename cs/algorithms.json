@@ -21,7 +21,7 @@
       "slug": "dasgupta-algorithms",
       "title": "Algorithms",
       "type": "book",
-      "url": "https://people.eecs.berkeley.edu/~vazirani/algorithms/all.pdf",
+      "url": "https://people.eecs.berkeley.edu/~vazirani/algorithms/chap0.pdf",
       "authors": "Sanjoy Dasgupta, Christos Papadimitriou, Umesh Vazirani"
     },
     {
@@ -49,7 +49,7 @@
       "slug": "motwani-raghavan",
       "title": "Randomized Algorithms",
       "type": "book",
-      "url": "https://www.cambridge.org/core/books/randomized-algorithms/CDB0E10D5E91140412D11B97DD26EE1B",
+      "url": "https://www.cambridge.org/core/books/randomized-algorithms/6A3E5CD760B0DDBA3794A100EE2843E8",
       "authors": "Rajeev Motwani, Prabhakar Raghavan"
     }
   ],

@@ -43,14 +43,14 @@
       "title": "CAN Specification Version 2.0",
       "authors": "Robert Bosch GmbH",
       "type": "docs",
-      "url": "http://esd.cs.ucr.edu/webres/can20.pdf"
+      "url": "https://www.tekeye.uk/downloads/can2spec.pdf"
     },
     {
       "slug": "analog-sensor-conditioning",
       "title": "Sensor Signal Conditioning (Practical Design Techniques for Sensor Signal Conditioning)",
       "authors": "Walt Kester (ed.), Analog Devices",
       "type": "book",
-      "url": "https://www.analog.com/en/resources/technical-books/sensor-signal-conditioning.html"
+      "url": "https://www.analog.com/en/resources/technical-books/practical-design-techniques-sensor-signal-conditioning.html"
     }
   ],
   "skills": [

@@ -22,21 +22,21 @@
       "title": "A Mathematical Introduction to Logic",
       "type": "book",
       "authors": "Herbert B. Enderton",
-      "url": "https://www.elsevier.com/books/a-mathematical-introduction-to-logic/enderton/978-0-12-238452-3"
+      "url": "https://www.sciencedirect.com/book/9780122384523/a-mathematical-introduction-to-logic"
     },
     {
       "slug": "mit-18510",
       "title": "MIT 18.510 Introduction to Mathematical Logic and Set Theory",
       "type": "course",
       "authors": "MIT Mathematics",
-      "url": "https://catalog.mit.edu/subjects/18/"
+      "url": "https://math.mit.edu/academics/undergrad/subjects/185x.html"
     },
     {
       "slug": "hammack-book-of-proof",
       "title": "Book of Proof",
       "type": "book",
       "authors": "Richard Hammack",
-      "url": "https://www.people.vcu.edu/~rhammack/BookOfProof/"
+      "url": "https://richardhammack.github.io/BookOfProof/"
     },
     {
       "slug": "enderton-set-theory",

@@ -8,21 +8,21 @@
       "title": "CMOS VLSI Design: A Circuits and Systems Perspective",
       "type": "book",
       "authors": "Neil H. E. Weste & David Money Harris",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/cmos-vlsi-design-a-circuits-and-systems-perspective/P200000003198"
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/cmos-vlsi-design-a-circuits-and-systems-perspective/P200000003427/9780137981076"
     },
     {
       "slug": "harris-digital-design",
       "title": "Digital Design and Computer Architecture",
       "type": "book",
       "authors": "David Money Harris & Sarah L. Harris",
-      "url": "https://www.elsevier.com/books/digital-design-and-computer-architecture/harris/978-0-12-800056-4"
+      "url": "https://shop.elsevier.com/books/digital-design-and-computer-architecture/harris/978-0-12-800056-4"
     },
     {
       "slug": "rabaey-digital-ic",
       "title": "Digital Integrated Circuits: A Design Perspective",
       "type": "book",
       "authors": "Jan M. Rabaey, Anantha Chandrakasan & Borivoje Nikolic",
-      "url": "https://bwrcs.eecs.berkeley.edu/Classes/icdesign/ee141_f05/"
+      "url": "https://www.janrabaey.com/digital-ics"
     },
     {
       "slug": "mit-6374-digital-ic",

@@ -7,14 +7,14 @@
       "slug": "taylor-classmech",
       "title": "Classical Mechanics (John R. Taylor)",
       "type": "book",
-      "url": "https://uscibooks.aip.org/books/classical-mechanics/",
+      "url": "https://mitpress.mit.edu/9781891389221/classical-mechanics/",
       "authors": "John R. Taylor"
     },
     {
       "slug": "goldstein",
       "title": "Classical Mechanics (3rd ed.)",
       "type": "book",
-      "url": "https://www.pearson.com/en-us/subject-catalog/p/classical-mechanics/P200000006932",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/classical-mechanics/P200000006871/9780201657029",
       "authors": "Herbert Goldstein, Charles Poole, John Safko"
     },
     {
@@ -35,7 +35,7 @@
       "slug": "kleppner-kolenkow",
       "title": "An Introduction to Mechanics (2nd ed.)",
       "type": "book",
-      "url": "https://www.cambridge.org/highereducation/books/an-introduction-to-mechanics/4F1AC4C42FD7E605F9B0A9C90BFC7DF3",
+      "url": "https://www.cambridge.org/9780521198110",
       "authors": "Daniel Kleppner, Robert Kolenkow"
     },
     {

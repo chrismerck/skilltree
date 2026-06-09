@@ -57,7 +57,7 @@
       "title": "The Diamond Model of Intrusion Analysis",
       "type": "paper",
       "authors": "Sergio Caltagirone, Andrew Pendergast, Christopher Betz",
-      "url": "https://www.threatintel.academy/wp-content/uploads/2020/07/diamond-model.pdf"
+      "url": "https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf"
     },
     {
       "slug": "mitre-attack",
@@ -92,7 +92,7 @@
       "title": "Incident Response & Computer Forensics (3rd ed.)",
       "type": "book",
       "authors": "Jason T. Luttgens, Matthew Pepe, Kevin Mandia",
-      "url": "https://www.mhprofessional.com/incident-response-computer-forensics-third-edition-9780071798686-usa"
+      "url": "https://www.mheducation.com/highered/mhp/product/incident-response-computer-forensics-third-edition.html"
     },
     {
       "slug": "nist-800-92-logs",

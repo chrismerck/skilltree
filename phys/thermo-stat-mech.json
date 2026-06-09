@@ -7,14 +7,14 @@
       "slug": "schroeder-thermal",
       "title": "An Introduction to Thermal Physics",
       "type": "book",
-      "url": "https://www.oup.com/academic/product/an-introduction-to-thermal-physics-9780192895547",
+      "url": "https://global.oup.com/academic/product/an-introduction-to-thermal-physics-9780192895547",
       "authors": "Daniel V. Schroeder"
     },
     {
       "slug": "reif-statmech",
       "title": "Fundamentals of Statistical and Thermal Physics",
       "type": "book",
-      "url": "https://www.waveland.com/browse.php?t=384",
+      "url": "https://www.waveland.com/browse.php?t=520",
       "authors": "Frederick Reif"
     },
     {
@@ -49,7 +49,7 @@
       "slug": "kardar-fields",
       "title": "8.334 Statistical Mechanics II: Statistical Mechanics of Fields (OCW)",
       "type": "course",
-      "url": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-mechanics-of-fields-spring-2014/",
+      "url": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/",
       "authors": "Mehran Kardar / MIT OpenCourseWare"
     }
   ],

@@ -35,7 +35,7 @@
       "slug": "goldwasser-micali-1984",
       "title": "Probabilistic Encryption",
       "type": "paper",
-      "url": "https://groups.csail.mit.edu/cis/pubs/shafi/1984-jcss.pdf",
+      "url": "https://mit6875.github.io/PAPERS/probabilistic_encryption.pdf",
       "authors": "Shafi Goldwasser, Silvio Micali"
     },
     {
