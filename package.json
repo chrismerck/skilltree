@@ -10,6 +10,7 @@
     "validate": "node bin/validate.js",
     "build-args": "node bin/print-build-args.js",
     "explorer": "node bin/build-explorer.js",
+    "picker": "node bin/build-picker.js",
     "build-app-tree": "node bin/build-app-tree.js"
   }
 }
